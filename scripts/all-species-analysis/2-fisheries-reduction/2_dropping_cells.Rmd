@@ -1,0 +1,158 @@
+---
+title: "2_dropping_cells"
+author: "Dave Williams"
+date: "28/03/2022"
+output: html_document
+---
+
+Takes the outputs from "1_id_cells_for_dropping_catch.Rmd" (the number of times each cell is dropped for each country across 100 reps) and:
+ 1) Drops those that are dropped in >= 80% of runs
+ 2) Calculates the total loss of catch from these cells (across each species separately)
+    in order to calculate what AQ will have to make up
+ 3) Calculates, for the dropped cells, the proportion of total catch which is dropped for
+    each fishing gear (which will vary because of different countries dropping different amounts)
+
+```{r}
+
+library(here)
+library(plyr)
+library(raster)
+library(ggplot2)
+library(purrr)
+library(tidyverse)
+library(data.table)
+library(doMC)
+options(dplyr.width = Inf)
+
+rm(list=ls())
+
+```
+
+Read in the selected cells
+```{r}
+selected_cells <- fread("/home/shares/aquaculture/ARF/data/cells_selected_for_no_fishing_100_runs.csv")
+
+
+```
+
+# 1) Split selected cells 
+
+```{r}
+
+selected_cells <- selected_cells[no_reps >= 80]
+
+# Split the selected cells up and save as individual csvs, so the bloody thing can run -----
+selected_cells <- split(selected_cells, f = selected_cells$CountryName)
+for(i in 1:length(selected_cells)) {
+  fwrite(selected_cells[[i]],
+         file = paste("/home/shares/aquaculture/ARF/data/split_files/",
+                      selected_cells[[i]][1,CountryName],
+                      ".csv",
+                      sep = ""))
+}
+rm(selected_cells)
+
+
+```
+
+# 2) Calculate lost catch from these cells ------
+```{r}
+
+# Load effort data and subset to cells that are dropped
+effort_data <- fread("/home/shares/aquaculture/ARF/watson/spp_catch_by_cell_v4.0.csv",
+                     stringsAsFactors = FALSE)
+
+effort_data[,V1 := NULL]
+names(effort_data)[names(effort_data) == "Cell"] <- "watson_id"
+
+# Replace Curacao
+effort_data[CountryName == "Cura\xe7ao", CountryName := "Curacao"]
+
+# Drop forage species
+aq_groups <- fread("/home/shares/aquaculture/ARF/data/CL_FI_SPECIES_GROUPS.csv")
+
+aq_groups2 <- fread(here::here("data/raw-data/fisheries/Catch_Spp_Grps.csv"))
+
+forage_spp <- aq_groups[ISSCAAP_Group == "Herrings, sardines, anchovies", ]
+forage_spp2 <- aq_groups2[Forage_fish == "yes"]
+forage_spp <- forage_spp[, .(Scientific_Name = tolower(Scientific_Name), 
+                             Family_Group = tolower(Family_Group),
+                             Name_en = tolower(Name_en),
+                             Order_Group = tolower(Order_Group))]
+forage_spp <- unique(c(forage_spp$Scientific_Name, 
+                       forage_spp$Family_Group,
+                       forage_spp$Name_en, 
+                       forage_spp$Order_Group))
+forage_spp <- unique(c(forage_spp, tolower(unique(forage_spp2$TaxonName))))
+
+effort_data[, TaxonName := tolower(TaxonName)]
+effort_data[, CommonName := tolower(CommonName)]
+
+# Just to check...
+# excluded <- effort_data[TaxonName %in% forage_spp | 
+#                           CommonName %in% forage_spp] 
+
+effort_data <- effort_data[!(TaxonName %in% forage_spp)]
+effort_data <- effort_data[!(CommonName %in% forage_spp)]
+
+
+# Check
+# unique(effort_data$CountryName)[order(unique(effort_data$CountryName))]
+# unique(effort_data$CountryName)[!(unique(effort_data$CountryName) %in% unique(selected_cells$CountryName))]
+# unique(selected_cells$CountryName)[!(unique(selected_cells$CountryName) %in% unique(effort_data$CountryName))]
+
+cell_id <- fread("/home/shares/aquaculture/ARF/watson/watson_to_ea_cell_ids.csv",
+                 stringsAsFactors = FALSE)
+cell_id[,V1 := NULL]
+setkey(cell_id, watson_id)
+
+
+#Bind the cell ID to the effort data
+
+effort_data <- cell_id[effort_data, allow.cartesian = TRUE]
+rm(cell_id)
+# [OLD]: Drop cells which are never selected (for speed)
+# NOT DOING THIS NOW TO ENSURE THAT THEIR PROPORTIONAL CATCH LOSS IS SET TO ZERO
+#effort_data <- effort_data[ea_cell_id %in% selected_cells$ea_cell_id]
+
+# Calculate the catch of each species/country/gear combo in each cell
+effort_data[,cell_catch := ocean_area * catch_per_km]
+
+
+
+# Set keys for fast subsetting
+setkey(effort_data, CountryName, ea_cell_id)
+# 
+# Function that goes through each country-target combination and calculates the lost catch across all gear types and
+# cells
+
+catch_loss_fun <- function(id, data){
+  # Subset to just the relevant (country-specific) data 
+  data <- data[CountryName == id$CountryName[1]]
+  # And then get just the relevant (dropped) cells
+  data <- data[ea_cell_id %in% id$ea_cell_id]
+  
+  # NEW (14th June): Now need to subset to only the gears that are actually dropped in each cell
+  # So get a unique cell-gear id
+  data[, id_tmp := paste(ea_cell_id, FleetGearName, sep = "_")]
+  id$id_tmp <- paste(id$ea_cell_id, id$FleetGearName, sep = "_")
+  # And subset by it. NOTE: This could be done at an earlier stage, but the paste() step is pretty slow
+  #  so I think this is probably a quicker way 
+  data <- data[id_tmp %in% id$id_tmp]
+  
+  # Total up the catch for each species across all the cell. 
+  # This is the country-specific total catch from the cells that are dropped. 
+  # BUT, we're not dropping all catch, we're dropping only certain gear types. So we need to separate out
+  #  by gear-type here. I think?
+  out <- data[, .(species_country_catch_loss = sum(cell_catch, na.rm = TRUE)), by = TaxonName]
+  return(out)
+}
+
+# Run the function across each of the split files in turn -----
+data_files <- list.files("/home/shares/aquaculture/ARF/data/split_files",
+                         full.names = TRUE)
+catch_loss_list <- vector(mode = "list", length = length(data_files))
+
+
+```
+
