@@ -154,5 +154,29 @@ data_files <- list.files("/home/shares/aquaculture/ARF/data/split_files",
 catch_loss_list <- vector(mode = "list", length = length(data_files))
 
 
+t1 <- Sys.time()  
+for(i in 1:length(data_files)){
+    selected_cells <- fread(data_files[[i]])
+
+  catch_loss_list[[i]] <- selected_cells %>%
+    group_by(prop_target) %>%
+    do(catch_loss_fun(id = .,
+                      data = effort_data)) %>%
+    ungroup()
+  names(catch_loss_list)[i] <- selected_cells$CountryName[1]
+  print(i)
+}
+Sys.time() - t1 # 2 hours
+
+
+
+# Bind it all back together and save it
+catch_loss_list <- rbindlist(catch_loss_list, 
+                             use.names = TRUE,
+                             idcol = "CountryName")
+
+fwrite(catch_loss_list,
+       "/home/shares/aquaculture/ARF/data/LostCatchByCountryAndSpecies.csv")
+
 ```
 
