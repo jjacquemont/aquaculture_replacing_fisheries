@@ -21,6 +21,7 @@ library(raster)
 library(ggplot2)
 library(tidyverse)
 library(data.table)
+library(dtplyr)
 library(doMC)
 library(here)
 
@@ -38,43 +39,47 @@ effort_data <- fread("/home/shares/aquaculture/ARF/watson/spp_catch_by_cell_v4.0
                      stringsAsFactors = FALSE)
 
 # We  combining two sets of forage species species
-aq_groups <- fread("/home/shares/aquaculture/ARF/data/CL_FI_SPECIES_GROUPS.csv")
+aq_groups <- fread("/home/shares/aquaculture/ARF/data/CL_FI_SPECIES_GROUPS.csv") %>% 
+  lazy_dt()
 
-aq_groups2 <- fread(here("data/raw-data/fisheries/Catch_Spp_Grps.csv"))
+aq_groups2 <- fread(here::here("data/raw-data/fisheries/Catch_Spp_Grps.csv")) %>% lazy_dt()
 
-forage_spp <- aq_groups[ISSCAAP_Group == "Herrings, sardines, anchovies", ] #isolate the makes ISSCAAP group
-forage_spp2 <- aq_groups2[Forage_fish == "yes"]
-forage_spp <- forage_spp[, .(Scientific_Name = tolower(Scientific_Name), 
-                             Family_Group = tolower(Family_Group),
-                             Name_en = tolower(Name_en),
-                             Order_Group = tolower(Order_Group))]
+forage_spp <- aq_groups %>% filter(ISSCAAP_Group == "Herrings, sardines, anchovies")
 
+forage_spp2 <- aq_groups2 %>% filter(Forage_fish == "yes")
+forage_spp <- forage_spp %>% mutate(Scientific_Name = tolower(Scientific_Name),
+                                    Family_Group = tolower(Family_Group),
+                                    Name_en = tolower(Name_en),
+                                    Order_Group = tolower(Order_Group))
 
+forage_spp_tibble <- as_tibble(forage_spp)
+forage_spp_tibble2 <- as_tibble(forage_spp2)
 
-forage_spp <- unique(c(forage_spp$Scientific_Name, 
-                       forage_spp$Family_Group,
-                       forage_spp$Name_en, 
-                       forage_spp$Order_Group))
-forage_spp <- unique(c(forage_spp, tolower(unique(forage_spp2$TaxonName))))
-
-
-
-effort_data[, TaxonName := tolower(TaxonName)]
-effort_data[, CommonName := tolower(CommonName)]
+forage_spp <- unique(c(forage_spp_tibble$Scientific_Name, 
+                       forage_spp_tibble$Family_Group,
+                       forage_spp_tibble$Name_en, 
+                       forage_spp_tibble$Order_Group))
+forage_spp <- unique(c(forage_spp, tolower(unique(forage_spp_tibble2$TaxonName))))
 
 
+effort_data <- effort_data %>% 
+  lazy_dt() %>% 
+  mutate(TaxonName = tolower(TaxonName),
+         CommonName = tolower(CommonName)) %>% 
+  as_tibble()
+  
+  
 # Just to check...
- excluded <- effort_data[TaxonName %in% forage_spp | 
-                           CommonName %in% forage_spp] 
-
-
+ excluded <- effort_data %>% 
+   filter(TaxonName %in% forage_spp | CommonName %in% forage_spp)
+   
  
  #drop forage species from the spatialised catch data - only drops  5.5% of cells...
  
-effort_data <- effort_data[!(TaxonName %in% forage_spp)]
-effort_data <- effort_data[!(CommonName %in% forage_spp)]
-names(effort_data)[names(effort_data) == "Cell"] <- "watson_id"
-
+effort_data <- effort_data %>% 
+  filter(!TaxonName %in% forage_spp) %>% 
+  filter(!CommonName %in% forage_spp) %>% 
+  rename(watson_id = Cell)
 
 
 # Load cell info
@@ -92,7 +97,7 @@ targets <- fread("/home/shares/aquaculture/ARF/watson/watson_country_totals_v4.c
 #targets <- targets[Binary != ""] #filter targets so we only keep species that are also farmed
 
 # eed to take out duplicated rows for various marine fishes and shark species
-targets <- targets[!duplicated(paste(CountryName, TaxonName))]
+targets <- targets %>% lazy_dt() %>% filter(!duplicated(paste(CountryName, TaxonName))) %>% as_tibble() 
 
 
 
@@ -117,6 +122,7 @@ targets <- targets %>%
  select(-country_catch) #remove this column to reduce any confusion later on. we no longer need this column
 
 targets <- data.table(targets)
+effort_data <- data.table(effort_data)
 
 ```
 
@@ -225,21 +231,21 @@ rm(effort_data)
 
 # Replicate it and put in the proportional effort, an ID for CPUA, and a unique ID
 # I'm now splitting it into separate tables for each target - DON'T NEED TO RUN IF FILES BELOW ALREADY EXIST
-# for(i in 1:10){
-#   effort_dt <- data.table(effort_data_grouped)
-#   # Add proportional target
-#   effort_dt[, prop_target := i / 10]
-#   # Add ID based on total catch per km
-#   effort_dt[,CPUA_ID := match(total_catch_per_km, sort(unique(total_catch_per_km))),
-#             by = .(CountryName, FleetGearName, prop_target)]
-#   effort_dt[, unique_id := paste(CountryName, FleetGearName, prop_target, CPUA_ID, sep = "_")]
-#   effort_dt[, group_id := paste(CountryName, FleetGearName, prop_target, sep = "_")]
-#   # Save this
-#   fwrite(effort_dt,
-#          file = paste("/home/shares/aquaculture/ARF/data/All_species_FishingEffortDTForReductions_PropTarget_",
-#                       i /10, ".csv", sep = ""))
-#   rm(effort_dt)
-# }
+for(i in 1:10){
+  effort_dt <- data.table(effort_data_grouped)
+  # Add proportional target
+  effort_dt[, prop_target := i / 10]
+  # Add ID based on total catch per km
+  effort_dt[,CPUA_ID := match(total_catch_per_km, sort(unique(total_catch_per_km))),
+            by = .(CountryName, FleetGearName, prop_target)]
+  effort_dt[, unique_id := paste(CountryName, FleetGearName, prop_target, CPUA_ID, sep = "_")]
+  effort_dt[, group_id := paste(CountryName, FleetGearName, prop_target, sep = "_")]
+  # Save this
+  fwrite(effort_dt,
+         file = paste("/home/shares/aquaculture/ARF/data/All_species_FishingEffortDTForReductions_PropTarget_",
+                      i /10, ".csv", sep = ""))
+  rm(effort_dt)
+}
 
 
 rm(effort_data_grouped, cell_drop_df, catch_groupings)
@@ -266,7 +272,7 @@ rm(effort_dt)
 
 catch_all_selected <- effort_all_selected[, list(target_met = sum(total_catch_per_km * ocean_area)), 
                                           by = .(CountryName, FleetGearName, prop_target)]
-target_gear <- target_gear %>%
+target_gear <- target_gear %>% data.table() %>% 
   left_join(., catch_all_selected) %>%
   mutate(adj_gear_target = gear_target - target_met,
          group_id = paste(CountryName, FleetGearName, prop_target, sep = "_"))
@@ -373,18 +379,24 @@ df_list <- foreach(i = 1:n_cores) %dopar% grouping_fun(target_df = split_df[[i]]
                                                        n = n_reps)
 Sys.time() - t1 #11 minutes
 
+
+
+
 ```
 
 4) How many times is each cell dropped?
 
 ```{r}
 cell_summary_fun <- function(df){
-  out <- df %>%
+  out <- df_list[[1]] %>%
     group_by(CountryName, FleetGearName, prop_target, ea_cell_id) %>%
     summarise(no_reps = n()) %>%
     ungroup()
   return(out)
 }
+
+
+map(df_list, cell_summary_fun)
 
 df_list <- foreach(i = 1:n_cores) %dopar% cell_summary_fun(df = df_list[[i]])
 
