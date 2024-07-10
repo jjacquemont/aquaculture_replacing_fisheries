@@ -46,7 +46,7 @@ Adapt ISSCAAP groupings used for land demand calculations and assign mapping cat
 ```{r}
 
 #import 
-lost_catch <- vroom(here("data", "FINALLostCatchByCountryAndSpecies_Grouped_new_misc_distb.csv"))
+lost_catch <- vroom(here("data/generated-data/FINALLostCatchByCountryAndSpecies_Grouped_new_misc_distb.csv"))
 
 #mapping categories and the ISSCAAP groups assigned to them
 
@@ -72,7 +72,7 @@ isscaap_to_map_cats <-
 lost_catch_w_aquaculture_cat <- 
   lost_catch %>% 
   left_join(isscaap_to_map_cats, by="ISSCAAP") %>% 
-  write_csv(here("data", "aquaculture_mapping",  "lost_catch_to_aquaculture_mapping_categories.csv"))
+  write_csv(here("data", "generated-data", "aquaculture-mapping",  "lost_catch_to_aquaculture_mapping_categories.csv"))
 
 
 lost_catch_w_aquaculture_cat[is.na(lost_catch_w_aquaculture_cat$mapping_cat),] #no NAs in the mapping categories 
@@ -99,13 +99,23 @@ mapping_category_totals <-
                           TRUE ~ ISO3)) %>% 
   ungroup() %>% 
   dplyr::select(ISO3, country_name, mapping_cat, prop_target, lost_catch_totals) %>% 
-  write_csv(here("data", "aquaculture_mapping", "aquaculture_mapping_biomass_totals.csv"))
+  write_csv(here("data", "generated-data", "aquaculture-mapping", "aquaculture_mapping_biomass_totals.csv"))
 
-sum(lost_catch$species_country_catch_loss_addmisc) == sum(mapping_category_totals$lost_catch_totals)
+sum(lost_catch$species_country_catch_loss_addmisc) == sum(mapping_category_totals$lost_catch_totals) #check to make sure
 
 mapping_category_totals %>% filter(is.na(ISO3)) %>% .$lost_catch_totals %>% sum() #only 'Other nei' has NA assignment
 
 
+
 ```
 
+
+```{r}
+
+#clear environment
+
+rm(list = ls(all.names = TRUE))
+
+
+```
 

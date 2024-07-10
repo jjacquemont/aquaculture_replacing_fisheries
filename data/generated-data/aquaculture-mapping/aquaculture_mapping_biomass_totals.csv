@@ -1,0 +1,4754 @@
+ISO3,country_name,mapping_cat,prop_target,lost_catch_totals
+ALB,Albania,Marine fishes,0.1,1.17073966
+ALB,Albania,Tunas,0.1,0.326244636
+ALB,Albania,Marine fishes,0.2,3.746739163
+ALB,Albania,Tunas,0.2,0.845010825
+ALB,Albania,Marine fishes,0.3,6.827387017
+ALB,Albania,Tunas,0.3,1.71179306
+ALB,Albania,Marine fishes,0.4,15.420096696
+ALB,Albania,Tunas,0.4,2.042977458
+ALB,Albania,Marine fishes,0.5,17.168533556
+ALB,Albania,Tunas,0.5,2.2058402370000003
+ALB,Albania,Marine fishes,0.6,23.51860387
+ALB,Albania,Tunas,0.6,3.725010789
+ALB,Albania,Marine fishes,0.7,27.900555045
+ALB,Albania,Tunas,0.7,3.865274879
+ALB,Albania,Marine fishes,0.8,31.848251088999998
+ALB,Albania,Tunas,0.8,4.413085144
+ALB,Albania,Marine fishes,0.9,33.197545401999996
+ALB,Albania,Tunas,0.9,5.480881813
+ALB,Albania,Marine fishes,1,35.034477136
+ALB,Albania,Tunas,1,5.874517878000001
+DZA,Algeria,Crustaceans,0.1,1.356292967
+DZA,Algeria,Marine fishes,0.1,6.435765939
+DZA,Algeria,Tunas,0.1,21.848157703000002
+DZA,Algeria,Crustaceans,0.2,2.734168646
+DZA,Algeria,Marine fishes,0.2,19.531555323000003
+DZA,Algeria,Tunas,0.2,50.159698031000005
+DZA,Algeria,Crustaceans,0.3,3.817980278
+DZA,Algeria,Marine fishes,0.3,26.034848926
+DZA,Algeria,Tunas,0.3,70.626146117
+DZA,Algeria,Crustaceans,0.4,3.817980278
+DZA,Algeria,Marine fishes,0.4,37.648573618
+DZA,Algeria,Tunas,0.4,88.186862872
+DZA,Algeria,Crustaceans,0.5,6.4979995
+DZA,Algeria,Marine fishes,0.5,59.350565169999996
+DZA,Algeria,Tunas,0.5,110.212786669
+DZA,Algeria,Crustaceans,0.6,8.245144036
+DZA,Algeria,Marine fishes,0.6,63.794029004
+DZA,Algeria,Tunas,0.6,127.33614422
+DZA,Algeria,Crustaceans,0.7,8.502708341
+DZA,Algeria,Marine fishes,0.7,82.556002542
+DZA,Algeria,Tunas,0.7,152.86008862
+DZA,Algeria,Crustaceans,0.8,8.502708341
+DZA,Algeria,Marine fishes,0.8,87.887397816
+DZA,Algeria,Tunas,0.8,167.64849842
+DZA,Algeria,Crustaceans,0.9,10.97123254
+DZA,Algeria,Marine fishes,0.9,93.912687719
+DZA,Algeria,Tunas,0.9,201.68474089
+DZA,Algeria,Crustaceans,1,10.97123254
+DZA,Algeria,Marine fishes,1,113.334247371
+DZA,Algeria,Tunas,1,226.29604146
+ASM,Amer Samoa,Marine fishes,0.1,0.094180675
+ASM,Amer Samoa,Tunas,0.1,43.421672078
+ASM,Amer Samoa,Marine fishes,0.2,0.115521816
+ASM,Amer Samoa,Tunas,0.2,86.361295463
+ASM,Amer Samoa,Marine fishes,0.3,0.29537388200000003
+ASM,Amer Samoa,Tunas,0.3,129.499455794
+ASM,Amer Samoa,Marine fishes,0.4,0.296282681
+ASM,Amer Samoa,Tunas,0.4,163.020977797
+ASM,Amer Samoa,Marine fishes,0.5,0.400716713
+ASM,Amer Samoa,Tunas,0.5,218.915434501
+ASM,Amer Samoa,Marine fishes,0.6,0.400906076
+ASM,Amer Samoa,Tunas,0.6,252.704526326
+ASM,Amer Samoa,Marine fishes,0.7,0.41283443599999997
+ASM,Amer Samoa,Tunas,0.7,288.445379386
+ASM,Amer Samoa,Marine fishes,0.8,0.485947571
+ASM,Amer Samoa,Tunas,0.8,348.547691514
+ASM,Amer Samoa,Marine fishes,0.9,0.539169375
+ASM,Amer Samoa,Tunas,0.9,390.72262888
+ASM,Amer Samoa,Marine fishes,1,0.541032435
+ASM,Amer Samoa,Tunas,1,422.75376132
+ATG,Antigua Barb,Bivalves,0.1,43.28488634
+ATG,Antigua Barb,Crustaceans,0.1,0.303406418
+ATG,Antigua Barb,Marine fishes,0.1,124.237896029
+ATG,Antigua Barb,Bivalves,0.2,127.300583
+ATG,Antigua Barb,Crustaceans,0.2,37.241179069999994
+ATG,Antigua Barb,Marine fishes,0.2,204.559354825
+ATG,Antigua Barb,Bivalves,0.3,236.473567
+ATG,Antigua Barb,Crustaceans,0.3,46.309706847
+ATG,Antigua Barb,Marine fishes,0.3,264.18203139
+ATG,Antigua Barb,Bivalves,0.4,376.6246779
+ATG,Antigua Barb,Crustaceans,0.4,65.239303921
+ATG,Antigua Barb,Marine fishes,0.4,333.143936061
+ATG,Antigua Barb,Bivalves,0.5,446.5344184
+ATG,Antigua Barb,Crustaceans,0.5,84.041590349
+ATG,Antigua Barb,Marine fishes,0.5,390.188400154
+ATG,Antigua Barb,Bivalves,0.6,579.0838505
+ATG,Antigua Barb,Crustaceans,0.6,105.667830334
+ATG,Antigua Barb,Marine fishes,0.6,474.601153873
+ATG,Antigua Barb,Bivalves,0.7,698.7573288
+ATG,Antigua Barb,Crustaceans,0.7,134.574035847
+ATG,Antigua Barb,Marine fishes,0.7,602.279239342
+ATG,Antigua Barb,Bivalves,0.8,698.7605189
+ATG,Antigua Barb,Crustaceans,0.8,134.58360611700002
+ATG,Antigua Barb,Marine fishes,0.8,646.547923416
+ATG,Antigua Barb,Bivalves,0.9,882.7096553
+ATG,Antigua Barb,Crustaceans,0.9,138.84879738
+ATG,Antigua Barb,Marine fishes,0.9,722.003182479
+ATG,Antigua Barb,Bivalves,1,958.4398127
+ATG,Antigua Barb,Crustaceans,1,162.936825106
+ATG,Antigua Barb,Marine fishes,1,809.825706356
+ARG,Argentina,Bivalves,0.1,4.134042268
+ARG,Argentina,Crustaceans,0.1,4.2346541339999995
+ARG,Argentina,Marine fishes,0.1,758.185145142
+ARG,Argentina,Shrimps,0.1,0.003399877
+ARG,Argentina,Tunas,0.1,35.768946744
+ARG,Argentina,Bivalves,0.2,4.506798668999999
+ARG,Argentina,Crustaceans,0.2,8.803102547
+ARG,Argentina,Marine fishes,0.2,1563.980447204
+ARG,Argentina,Shrimps,0.2,0.003399877
+ARG,Argentina,Tunas,0.2,68.72541042
+ARG,Argentina,Bivalves,0.3,4.78587096
+ARG,Argentina,Crustaceans,0.3,13.195003152
+ARG,Argentina,Marine fishes,0.3,2292.08059398
+ARG,Argentina,Shrimps,0.3,0.003399877
+ARG,Argentina,Tunas,0.3,107.98578949
+ARG,Argentina,Bivalves,0.4,5.086868537999999
+ARG,Argentina,Crustaceans,0.4,17.132772641000003
+ARG,Argentina,Marine fishes,0.4,3198.981610505
+ARG,Argentina,Shrimps,0.4,0.003399877
+ARG,Argentina,Tunas,0.4,127.49900421999999
+ARG,Argentina,Bivalves,0.5,5.266815953
+ARG,Argentina,Crustaceans,0.5,22.079690776
+ARG,Argentina,Marine fishes,0.5,3935.620653598
+ARG,Argentina,Shrimps,0.5,0.003399877
+ARG,Argentina,Tunas,0.5,143.10189530999997
+ARG,Argentina,Bivalves,0.6,5.398586045
+ARG,Argentina,Crustaceans,0.6,26.26642868
+ARG,Argentina,Marine fishes,0.6,4769.79960655
+ARG,Argentina,Shrimps,0.6,0.003399877
+ARG,Argentina,Tunas,0.6,158.03219552000002
+ARG,Argentina,Bivalves,0.7,5.5790244620000005
+ARG,Argentina,Crustaceans,0.7,30.384886541999997
+ARG,Argentina,Marine fishes,0.7,5677.152103355
+ARG,Argentina,Shrimps,0.7,0.003399877
+ARG,Argentina,Tunas,0.7,173.40042395
+ARG,Argentina,Bivalves,0.8,5.71842099
+ARG,Argentina,Crustaceans,0.8,35.412848743
+ARG,Argentina,Marine fishes,0.8,6476.12477169
+ARG,Argentina,Shrimps,0.8,0.003399877
+ARG,Argentina,Tunas,0.8,189.07218756
+ARG,Argentina,Bivalves,0.9,5.94708592
+ARG,Argentina,Crustaceans,0.9,39.169820015
+ARG,Argentina,Marine fishes,0.9,7127.917596228
+ARG,Argentina,Shrimps,0.9,0.623216764
+ARG,Argentina,Tunas,0.9,205.34494877999998
+ARG,Argentina,Bivalves,1,6.105679824
+ARG,Argentina,Crustaceans,1,43.147333169
+ARG,Argentina,Marine fishes,1,7990.5962607579995
+ARG,Argentina,Shrimps,1,0.623216764
+ARG,Argentina,Tunas,1,235.82772491
+AUS,Australia,Bivalves,0.1,225.10231672700002
+AUS,Australia,Crustaceans,0.1,202.302734774
+AUS,Australia,Marine fishes,0.1,2285.294874086
+AUS,Australia,Shrimps,0.1,224.18451495099998
+AUS,Australia,Tunas,0.1,344.381572048
+AUS,Australia,Bivalves,0.2,435.566175204
+AUS,Australia,Crustaceans,0.2,356.636197251
+AUS,Australia,Marine fishes,0.2,4402.324797001
+AUS,Australia,Shrimps,0.2,679.281018993
+AUS,Australia,Tunas,0.2,689.163259741
+AUS,Australia,Bivalves,0.3,618.613516733
+AUS,Australia,Crustaceans,0.3,509.61493254600003
+AUS,Australia,Marine fishes,0.3,6412.8908790040005
+AUS,Australia,Shrimps,0.3,1262.07180586
+AUS,Australia,Tunas,0.3,1040.352836674
+AUS,Australia,Bivalves,0.4,823.154115286
+AUS,Australia,Crustaceans,0.4,659.163253521
+AUS,Australia,Marine fishes,0.4,8387.513079482
+AUS,Australia,Shrimps,0.4,1869.73145254
+AUS,Australia,Tunas,0.4,1393.610062932
+AUS,Australia,Bivalves,0.5,1065.249246434
+AUS,Australia,Crustaceans,0.5,786.129237601
+AUS,Australia,Marine fishes,0.5,10416.345893628
+AUS,Australia,Shrimps,0.5,2396.50256128
+AUS,Australia,Tunas,0.5,1744.230645528
+AUS,Australia,Bivalves,0.6,1313.294076574
+AUS,Australia,Crustaceans,0.6,944.558694776
+AUS,Australia,Marine fishes,0.6,12340.562262159001
+AUS,Australia,Shrimps,0.6,3016.44517387
+AUS,Australia,Tunas,0.6,2088.195701905
+AUS,Australia,Bivalves,0.7,1576.428507874
+AUS,Australia,Crustaceans,0.7,1149.750463957
+AUS,Australia,Marine fishes,0.7,14268.636661974
+AUS,Australia,Shrimps,0.7,3545.4036861000004
+AUS,Australia,Tunas,0.7,2439.670082908
+AUS,Australia,Bivalves,0.8,1819.502695874
+AUS,Australia,Crustaceans,0.8,1355.685715967
+AUS,Australia,Marine fishes,0.8,16259.076892697
+AUS,Australia,Shrimps,0.8,4033.6066100000003
+AUS,Australia,Tunas,0.8,2782.046084742
+AUS,Australia,Bivalves,0.9,2096.061852974
+AUS,Australia,Crustaceans,0.9,1742.657666757
+AUS,Australia,Marine fishes,0.9,18154.2532702
+AUS,Australia,Shrimps,0.9,4457.5058728
+AUS,Australia,Tunas,0.9,3118.192596607
+AUS,Australia,Bivalves,1,2327.074235374
+AUS,Australia,Crustaceans,1,2055.8695756810002
+AUS,Australia,Marine fishes,1,20075.349553633
+AUS,Australia,Shrimps,1,4884.7036098
+AUS,Australia,Tunas,1,3471.064157312
+BHS,Bahamas,Bivalves,0.1,374.6199641
+BHS,Bahamas,Crustaceans,0.1,602.2954612670001
+BHS,Bahamas,Marine fishes,0.1,62.203665098
+BHS,Bahamas,Bivalves,0.2,769.1363335
+BHS,Bahamas,Crustaceans,0.2,1240.603636972
+BHS,Bahamas,Marine fishes,0.2,121.206820199
+BHS,Bahamas,Bivalves,0.3,1128.828579
+BHS,Bahamas,Crustaceans,0.3,1887.3289567559998
+BHS,Bahamas,Marine fishes,0.3,184.129777398
+BHS,Bahamas,Bivalves,0.4,1521.965613
+BHS,Bahamas,Crustaceans,0.4,2501.8724959150004
+BHS,Bahamas,Marine fishes,0.4,246.977956686
+BHS,Bahamas,Bivalves,0.5,1918.564156
+BHS,Bahamas,Crustaceans,0.5,3151.3289931540003
+BHS,Bahamas,Marine fishes,0.5,304.560349133
+BHS,Bahamas,Bivalves,0.6,2289.826802
+BHS,Bahamas,Crustaceans,0.6,3789.6729328459996
+BHS,Bahamas,Marine fishes,0.6,368.48332087299997
+BHS,Bahamas,Bivalves,0.7,2688.687878
+BHS,Bahamas,Crustaceans,0.7,4386.834114812999
+BHS,Bahamas,Marine fishes,0.7,433.975983462
+BHS,Bahamas,Bivalves,0.8,3038.711735
+BHS,Bahamas,Crustaceans,0.8,5013.299003051
+BHS,Bahamas,Marine fishes,0.8,494.577590596
+BHS,Bahamas,Bivalves,0.9,3457.375701
+BHS,Bahamas,Crustaceans,0.9,5626.9941840559995
+BHS,Bahamas,Marine fishes,0.9,546.926231316
+BHS,Bahamas,Bivalves,1,3808.184272
+BHS,Bahamas,Crustaceans,1,6282.368259519
+BHS,Bahamas,Marine fishes,1,622.922264616
+BRB,Barbados,Marine fishes,0.1,12.739843968
+BRB,Barbados,Tunas,0.1,13.373159635999999
+BRB,Barbados,Marine fishes,0.2,26.929017558
+BRB,Barbados,Tunas,0.2,25.249021086
+BRB,Barbados,Marine fishes,0.3,41.186312838
+BRB,Barbados,Tunas,0.3,37.09592053
+BRB,Barbados,Marine fishes,0.4,55.231247487999994
+BRB,Barbados,Tunas,0.4,49.155829444
+BRB,Barbados,Marine fishes,0.5,69.27036188800001
+BRB,Barbados,Tunas,0.5,60.965575013
+BRB,Barbados,Marine fishes,0.6,87.442854
+BRB,Barbados,Tunas,0.6,73.16265508400001
+BRB,Barbados,Marine fishes,0.7,101.06269726699999
+BRB,Barbados,Tunas,0.7,85.162885185
+BRB,Barbados,Marine fishes,0.8,112.39548548699999
+BRB,Barbados,Tunas,0.8,99.70619572
+BRB,Barbados,Marine fishes,0.9,126.001457287
+BRB,Barbados,Tunas,0.9,112.013599309
+BRB,Barbados,Marine fishes,1,129.254687387
+BRB,Barbados,Tunas,1,122.96012265499999
+BEL,Belgium,Bivalves,0.1,23.58363529
+BEL,Belgium,Crustaceans,0.1,36.543477052
+BEL,Belgium,Marine fishes,0.1,614.456162421
+BEL,Belgium,Shrimps,0.1,1.741967448
+BEL,Belgium,Bivalves,0.2,47.23541358999999
+BEL,Belgium,Crustaceans,0.2,58.192993329000004
+BEL,Belgium,Marine fishes,0.2,1234.835471577
+BEL,Belgium,Shrimps,0.2,10.050398210000001
+BEL,Belgium,Bivalves,0.3,70.08296782
+BEL,Belgium,Crustaceans,0.3,67.509176451
+BEL,Belgium,Marine fishes,0.3,1867.162591921
+BEL,Belgium,Shrimps,0.3,11.03181839
+BEL,Belgium,Bivalves,0.4,91.5911759
+BEL,Belgium,Crustaceans,0.4,106.446952822
+BEL,Belgium,Marine fishes,0.4,2481.806406949
+BEL,Belgium,Shrimps,0.4,14.03636896
+BEL,Belgium,Bivalves,0.5,118.05121537
+BEL,Belgium,Crustaceans,0.5,150.683866157
+BEL,Belgium,Marine fishes,0.5,3089.884847097
+BEL,Belgium,Shrimps,0.5,14.26917859
+BEL,Belgium,Bivalves,0.6,137.92892687
+BEL,Belgium,Crustaceans,0.6,182.450918725
+BEL,Belgium,Marine fishes,0.6,3689.272948018
+BEL,Belgium,Shrimps,0.6,32.07904842
+BEL,Belgium,Bivalves,0.7,161.01571787
+BEL,Belgium,Crustaceans,0.7,211.978673711
+BEL,Belgium,Marine fishes,0.7,4280.616500386001
+BEL,Belgium,Shrimps,0.7,48.18810733
+BEL,Belgium,Bivalves,0.8,183.79565946
+BEL,Belgium,Crustaceans,0.8,241.038261995
+BEL,Belgium,Marine fishes,0.8,4911.765029143
+BEL,Belgium,Shrimps,0.8,48.97391637
+BEL,Belgium,Bivalves,0.9,211.25194746
+BEL,Belgium,Crustaceans,0.9,269.621958864
+BEL,Belgium,Marine fishes,0.9,5532.038577053
+BEL,Belgium,Shrimps,0.9,49.55336092
+BEL,Belgium,Bivalves,1,228.56293793999998
+BEL,Belgium,Crustaceans,1,332.373650799
+BEL,Belgium,Marine fishes,1,6119.900400093999
+BEL,Belgium,Shrimps,1,50.25862545
+BLZ,Belize,Tunas,0.1,691.8043815469999
+BLZ,Belize,Tunas,0.2,1383.044768257
+BLZ,Belize,Tunas,0.3,2076.045033291
+BLZ,Belize,Tunas,0.4,2754.538817392
+BLZ,Belize,Tunas,0.5,3456.86963609
+BLZ,Belize,Tunas,0.6,4063.585023103
+BLZ,Belize,Tunas,0.7,4681.376656982
+BLZ,Belize,Tunas,0.8,5516.5805392699995
+BLZ,Belize,Tunas,0.9,6109.473228168
+BLZ,Belize,Tunas,1,6848.3540580280005
+BMU,Bermuda,Marine fishes,0.1,0.232785986
+BMU,Bermuda,Tunas,0.1,0.7699513429999999
+BMU,Bermuda,Marine fishes,0.2,0.381523911
+BMU,Bermuda,Tunas,0.2,1.6197504219999999
+BMU,Bermuda,Marine fishes,0.3,0.41495064
+BMU,Bermuda,Tunas,0.3,2.387681408
+BMU,Bermuda,Marine fishes,0.4,0.472745546
+BMU,Bermuda,Tunas,0.4,3.043849828
+BMU,Bermuda,Marine fishes,0.5,0.877557814
+BMU,Bermuda,Tunas,0.5,3.905556068
+BMU,Bermuda,Marine fishes,0.6,1.311654957
+BMU,Bermuda,Tunas,0.6,4.212785821
+BMU,Bermuda,Marine fishes,0.7,1.311654957
+BMU,Bermuda,Tunas,0.7,5.509158914
+BMU,Bermuda,Marine fishes,0.8,1.352306782
+BMU,Bermuda,Tunas,0.8,5.831302396
+BMU,Bermuda,Marine fishes,0.9,1.406509214
+BMU,Bermuda,Tunas,0.9,6.576831013
+BMU,Bermuda,Marine fishes,1,1.43362461
+BMU,Bermuda,Tunas,1,7.390864919
+IOT,Br Ind Oc Tr,Marine fishes,0.1,0.013985372
+IOT,Br Ind Oc Tr,Tunas,0.1,0.1653941
+IOT,Br Ind Oc Tr,Marine fishes,0.2,0.028089306
+IOT,Br Ind Oc Tr,Tunas,0.2,0.359515651
+IOT,Br Ind Oc Tr,Marine fishes,0.3,0.044399874
+IOT,Br Ind Oc Tr,Tunas,0.3,0.544575744
+IOT,Br Ind Oc Tr,Marine fishes,0.4,0.065538831
+IOT,Br Ind Oc Tr,Tunas,0.4,0.7173999120000001
+IOT,Br Ind Oc Tr,Marine fishes,0.5,0.090383474
+IOT,Br Ind Oc Tr,Tunas,0.5,0.884362366
+IOT,Br Ind Oc Tr,Marine fishes,0.6,0.122665703
+IOT,Br Ind Oc Tr,Tunas,0.6,1.080987116
+IOT,Br Ind Oc Tr,Marine fishes,0.7,0.138065413
+IOT,Br Ind Oc Tr,Tunas,0.7,1.226185939
+IOT,Br Ind Oc Tr,Marine fishes,0.8,0.170226472
+IOT,Br Ind Oc Tr,Tunas,0.8,1.4217849340000002
+IOT,Br Ind Oc Tr,Marine fishes,0.9,0.206461691
+IOT,Br Ind Oc Tr,Tunas,0.9,1.616918826
+IOT,Br Ind Oc Tr,Marine fishes,1,0.227375738
+IOT,Br Ind Oc Tr,Tunas,1,1.7837357470000001
+VGB,Br Virgin Is,Marine fishes,0.1,0.075099413
+VGB,Br Virgin Is,Tunas,0.1,0.24782827899999998
+VGB,Br Virgin Is,Marine fishes,0.2,0.132340094
+VGB,Br Virgin Is,Tunas,0.2,0.38059523
+VGB,Br Virgin Is,Marine fishes,0.3,0.271182889
+VGB,Br Virgin Is,Tunas,0.3,1.0896028070000001
+VGB,Br Virgin Is,Marine fishes,0.4,0.271182889
+VGB,Br Virgin Is,Tunas,0.4,1.187224009
+VGB,Br Virgin Is,Marine fishes,0.5,0.559137191
+VGB,Br Virgin Is,Tunas,0.5,2.023113201
+VGB,Br Virgin Is,Marine fishes,0.6,0.559137191
+VGB,Br Virgin Is,Tunas,0.6,2.136567626
+VGB,Br Virgin Is,Marine fishes,0.7,0.559137191
+VGB,Br Virgin Is,Tunas,0.7,2.459729979
+VGB,Br Virgin Is,Marine fishes,0.8,0.698733638
+VGB,Br Virgin Is,Tunas,0.8,3.099587173
+VGB,Br Virgin Is,Marine fishes,0.9,0.730413752
+VGB,Br Virgin Is,Tunas,0.9,3.74306397
+VGB,Br Virgin Is,Marine fishes,1,0.760780783
+VGB,Br Virgin Is,Tunas,1,3.905506733
+BRA,Brazil,Crustaceans,0.1,7.222652379
+BRA,Brazil,Marine fishes,0.1,569.290165587
+BRA,Brazil,Shrimps,0.1,17.851070077000003
+BRA,Brazil,Tunas,0.1,338.509429731
+BRA,Brazil,Crustaceans,0.2,13.71910039
+BRA,Brazil,Marine fishes,0.2,1108.835372644
+BRA,Brazil,Shrimps,0.2,80.97340872
+BRA,Brazil,Tunas,0.2,659.322406993
+BRA,Brazil,Crustaceans,0.3,20.52962296
+BRA,Brazil,Marine fishes,0.3,1676.382727637
+BRA,Brazil,Shrimps,0.3,124.64081896
+BRA,Brazil,Tunas,0.3,969.530500327
+BRA,Brazil,Crustaceans,0.4,27.12453947
+BRA,Brazil,Marine fishes,0.4,2104.827646366
+BRA,Brazil,Shrimps,0.4,321.03052236
+BRA,Brazil,Tunas,0.4,1284.84402475
+BRA,Brazil,Crustaceans,0.5,33.60343169
+BRA,Brazil,Marine fishes,0.5,2664.933061665
+BRA,Brazil,Shrimps,0.5,388.3521948
+BRA,Brazil,Tunas,0.5,1608.081784485
+BRA,Brazil,Crustaceans,0.6,39.78586424
+BRA,Brazil,Marine fishes,0.6,3114.186385228
+BRA,Brazil,Shrimps,0.6,504.1778087
+BRA,Brazil,Tunas,0.6,1947.1677345189999
+BRA,Brazil,Crustaceans,0.7,46.59876488
+BRA,Brazil,Marine fishes,0.7,3555.92094676
+BRA,Brazil,Shrimps,0.7,631.5656572
+BRA,Brazil,Tunas,0.7,2301.982890265
+BRA,Brazil,Crustaceans,0.8,52.47004986
+BRA,Brazil,Marine fishes,0.8,4075.059127784
+BRA,Brazil,Shrimps,0.8,711.4762063000001
+BRA,Brazil,Tunas,0.8,2647.108670188
+BRA,Brazil,Crustaceans,0.9,59.37879676
+BRA,Brazil,Marine fishes,0.9,4522.01217205
+BRA,Brazil,Shrimps,0.9,847.6973029000001
+BRA,Brazil,Tunas,0.9,2992.187437799
+BRA,Brazil,Crustaceans,1,65.90876959
+BRA,Brazil,Marine fishes,1,4994.066468593
+BRA,Brazil,Shrimps,1,952.0865776
+BRA,Brazil,Tunas,1,3363.3138250790003
+BRN,Brunei Darsm,Crustaceans,0.1,0.004056839
+BRN,Brunei Darsm,Marine fishes,0.1,10.274275969
+BRN,Brunei Darsm,Tunas,0.1,12.527376223000001
+BRN,Brunei Darsm,Crustaceans,0.2,0.010733171
+BRN,Brunei Darsm,Marine fishes,0.2,17.344875602000002
+BRN,Brunei Darsm,Tunas,0.2,29.192761918
+BRN,Brunei Darsm,Crustaceans,0.3,0.012723933
+BRN,Brunei Darsm,Marine fishes,0.3,21.707614989
+BRN,Brunei Darsm,Tunas,0.3,45.660131962
+BRN,Brunei Darsm,Crustaceans,0.4,0.022521007
+BRN,Brunei Darsm,Marine fishes,0.4,48.07070722
+BRN,Brunei Darsm,Tunas,0.4,58.706270124
+BRN,Brunei Darsm,Crustaceans,0.5,0.023534498
+BRN,Brunei Darsm,Marine fishes,0.5,56.392668175000004
+BRN,Brunei Darsm,Tunas,0.5,65.426063376
+BRN,Brunei Darsm,Crustaceans,0.6,0.024735242
+BRN,Brunei Darsm,Marine fishes,0.6,59.800135099
+BRN,Brunei Darsm,Tunas,0.6,77.131424384
+BRN,Brunei Darsm,Crustaceans,0.7,0.03634244
+BRN,Brunei Darsm,Marine fishes,0.7,77.012357665
+BRN,Brunei Darsm,Shrimps,0.7,13.99792571
+BRN,Brunei Darsm,Tunas,0.7,91.813521761
+BRN,Brunei Darsm,Crustaceans,0.8,0.03634244
+BRN,Brunei Darsm,Marine fishes,0.8,87.60918044
+BRN,Brunei Darsm,Shrimps,0.8,20.98355721
+BRN,Brunei Darsm,Tunas,0.8,102.40870248600001
+BRN,Brunei Darsm,Crustaceans,0.9,0.03634244
+BRN,Brunei Darsm,Marine fishes,0.9,91.877918482
+BRN,Brunei Darsm,Shrimps,0.9,20.98355721
+BRN,Brunei Darsm,Tunas,0.9,118.881856077
+BRN,Brunei Darsm,Crustaceans,1,0.03634244
+BRN,Brunei Darsm,Marine fishes,1,96.845322353
+BRN,Brunei Darsm,Shrimps,1,21.63414291
+BRN,Brunei Darsm,Tunas,1,135.762804265
+CMR,Cameroon,Marine fishes,0.1,34.384394080999996
+CMR,Cameroon,Shrimps,0.1,10.08858306
+CMR,Cameroon,Marine fishes,0.2,107.435746048
+CMR,Cameroon,Shrimps,0.2,24.21001963
+CMR,Cameroon,Marine fishes,0.3,123.515227713
+CMR,Cameroon,Shrimps,0.3,24.21001963
+CMR,Cameroon,Marine fishes,0.4,141.202720064
+CMR,Cameroon,Shrimps,0.4,24.21001963
+CMR,Cameroon,Marine fishes,0.5,182.025885078
+CMR,Cameroon,Shrimps,0.5,42.39711071
+CMR,Cameroon,Marine fishes,0.6,290.270716197
+CMR,Cameroon,Shrimps,0.6,89.97348666
+CMR,Cameroon,Marine fishes,0.7,314.830255252
+CMR,Cameroon,Shrimps,0.7,89.97348666
+CMR,Cameroon,Marine fishes,0.8,328.005074242
+CMR,Cameroon,Shrimps,0.8,89.97348666
+CMR,Cameroon,Marine fishes,0.9,511.513597697
+CMR,Cameroon,Shrimps,0.9,89.97348666
+CMR,Cameroon,Marine fishes,1,543.904281825
+CMR,Cameroon,Shrimps,1,123.1809645
+CAN,Canada,Bivalves,0.1,20.372866521
+CAN,Canada,Crustaceans,0.1,424.66889165
+CAN,Canada,Marine fishes,0.1,3058.167596841
+CAN,Canada,Salmonids,0.1,126.5099462
+CAN,Canada,Shrimps,0.1,531.8672809
+CAN,Canada,Tunas,0.1,44.229616549999996
+CAN,Canada,Bivalves,0.2,38.964901377000004
+CAN,Canada,Crustaceans,0.2,1156.8483378800001
+CAN,Canada,Marine fishes,0.2,5855.510039111
+CAN,Canada,Salmonids,0.2,323.5797882
+CAN,Canada,Shrimps,0.2,952.3319711
+CAN,Canada,Tunas,0.2,88.31355531300001
+CAN,Canada,Bivalves,0.3,60.9960378
+CAN,Canada,Crustaceans,0.3,1942.9323859
+CAN,Canada,Marine fishes,0.3,8538.825713081
+CAN,Canada,Salmonids,0.3,459.2679182
+CAN,Canada,Shrimps,0.3,1503.742233
+CAN,Canada,Tunas,0.3,132.97921735
+CAN,Canada,Bivalves,0.4,84.21862859
+CAN,Canada,Crustaceans,0.4,2704.4633559
+CAN,Canada,Marine fishes,0.4,11092.814179291001
+CAN,Canada,Salmonids,0.4,587.2025803
+CAN,Canada,Shrimps,0.4,2199.271416
+CAN,Canada,Tunas,0.4,176.92660557
+CAN,Canada,Bivalves,0.5,106.19380748
+CAN,Canada,Crustaceans,0.5,3449.2768176
+CAN,Canada,Marine fishes,0.5,13521.199856521
+CAN,Canada,Salmonids,0.5,755.2858361
+CAN,Canada,Shrimps,0.5,2972.253056
+CAN,Canada,Tunas,0.5,218.74567028
+CAN,Canada,Bivalves,0.6,123.79154908999999
+CAN,Canada,Crustaceans,0.6,4282.0508583
+CAN,Canada,Marine fishes,0.6,16193.371272151
+CAN,Canada,Salmonids,0.6,852.5640025
+CAN,Canada,Shrimps,0.6,3539.848277
+CAN,Canada,Tunas,0.6,262.04380694
+CAN,Canada,Bivalves,0.7,140.62058542
+CAN,Canada,Crustaceans,0.7,4967.5483005999995
+CAN,Canada,Marine fishes,0.7,18588.617381201
+CAN,Canada,Salmonids,0.7,931.2077193
+CAN,Canada,Shrimps,0.7,4442.415903
+CAN,Canada,Tunas,0.7,311.94985803
+CAN,Canada,Bivalves,0.8,169.08839441
+CAN,Canada,Crustaceans,0.8,5710.6076554
+CAN,Canada,Marine fishes,0.8,21319.076400801
+CAN,Canada,Salmonids,0.8,998.9845849
+CAN,Canada,Shrimps,0.8,5021.787849
+CAN,Canada,Tunas,0.8,355.70098168
+CAN,Canada,Bivalves,0.9,187.67499941
+CAN,Canada,Crustaceans,0.9,6520.5705763999995
+CAN,Canada,Marine fishes,0.9,23830.537563121
+CAN,Canada,Salmonids,0.9,1056.15067
+CAN,Canada,Shrimps,0.9,5835.069825
+CAN,Canada,Tunas,0.9,393.91512564000004
+CAN,Canada,Bivalves,1,212.21697887
+CAN,Canada,Crustaceans,1,7333.0935644
+CAN,Canada,Marine fishes,1,26221.054604121
+CAN,Canada,Salmonids,1,1129.569045
+CAN,Canada,Shrimps,1,6671.401298
+CAN,Canada,Tunas,1,443.88963824999996
+CPV,Cape Verde,Marine fishes,0.1,87.628658148
+CPV,Cape Verde,Tunas,0.1,695.4100948519999
+CPV,Cape Verde,Marine fishes,0.2,169.265960638
+CPV,Cape Verde,Tunas,0.2,1395.69544526
+CPV,Cape Verde,Marine fishes,0.3,238.223983088
+CPV,Cape Verde,Tunas,0.3,2096.65719722
+CPV,Cape Verde,Marine fishes,0.4,296.195980455
+CPV,Cape Verde,Tunas,0.4,2791.5690109829998
+CPV,Cape Verde,Marine fishes,0.5,406.795127094
+CPV,Cape Verde,Tunas,0.5,3463.839378411
+CPV,Cape Verde,Marine fishes,0.6,556.5643589939999
+CPV,Cape Verde,Tunas,0.6,4121.541000847999
+CPV,Cape Verde,Marine fishes,0.7,695.1253000969999
+CPV,Cape Verde,Tunas,0.7,4780.785360862
+CPV,Cape Verde,Marine fishes,0.8,758.475076045
+CPV,Cape Verde,Tunas,0.8,5487.812350393
+CPV,Cape Verde,Marine fishes,0.9,827.39184432
+CPV,Cape Verde,Tunas,0.9,6144.381348661
+CPV,Cape Verde,Marine fishes,1,992.5184019899999
+CPV,Cape Verde,Tunas,1,6803.952467126
+CHA,Channel Is,Marine fishes,0.1,7.431365942
+CHA,Channel Is,Marine fishes,0.2,16.385485936
+CHA,Channel Is,Marine fishes,0.3,25.058598025
+CHA,Channel Is,Marine fishes,0.4,32.850337189
+CHA,Channel Is,Marine fishes,0.5,40.185698443
+CHA,Channel Is,Marine fishes,0.6,49.998940692000005
+CHA,Channel Is,Marine fishes,0.7,57.325507835
+CHA,Channel Is,Marine fishes,0.8,66.072609227
+CHA,Channel Is,Marine fishes,0.9,73.822384505
+CHA,Channel Is,Marine fishes,1,83.772497333
+CHL,Chile,Bivalves,0.1,0.036111025
+CHL,Chile,Crustaceans,0.1,0.011928396
+CHL,Chile,Marine fishes,0.1,3.5963667729999997
+CHL,Chile,Tunas,0.1,0.208058058
+CHL,Chile,Bivalves,0.2,0.046816937
+CHL,Chile,Crustaceans,0.2,0.054403351
+CHL,Chile,Marine fishes,0.2,7.183139139
+CHL,Chile,Tunas,0.2,0.413824682
+CHL,Chile,Bivalves,0.3,0.086056808
+CHL,Chile,Crustaceans,0.3,0.11941795699999999
+CHL,Chile,Marine fishes,0.3,10.734075456000001
+CHL,Chile,Tunas,0.3,0.6172174909999999
+CHL,Chile,Bivalves,0.4,0.09705565
+CHL,Chile,Crustaceans,0.4,0.19912538300000002
+CHL,Chile,Marine fishes,0.4,14.264239837
+CHL,Chile,Tunas,0.4,0.824316933
+CHL,Chile,Bivalves,0.5,0.131295933
+CHL,Chile,Crustaceans,0.5,0.283311341
+CHL,Chile,Marine fishes,0.5,17.771674148
+CHL,Chile,Tunas,0.5,1.036463735
+CHL,Chile,Bivalves,0.6,0.144411674
+CHL,Chile,Crustaceans,0.6,0.346925563
+CHL,Chile,Marine fishes,0.6,21.345933896
+CHL,Chile,Tunas,0.6,1.241758146
+CHL,Chile,Bivalves,0.7,0.206371798
+CHL,Chile,Crustaceans,0.7,0.447758237
+CHL,Chile,Marine fishes,0.7,24.851623253
+CHL,Chile,Tunas,0.7,1.4462317580000001
+CHL,Chile,Bivalves,0.8,0.21171579
+CHL,Chile,Crustaceans,0.8,0.49449395799999996
+CHL,Chile,Marine fishes,0.8,28.443064123
+CHL,Chile,Tunas,0.8,1.646325322
+CHL,Chile,Bivalves,0.9,0.27902354
+CHL,Chile,Crustaceans,0.9,0.49713684799999996
+CHL,Chile,Marine fishes,0.9,32.103345989
+CHL,Chile,Tunas,0.9,1.837997586
+CHL,Chile,Bivalves,1,0.30329606
+CHL,Chile,Crustaceans,1,0.627379548
+CHL,Chile,Marine fishes,1,35.50933506
+CHL,Chile,Tunas,1,2.04476533
+CHN,China Main,Crustaceans,0.1,604.2699091
+CHN,China Main,Marine fishes,0.1,3762.01557297
+CHN,China Main,Shrimps,0.1,569.7964605
+CHN,China Main,Tunas,0.1,383.164746937
+CHN,China Main,Crustaceans,0.2,915.0425908
+CHN,China Main,Marine fishes,0.2,7983.452642071
+CHN,China Main,Shrimps,0.2,1290.534556
+CHN,China Main,Tunas,0.2,606.336485344
+CHN,China Main,Crustaceans,0.3,1488.496215
+CHN,China Main,Marine fishes,0.3,11937.068879503999
+CHN,China Main,Shrimps,0.3,1942.297522
+CHN,China Main,Tunas,0.3,852.36822889
+CHN,China Main,Crustaceans,0.4,2087.777116
+CHN,China Main,Marine fishes,0.4,15831.669908673999
+CHN,China Main,Shrimps,0.4,2619.7296
+CHN,China Main,Tunas,0.4,1062.407891527
+CHN,China Main,Crustaceans,0.5,2355.368365
+CHN,China Main,Marine fishes,0.5,20175.329038759
+CHN,China Main,Shrimps,0.5,3168.206316
+CHN,China Main,Tunas,0.5,1276.994667234
+CHN,China Main,Crustaceans,0.6,2624.83011
+CHN,China Main,Marine fishes,0.6,24342.924476376
+CHN,China Main,Shrimps,0.6,3868.480689
+CHN,China Main,Tunas,0.6,1451.418659695
+CHN,China Main,Crustaceans,0.7,2984.595483
+CHN,China Main,Marine fishes,0.7,28540.928449578998
+CHN,China Main,Shrimps,0.7,4475.767964
+CHN,China Main,Tunas,0.7,1676.064901691
+CHN,China Main,Crustaceans,0.8,3563.023519
+CHN,China Main,Marine fishes,0.8,32604.626599128
+CHN,China Main,Shrimps,0.8,5023.720609
+CHN,China Main,Tunas,0.8,1921.608086194
+CHN,China Main,Crustaceans,0.9,3825.3694
+CHN,China Main,Marine fishes,0.9,36873.237517077
+CHN,China Main,Shrimps,0.9,5727.736463
+CHN,China Main,Tunas,0.9,2149.401112047
+CHN,China Main,Crustaceans,1,4139.761731
+CHN,China Main,Marine fishes,1,41040.41685644
+CHN,China Main,Shrimps,1,6475.530093
+CHN,China Main,Tunas,1,2388.265881881
+COL,Colombia,Bivalves,0.1,11.502425779
+COL,Colombia,Crustaceans,0.1,1.7127917309999998
+COL,Colombia,Marine fishes,0.1,689.68542437
+COL,Colombia,Shrimps,0.1,26.00712924
+COL,Colombia,Tunas,0.1,1151.947979493
+COL,Colombia,Bivalves,0.2,22.834254734
+COL,Colombia,Crustaceans,0.2,1.997166879
+COL,Colombia,Marine fishes,0.2,1438.222621284
+COL,Colombia,Shrimps,0.2,38.30761643
+COL,Colombia,Tunas,0.2,2297.348929826
+COL,Colombia,Bivalves,0.3,35.141803873
+COL,Colombia,Crustaceans,0.3,2.329856634
+COL,Colombia,Marine fishes,0.3,2163.192803017
+COL,Colombia,Shrimps,0.3,51.45405563
+COL,Colombia,Tunas,0.3,3464.486077471
+COL,Colombia,Bivalves,0.4,43.883008479
+COL,Colombia,Crustaceans,0.4,2.654500133
+COL,Colombia,Marine fishes,0.4,2892.572084131
+COL,Colombia,Shrimps,0.4,58.99448849
+COL,Colombia,Tunas,0.4,4643.575919401
+COL,Colombia,Bivalves,0.5,61.648299971
+COL,Colombia,Crustaceans,0.5,2.768251323
+COL,Colombia,Marine fishes,0.5,3572.824816608
+COL,Colombia,Shrimps,0.5,65.66459234
+COL,Colombia,Tunas,0.5,5826.575516831
+COL,Colombia,Bivalves,0.6,72.575891134
+COL,Colombia,Crustaceans,0.6,2.996216725
+COL,Colombia,Marine fishes,0.6,4129.142041503
+COL,Colombia,Shrimps,0.6,70.20032201
+COL,Colombia,Tunas,0.6,7024.517597538
+COL,Colombia,Bivalves,0.7,77.839785353
+COL,Colombia,Crustaceans,0.7,3.176217677
+COL,Colombia,Marine fishes,0.7,4947.282558199
+COL,Colombia,Shrimps,0.7,70.20032201
+COL,Colombia,Tunas,0.7,8250.798006138
+COL,Colombia,Bivalves,0.8,97.81246758600001
+COL,Colombia,Crustaceans,0.8,3.432416228
+COL,Colombia,Marine fishes,0.8,5711.579851127
+COL,Colombia,Shrimps,0.8,70.20032201
+COL,Colombia,Tunas,0.8,9426.442630838
+COL,Colombia,Bivalves,0.9,108.194624696
+COL,Colombia,Crustaceans,0.9,3.562335353
+COL,Colombia,Marine fishes,0.9,6398.41338988
+COL,Colombia,Shrimps,0.9,75.54957449
+COL,Colombia,Tunas,0.9,10569.200711138
+COL,Colombia,Bivalves,1,120.462208207
+COL,Colombia,Crustaceans,1,3.6723935979999998
+COL,Colombia,Marine fishes,1,7017.9686403880005
+COL,Colombia,Shrimps,1,75.54957449
+COL,Colombia,Tunas,1,11713.117701638
+COM,Comoros,Marine fishes,0.1,1.478583247
+COM,Comoros,Tunas,0.1,173.82571187099998
+COM,Comoros,Marine fishes,0.2,2.878131468
+COM,Comoros,Tunas,0.2,347.23565943799997
+COM,Comoros,Marine fishes,0.3,4.9014520169999996
+COM,Comoros,Tunas,0.3,519.65138838
+COM,Comoros,Marine fishes,0.4,7.699418969
+COM,Comoros,Tunas,0.4,691.021172946
+COM,Comoros,Marine fishes,0.5,13.749412653
+COM,Comoros,Tunas,0.5,854.0414487940001
+COM,Comoros,Marine fishes,0.6,17.346426141
+COM,Comoros,Tunas,0.6,1023.834871722
+COM,Comoros,Marine fishes,0.7,20.511784322999997
+COM,Comoros,Tunas,0.7,1191.441281401
+COM,Comoros,Marine fishes,0.8,23.251609851999998
+COM,Comoros,Tunas,0.8,1362.102675522
+COM,Comoros,Marine fishes,0.9,26.206124569
+COM,Comoros,Tunas,0.9,1537.060574893
+COM,Comoros,Marine fishes,1,29.059348246
+COM,Comoros,Tunas,1,1685.826158839
+COD,Congo Dem Rep,Marine fishes,0.1,0.050532959
+COD,Congo Dem Rep,Marine fishes,0.2,0.059456359
+COD,Congo Dem Rep,Marine fishes,0.3,0.214936484
+COD,Congo Dem Rep,Marine fishes,0.4,0.227424748
+COD,Congo Dem Rep,Marine fishes,0.5,0.390690612
+COD,Congo Dem Rep,Marine fishes,0.6,0.40544458699999997
+COD,Congo Dem Rep,Marine fishes,0.7,0.461098974
+COD,Congo Dem Rep,Marine fishes,0.8,0.6033422900000001
+COD,Congo Dem Rep,Marine fishes,0.9,0.6315668299999999
+COD,Congo Dem Rep,Marine fishes,1,0.793039541
+COG,Congo Rep,Marine fishes,0.1,65.896385094
+COG,Congo Rep,Shrimps,0.1,0.384149507
+COG,Congo Rep,Tunas,0.1,4.118443313
+COG,Congo Rep,Marine fishes,0.2,130.340706848
+COG,Congo Rep,Shrimps,0.2,0.38496726
+COG,Congo Rep,Tunas,0.2,8.431586796
+COG,Congo Rep,Marine fishes,0.3,195.642518789
+COG,Congo Rep,Shrimps,0.3,0.423718395
+COG,Congo Rep,Tunas,0.3,10.86460636
+COG,Congo Rep,Marine fishes,0.4,258.347953823
+COG,Congo Rep,Shrimps,0.4,12.416196632
+COG,Congo Rep,Tunas,0.4,12.2293523
+COG,Congo Rep,Marine fishes,0.5,310.353684558
+COG,Congo Rep,Shrimps,0.5,13.767305096000001
+COG,Congo Rep,Tunas,0.5,13.43795075
+COG,Congo Rep,Marine fishes,0.6,386.409365325
+COG,Congo Rep,Shrimps,0.6,13.836812005999999
+COG,Congo Rep,Tunas,0.6,17.85669818
+COG,Congo Rep,Marine fishes,0.7,436.85645848400003
+COG,Congo Rep,Shrimps,0.7,13.827615340000001
+COG,Congo Rep,Tunas,0.7,21.08417136
+COG,Congo Rep,Marine fishes,0.8,519.497056945
+COG,Congo Rep,Shrimps,0.8,13.827615340000001
+COG,Congo Rep,Tunas,0.8,21.97589292
+COG,Congo Rep,Marine fishes,0.9,581.827728583
+COG,Congo Rep,Shrimps,0.9,13.827615340000001
+COG,Congo Rep,Tunas,0.9,23.10356598
+COG,Congo Rep,Crustaceans,1,1.704530934
+COG,Congo Rep,Marine fishes,1,668.4577551579999
+COG,Congo Rep,Shrimps,1,13.803830860000001
+COG,Congo Rep,Tunas,1,24.57719998
+COK,Cook Is.,Marine fishes,0.1,5.862348232
+COK,Cook Is.,Tunas,0.1,31.452105243
+COK,Cook Is.,Marine fishes,0.2,14.523935103
+COK,Cook Is.,Tunas,0.2,60.315407098
+COK,Cook Is.,Crustaceans,0.3,5.835642809
+COK,Cook Is.,Marine fishes,0.3,20.791347536
+COK,Cook Is.,Tunas,0.3,85.56308894200001
+COK,Cook Is.,Crustaceans,0.4,7.277323434
+COK,Cook Is.,Marine fishes,0.4,32.304583889999996
+COK,Cook Is.,Tunas,0.4,110.052263923
+COK,Cook Is.,Crustaceans,0.5,7.865450927
+COK,Cook Is.,Marine fishes,0.5,43.57789124
+COK,Cook Is.,Tunas,0.5,134.954239613
+COK,Cook Is.,Crustaceans,0.6,9.20660886
+COK,Cook Is.,Marine fishes,0.6,58.52174078
+COK,Cook Is.,Tunas,0.6,157.114356366
+COK,Cook Is.,Crustaceans,0.7,10.391721
+COK,Cook Is.,Marine fishes,0.7,70.45695153
+COK,Cook Is.,Tunas,0.7,181.389616727
+COK,Cook Is.,Crustaceans,0.8,11.85039527
+COK,Cook Is.,Marine fishes,0.8,80.07062695
+COK,Cook Is.,Tunas,0.8,208.01921879
+COK,Cook Is.,Crustaceans,0.9,12.42707813
+COK,Cook Is.,Marine fishes,0.9,97.80847162999999
+COK,Cook Is.,Tunas,0.9,226.05330457
+COK,Cook Is.,Crustaceans,1,13.39908089
+COK,Cook Is.,Marine fishes,1,112.76434712
+COK,Cook Is.,Tunas,1,247.0204105
+CRI,Costa Rica,Marine fishes,0.1,19.189889743000002
+CRI,Costa Rica,Tunas,0.1,5.881890543
+CRI,Costa Rica,Marine fishes,0.2,37.465513137
+CRI,Costa Rica,Tunas,0.2,12.745828663
+CRI,Costa Rica,Marine fishes,0.3,53.982568745
+CRI,Costa Rica,Tunas,0.3,21.397996288
+CRI,Costa Rica,Marine fishes,0.4,71.545798716
+CRI,Costa Rica,Tunas,0.4,28.950209601
+CRI,Costa Rica,Marine fishes,0.5,89.021194396
+CRI,Costa Rica,Tunas,0.5,36.504347807
+CRI,Costa Rica,Marine fishes,0.6,105.625181632
+CRI,Costa Rica,Tunas,0.6,45.001487521
+CRI,Costa Rica,Marine fishes,0.7,121.103790914
+CRI,Costa Rica,Tunas,0.7,52.837691092
+CRI,Costa Rica,Marine fishes,0.8,141.14153762
+CRI,Costa Rica,Tunas,0.8,60.597071567
+CRI,Costa Rica,Marine fishes,0.9,154.9071413
+CRI,Costa Rica,Tunas,0.9,64.17870313499999
+CRI,Costa Rica,Marine fishes,1,167.74996509
+CRI,Costa Rica,Shrimps,1,19.254635545
+CRI,Costa Rica,Tunas,1,63.056366937
+CIV,Cote d'Ivoire,Crustaceans,0.1,2.594128599
+CIV,Cote d'Ivoire,Marine fishes,0.1,7.343972948
+CIV,Cote d'Ivoire,Shrimps,0.1,0.562156056
+CIV,Cote d'Ivoire,Tunas,0.1,26.425136716
+CIV,Cote d'Ivoire,Crustaceans,0.2,5.258357086
+CIV,Cote d'Ivoire,Marine fishes,0.2,16.198546315
+CIV,Cote d'Ivoire,Shrimps,0.2,3.818827181
+CIV,Cote d'Ivoire,Tunas,0.2,52.229580348999995
+CIV,Cote d'Ivoire,Crustaceans,0.3,11.43396705
+CIV,Cote d'Ivoire,Marine fishes,0.3,18.272742984
+CIV,Cote d'Ivoire,Shrimps,0.3,3.818827181
+CIV,Cote d'Ivoire,Tunas,0.3,77.745306637
+CIV,Cote d'Ivoire,Crustaceans,0.4,11.43396705
+CIV,Cote d'Ivoire,Marine fishes,0.4,22.767438843
+CIV,Cote d'Ivoire,Shrimps,0.4,26.04882134
+CIV,Cote d'Ivoire,Tunas,0.4,101.28866938899999
+CIV,Cote d'Ivoire,Crustaceans,0.5,19.46610142
+CIV,Cote d'Ivoire,Marine fishes,0.5,24.681083133
+CIV,Cote d'Ivoire,Shrimps,0.5,26.04882134
+CIV,Cote d'Ivoire,Tunas,0.5,126.19030386600001
+CIV,Cote d'Ivoire,Crustaceans,0.6,27.30784404
+CIV,Cote d'Ivoire,Marine fishes,0.6,40.42133206
+CIV,Cote d'Ivoire,Shrimps,0.6,29.2912869
+CIV,Cote d'Ivoire,Tunas,0.6,151.676097572
+CIV,Cote d'Ivoire,Crustaceans,0.7,27.30784404
+CIV,Cote d'Ivoire,Marine fishes,0.7,43.561730121
+CIV,Cote d'Ivoire,Shrimps,0.7,29.2912869
+CIV,Cote d'Ivoire,Tunas,0.7,169.153944871
+CIV,Cote d'Ivoire,Crustaceans,0.8,41.57998893
+CIV,Cote d'Ivoire,Marine fishes,0.8,50.722351062
+CIV,Cote d'Ivoire,Shrimps,0.8,29.66493352
+CIV,Cote d'Ivoire,Tunas,0.8,193.711530647
+CIV,Cote d'Ivoire,Crustaceans,0.9,49.91991375
+CIV,Cote d'Ivoire,Marine fishes,0.9,64.52500382299999
+CIV,Cote d'Ivoire,Shrimps,0.9,30.24238739
+CIV,Cote d'Ivoire,Tunas,0.9,223.00384481100002
+CIV,Cote d'Ivoire,Crustaceans,1,56.33111606
+CIV,Cote d'Ivoire,Marine fishes,1,64.77518103599999
+CIV,Cote d'Ivoire,Shrimps,1,30.24238739
+CIV,Cote d'Ivoire,Tunas,1,231.36923009999998
+HRV,Croatia,Bivalves,0.1,0.356080424
+HRV,Croatia,Crustaceans,0.1,0.226796505
+HRV,Croatia,Marine fishes,0.1,19.089413045
+HRV,Croatia,Tunas,0.1,15.186738931
+HRV,Croatia,Bivalves,0.2,0.76518300400000006
+HRV,Croatia,Crustaceans,0.2,0.524705546
+HRV,Croatia,Marine fishes,0.2,41.058771366
+HRV,Croatia,Tunas,0.2,31.367183334
+HRV,Croatia,Bivalves,0.3,1.217306277
+HRV,Croatia,Crustaceans,0.3,0.93108827
+HRV,Croatia,Marine fishes,0.3,62.329808203
+HRV,Croatia,Tunas,0.3,46.977453447
+HRV,Croatia,Bivalves,0.4,1.393532195
+HRV,Croatia,Crustaceans,0.4,1.039365091
+HRV,Croatia,Marine fishes,0.4,88.396319267
+HRV,Croatia,Tunas,0.4,56.555132125
+HRV,Croatia,Bivalves,0.5,1.768942284
+HRV,Croatia,Crustaceans,0.5,1.156040605
+HRV,Croatia,Marine fishes,0.5,112.55639553099999
+HRV,Croatia,Tunas,0.5,73.937032799
+HRV,Croatia,Bivalves,0.6,1.973625829
+HRV,Croatia,Crustaceans,0.6,1.183599421
+HRV,Croatia,Marine fishes,0.6,135.150439278
+HRV,Croatia,Tunas,0.6,89.654792355
+HRV,Croatia,Bivalves,0.7,2.354710888
+HRV,Croatia,Crustaceans,0.7,1.425759985
+HRV,Croatia,Marine fishes,0.7,164.12870472699998
+HRV,Croatia,Tunas,0.7,104.810046339
+HRV,Croatia,Bivalves,0.8,2.607183422
+HRV,Croatia,Crustaceans,0.8,1.52124487
+HRV,Croatia,Marine fishes,0.8,188.398252186
+HRV,Croatia,Tunas,0.8,113.389753486
+HRV,Croatia,Bivalves,0.9,2.905950927
+HRV,Croatia,Crustaceans,0.9,1.567142825
+HRV,Croatia,Marine fishes,0.9,219.83400630600002
+HRV,Croatia,Tunas,0.9,131.008802317
+HRV,Croatia,Bivalves,1,3.135056819
+HRV,Croatia,Crustaceans,1,1.600420069
+HRV,Croatia,Marine fishes,1,244.64762721300002
+HRV,Croatia,Tunas,1,132.927055444
+CUB,Cuba,Bivalves,0.1,1.980600786
+CUB,Cuba,Crustaceans,0.1,10.778715673
+CUB,Cuba,Marine fishes,0.1,493.19118089799997
+CUB,Cuba,Shrimps,0.1,0.3034191
+CUB,Cuba,Tunas,0.1,39.212348016
+CUB,Cuba,Bivalves,0.2,4.296288733
+CUB,Cuba,Crustaceans,0.2,24.069339866
+CUB,Cuba,Marine fishes,0.2,1224.722506019
+CUB,Cuba,Shrimps,0.2,0.696692484
+CUB,Cuba,Tunas,0.2,46.348723205
+CUB,Cuba,Bivalves,0.3,6.113189978
+CUB,Cuba,Crustaceans,0.3,27.921913025
+CUB,Cuba,Marine fishes,0.3,1641.182494639
+CUB,Cuba,Shrimps,0.3,0.698609543
+CUB,Cuba,Tunas,0.3,53.391133141
+CUB,Cuba,Bivalves,0.4,7.822745118
+CUB,Cuba,Crustaceans,0.4,35.485535537
+CUB,Cuba,Marine fishes,0.4,2436.771623943
+CUB,Cuba,Shrimps,0.4,0.810816126
+CUB,Cuba,Tunas,0.4,57.918688051
+CUB,Cuba,Bivalves,0.5,9.818676422
+CUB,Cuba,Crustaceans,0.5,49.749642759
+CUB,Cuba,Marine fishes,0.5,2847.50290489
+CUB,Cuba,Shrimps,0.5,7.197356738
+CUB,Cuba,Tunas,0.5,63.543232947
+CUB,Cuba,Bivalves,0.6,11.980561744
+CUB,Cuba,Crustaceans,0.6,54.572415142000004
+CUB,Cuba,Marine fishes,0.6,3675.344978264
+CUB,Cuba,Shrimps,0.6,7.215640571
+CUB,Cuba,Tunas,0.6,70.25544242800001
+CUB,Cuba,Bivalves,0.7,13.708716312
+CUB,Cuba,Crustaceans,0.7,55.195960033
+CUB,Cuba,Marine fishes,0.7,4056.743726716
+CUB,Cuba,Shrimps,0.7,7.238583959
+CUB,Cuba,Tunas,0.7,73.27136339399999
+CUB,Cuba,Bivalves,0.8,16.149186426
+CUB,Cuba,Crustaceans,0.8,56.796320022
+CUB,Cuba,Marine fishes,0.8,4810.949834576
+CUB,Cuba,Shrimps,0.8,7.26635086
+CUB,Cuba,Tunas,0.8,75.818664505
+CUB,Cuba,Bivalves,0.9,16.643337666
+CUB,Cuba,Crustaceans,0.9,69.075326887
+CUB,Cuba,Marine fishes,0.9,5558.250585909999
+CUB,Cuba,Shrimps,0.9,7.371222898
+CUB,Cuba,Tunas,0.9,79.09356458
+CUB,Cuba,Bivalves,1,18.987754411
+CUB,Cuba,Crustaceans,1,69.505722634
+CUB,Cuba,Marine fishes,1,5971.085288538
+CUB,Cuba,Shrimps,1,9.4666615
+CUB,Cuba,Tunas,1,85.731375353
+CUW,Curaçao,Tunas,0.1,615.769862155
+CUW,Curaçao,Tunas,0.2,1231.7541684120001
+CUW,Curaçao,Tunas,0.3,1850.4650721360001
+CUW,Curaçao,Tunas,0.4,2466.545396594
+CUW,Curaçao,Tunas,0.5,3082.6584834190003
+CUW,Curaçao,Tunas,0.6,3696.67311696
+CUW,Curaçao,Tunas,0.7,4310.187724232
+CUW,Curaçao,Tunas,0.8,4925.983250506
+CUW,Curaçao,Tunas,0.9,5546.181340247
+CUW,Curaçao,Tunas,1,6161.682286671
+CYP,Cyprus,Marine fishes,0.1,0.113702712
+CYP,Cyprus,Shrimps,0.1,0.008652367
+CYP,Cyprus,Tunas,0.1,3.3222434
+CYP,Cyprus,Marine fishes,0.2,0.20368846799999998
+CYP,Cyprus,Shrimps,0.2,0.038692196
+CYP,Cyprus,Tunas,0.2,6.6132758449999995
+CYP,Cyprus,Marine fishes,0.3,0.272114793
+CYP,Cyprus,Shrimps,0.3,0.087842851
+CYP,Cyprus,Tunas,0.3,9.921479003
+CYP,Cyprus,Marine fishes,0.4,0.358419788
+CYP,Cyprus,Shrimps,0.4,0.111815412
+CYP,Cyprus,Tunas,0.4,13.31724628
+CYP,Cyprus,Marine fishes,0.5,0.459476466
+CYP,Cyprus,Shrimps,0.5,0.14107231
+CYP,Cyprus,Tunas,0.5,16.659091391
+CYP,Cyprus,Marine fishes,0.6,0.577861162
+CYP,Cyprus,Shrimps,0.6,0.155740399
+CYP,Cyprus,Tunas,0.6,19.971037913
+CYP,Cyprus,Marine fishes,0.7,0.735517784
+CYP,Cyprus,Shrimps,0.7,0.181388375
+CYP,Cyprus,Tunas,0.7,23.313706191999998
+CYP,Cyprus,Marine fishes,0.8,0.8731779439999999
+CYP,Cyprus,Shrimps,0.8,0.190858904
+CYP,Cyprus,Tunas,0.8,26.425819534
+CYP,Cyprus,Marine fishes,0.9,1.025035074
+CYP,Cyprus,Shrimps,0.9,0.229485471
+CYP,Cyprus,Tunas,0.9,29.847952454
+CYP,Cyprus,Marine fishes,1,1.158824201
+CYP,Cyprus,Shrimps,1,0.267395427
+CYP,Cyprus,Tunas,1,33.359380140999995
+DNK,Denmark,Bivalves,0.1,1143.285816234
+DNK,Denmark,Crustaceans,0.1,151.090766043
+DNK,Denmark,Marine fishes,0.1,7348.225568479
+DNK,Denmark,Salmonids,0.1,71.273594554
+DNK,Denmark,Shrimps,0.1,1458.02788676
+DNK,Denmark,Tunas,0.1,22.68138539
+DNK,Denmark,Bivalves,0.2,2327.565880616
+DNK,Denmark,Crustaceans,0.2,323.70262925599997
+DNK,Denmark,Marine fishes,0.2,15726.655856713
+DNK,Denmark,Salmonids,0.2,86.309916169
+DNK,Denmark,Shrimps,0.2,1945.6191922790001
+DNK,Denmark,Tunas,0.2,23.29760108
+DNK,Denmark,Bivalves,0.3,3378.817263855
+DNK,Denmark,Crustaceans,0.3,569.604851847
+DNK,Denmark,Marine fishes,0.3,24243.949769889
+DNK,Denmark,Salmonids,0.3,100.19569860499999
+DNK,Denmark,Shrimps,0.3,2220.11338531
+DNK,Denmark,Tunas,0.3,27.09649995
+DNK,Denmark,Bivalves,0.4,4554.5557686580005
+DNK,Denmark,Crustaceans,0.4,729.025216827
+DNK,Denmark,Marine fishes,0.4,32805.375298733
+DNK,Denmark,Salmonids,0.4,114.71366165799999
+DNK,Denmark,Shrimps,0.4,2592.6525586899998
+DNK,Denmark,Tunas,0.4,28.09934183
+DNK,Denmark,Bivalves,0.5,5831.106647929
+DNK,Denmark,Crustaceans,0.5,890.130171828
+DNK,Denmark,Marine fishes,0.5,41413.559594223
+DNK,Denmark,Salmonids,0.5,122.944121231
+DNK,Denmark,Shrimps,0.5,2873.18676222
+DNK,Denmark,Tunas,0.5,28.19222526
+DNK,Denmark,Bivalves,0.6,6952.089968345001
+DNK,Denmark,Crustaceans,0.6,928.572420323
+DNK,Denmark,Marine fishes,0.6,50009.976284795004
+DNK,Denmark,Salmonids,0.6,130.230988212
+DNK,Denmark,Shrimps,0.6,3218.60243426
+DNK,Denmark,Tunas,0.6,29.87694792
+DNK,Denmark,Bivalves,0.7,7955.043666968
+DNK,Denmark,Crustaceans,0.7,963.176260176
+DNK,Denmark,Marine fishes,0.7,58802.835517254
+DNK,Denmark,Salmonids,0.7,151.990695473
+DNK,Denmark,Shrimps,0.7,3322.35641454
+DNK,Denmark,Tunas,0.7,33.44586122
+DNK,Denmark,Bivalves,0.8,9196.770710706
+DNK,Denmark,Crustaceans,0.8,1506.987115199
+DNK,Denmark,Marine fishes,0.8,67318.993289338
+DNK,Denmark,Salmonids,0.8,159.437361304
+DNK,Denmark,Shrimps,0.8,3482.3411832
+DNK,Denmark,Tunas,0.8,33.66527831
+DNK,Denmark,Bivalves,0.9,10333.470350464999
+DNK,Denmark,Crustaceans,0.9,1766.142590478
+DNK,Denmark,Marine fishes,0.9,75712.792496199
+DNK,Denmark,Salmonids,0.9,165.017529601
+DNK,Denmark,Shrimps,0.9,3796.4652407
+DNK,Denmark,Tunas,0.9,34.14822471
+DNK,Denmark,Bivalves,1,11346.802717602
+DNK,Denmark,Crustaceans,1,1858.1011679160001
+DNK,Denmark,Marine fishes,1,84495.615773399
+DNK,Denmark,Salmonids,1,169.04812697399998
+DNK,Denmark,Shrimps,1,3972.9568763899997
+DNK,Denmark,Tunas,1,34.80806846
+DMA,Dominica,Marine fishes,0.1,0.997720103
+DMA,Dominica,Tunas,0.1,6.687924993
+DMA,Dominica,Marine fishes,0.2,8.009973495
+DMA,Dominica,Tunas,0.2,14.805674207000001
+DMA,Dominica,Marine fishes,0.3,18.257387293999997
+DMA,Dominica,Tunas,0.3,18.826557459
+DMA,Dominica,Marine fishes,0.4,18.257387293999997
+DMA,Dominica,Tunas,0.4,25.058325876
+DMA,Dominica,Marine fishes,0.5,36.308052564
+DMA,Dominica,Tunas,0.5,26.818818396
+DMA,Dominica,Marine fishes,0.6,36.308052564
+DMA,Dominica,Tunas,0.6,27.496764354
+DMA,Dominica,Marine fishes,0.7,43.103049421
+DMA,Dominica,Tunas,0.7,32.978552731
+DMA,Dominica,Marine fishes,0.8,56.621696817
+DMA,Dominica,Tunas,0.8,40.793601235000004
+DMA,Dominica,Marine fishes,0.9,74.667023294
+DMA,Dominica,Tunas,0.9,50.023083861
+DMA,Dominica,Marine fishes,1,74.667023294
+DMA,Dominica,Tunas,1,63.292774206
+DOM,Dominican Rp,Marine fishes,0.1,4.010009473
+DOM,Dominican Rp,Shrimps,0.1,0.684131453
+DOM,Dominican Rp,Tunas,0.1,5.503543993
+DOM,Dominican Rp,Marine fishes,0.2,12.207871002000001
+DOM,Dominican Rp,Shrimps,0.2,0.975966447
+DOM,Dominican Rp,Tunas,0.2,11.794842808
+DOM,Dominican Rp,Marine fishes,0.3,17.52266128
+DOM,Dominican Rp,Shrimps,0.3,0.975966447
+DOM,Dominican Rp,Tunas,0.3,16.154834686
+DOM,Dominican Rp,Marine fishes,0.4,21.532380529999998
+DOM,Dominican Rp,Shrimps,0.4,4.80529525
+DOM,Dominican Rp,Tunas,0.4,19.662869802
+DOM,Dominican Rp,Marine fishes,0.5,28.090571556
+DOM,Dominican Rp,Shrimps,0.5,5.303232751
+DOM,Dominican Rp,Tunas,0.5,26.723585335
+DOM,Dominican Rp,Marine fishes,0.6,34.697987026
+DOM,Dominican Rp,Shrimps,0.6,7.713004142
+DOM,Dominican Rp,Tunas,0.6,32.568996326000004
+DOM,Dominican Rp,Marine fishes,0.7,43.00109168
+DOM,Dominican Rp,Shrimps,0.7,8.050125131
+DOM,Dominican Rp,Tunas,0.7,39.597783084
+DOM,Dominican Rp,Marine fishes,0.8,47.53417395
+DOM,Dominican Rp,Shrimps,0.8,8.276152732
+DOM,Dominican Rp,Tunas,0.8,43.145638935
+DOM,Dominican Rp,Marine fishes,0.9,53.22858904
+DOM,Dominican Rp,Shrimps,0.9,8.543276261
+DOM,Dominican Rp,Tunas,0.9,51.31146372
+DOM,Dominican Rp,Marine fishes,1,58.82222768
+DOM,Dominican Rp,Shrimps,1,8.744139821
+DOM,Dominican Rp,Tunas,1,57.075044436
+ECU,Ecuador,Marine fishes,0.1,306.444072641
+ECU,Ecuador,Shrimps,0.1,3.437159358
+ECU,Ecuador,Tunas,0.1,4566.541084538
+ECU,Ecuador,Marine fishes,0.2,454.35336031599996
+ECU,Ecuador,Shrimps,0.2,40.56872713
+ECU,Ecuador,Tunas,0.2,9266.021937939
+ECU,Ecuador,Marine fishes,0.3,729.328406504
+ECU,Ecuador,Shrimps,0.3,40.56872713
+ECU,Ecuador,Tunas,0.3,13907.158047933
+ECU,Ecuador,Marine fishes,0.4,852.0417981329999
+ECU,Ecuador,Shrimps,0.4,90.44354726
+ECU,Ecuador,Tunas,0.4,18634.849390432
+ECU,Ecuador,Marine fishes,0.5,1056.088231438
+ECU,Ecuador,Shrimps,0.5,155.3754729
+ECU,Ecuador,Tunas,0.5,23242.199347382
+ECU,Ecuador,Marine fishes,0.6,1237.499132222
+ECU,Ecuador,Shrimps,0.6,244.3340137
+ECU,Ecuador,Tunas,0.6,28029.08703825
+ECU,Ecuador,Marine fishes,0.7,1399.852936617
+ECU,Ecuador,Shrimps,0.7,269.5001401
+ECU,Ecuador,Tunas,0.7,32590.30912297
+ECU,Ecuador,Marine fishes,0.8,1597.529342989
+ECU,Ecuador,Shrimps,0.8,269.5001401
+ECU,Ecuador,Tunas,0.8,37330.233382013
+ECU,Ecuador,Marine fishes,0.9,1678.807716151
+ECU,Ecuador,Shrimps,0.9,413.9629309
+ECU,Ecuador,Tunas,0.9,41937.331117935
+ECU,Ecuador,Marine fishes,1,1784.134857761
+ECU,Ecuador,Shrimps,1,413.9629309
+ECU,Ecuador,Tunas,1,46624.723193488
+EGY,Egypt,Bivalves,0.1,61.22813316
+EGY,Egypt,Crustaceans,0.1,22.755075334
+EGY,Egypt,Marine fishes,0.1,669.913579796
+EGY,Egypt,Shrimps,0.1,185.1761778
+EGY,Egypt,Tunas,0.1,214.11423374999998
+EGY,Egypt,Bivalves,0.2,113.2691998
+EGY,Egypt,Crustaceans,0.2,51.943196651
+EGY,Egypt,Marine fishes,0.2,1449.6441353
+EGY,Egypt,Shrimps,0.2,280.60570131000003
+EGY,Egypt,Tunas,0.2,414.30676620900005
+EGY,Egypt,Bivalves,0.3,151.4317853
+EGY,Egypt,Crustaceans,0.3,90.899106563
+EGY,Egypt,Marine fishes,0.3,2318.402344345
+EGY,Egypt,Shrimps,0.3,331.69398663
+EGY,Egypt,Tunas,0.3,582.907252341
+EGY,Egypt,Bivalves,0.4,190.8468304
+EGY,Egypt,Crustaceans,0.4,112.998708654
+EGY,Egypt,Marine fishes,0.4,3259.032904328
+EGY,Egypt,Shrimps,0.4,407.51118095
+EGY,Egypt,Tunas,0.4,703.582989296
+EGY,Egypt,Bivalves,0.5,230.8404281
+EGY,Egypt,Crustaceans,0.5,124.58027419999999
+EGY,Egypt,Marine fishes,0.5,4248.96677874
+EGY,Egypt,Shrimps,0.5,459.94833188
+EGY,Egypt,Tunas,0.5,761.418078357
+EGY,Egypt,Bivalves,0.6,277.7465697
+EGY,Egypt,Crustaceans,0.6,162.155108743
+EGY,Egypt,Marine fishes,0.6,5170.370893099
+EGY,Egypt,Shrimps,0.6,557.32919933
+EGY,Egypt,Tunas,0.6,816.193350902
+EGY,Egypt,Bivalves,0.7,315.1352126
+EGY,Egypt,Crustaceans,0.7,181.759733138
+EGY,Egypt,Marine fishes,0.7,6157.919776968
+EGY,Egypt,Shrimps,0.7,622.0321007
+EGY,Egypt,Tunas,0.7,875.737270032
+EGY,Egypt,Bivalves,0.8,350.2991595
+EGY,Egypt,Crustaceans,0.8,201.843134956
+EGY,Egypt,Marine fishes,0.8,7204.351545974
+EGY,Egypt,Shrimps,0.8,662.0835221699999
+EGY,Egypt,Tunas,0.8,933.456322824
+EGY,Egypt,Bivalves,0.9,384.1542276
+EGY,Egypt,Crustaceans,0.9,217.078464292
+EGY,Egypt,Marine fishes,0.9,8156.626096493
+EGY,Egypt,Shrimps,0.9,712.5549320800001
+EGY,Egypt,Tunas,0.9,1022.71871144
+EGY,Egypt,Bivalves,1,435.7288311
+EGY,Egypt,Crustaceans,1,227.10988436300002
+EGY,Egypt,Marine fishes,1,9098.243271572
+EGY,Egypt,Shrimps,1,814.73486783
+EGY,Egypt,Tunas,1,1073.65115734
+SLV,El Salvador,Crustaceans,0.1,0.464959197
+SLV,El Salvador,Marine fishes,0.1,11.596583005
+SLV,El Salvador,Tunas,0.1,610.729357908
+SLV,El Salvador,Crustaceans,0.2,0.464959197
+SLV,El Salvador,Marine fishes,0.2,30.8703031
+SLV,El Salvador,Tunas,0.2,1221.257319557
+SLV,El Salvador,Crustaceans,0.3,2.148189152
+SLV,El Salvador,Marine fishes,0.3,40.09630295
+SLV,El Salvador,Shrimps,0.3,6.18709226
+SLV,El Salvador,Tunas,0.3,1831.948166945
+SLV,El Salvador,Crustaceans,0.4,2.202486893
+SLV,El Salvador,Marine fishes,0.4,40.09630295
+SLV,El Salvador,Shrimps,0.4,6.18709226
+SLV,El Salvador,Tunas,0.4,2442.502490722
+SLV,El Salvador,Crustaceans,0.5,2.202486893
+SLV,El Salvador,Marine fishes,0.5,42.1939136
+SLV,El Salvador,Shrimps,0.5,23.20296652
+SLV,El Salvador,Tunas,0.5,3053.101799911
+SLV,El Salvador,Crustaceans,0.6,4.214276428
+SLV,El Salvador,Marine fishes,0.6,72.40574507000001
+SLV,El Salvador,Shrimps,0.6,23.20296652
+SLV,El Salvador,Tunas,0.6,3664.210811653
+SLV,El Salvador,Crustaceans,0.7,4.214276428
+SLV,El Salvador,Marine fishes,0.7,75.53110695000001
+SLV,El Salvador,Shrimps,0.7,23.20296652
+SLV,El Salvador,Tunas,0.7,4274.970933584
+SLV,El Salvador,Crustaceans,0.8,5.200065578
+SLV,El Salvador,Marine fishes,0.8,94.96236590000001
+SLV,El Salvador,Shrimps,0.8,24.16954988
+SLV,El Salvador,Tunas,0.8,4885.0484602550005
+SLV,El Salvador,Crustaceans,0.9,5.200065578
+SLV,El Salvador,Marine fishes,0.9,121.37494533
+SLV,El Salvador,Shrimps,0.9,24.49174433
+SLV,El Salvador,Tunas,0.9,5495.709573979
+SLV,El Salvador,Crustaceans,1,5.200065578
+SLV,El Salvador,Marine fishes,1,121.37494533
+SLV,El Salvador,Shrimps,1,24.49174433
+SLV,El Salvador,Tunas,1,6106.820379057
+GNQ,Eq Guinea,Marine fishes,0.1,8.727656083
+GNQ,Eq Guinea,Tunas,0.1,27.352847646999997
+GNQ,Eq Guinea,Marine fishes,0.2,22.670190007
+GNQ,Eq Guinea,Tunas,0.2,59.915552845
+GNQ,Eq Guinea,Marine fishes,0.3,34.646521394
+GNQ,Eq Guinea,Tunas,0.3,108.946027904
+GNQ,Eq Guinea,Marine fishes,0.4,41.247586171
+GNQ,Eq Guinea,Tunas,0.4,133.395470909
+GNQ,Eq Guinea,Marine fishes,0.5,54.0991484
+GNQ,Eq Guinea,Tunas,0.5,184.048519001
+GNQ,Eq Guinea,Marine fishes,0.6,64.575179508
+GNQ,Eq Guinea,Tunas,0.6,213.46582150999998
+GNQ,Eq Guinea,Marine fishes,0.7,65.199684607
+GNQ,Eq Guinea,Tunas,0.7,262.862780181
+GNQ,Eq Guinea,Marine fishes,0.8,86.008697309
+GNQ,Eq Guinea,Tunas,0.8,299.144304782
+GNQ,Eq Guinea,Marine fishes,0.9,94.786120622
+GNQ,Eq Guinea,Tunas,0.9,339.187316774
+GNQ,Eq Guinea,Marine fishes,1,95.46277133299999
+GNQ,Eq Guinea,Tunas,1,378.17941719600003
+ERI,Eritrea,Marine fishes,0.1,6.2219301
+ERI,Eritrea,Shrimps,0.1,4.358087239
+ERI,Eritrea,Tunas,0.1,0.116233594
+ERI,Eritrea,Marine fishes,0.2,12.368186094
+ERI,Eritrea,Shrimps,0.2,7.024064976
+ERI,Eritrea,Tunas,0.2,0.238707286
+ERI,Eritrea,Marine fishes,0.3,16.391652448
+ERI,Eritrea,Shrimps,0.3,10.2208567
+ERI,Eritrea,Tunas,0.3,0.266728777
+ERI,Eritrea,Marine fishes,0.4,26.782993638
+ERI,Eritrea,Shrimps,0.4,13.56131103
+ERI,Eritrea,Tunas,0.4,0.308766432
+ERI,Eritrea,Marine fishes,0.5,36.907741534
+ERI,Eritrea,Shrimps,0.5,17.84298176
+ERI,Eritrea,Tunas,0.5,0.390054167
+ERI,Eritrea,Marine fishes,0.6,38.645589568
+ERI,Eritrea,Shrimps,0.6,17.84298176
+ERI,Eritrea,Tunas,0.6,0.41606124
+ERI,Eritrea,Marine fishes,0.7,48.791133242
+ERI,Eritrea,Shrimps,0.7,21.60195272
+ERI,Eritrea,Tunas,0.7,0.452843514
+ERI,Eritrea,Marine fishes,0.8,55.899098986
+ERI,Eritrea,Shrimps,0.8,25.43921918
+ERI,Eritrea,Tunas,0.8,0.459650523
+ERI,Eritrea,Marine fishes,0.9,57.690387209
+ERI,Eritrea,Shrimps,0.9,25.48326867
+ERI,Eritrea,Tunas,0.9,0.459650523
+ERI,Eritrea,Marine fishes,1,76.185937916
+ERI,Eritrea,Shrimps,1,26.83558805
+ERI,Eritrea,Tunas,1,0.508743208
+EST,Estonia,Bivalves,0.1,0.534432026
+EST,Estonia,Crustaceans,0.1,0.051637893
+EST,Estonia,Marine fishes,0.1,169.489627659
+EST,Estonia,Salmonids,0.1,16.892957224
+EST,Estonia,Shrimps,0.1,97.25628149
+EST,Estonia,Tunas,0.1,10.38556911
+EST,Estonia,Bivalves,0.2,1.086415087
+EST,Estonia,Crustaceans,0.2,0.073226318
+EST,Estonia,Marine fishes,0.2,350.743711507
+EST,Estonia,Salmonids,0.2,31.484338875
+EST,Estonia,Shrimps,0.2,192.7833395
+EST,Estonia,Tunas,0.2,14.20009685
+EST,Estonia,Bivalves,0.3,1.762270427
+EST,Estonia,Crustaceans,0.3,0.100421583
+EST,Estonia,Marine fishes,0.3,532.222966169
+EST,Estonia,Salmonids,0.3,44.929315049
+EST,Estonia,Shrimps,0.3,288.9216738
+EST,Estonia,Tunas,0.3,16.5223762
+EST,Estonia,Bivalves,0.4,2.353090972
+EST,Estonia,Crustaceans,0.4,0.108492602
+EST,Estonia,Marine fishes,0.4,685.1962851650001
+EST,Estonia,Salmonids,0.4,58.88721966
+EST,Estonia,Shrimps,0.4,412.4460041
+EST,Estonia,Tunas,0.4,20.43673353
+EST,Estonia,Bivalves,0.5,2.974389561
+EST,Estonia,Crustaceans,0.5,0.121763511
+EST,Estonia,Marine fishes,0.5,841.283421545
+EST,Estonia,Salmonids,0.5,67.769904657
+EST,Estonia,Shrimps,0.5,542.5970162
+EST,Estonia,Tunas,0.5,20.6132117
+EST,Estonia,Bivalves,0.6,3.609780241
+EST,Estonia,Crustaceans,0.6,0.123261749
+EST,Estonia,Marine fishes,0.6,1012.363659126
+EST,Estonia,Salmonids,0.6,74.834928375
+EST,Estonia,Shrimps,0.6,653.82369
+EST,Estonia,Tunas,0.6,20.70296718
+EST,Estonia,Bivalves,0.7,4.432483729
+EST,Estonia,Crustaceans,0.7,0.123722514
+EST,Estonia,Marine fishes,0.7,1165.300177207
+EST,Estonia,Salmonids,0.7,83.353715894
+EST,Estonia,Shrimps,0.7,787.4621757
+EST,Estonia,Tunas,0.7,20.70296718
+EST,Estonia,Bivalves,0.8,5.033510896
+EST,Estonia,Crustaceans,0.8,0.125798175
+EST,Estonia,Marine fishes,0.8,1336.540902923
+EST,Estonia,Salmonids,0.8,92.53185513199999
+EST,Estonia,Shrimps,0.8,900.3699595
+EST,Estonia,Tunas,0.8,20.90988982
+EST,Estonia,Bivalves,0.9,5.694156592
+EST,Estonia,Crustaceans,0.9,0.126581123
+EST,Estonia,Marine fishes,0.9,1433.34656258
+EST,Estonia,Salmonids,0.9,106.006266522
+EST,Estonia,Shrimps,0.9,1087.870031
+EST,Estonia,Tunas,0.9,20.91067277
+EST,Estonia,Bivalves,1,6.424271415
+EST,Estonia,Crustaceans,1,0.126581123
+EST,Estonia,Marine fishes,1,1570.54152673
+EST,Estonia,Salmonids,1,115.4203592
+EST,Estonia,Shrimps,1,1239.920297
+EST,Estonia,Tunas,1,21.14095341
+FRO,Faeroe Is,Marine fishes,0.1,7941.3457717890005
+FRO,Faeroe Is,Shrimps,0.1,74.78531627
+FRO,Faeroe Is,Tunas,0.1,0.006816817
+FRO,Faeroe Is,Marine fishes,0.2,15837.897652594998
+FRO,Faeroe Is,Shrimps,0.2,160.0200824
+FRO,Faeroe Is,Tunas,0.2,0.009634948
+FRO,Faeroe Is,Marine fishes,0.3,23801.487825053
+FRO,Faeroe Is,Shrimps,0.3,250.4606206
+FRO,Faeroe Is,Tunas,0.3,0.012360937
+FRO,Faeroe Is,Marine fishes,0.4,31687.866817735
+FRO,Faeroe Is,Shrimps,0.4,331.1968104
+FRO,Faeroe Is,Tunas,0.4,0.017388297
+FRO,Faeroe Is,Marine fishes,0.5,39679.692545088
+FRO,Faeroe Is,Shrimps,0.5,419.3756778
+FRO,Faeroe Is,Tunas,0.5,0.022735138
+FRO,Faeroe Is,Marine fishes,0.6,47558.12717727
+FRO,Faeroe Is,Shrimps,0.6,517.0026095
+FRO,Faeroe Is,Tunas,0.6,0.026907161
+FRO,Faeroe Is,Marine fishes,0.7,55437.93256514
+FRO,Faeroe Is,Shrimps,0.7,581.4424466
+FRO,Faeroe Is,Tunas,0.7,0.035812392
+FRO,Faeroe Is,Marine fishes,0.8,63415.614214625
+FRO,Faeroe Is,Shrimps,0.8,660.9534377
+FRO,Faeroe Is,Tunas,0.8,0.04184776
+FRO,Faeroe Is,Marine fishes,0.9,71371.396521829
+FRO,Faeroe Is,Shrimps,0.9,725.6108141
+FRO,Faeroe Is,Tunas,0.9,0.043582025
+FRO,Faeroe Is,Marine fishes,1,79379.626807983
+FRO,Faeroe Is,Shrimps,1,809.0379798
+FRO,Faeroe Is,Tunas,1,0.046700528
+FJI,Fiji,Bivalves,0.1,0.850720896
+FJI,Fiji,Crustaceans,0.1,2.704508406
+FJI,Fiji,Marine fishes,0.1,2.255462439
+FJI,Fiji,Tunas,0.1,348.864988584
+FJI,Fiji,Bivalves,0.2,2.534404182
+FJI,Fiji,Crustaceans,0.2,4.937356642
+FJI,Fiji,Marine fishes,0.2,7.2137104050000005
+FJI,Fiji,Tunas,0.2,696.390243095
+FJI,Fiji,Bivalves,0.3,3.850657064
+FJI,Fiji,Crustaceans,0.3,7.652692682
+FJI,Fiji,Marine fishes,0.3,17.399216976
+FJI,Fiji,Tunas,0.3,1038.67879651
+FJI,Fiji,Bivalves,0.4,5.938374974
+FJI,Fiji,Crustaceans,0.4,10.34918778
+FJI,Fiji,Marine fishes,0.4,24.295878457
+FJI,Fiji,Tunas,0.4,1384.513402826
+FJI,Fiji,Bivalves,0.5,7.981239935
+FJI,Fiji,Crustaceans,0.5,12.98896038
+FJI,Fiji,Marine fishes,0.5,31.23571952
+FJI,Fiji,Tunas,0.5,1720.602721026
+FJI,Fiji,Bivalves,0.6,10.17983044
+FJI,Fiji,Crustaceans,0.6,15.84589904
+FJI,Fiji,Marine fishes,0.6,39.13948032
+FJI,Fiji,Tunas,0.6,2060.759300166
+FJI,Fiji,Bivalves,0.7,12.34303242
+FJI,Fiji,Crustaceans,0.7,17.80939018
+FJI,Fiji,Marine fishes,0.7,48.21557674
+FJI,Fiji,Tunas,0.7,2422.989017586
+FJI,Fiji,Bivalves,0.8,15.02504015
+FJI,Fiji,Crustaceans,0.8,21.22303876
+FJI,Fiji,Marine fishes,0.8,60.51330549
+FJI,Fiji,Tunas,0.8,2756.163696976
+FJI,Fiji,Bivalves,0.9,16.93542932
+FJI,Fiji,Crustaceans,0.9,23.11738155
+FJI,Fiji,Marine fishes,0.9,67.74629564
+FJI,Fiji,Tunas,0.9,3102.5076581559997
+FJI,Fiji,Bivalves,1,18.70254683
+FJI,Fiji,Crustaceans,1,25.60566065
+FJI,Fiji,Marine fishes,1,73.26056078
+FJI,Fiji,Tunas,1,3433.862477816
+FIN,Finland,Marine fishes,0.1,40.12632603
+FIN,Finland,Marine fishes,0.2,82.08092673
+FIN,Finland,Marine fishes,0.3,123.1673909
+FIN,Finland,Marine fishes,0.4,164.2120132
+FIN,Finland,Marine fishes,0.5,202.0512962
+FIN,Finland,Marine fishes,0.6,239.9177028
+FIN,Finland,Marine fishes,0.7,286.596922
+FIN,Finland,Marine fishes,0.8,330.1730563
+FIN,Finland,Marine fishes,0.9,364.4173909
+FIN,Finland,Marine fishes,1,403.2943258
+GUF,Fr Guiana,Marine fishes,0.1,28.07662278
+GUF,Fr Guiana,Shrimps,0.1,28.70627175
+GUF,Fr Guiana,Tunas,0.1,0.819999002
+GUF,Fr Guiana,Marine fishes,0.2,69.81596305699999
+GUF,Fr Guiana,Shrimps,0.2,69.14641768
+GUF,Fr Guiana,Tunas,0.2,1.528116049
+GUF,Fr Guiana,Marine fishes,0.3,92.415098341
+GUF,Fr Guiana,Shrimps,0.3,115.7302254
+GUF,Fr Guiana,Tunas,0.3,2.505781873
+GUF,Fr Guiana,Marine fishes,0.4,143.871549346
+GUF,Fr Guiana,Shrimps,0.4,138.6605777
+GUF,Fr Guiana,Tunas,0.4,3.494221522
+GUF,Fr Guiana,Marine fishes,0.5,188.316643922
+GUF,Fr Guiana,Shrimps,0.5,155.8895255
+GUF,Fr Guiana,Tunas,0.5,3.620978207
+GUF,Fr Guiana,Marine fishes,0.6,206.499175078
+GUF,Fr Guiana,Shrimps,0.6,202.1593886
+GUF,Fr Guiana,Tunas,0.6,4.508275006
+GUF,Fr Guiana,Marine fishes,0.7,215.015406141
+GUF,Fr Guiana,Shrimps,0.7,251.7567779
+GUF,Fr Guiana,Tunas,0.7,5.523333972
+GUF,Fr Guiana,Marine fishes,0.8,239.428929259
+GUF,Fr Guiana,Shrimps,0.8,303.0559169
+GUF,Fr Guiana,Tunas,0.8,6.606689903
+GUF,Fr Guiana,Marine fishes,0.9,280.082865826
+GUF,Fr Guiana,Shrimps,0.9,344.3114318
+GUF,Fr Guiana,Tunas,0.9,7.595727072
+GUF,Fr Guiana,Marine fishes,1,280.81154146299997
+GUF,Fr Guiana,Shrimps,1,387.0586211
+GUF,Fr Guiana,Tunas,1,8.426370069
+PYF,Fr Polynesia,Marine fishes,0.1,14.119708024
+PYF,Fr Polynesia,Tunas,0.1,182.023692217
+PYF,Fr Polynesia,Marine fishes,0.2,29.547703196
+PYF,Fr Polynesia,Tunas,0.2,362.932615738
+PYF,Fr Polynesia,Marine fishes,0.3,44.958653335
+PYF,Fr Polynesia,Tunas,0.3,542.130961781
+PYF,Fr Polynesia,Marine fishes,0.4,63.443155132
+PYF,Fr Polynesia,Tunas,0.4,722.124513683
+PYF,Fr Polynesia,Marine fishes,0.5,79.24373715
+PYF,Fr Polynesia,Tunas,0.5,897.314421247
+PYF,Fr Polynesia,Marine fishes,0.6,94.30769611
+PYF,Fr Polynesia,Tunas,0.6,1084.201492767
+PYF,Fr Polynesia,Marine fishes,0.7,106.92999322
+PYF,Fr Polynesia,Tunas,0.7,1267.119161165
+PYF,Fr Polynesia,Marine fishes,0.8,122.79334999000001
+PYF,Fr Polynesia,Tunas,0.8,1441.858916076
+PYF,Fr Polynesia,Marine fishes,0.9,137.14993816
+PYF,Fr Polynesia,Tunas,0.9,1624.16052578
+PYF,Fr Polynesia,Marine fishes,1,149.7412551
+PYF,Fr Polynesia,Tunas,1,1800.328741688
+FRA,France,Bivalves,0.1,1359.584528369
+FRA,France,Crustaceans,0.1,177.357705342
+FRA,France,Marine fishes,0.1,8005.099938203
+FRA,France,Salmonids,0.1,3.625447241
+FRA,France,Shrimps,0.1,22.410123125000002
+FRA,France,Tunas,0.1,3984.258974488
+FRA,France,Bivalves,0.2,2742.4551756670003
+FRA,France,Crustaceans,0.2,432.47912354600004
+FRA,France,Marine fishes,0.2,16308.894533929
+FRA,France,Salmonids,0.2,5.4586955029999995
+FRA,France,Shrimps,0.2,91.163936173
+FRA,France,Tunas,0.2,7522.026124338
+FRA,France,Bivalves,0.3,4150.293407261
+FRA,France,Crustaceans,0.3,592.903027486
+FRA,France,Marine fishes,0.3,24782.487144927
+FRA,France,Salmonids,0.3,8.950388408
+FRA,France,Shrimps,0.3,139.206737662
+FRA,France,Tunas,0.3,10976.956441187
+FRA,France,Bivalves,0.4,5489.675572769001
+FRA,France,Crustaceans,0.4,796.311977213
+FRA,France,Marine fishes,0.4,33334.895372767
+FRA,France,Salmonids,0.4,12.111181278
+FRA,France,Shrimps,0.4,153.370233666
+FRA,France,Tunas,0.4,14345.977655388
+FRA,France,Bivalves,0.5,6832.245704264
+FRA,France,Crustaceans,0.5,953.037042217
+FRA,France,Marine fishes,0.5,41788.182035684
+FRA,France,Salmonids,0.5,15.559481964
+FRA,France,Shrimps,0.5,220.93761833
+FRA,France,Tunas,0.5,17848.986085022
+FRA,France,Bivalves,0.6,8241.517259889
+FRA,France,Crustaceans,0.6,1265.294437776
+FRA,France,Marine fishes,0.6,50109.755059882
+FRA,France,Salmonids,0.6,29.125238815000003
+FRA,France,Shrimps,0.6,254.31814692900002
+FRA,France,Tunas,0.6,21265.948306089
+FRA,France,Bivalves,0.7,9740.088413754
+FRA,France,Crustaceans,0.7,1430.980360052
+FRA,France,Marine fishes,0.7,58765.701454392
+FRA,France,Salmonids,0.7,36.403418942
+FRA,France,Shrimps,0.7,264.444453649
+FRA,France,Tunas,0.7,24587.853234314
+FRA,France,Bivalves,0.8,11053.744028644
+FRA,France,Crustaceans,0.8,1658.550005672
+FRA,France,Marine fishes,0.8,67345.546022555
+FRA,France,Salmonids,0.8,41.755719754
+FRA,France,Shrimps,0.8,290.481413803
+FRA,France,Tunas,0.8,27892.585389786
+FRA,France,Bivalves,0.9,12461.604174182
+FRA,France,Crustaceans,0.9,1923.941360542
+FRA,France,Marine fishes,0.9,75790.49631282799
+FRA,France,Salmonids,0.9,48.892012815
+FRA,France,Shrimps,0.9,306.607903487
+FRA,France,Tunas,0.9,31301.44015142
+FRA,France,Bivalves,1,13660.157584964001
+FRA,France,Crustaceans,1,2285.563377128
+FRA,France,Marine fishes,1,84057.702809801
+FRA,France,Salmonids,1,58.753192865
+FRA,France,Shrimps,1,333.010485442
+FRA,France,Tunas,1,34747.611449215
+GAB,Gabon,Crustaceans,0.1,0.592058177
+GAB,Gabon,Marine fishes,0.1,149.194923845
+GAB,Gabon,Shrimps,0.1,1.099885667
+GAB,Gabon,Tunas,0.1,10.597366234999999
+GAB,Gabon,Crustaceans,0.2,1.126864679
+GAB,Gabon,Marine fishes,0.2,296.518430151
+GAB,Gabon,Shrimps,0.2,1.099885667
+GAB,Gabon,Tunas,0.2,20.284184117000002
+GAB,Gabon,Crustaceans,0.3,2.0615233980000003
+GAB,Gabon,Marine fishes,0.3,426.704944392
+GAB,Gabon,Shrimps,0.3,3.528476885
+GAB,Gabon,Tunas,0.3,29.526019197
+GAB,Gabon,Crustaceans,0.4,2.5914481560000002
+GAB,Gabon,Marine fishes,0.4,622.165900692
+GAB,Gabon,Shrimps,0.4,5.191834902
+GAB,Gabon,Tunas,0.4,39.683797878
+GAB,Gabon,Crustaceans,0.5,3.237489193
+GAB,Gabon,Marine fishes,0.5,741.440702131
+GAB,Gabon,Shrimps,0.5,5.191834902
+GAB,Gabon,Tunas,0.5,45.328171892
+GAB,Gabon,Crustaceans,0.6,4.034924115
+GAB,Gabon,Marine fishes,0.6,972.403947686
+GAB,Gabon,Shrimps,0.6,9.747549632999998
+GAB,Gabon,Tunas,0.6,53.18157668
+GAB,Gabon,Crustaceans,0.7,4.916842556
+GAB,Gabon,Marine fishes,0.7,1105.423547666
+GAB,Gabon,Shrimps,0.7,9.747549632999998
+GAB,Gabon,Tunas,0.7,56.433630785000005
+GAB,Gabon,Crustaceans,0.8,4.916842556
+GAB,Gabon,Marine fishes,0.8,1267.100828528
+GAB,Gabon,Shrimps,0.8,15.450343411
+GAB,Gabon,Tunas,0.8,59.041158581999994
+GAB,Gabon,Crustaceans,0.9,6.018081029999999
+GAB,Gabon,Marine fishes,0.9,1391.405266711
+GAB,Gabon,Shrimps,0.9,15.450343411
+GAB,Gabon,Tunas,0.9,59.55622898199999
+GAB,Gabon,Crustaceans,1,6.911790546
+GAB,Gabon,Marine fishes,1,1608.506838463
+GAB,Gabon,Shrimps,1,15.450343411
+GAB,Gabon,Tunas,1,62.384252752
+GMB,Gambia,Crustaceans,0.1,0.654279124
+GMB,Gambia,Marine fishes,0.1,156.06738747
+GMB,Gambia,Crustaceans,0.2,0.654279124
+GMB,Gambia,Marine fishes,0.2,334.572521477
+GMB,Gambia,Crustaceans,0.3,0.9813058640000001
+GMB,Gambia,Marine fishes,0.3,535.179299914
+GMB,Gambia,Crustaceans,0.4,0.9813058640000001
+GMB,Gambia,Marine fishes,0.4,583.410187827
+GMB,Gambia,Crustaceans,0.5,0.9813058640000001
+GMB,Gambia,Marine fishes,0.5,826.76058655
+GMB,Gambia,Crustaceans,0.6,3.6987048369999997
+GMB,Gambia,Marine fishes,0.6,1022.65468225
+GMB,Gambia,Crustaceans,0.7,3.6987048369999997
+GMB,Gambia,Marine fishes,0.7,1083.887429752
+GMB,Gambia,Crustaceans,0.8,3.6987048369999997
+GMB,Gambia,Marine fishes,0.8,1267.752242506
+GMB,Gambia,Crustaceans,0.9,3.6987048369999997
+GMB,Gambia,Marine fishes,0.9,1446.823564847
+GMB,Gambia,Crustaceans,1,4.456802996
+GMB,Gambia,Marine fishes,1,1813.2592895989999
+GEO,Georgia,Bivalves,0.1,20.34327221
+GEO,Georgia,Marine fishes,0.1,23.211826967
+GEO,Georgia,Bivalves,0.2,43.59315686
+GEO,Georgia,Marine fishes,0.2,50.843288490000006
+GEO,Georgia,Bivalves,0.3,68.87624225
+GEO,Georgia,Marine fishes,0.3,73.954114535
+GEO,Georgia,Bivalves,0.4,90.07550918
+GEO,Georgia,Marine fishes,0.4,100.013519064
+GEO,Georgia,Bivalves,0.5,114.1582047
+GEO,Georgia,Marine fishes,0.5,122.83553250700001
+GEO,Georgia,Bivalves,0.6,141.7708507
+GEO,Georgia,Marine fishes,0.6,141.972819877
+GEO,Georgia,Bivalves,0.7,154.9395317
+GEO,Georgia,Marine fishes,0.7,174.477150666
+GEO,Georgia,Bivalves,0.8,178.1815186
+GEO,Georgia,Marine fishes,0.8,195.671212917
+GEO,Georgia,Bivalves,0.9,207.0335721
+GEO,Georgia,Marine fishes,0.9,223.547352721
+GEO,Georgia,Bivalves,1,224.5069124
+GEO,Georgia,Marine fishes,1,243.457646582
+DEU,Germany,Bivalves,0.1,213.8037906
+DEU,Germany,Crustaceans,0.1,33.587904204
+DEU,Germany,Marine fishes,0.1,3461.50335903
+DEU,Germany,Salmonids,0.1,3.35984463
+DEU,Germany,Shrimps,0.1,4.118548723
+DEU,Germany,Tunas,0.1,6.135969948
+DEU,Germany,Bivalves,0.2,472.9039512
+DEU,Germany,Crustaceans,0.2,87.868716016
+DEU,Germany,Marine fishes,0.2,6898.179127872
+DEU,Germany,Salmonids,0.2,7.166931091
+DEU,Germany,Shrimps,0.2,10.611647397
+DEU,Germany,Tunas,0.2,6.173381466
+DEU,Germany,Bivalves,0.3,732.106161
+DEU,Germany,Crustaceans,0.3,156.173009064
+DEU,Germany,Marine fishes,0.3,10331.314593063
+DEU,Germany,Salmonids,0.3,10.803405596000001
+DEU,Germany,Shrimps,0.3,12.759360899
+DEU,Germany,Tunas,0.3,6.246910045
+DEU,Germany,Bivalves,0.4,989.7575034
+DEU,Germany,Crustaceans,0.4,258.17137024
+DEU,Germany,Marine fishes,0.4,13742.110395057
+DEU,Germany,Salmonids,0.4,11.789117414
+DEU,Germany,Shrimps,0.4,17.202371663
+DEU,Germany,Tunas,0.4,6.403299505
+DEU,Germany,Bivalves,0.5,1272.827611
+DEU,Germany,Crustaceans,0.5,328.509673204
+DEU,Germany,Marine fishes,0.5,17137.574778125
+DEU,Germany,Salmonids,0.5,15.844887144000001
+DEU,Germany,Shrimps,0.5,46.339473318
+DEU,Germany,Tunas,0.5,6.733071002
+DEU,Germany,Bivalves,0.6,1433.996524
+DEU,Germany,Crustaceans,0.6,383.39699009
+DEU,Germany,Marine fishes,0.6,20561.284747317
+DEU,Germany,Salmonids,0.6,20.522934808
+DEU,Germany,Shrimps,0.6,52.968167998
+DEU,Germany,Tunas,0.6,7.195574441
+DEU,Germany,Bivalves,0.7,1710.488656
+DEU,Germany,Crustaceans,0.7,421.706144733
+DEU,Germany,Marine fishes,0.7,24015.530239999
+DEU,Germany,Salmonids,0.7,23.141654755
+DEU,Germany,Shrimps,0.7,90.432819462
+DEU,Germany,Tunas,0.7,7.595874197
+DEU,Germany,Bivalves,0.8,2026.781783
+DEU,Germany,Crustaceans,0.8,495.066160141
+DEU,Germany,Marine fishes,0.8,27408.573119236
+DEU,Germany,Salmonids,0.8,24.883360482
+DEU,Germany,Shrimps,0.8,92.80521250000001
+DEU,Germany,Tunas,0.8,7.885040638
+DEU,Germany,Bivalves,0.9,2282.230577
+DEU,Germany,Crustaceans,0.9,530.490637227
+DEU,Germany,Marine fishes,0.9,30907.818533321
+DEU,Germany,Salmonids,0.9,29.639354356000002
+DEU,Germany,Shrimps,0.9,100.638683578
+DEU,Germany,Tunas,0.9,8.246281042
+DEU,Germany,Bivalves,1,2539.83331
+DEU,Germany,Crustaceans,1,569.493257408
+DEU,Germany,Marine fishes,1,34351.110346574
+DEU,Germany,Salmonids,1,32.862624608
+DEU,Germany,Shrimps,1,104.43536774600001
+DEU,Germany,Tunas,1,8.684152973
+GHA,Ghana,Crustaceans,0.1,0.755433849
+GHA,Ghana,Marine fishes,0.1,1307.545593498
+GHA,Ghana,Shrimps,0.1,17.7400762
+GHA,Ghana,Tunas,0.1,1552.253976361
+GHA,Ghana,Crustaceans,0.2,1.837988301
+GHA,Ghana,Marine fishes,0.2,2465.471984807
+GHA,Ghana,Shrimps,0.2,22.4003378
+GHA,Ghana,Tunas,0.2,3181.027388201
+GHA,Ghana,Crustaceans,0.3,2.421587003
+GHA,Ghana,Marine fishes,0.3,3698.723754795
+GHA,Ghana,Shrimps,0.3,22.4003378
+GHA,Ghana,Tunas,0.3,4742.120532153
+GHA,Ghana,Crustaceans,0.4,3.713402458
+GHA,Ghana,Marine fishes,0.4,5287.363311277
+GHA,Ghana,Shrimps,0.4,88.5790837
+GHA,Ghana,Tunas,0.4,6125.520466453
+GHA,Ghana,Crustaceans,0.5,4.622929194999999
+GHA,Ghana,Marine fishes,0.5,7102.263786509
+GHA,Ghana,Shrimps,0.5,88.5790837
+GHA,Ghana,Tunas,0.5,7570.960657004
+GHA,Ghana,Crustaceans,0.6,6.46442198
+GHA,Ghana,Marine fishes,0.6,8235.014459283
+GHA,Ghana,Shrimps,0.6,89.90433772
+GHA,Ghana,Tunas,0.6,8999.460791304
+GHA,Ghana,Crustaceans,0.7,6.46442198
+GHA,Ghana,Marine fishes,0.7,9811.440940018
+GHA,Ghana,Shrimps,0.7,130.1390499
+GHA,Ghana,Tunas,0.7,10524.671211752
+GHA,Ghana,Crustaceans,0.8,8.595447118
+GHA,Ghana,Marine fishes,0.8,12311.639539553
+GHA,Ghana,Shrimps,0.8,147.2620332
+GHA,Ghana,Tunas,0.8,12040.48176928
+GHA,Ghana,Crustaceans,0.9,8.97605346
+GHA,Ghana,Marine fishes,0.9,12465.914882383
+GHA,Ghana,Shrimps,0.9,149.5081848
+GHA,Ghana,Tunas,0.9,13393.49932528
+GHA,Ghana,Crustaceans,1,10.726842632
+GHA,Ghana,Marine fishes,1,15247.299927951
+GHA,Ghana,Shrimps,1,219.1388836
+GHA,Ghana,Tunas,1,14956.71830913
+GRC,Greece,Bivalves,0.1,1.696176299
+GRC,Greece,Marine fishes,0.1,12.899353216000002
+GRC,Greece,Shrimps,0.1,0.65448208
+GRC,Greece,Tunas,0.1,24.343835340000002
+GRC,Greece,Bivalves,0.2,3.283318072
+GRC,Greece,Marine fishes,0.2,27.853011319
+GRC,Greece,Shrimps,0.2,1.133007851
+GRC,Greece,Tunas,0.2,47.982512565
+GRC,Greece,Bivalves,0.3,4.53405384
+GRC,Greece,Marine fishes,0.3,43.961388561999996
+GRC,Greece,Shrimps,0.3,1.308722631
+GRC,Greece,Tunas,0.3,70.234490235
+GRC,Greece,Bivalves,0.4,6.048522659
+GRC,Greece,Marine fishes,0.4,60.199424011
+GRC,Greece,Shrimps,0.4,1.649727074
+GRC,Greece,Tunas,0.4,92.419603486
+GRC,Greece,Bivalves,0.5,7.373486662
+GRC,Greece,Marine fishes,0.5,75.949971972
+GRC,Greece,Shrimps,0.5,1.949613618
+GRC,Greece,Tunas,0.5,115.250417164
+GRC,Greece,Bivalves,0.6,8.775602135
+GRC,Greece,Marine fishes,0.6,91.922371161
+GRC,Greece,Shrimps,0.6,2.162685264
+GRC,Greece,Tunas,0.6,136.525816092
+GRC,Greece,Bivalves,0.7,9.915454879
+GRC,Greece,Marine fishes,0.7,112.344488386
+GRC,Greece,Shrimps,0.7,2.247094836
+GRC,Greece,Tunas,0.7,156.83347701
+GRC,Greece,Bivalves,0.8,10.79463808
+GRC,Greece,Marine fishes,0.8,134.267442148
+GRC,Greece,Shrimps,0.8,2.247094836
+GRC,Greece,Tunas,0.8,173.955113058
+GRC,Greece,Bivalves,0.9,12.37618682
+GRC,Greece,Marine fishes,0.9,152.349940999
+GRC,Greece,Shrimps,0.9,2.652820506
+GRC,Greece,Tunas,0.9,191.054744862
+GRC,Greece,Bivalves,1,13.92536551
+GRC,Greece,Marine fishes,1,177.868297746
+GRC,Greece,Shrimps,1,2.857275334
+GRC,Greece,Tunas,1,207.59593802999999
+GRL,Greenland,Marine fishes,0.1,3940.534745459
+GRL,Greenland,Shrimps,0.1,1628.649336
+GRL,Greenland,Tunas,0.1,0.022650995
+GRL,Greenland,Marine fishes,0.2,7890.20278619
+GRL,Greenland,Shrimps,0.2,3202.590223
+GRL,Greenland,Tunas,0.2,0.047835193
+GRL,Greenland,Marine fishes,0.3,11651.922906214
+GRL,Greenland,Shrimps,0.3,4738.744708
+GRL,Greenland,Tunas,0.3,0.069886118
+GRL,Greenland,Marine fishes,0.4,14830.179746058
+GRL,Greenland,Shrimps,0.4,6670.064042
+GRL,Greenland,Tunas,0.4,0.093984183
+GRL,Greenland,Marine fishes,0.5,18374.416613139
+GRL,Greenland,Shrimps,0.5,8595.078046
+GRL,Greenland,Tunas,0.5,0.119442722
+GRL,Greenland,Marine fishes,0.6,22890.669847189
+GRL,Greenland,Shrimps,0.6,10559.15532
+GRL,Greenland,Tunas,0.6,0.146992742
+GRL,Greenland,Marine fishes,0.7,25299.403076644
+GRL,Greenland,Shrimps,0.7,12609.7864
+GRL,Greenland,Tunas,0.7,0.169557743
+GRL,Greenland,Marine fishes,0.8,28840.852722082
+GRL,Greenland,Shrimps,0.8,14494.51624
+GRL,Greenland,Tunas,0.8,0.191564353
+GRL,Greenland,Marine fishes,0.9,32965.596828711
+GRL,Greenland,Shrimps,0.9,16435.89515
+GRL,Greenland,Tunas,0.9,0.213290001
+GRL,Greenland,Marine fishes,1,37159.094428267
+GRL,Greenland,Shrimps,1,18407.99519
+GRL,Greenland,Tunas,1,0.237657226
+GRD,Grenada,Bivalves,0.1,1.367249952
+GRD,Grenada,Crustaceans,0.1,2.308029568
+GRD,Grenada,Marine fishes,0.1,32.984053717
+GRD,Grenada,Tunas,0.1,103.976434197
+GRD,Grenada,Bivalves,0.2,3.161199288
+GRD,Grenada,Crustaceans,0.2,3.529461751
+GRD,Grenada,Marine fishes,0.2,59.23052802
+GRD,Grenada,Tunas,0.2,207.159845403
+GRD,Grenada,Bivalves,0.3,4.394875318
+GRD,Grenada,Crustaceans,0.3,11.7912356
+GRD,Grenada,Marine fishes,0.3,82.922376677
+GRD,Grenada,Tunas,0.3,306.075949689
+GRD,Grenada,Bivalves,0.4,6.140239076
+GRD,Grenada,Crustaceans,0.4,14.13144809
+GRD,Grenada,Marine fishes,0.4,124.398131408
+GRD,Grenada,Tunas,0.4,404.488395985
+GRD,Grenada,Bivalves,0.5,8.999213136
+GRD,Grenada,Crustaceans,0.5,14.13144809
+GRD,Grenada,Marine fishes,0.5,161.557958915
+GRD,Grenada,Tunas,0.5,485.79662497299995
+GRD,Grenada,Bivalves,0.6,10.96881097
+GRD,Grenada,Crustaceans,0.6,14.13144809
+GRD,Grenada,Marine fishes,0.6,205.290703256
+GRD,Grenada,Tunas,0.6,580.288573723
+GRD,Grenada,Bivalves,0.7,11.73640031
+GRD,Grenada,Crustaceans,0.7,16.97154167
+GRD,Grenada,Marine fishes,0.7,229.84619604399998
+GRD,Grenada,Tunas,0.7,674.822326792
+GRD,Grenada,Bivalves,0.8,13.5237216
+GRD,Grenada,Crustaceans,0.8,16.97154167
+GRD,Grenada,Marine fishes,0.8,277.702584874
+GRD,Grenada,Tunas,0.8,762.6295625590001
+GRD,Grenada,Bivalves,0.9,13.5237216
+GRD,Grenada,Crustaceans,0.9,16.97154167
+GRD,Grenada,Marine fishes,0.9,318.575836767
+GRD,Grenada,Tunas,0.9,893.107036892
+GRD,Grenada,Bivalves,1,17.67285494
+GRD,Grenada,Crustaceans,1,20.70124636
+GRD,Grenada,Marine fishes,1,364.320895456
+GRD,Grenada,Tunas,1,1021.257670051
+GUM,Guam,Marine fishes,0.1,0.269695899
+GUM,Guam,Tunas,0.1,4.755562476
+GUM,Guam,Marine fishes,0.2,0.44008874600000003
+GUM,Guam,Tunas,0.2,9.611896768
+GUM,Guam,Marine fishes,0.3,0.567416958
+GUM,Guam,Tunas,0.3,14.496228242
+GUM,Guam,Marine fishes,0.4,0.710123115
+GUM,Guam,Tunas,0.4,19.406513743
+GUM,Guam,Marine fishes,0.5,0.909372099
+GUM,Guam,Tunas,0.5,24.263300511
+GUM,Guam,Marine fishes,0.6,1.053051676
+GUM,Guam,Tunas,0.6,29.136717471
+GUM,Guam,Marine fishes,0.7,1.237057104
+GUM,Guam,Tunas,0.7,33.956922006
+GUM,Guam,Marine fishes,0.8,1.379406452
+GUM,Guam,Tunas,0.8,38.838464665
+GUM,Guam,Marine fishes,0.9,1.555318787
+GUM,Guam,Tunas,0.9,43.677999368
+GUM,Guam,Marine fishes,1,1.7032605729999999
+GUM,Guam,Tunas,1,48.640451342
+GTM,Guatemala,Bivalves,0.1,0.091283186
+GTM,Guatemala,Crustaceans,0.1,0.035861257
+GTM,Guatemala,Marine fishes,0.1,31.15133468
+GTM,Guatemala,Shrimps,0.1,13.902968531
+GTM,Guatemala,Tunas,0.1,721.616650444
+GTM,Guatemala,Bivalves,0.2,0.264667746
+GTM,Guatemala,Crustaceans,0.2,0.088186716
+GTM,Guatemala,Marine fishes,0.2,60.874620910999994
+GTM,Guatemala,Shrimps,0.2,27.027689924999997
+GTM,Guatemala,Tunas,0.2,1442.767385464
+GTM,Guatemala,Bivalves,0.3,0.437633483
+GTM,Guatemala,Crustaceans,0.3,0.159425129
+GTM,Guatemala,Marine fishes,0.3,101.613459364
+GTM,Guatemala,Shrimps,0.3,27.027689924999997
+GTM,Guatemala,Tunas,0.3,2163.539328038
+GTM,Guatemala,Bivalves,0.4,0.623080291
+GTM,Guatemala,Crustaceans,0.4,0.200320911
+GTM,Guatemala,Marine fishes,0.4,132.030392043
+GTM,Guatemala,Shrimps,0.4,38.929874539
+GTM,Guatemala,Tunas,0.4,2883.721474053
+GTM,Guatemala,Bivalves,0.5,0.763492125
+GTM,Guatemala,Crustaceans,0.5,0.211474306
+GTM,Guatemala,Marine fishes,0.5,186.640842625
+GTM,Guatemala,Shrimps,0.5,38.929874539
+GTM,Guatemala,Tunas,0.5,3607.6420204759997
+GTM,Guatemala,Bivalves,0.6,1.020048071
+GTM,Guatemala,Crustaceans,0.6,0.265703376
+GTM,Guatemala,Marine fishes,0.6,186.847203432
+GTM,Guatemala,Shrimps,0.6,82.98664547999999
+GTM,Guatemala,Tunas,0.6,4327.0418027040005
+GTM,Guatemala,Bivalves,0.7,1.034616028
+GTM,Guatemala,Crustaceans,0.7,0.265703376
+GTM,Guatemala,Marine fishes,0.7,236.734107672
+GTM,Guatemala,Shrimps,0.7,83.80739831
+GTM,Guatemala,Tunas,0.7,5050.228302159
+GTM,Guatemala,Bivalves,0.8,1.305726758
+GTM,Guatemala,Crustaceans,0.8,0.351402326
+GTM,Guatemala,Marine fishes,0.8,273.394563189
+GTM,Guatemala,Shrimps,0.8,106.4432156
+GTM,Guatemala,Tunas,0.8,5768.662423062
+GTM,Guatemala,Bivalves,0.9,1.510738616
+GTM,Guatemala,Crustaceans,0.9,0.402297636
+GTM,Guatemala,Marine fishes,0.9,273.402057306
+GTM,Guatemala,Shrimps,0.9,106.4432156
+GTM,Guatemala,Tunas,0.9,6493.405487204
+GTM,Guatemala,Bivalves,1,1.719934411
+GTM,Guatemala,Crustaceans,1,0.46783202
+GTM,Guatemala,Marine fishes,1,319.097217408
+GTM,Guatemala,Shrimps,1,138.59699965
+GTM,Guatemala,Tunas,1,7214.06925681
+GIN,Guinea,Marine fishes,0.1,23.207982301999998
+GIN,Guinea,Tunas,0.1,77.327343033
+GIN,Guinea,Marine fishes,0.2,66.27656966800001
+GIN,Guinea,Tunas,0.2,154.329165131
+GIN,Guinea,Marine fishes,0.3,102.004208387
+GIN,Guinea,Tunas,0.3,232.277108131
+GIN,Guinea,Marine fishes,0.4,102.004208387
+GIN,Guinea,Tunas,0.4,309.11615635100003
+GIN,Guinea,Marine fishes,0.5,102.004208387
+GIN,Guinea,Tunas,0.5,385.502666851
+GIN,Guinea,Marine fishes,0.6,102.004208387
+GIN,Guinea,Tunas,0.6,463.460246831
+GIN,Guinea,Marine fishes,0.7,290.72309859999996
+GIN,Guinea,Tunas,0.7,539.466134301
+GIN,Guinea,Marine fishes,0.8,303.304358
+GIN,Guinea,Tunas,0.8,615.248786281
+GIN,Guinea,Marine fishes,0.9,303.304358
+GIN,Guinea,Tunas,0.9,688.217650641
+GIN,Guinea,Marine fishes,1,303.304358
+GIN,Guinea,Tunas,1,763.990223941
+GNB,GuineaBissau,Crustaceans,0.1,0.072220167
+GNB,GuineaBissau,Marine fishes,0.1,37.287879612
+GNB,GuineaBissau,Shrimps,0.1,1.360797371
+GNB,GuineaBissau,Tunas,0.1,0.066118362
+GNB,GuineaBissau,Crustaceans,0.2,0.178536967
+GNB,GuineaBissau,Marine fishes,0.2,79.279488518
+GNB,GuineaBissau,Shrimps,0.2,1.360797371
+GNB,GuineaBissau,Tunas,0.2,0.077416139
+GNB,GuineaBissau,Crustaceans,0.3,0.26518842
+GNB,GuineaBissau,Marine fishes,0.3,115.846710864
+GNB,GuineaBissau,Shrimps,0.3,6.02844786
+GNB,GuineaBissau,Tunas,0.3,0.208725688
+GNB,GuineaBissau,Crustaceans,0.4,0.346076511
+GNB,GuineaBissau,Marine fishes,0.4,152.646108621
+GNB,GuineaBissau,Shrimps,0.4,8.300199073
+GNB,GuineaBissau,Tunas,0.4,0.690270685
+GNB,GuineaBissau,Crustaceans,0.5,0.377728373
+GNB,GuineaBissau,Marine fishes,0.5,180.29168312
+GNB,GuineaBissau,Shrimps,0.5,8.300199073
+GNB,GuineaBissau,Tunas,0.5,0.690270685
+GNB,GuineaBissau,Crustaceans,0.6,0.551513315
+GNB,GuineaBissau,Marine fishes,0.6,228.186880781
+GNB,GuineaBissau,Shrimps,0.6,8.300199073
+GNB,GuineaBissau,Tunas,0.6,0.690270685
+GNB,GuineaBissau,Crustaceans,0.7,0.551513315
+GNB,GuineaBissau,Marine fishes,0.7,267.957476782
+GNB,GuineaBissau,Shrimps,0.7,10.546581295000001
+GNB,GuineaBissau,Tunas,0.7,0.690270685
+GNB,GuineaBissau,Crustaceans,0.8,0.583801336
+GNB,GuineaBissau,Marine fishes,0.8,319.013198942
+GNB,GuineaBissau,Shrimps,0.8,10.546581295000001
+GNB,GuineaBissau,Tunas,0.8,0.690270685
+GNB,GuineaBissau,Crustaceans,0.9,0.764129938
+GNB,GuineaBissau,Marine fishes,0.9,363.10699584
+GNB,GuineaBissau,Shrimps,0.9,11.933669576
+GNB,GuineaBissau,Tunas,0.9,0.690270685
+GNB,GuineaBissau,Crustaceans,1,0.764129938
+GNB,GuineaBissau,Marine fishes,1,370.166881681
+GNB,GuineaBissau,Shrimps,1,11.933669576
+GNB,GuineaBissau,Tunas,1,0.690270685
+GUY,Guyana,Marine fishes,0.1,44.057095182000005
+GUY,Guyana,Shrimps,0.1,13.72453212
+GUY,Guyana,Tunas,0.1,0.833619589
+GUY,Guyana,Marine fishes,0.2,86.235112062
+GUY,Guyana,Shrimps,0.2,15.18511858
+GUY,Guyana,Tunas,0.2,1.788078527
+GUY,Guyana,Marine fishes,0.3,132.024667736
+GUY,Guyana,Shrimps,0.3,37.0939154
+GUY,Guyana,Tunas,0.3,2.809325677
+GUY,Guyana,Marine fishes,0.4,170.751619002
+GUY,Guyana,Shrimps,0.4,56.46467942
+GUY,Guyana,Tunas,0.4,3.875531744
+GUY,Guyana,Marine fishes,0.5,198.494384749
+GUY,Guyana,Shrimps,0.5,91.86710305
+GUY,Guyana,Tunas,0.5,4.941893576
+GUY,Guyana,Marine fishes,0.6,260.818642441
+GUY,Guyana,Shrimps,0.6,92.95465927
+GUY,Guyana,Tunas,0.6,5.882106318
+GUY,Guyana,Marine fishes,0.7,299.302446239
+GUY,Guyana,Shrimps,0.7,92.95465927
+GUY,Guyana,Tunas,0.7,7.062897834999999
+GUY,Guyana,Marine fishes,0.8,333.12521397200004
+GUY,Guyana,Shrimps,0.8,135.7302533
+GUY,Guyana,Tunas,0.8,7.992909927
+GUY,Guyana,Marine fishes,0.9,354.79351229900004
+GUY,Guyana,Shrimps,0.9,168.1963828
+GUY,Guyana,Tunas,0.9,9.046317066
+GUY,Guyana,Marine fishes,1,403.352969532
+GUY,Guyana,Shrimps,1,173.7658309
+GUY,Guyana,Tunas,1,10.143202538
+HND,Honduras,Marine fishes,0.1,6.49754008
+HND,Honduras,Shrimps,0.1,79.00567988
+HND,Honduras,Tunas,0.1,49.69701143
+HND,Honduras,Marine fishes,0.2,13.05959764
+HND,Honduras,Shrimps,0.2,191.7107314
+HND,Honduras,Tunas,0.2,99.46517713
+HND,Honduras,Marine fishes,0.3,20.25854853
+HND,Honduras,Shrimps,0.3,269.0022511
+HND,Honduras,Tunas,0.3,148.6128834
+HND,Honduras,Marine fishes,0.4,26.65519543
+HND,Honduras,Shrimps,0.4,378.1212859
+HND,Honduras,Tunas,0.4,197.5721638
+HND,Honduras,Marine fishes,0.5,33.67792602
+HND,Honduras,Shrimps,0.5,469.6814669
+HND,Honduras,Tunas,0.5,245.4165636
+HND,Honduras,Marine fishes,0.6,40.05968527
+HND,Honduras,Shrimps,0.6,556.4296649
+HND,Honduras,Tunas,0.6,291.0673268
+HND,Honduras,Marine fishes,0.7,46.9720343
+HND,Honduras,Shrimps,0.7,620.5950658
+HND,Honduras,Tunas,0.7,346.5570363
+HND,Honduras,Marine fishes,0.8,53.12350337
+HND,Honduras,Shrimps,0.8,768.9880723
+HND,Honduras,Tunas,0.8,391.9426903
+HND,Honduras,Marine fishes,0.9,60.09039784
+HND,Honduras,Shrimps,0.9,850.08672
+HND,Honduras,Tunas,0.9,437.7322664
+HND,Honduras,Marine fishes,1,66.16159328
+HND,Honduras,Shrimps,1,898.5673993
+HND,Honduras,Tunas,1,473.7761366
+ISL,Iceland,Marine fishes,0.1,32479.177811739
+ISL,Iceland,Shrimps,0.1,388.8741793
+ISL,Iceland,Marine fishes,0.2,65895.78859635201
+ISL,Iceland,Shrimps,0.2,389.1315475
+ISL,Iceland,Marine fishes,0.3,100372.20663522
+ISL,Iceland,Shrimps,0.3,591.9974378
+ISL,Iceland,Marine fishes,0.4,124132.37086048101
+ISL,Iceland,Shrimps,0.4,725.8810941
+ISL,Iceland,Marine fishes,0.5,160460.276502844
+ISL,Iceland,Shrimps,0.5,1034.693791
+ISL,Iceland,Marine fishes,0.6,195903.225383724
+ISL,Iceland,Shrimps,0.6,1829.002066
+ISL,Iceland,Marine fishes,0.7,219796.85370565898
+ISL,Iceland,Shrimps,0.7,2737.377531
+ISL,Iceland,Marine fishes,0.8,261362.491752282
+ISL,Iceland,Shrimps,0.8,2737.377531
+ISL,Iceland,Marine fishes,0.9,293751.943482505
+ISL,Iceland,Shrimps,0.9,2737.377531
+ISL,Iceland,Marine fishes,1,319796.879057675
+ISL,Iceland,Shrimps,1,4564.288565
+IND,India,Crustaceans,0.1,3432.856226
+IND,India,Marine fishes,0.1,13111.2714698
+IND,India,Tunas,0.1,3092.567444541
+IND,India,Crustaceans,0.2,6054.073744
+IND,India,Marine fishes,0.2,26857.38207
+IND,India,Shrimps,0.2,168.0834102
+IND,India,Tunas,0.2,6429.293363859
+IND,India,Crustaceans,0.3,7735.503091
+IND,India,Marine fishes,0.3,41632.772332
+IND,India,Shrimps,0.3,196.1913617
+IND,India,Tunas,0.3,9614.60117093
+IND,India,Crustaceans,0.4,8666.412214
+IND,India,Marine fishes,0.4,57387.691502
+IND,India,Shrimps,0.4,249.8716555
+IND,India,Tunas,0.4,12583.53819103
+IND,India,Crustaceans,0.5,8895.301833
+IND,India,Marine fishes,0.5,74375.628568
+IND,India,Shrimps,0.5,355.5633215
+IND,India,Tunas,0.5,15306.49266134
+IND,India,Crustaceans,0.6,9154.484738
+IND,India,Marine fishes,0.6,90514.302497
+IND,India,Shrimps,0.6,989.6811661
+IND,India,Tunas,0.6,18070.44773436
+IND,India,Crustaceans,0.7,9675.263184
+IND,India,Marine fishes,0.7,104740.41383
+IND,India,Shrimps,0.7,2939.482451
+IND,India,Tunas,0.7,20751.73054034
+IND,India,Crustaceans,0.8,10150.91911
+IND,India,Marine fishes,0.8,121044.9577
+IND,India,Shrimps,0.8,4181.308355
+IND,India,Tunas,0.8,22947.85549979
+IND,India,Crustaceans,0.9,10496.50425
+IND,India,Marine fishes,0.9,137823.67165
+IND,India,Shrimps,0.9,4937.869425
+IND,India,Tunas,0.9,24898.63237141
+IND,India,Crustaceans,1,11096.69197
+IND,India,Marine fishes,1,152594.64103
+IND,India,Shrimps,1,6792.626933
+IND,India,Tunas,1,26867.70997381
+IDN,Indonesia,Crustaceans,0.1,668.2509763
+IDN,Indonesia,Marine fishes,0.1,13030.7787915
+IDN,Indonesia,Shrimps,0.1,406.03106682
+IDN,Indonesia,Tunas,0.1,14921.25618732
+IDN,Indonesia,Crustaceans,0.2,2067.4315573
+IDN,Indonesia,Marine fishes,0.2,25535.0144715
+IDN,Indonesia,Shrimps,0.2,679.83710592
+IDN,Indonesia,Tunas,0.2,30023.42456218
+IDN,Indonesia,Crustaceans,0.3,3460.574919
+IDN,Indonesia,Marine fishes,0.3,37984.9918561
+IDN,Indonesia,Shrimps,0.3,1053.1169452000001
+IDN,Indonesia,Tunas,0.3,44825.92169283
+IDN,Indonesia,Crustaceans,0.4,4633.25639
+IDN,Indonesia,Marine fishes,0.4,50640.814448
+IDN,Indonesia,Shrimps,0.4,1593.694062
+IDN,Indonesia,Tunas,0.4,59610.2867311
+IDN,Indonesia,Crustaceans,0.5,6092.2588510000005
+IDN,Indonesia,Marine fishes,0.5,63223.8522112
+IDN,Indonesia,Shrimps,0.5,2155.825233
+IDN,Indonesia,Tunas,0.5,74153.8794913
+IDN,Indonesia,Crustaceans,0.6,7555.831765
+IDN,Indonesia,Marine fishes,0.6,75617.3751775
+IDN,Indonesia,Shrimps,0.6,2810.9552629
+IDN,Indonesia,Tunas,0.6,88783.8286588
+IDN,Indonesia,Crustaceans,0.7,8885.871829
+IDN,Indonesia,Marine fishes,0.7,87978.4927611
+IDN,Indonesia,Shrimps,0.7,3224.8214657999997
+IDN,Indonesia,Tunas,0.7,103780.3806665
+IDN,Indonesia,Crustaceans,0.8,10178.17806
+IDN,Indonesia,Marine fishes,0.8,100898.8491003
+IDN,Indonesia,Shrimps,0.8,3606.9351904
+IDN,Indonesia,Tunas,0.8,118629.47542460001
+IDN,Indonesia,Crustaceans,0.9,11365.057402
+IDN,Indonesia,Marine fishes,0.9,112975.2332377
+IDN,Indonesia,Shrimps,0.9,4534.755512600001
+IDN,Indonesia,Tunas,0.9,133252.8215011
+IDN,Indonesia,Crustaceans,1,12778.044855
+IDN,Indonesia,Marine fishes,1,125799.6806053
+IDN,Indonesia,Shrimps,1,5017.3262017
+IDN,Indonesia,Tunas,1,147765.7875839
+IRN,Iran,Marine fishes,0.1,715.8537827920001
+IRN,Iran,Tunas,0.1,3115.50433998
+IRN,Iran,Marine fishes,0.2,1531.979714929
+IRN,Iran,Tunas,0.2,6237.25819633
+IRN,Iran,Marine fishes,0.3,2309.03581132
+IRN,Iran,Tunas,0.3,9247.20200311
+IRN,Iran,Marine fishes,0.4,3192.16392947
+IRN,Iran,Tunas,0.4,12070.12853755
+IRN,Iran,Marine fishes,0.5,3948.77656403
+IRN,Iran,Tunas,0.5,15086.61658925
+IRN,Iran,Marine fishes,0.6,4951.510673180001
+IRN,Iran,Tunas,0.6,17991.173030230002
+IRN,Iran,Marine fishes,0.7,5885.9808417799995
+IRN,Iran,Tunas,0.7,21113.661866759998
+IRN,Iran,Marine fishes,0.8,6735.04989459
+IRN,Iran,Tunas,0.8,24009.56356234
+IRN,Iran,Marine fishes,0.9,7613.3557574
+IRN,Iran,Tunas,0.9,27065.9351347
+IRN,Iran,Marine fishes,1,8460.38227574
+IRN,Iran,Tunas,1,29944.1930558
+IRL,Ireland,Bivalves,0.1,26.202484061
+IRL,Ireland,Crustaceans,0.1,107.24873041699999
+IRL,Ireland,Marine fishes,0.1,710.62857078
+IRL,Ireland,Shrimps,0.1,0.122452187
+IRL,Ireland,Tunas,0.1,42.641872688999996
+IRL,Ireland,Bivalves,0.2,53.791197442000005
+IRL,Ireland,Crustaceans,0.2,164.276999099
+IRL,Ireland,Marine fishes,0.2,1461.408113673
+IRL,Ireland,Shrimps,0.2,0.20489869
+IRL,Ireland,Tunas,0.2,94.097496721
+IRL,Ireland,Bivalves,0.3,78.49990556
+IRL,Ireland,Crustaceans,0.3,225.17448925000002
+IRL,Ireland,Marine fishes,0.3,2212.319460199
+IRL,Ireland,Shrimps,0.3,0.207673568
+IRL,Ireland,Tunas,0.3,143.176031832
+IRL,Ireland,Bivalves,0.4,106.595500674
+IRL,Ireland,Crustaceans,0.4,266.602389457
+IRL,Ireland,Marine fishes,0.4,3013.906497836
+IRL,Ireland,Shrimps,0.4,0.321453453
+IRL,Ireland,Tunas,0.4,164.867159684
+IRL,Ireland,Bivalves,0.5,132.948097697
+IRL,Ireland,Crustaceans,0.5,281.13538260999997
+IRL,Ireland,Marine fishes,0.5,3833.763984714
+IRL,Ireland,Shrimps,0.5,0.35401815
+IRL,Ireland,Tunas,0.5,181.989344888
+IRL,Ireland,Bivalves,0.6,158.158028699
+IRL,Ireland,Crustaceans,0.6,333.302802327
+IRL,Ireland,Marine fishes,0.6,4628.520178194
+IRL,Ireland,Shrimps,0.6,0.399321189
+IRL,Ireland,Tunas,0.6,202.64428748999998
+IRL,Ireland,Bivalves,0.7,186.58786851
+IRL,Ireland,Crustaceans,0.7,339.346468758
+IRL,Ireland,Marine fishes,0.7,5488.233223152
+IRL,Ireland,Shrimps,0.7,0.606570727
+IRL,Ireland,Tunas,0.7,203.850809416
+IRL,Ireland,Bivalves,0.8,212.828235918
+IRL,Ireland,Crustaceans,0.8,350.579504912
+IRL,Ireland,Marine fishes,0.8,6317.35869828
+IRL,Ireland,Shrimps,0.8,0.645993697
+IRL,Ireland,Tunas,0.8,227.615197755
+IRL,Ireland,Bivalves,0.9,236.943071154
+IRL,Ireland,Crustaceans,0.9,393.758743156
+IRL,Ireland,Marine fishes,0.9,7154.3236054750005
+IRL,Ireland,Shrimps,0.9,0.633677331
+IRL,Ireland,Tunas,0.9,227.678934621
+IRL,Ireland,Bivalves,1,267.92169962
+IRL,Ireland,Crustaceans,1,407.44086928400003
+IRL,Ireland,Marine fishes,1,7949.152960509
+IRL,Ireland,Shrimps,1,0.902939818
+IRL,Ireland,Tunas,1,228.594134936
+IMN,Isle of Man,Bivalves,0.1,301.9011592
+IMN,Isle of Man,Marine fishes,0.1,0.656053747
+IMN,Isle of Man,Bivalves,0.2,626.5892803
+IMN,Isle of Man,Marine fishes,0.2,1.278548532
+IMN,Isle of Man,Bivalves,0.3,972.5348479
+IMN,Isle of Man,Marine fishes,0.3,1.9785943499999998
+IMN,Isle of Man,Bivalves,0.4,1366.225365
+IMN,Isle of Man,Marine fishes,0.4,2.675978688
+IMN,Isle of Man,Bivalves,0.5,1693.343186
+IMN,Isle of Man,Marine fishes,0.5,3.353007357
+IMN,Isle of Man,Bivalves,0.6,2007.393609
+IMN,Isle of Man,Marine fishes,0.6,4.145752761
+IMN,Isle of Man,Bivalves,0.7,2331.02918
+IMN,Isle of Man,Marine fishes,0.7,4.727717564
+IMN,Isle of Man,Bivalves,0.8,2721.071538
+IMN,Isle of Man,Marine fishes,0.8,5.4819619379999995
+IMN,Isle of Man,Bivalves,0.9,2982.149662
+IMN,Isle of Man,Marine fishes,0.9,6.018165632
+IMN,Isle of Man,Bivalves,1,3409.539082
+IMN,Isle of Man,Marine fishes,1,6.924136793
+ITA,Italy,Crustaceans,0.1,1.353375269
+ITA,Italy,Marine fishes,0.1,166.494930897
+ITA,Italy,Tunas,0.1,249.51909501400002
+ITA,Italy,Crustaceans,0.2,3.01216067
+ITA,Italy,Marine fishes,0.2,338.985620418
+ITA,Italy,Tunas,0.2,492.227645146
+ITA,Italy,Crustaceans,0.3,4.217468094
+ITA,Italy,Marine fishes,0.3,509.24981857399996
+ITA,Italy,Tunas,0.3,736.6041596
+ITA,Italy,Crustaceans,0.4,5.410380079
+ITA,Italy,Marine fishes,0.4,661.934211942
+ITA,Italy,Tunas,0.4,995.6785344599999
+ITA,Italy,Crustaceans,0.5,5.962331951
+ITA,Italy,Marine fishes,0.5,821.295658867
+ITA,Italy,Tunas,0.5,1247.3500205179998
+ITA,Italy,Crustaceans,0.6,6.981470021
+ITA,Italy,Marine fishes,0.6,1000.694608833
+ITA,Italy,Tunas,0.6,1496.775633479
+ITA,Italy,Crustaceans,0.7,8.464829587
+ITA,Italy,Marine fishes,0.7,1198.004865624
+ITA,Italy,Tunas,0.7,1709.01496928
+ITA,Italy,Crustaceans,0.8,9.089029731
+ITA,Italy,Marine fishes,0.8,1410.98777866
+ITA,Italy,Tunas,0.8,1904.9765383000001
+ITA,Italy,Crustaceans,0.9,9.831417485
+ITA,Italy,Marine fishes,0.9,1630.526535897
+ITA,Italy,Tunas,0.9,2097.7361938
+ITA,Italy,Crustaceans,1,10.49638076
+ITA,Italy,Marine fishes,1,1906.219416465
+ITA,Italy,Tunas,1,2255.38390609
+JPN,Japan,Bivalves,0.1,1385.6910025
+JPN,Japan,Crustaceans,0.1,283.5947565
+JPN,Japan,Marine fishes,0.1,10577.459175527
+JPN,Japan,Salmonids,0.1,318.0550735
+JPN,Japan,Tunas,0.1,7233.174773693
+JPN,Japan,Bivalves,0.2,2510.405371
+JPN,Japan,Crustaceans,0.2,871.2952775
+JPN,Japan,Marine fishes,0.2,21308.730885913
+JPN,Japan,Salmonids,0.2,563.3568131
+JPN,Japan,Tunas,0.2,14270.989418374
+JPN,Japan,Bivalves,0.3,3680.510988
+JPN,Japan,Crustaceans,0.3,1562.88642
+JPN,Japan,Marine fishes,0.3,31899.552745544
+JPN,Japan,Salmonids,0.3,759.810738
+JPN,Japan,Tunas,0.3,21410.867142267
+JPN,Japan,Bivalves,0.4,4843.483027
+JPN,Japan,Crustaceans,0.4,2330.854372
+JPN,Japan,Marine fishes,0.4,42528.273673625
+JPN,Japan,Salmonids,0.4,923.6465295
+JPN,Japan,Tunas,0.4,28456.517246114
+JPN,Japan,Bivalves,0.5,5986.5786800000005
+JPN,Japan,Crustaceans,0.5,3142.259576
+JPN,Japan,Marine fishes,0.5,53076.112278722
+JPN,Japan,Salmonids,0.5,1076.431087
+JPN,Japan,Tunas,0.5,35534.29801051
+JPN,Japan,Bivalves,0.6,7287.414542
+JPN,Japan,Crustaceans,0.6,3953.643279
+JPN,Japan,Marine fishes,0.6,63755.80522392
+JPN,Japan,Salmonids,0.6,1201.568373
+JPN,Japan,Tunas,0.6,42529.13883099
+JPN,Japan,Bivalves,0.7,8486.689817
+JPN,Japan,Crustaceans,0.7,4851.158045
+JPN,Japan,Marine fishes,0.7,74294.27309007
+JPN,Japan,Salmonids,0.7,1310.17981
+JPN,Japan,Tunas,0.7,49520.19160784
+JPN,Japan,Bivalves,0.8,9683.283423
+JPN,Japan,Crustaceans,0.8,5581.428425
+JPN,Japan,Marine fishes,0.8,84981.1509046
+JPN,Japan,Salmonids,0.8,1410.985981
+JPN,Japan,Tunas,0.8,56553.86709747
+JPN,Japan,Bivalves,0.9,10805.766463
+JPN,Japan,Crustaceans,0.9,6516.287241
+JPN,Japan,Marine fishes,0.9,95604.48111925
+JPN,Japan,Salmonids,0.9,1519.587785
+JPN,Japan,Tunas,0.9,63639.39267325
+JPN,Japan,Bivalves,1,11908.197451
+JPN,Japan,Crustaceans,1,7442.667277
+JPN,Japan,Marine fishes,1,106189.79026579
+JPN,Japan,Salmonids,1,1591.589631
+JPN,Japan,Tunas,1,70706.8593767
+JOR,Jordan,Marine fishes,0.1,0.07091234
+JOR,Jordan,Tunas,0.1,0.30920709
+JOR,Jordan,Marine fishes,0.2,0.47322209000000004
+JOR,Jordan,Tunas,0.2,2.239788392
+JOR,Jordan,Marine fishes,0.3,0.47322209000000004
+JOR,Jordan,Tunas,0.3,2.247802305
+JOR,Jordan,Marine fishes,0.4,0.47322209000000004
+JOR,Jordan,Tunas,0.4,2.247802305
+JOR,Jordan,Marine fishes,0.5,0.730134864
+JOR,Jordan,Tunas,0.5,2.247802305
+JOR,Jordan,Marine fishes,0.6,2.871074644
+JOR,Jordan,Tunas,0.6,3.687654899
+JOR,Jordan,Marine fishes,0.7,2.871074644
+JOR,Jordan,Tunas,0.7,5.138341431
+JOR,Jordan,Marine fishes,0.8,2.871074644
+JOR,Jordan,Tunas,0.8,5.222682304
+JOR,Jordan,Marine fishes,0.9,2.871074644
+JOR,Jordan,Tunas,0.9,6.066091038
+JOR,Jordan,Marine fishes,1,2.871074644
+JOR,Jordan,Tunas,1,7.499885885
+KEN,Kenya,Crustaceans,0.1,0.138547437
+KEN,Kenya,Marine fishes,0.1,6.945409706
+KEN,Kenya,Tunas,0.1,1.1400623749999999
+KEN,Kenya,Crustaceans,0.2,0.254843689
+KEN,Kenya,Marine fishes,0.2,13.805160233
+KEN,Kenya,Tunas,0.2,2.380434017
+KEN,Kenya,Crustaceans,0.3,0.399475116
+KEN,Kenya,Marine fishes,0.3,20.662172065
+KEN,Kenya,Tunas,0.3,3.616556352
+KEN,Kenya,Crustaceans,0.4,0.485513059
+KEN,Kenya,Marine fishes,0.4,27.515282351
+KEN,Kenya,Tunas,0.4,4.8567917839999994
+KEN,Kenya,Crustaceans,0.5,0.626809017
+KEN,Kenya,Marine fishes,0.5,34.426402814
+KEN,Kenya,Tunas,0.5,6.052645582
+KEN,Kenya,Crustaceans,0.6,0.799433722
+KEN,Kenya,Marine fishes,0.6,41.347403111999995
+KEN,Kenya,Tunas,0.6,7.226308695999999
+KEN,Kenya,Crustaceans,0.7,0.837266543
+KEN,Kenya,Marine fishes,0.7,48.228386053
+KEN,Kenya,Tunas,0.7,8.429483324
+KEN,Kenya,Crustaceans,0.8,0.985031755
+KEN,Kenya,Marine fishes,0.8,55.108195656999996
+KEN,Kenya,Tunas,0.8,9.652334693
+KEN,Kenya,Crustaceans,0.9,1.185232394
+KEN,Kenya,Marine fishes,0.9,61.977692769
+KEN,Kenya,Tunas,0.9,10.878622
+KEN,Kenya,Crustaceans,1,1.355743746
+KEN,Kenya,Marine fishes,1,68.912659205
+KEN,Kenya,Tunas,1,12.062257853
+KIR,Kiribati,Bivalves,0.1,0.173863774
+KIR,Kiribati,Crustaceans,0.1,0.006096287
+KIR,Kiribati,Marine fishes,0.1,18.250877439
+KIR,Kiribati,Tunas,0.1,1913.2123162950002
+KIR,Kiribati,Bivalves,0.2,0.464473978
+KIR,Kiribati,Crustaceans,0.2,2.404216239
+KIR,Kiribati,Marine fishes,0.2,38.237241384
+KIR,Kiribati,Tunas,0.2,3817.512944418
+KIR,Kiribati,Bivalves,0.3,0.785370572
+KIR,Kiribati,Crustaceans,0.3,3.256899885
+KIR,Kiribati,Marine fishes,0.3,128.775846265
+KIR,Kiribati,Tunas,0.3,5637.446924573
+KIR,Kiribati,Bivalves,0.4,1.005017045
+KIR,Kiribati,Crustaceans,0.4,4.186090194
+KIR,Kiribati,Marine fishes,0.4,189.327750219
+KIR,Kiribati,Tunas,0.4,7446.077291215
+KIR,Kiribati,Bivalves,0.5,1.274066745
+KIR,Kiribati,Crustaceans,0.5,4.635026187999999
+KIR,Kiribati,Marine fishes,0.5,239.35145631
+KIR,Kiribati,Tunas,0.5,9290.97071559
+KIR,Kiribati,Bivalves,0.6,1.723376052
+KIR,Kiribati,Crustaceans,0.6,6.842654049
+KIR,Kiribati,Marine fishes,0.6,310.027441596
+KIR,Kiribati,Tunas,0.6,11173.898548748
+KIR,Kiribati,Bivalves,0.7,1.963464134
+KIR,Kiribati,Crustaceans,0.7,8.038730402
+KIR,Kiribati,Marine fishes,0.7,350.50797183
+KIR,Kiribati,Tunas,0.7,13074.559615614
+KIR,Kiribati,Bivalves,0.8,2.214809538
+KIR,Kiribati,Crustaceans,0.8,9.68901372
+KIR,Kiribati,Marine fishes,0.8,377.616700044
+KIR,Kiribati,Tunas,0.8,14906.215530071999
+KIR,Kiribati,Bivalves,0.9,2.443667401
+KIR,Kiribati,Crustaceans,0.9,11.252969945
+KIR,Kiribati,Marine fishes,0.9,429.83065989200003
+KIR,Kiribati,Tunas,0.9,16919.29867542
+KIR,Kiribati,Bivalves,1,2.541542807
+KIR,Kiribati,Crustaceans,1,12.71717892
+KIR,Kiribati,Marine fishes,1,466.55958024800003
+KIR,Kiribati,Tunas,1,18703.193400256
+KOR,Korea Rep,Bivalves,0.1,520.02628686
+KOR,Korea Rep,Crustaceans,0.1,422.49972563
+KOR,Korea Rep,Marine fishes,0.1,4414.580626536
+KOR,Korea Rep,Shrimps,0.1,37.65211062
+KOR,Korea Rep,Tunas,0.1,4155.332019206
+KOR,Korea Rep,Bivalves,0.2,1491.3223853
+KOR,Korea Rep,Crustaceans,0.2,597.6552375
+KOR,Korea Rep,Marine fishes,0.2,8860.649784463
+KOR,Korea Rep,Shrimps,0.2,187.0803364
+KOR,Korea Rep,Tunas,0.2,7954.709316764
+KOR,Korea Rep,Bivalves,0.3,2522.2979056000004
+KOR,Korea Rep,Crustaceans,0.3,766.0528157
+KOR,Korea Rep,Marine fishes,0.3,13077.453855481
+KOR,Korea Rep,Shrimps,0.3,421.2218016
+KOR,Korea Rep,Tunas,0.3,11852.859393074
+KOR,Korea Rep,Bivalves,0.4,3576.1454082
+KOR,Korea Rep,Crustaceans,0.4,928.7547049
+KOR,Korea Rep,Marine fishes,0.4,16921.280397362
+KOR,Korea Rep,Shrimps,0.4,757.6208776
+KOR,Korea Rep,Tunas,0.4,16021.247595607
+KOR,Korea Rep,Bivalves,0.5,4649.1117611
+KOR,Korea Rep,Crustaceans,0.5,1021.1978810999999
+KOR,Korea Rep,Marine fishes,0.5,20534.737196995
+KOR,Korea Rep,Shrimps,0.5,1169.183225
+KOR,Korea Rep,Tunas,0.5,20357.727350243
+KOR,Korea Rep,Bivalves,0.6,5765.8722887
+KOR,Korea Rep,Crustaceans,0.6,1177.1172348
+KOR,Korea Rep,Marine fishes,0.6,24103.586678737
+KOR,Korea Rep,Shrimps,0.6,1584.994605
+KOR,Korea Rep,Tunas,0.6,24659.725191458998
+KOR,Korea Rep,Bivalves,0.7,6932.002752
+KOR,Korea Rep,Crustaceans,0.7,1258.1260736
+KOR,Korea Rep,Marine fishes,0.7,27597.268364031
+KOR,Korea Rep,Shrimps,0.7,2048.44642
+KOR,Korea Rep,Tunas,0.7,29043.327398597
+KOR,Korea Rep,Bivalves,0.8,8257.5994408
+KOR,Korea Rep,Crustaceans,0.8,1405.7645576
+KOR,Korea Rep,Marine fishes,0.8,31071.843144535
+KOR,Korea Rep,Shrimps,0.8,2394.41407
+KOR,Korea Rep,Tunas,0.8,33285.550412851
+KOR,Korea Rep,Bivalves,0.9,9486.3086748
+KOR,Korea Rep,Crustaceans,0.9,1569.5740805
+KOR,Korea Rep,Marine fishes,0.9,34715.796086575
+KOR,Korea Rep,Shrimps,0.9,2796.582962
+KOR,Korea Rep,Tunas,0.9,37356.543364329
+KOR,Korea Rep,Bivalves,1,10611.6799781
+KOR,Korea Rep,Crustaceans,1,1692.8416588999999
+KOR,Korea Rep,Marine fishes,1,37888.332100105
+KOR,Korea Rep,Shrimps,1,3398.914548
+KOR,Korea Rep,Tunas,1,41889.20840126
+KWT,Kuwait,Marine fishes,0.1,37.754914148
+KWT,Kuwait,Shrimps,0.1,24.29652501
+KWT,Kuwait,Tunas,0.1,0.840684615
+KWT,Kuwait,Marine fishes,0.2,69.92891323
+KWT,Kuwait,Shrimps,0.2,51.44183749
+KWT,Kuwait,Tunas,0.2,1.506906085
+KWT,Kuwait,Marine fishes,0.3,99.017561159
+KWT,Kuwait,Shrimps,0.3,86.49714584
+KWT,Kuwait,Tunas,0.3,4.749642564
+KWT,Kuwait,Marine fishes,0.4,131.217681803
+KWT,Kuwait,Shrimps,0.4,123.3932341
+KWT,Kuwait,Tunas,0.4,4.749642564
+KWT,Kuwait,Marine fishes,0.5,161.283327527
+KWT,Kuwait,Shrimps,0.5,162.2183689
+KWT,Kuwait,Tunas,0.5,4.760373311
+KWT,Kuwait,Marine fishes,0.6,175.988150727
+KWT,Kuwait,Shrimps,0.6,201.6626744
+KWT,Kuwait,Tunas,0.6,7.97128374
+KWT,Kuwait,Marine fishes,0.7,197.572925901
+KWT,Kuwait,Shrimps,0.7,234.9840605
+KWT,Kuwait,Tunas,0.7,9.687817641
+KWT,Kuwait,Marine fishes,0.8,227.29601255100002
+KWT,Kuwait,Shrimps,0.8,272.2665072
+KWT,Kuwait,Tunas,0.8,11.50244865
+KWT,Kuwait,Marine fishes,0.9,252.926114958
+KWT,Kuwait,Shrimps,0.9,320.2533385
+KWT,Kuwait,Tunas,0.9,26.18763565
+KWT,Kuwait,Marine fishes,1,274.42642271
+KWT,Kuwait,Shrimps,1,347.4185242
+KWT,Kuwait,Tunas,1,27.19395748
+LVA,Latvia,Bivalves,0.1,5.577598151
+LVA,Latvia,Marine fishes,0.1,370.057412668
+LVA,Latvia,Salmonids,0.1,168.737211849
+LVA,Latvia,Bivalves,0.2,10.57000907
+LVA,Latvia,Marine fishes,0.2,687.446572308
+LVA,Latvia,Salmonids,0.2,349.912067356
+LVA,Latvia,Bivalves,0.3,20.2070225
+LVA,Latvia,Marine fishes,0.3,990.758959451
+LVA,Latvia,Salmonids,0.3,552.6001222169999
+LVA,Latvia,Bivalves,0.4,31.41359035
+LVA,Latvia,Marine fishes,0.4,1271.2594706
+LVA,Latvia,Salmonids,0.4,766.54672071
+LVA,Latvia,Bivalves,0.5,41.83527054
+LVA,Latvia,Marine fishes,0.5,1565.48659516
+LVA,Latvia,Salmonids,0.5,976.0585822099999
+LVA,Latvia,Bivalves,0.6,54.02733625
+LVA,Latvia,Marine fishes,0.6,1833.39781876
+LVA,Latvia,Salmonids,0.6,1150.61735943
+LVA,Latvia,Bivalves,0.7,66.8641011
+LVA,Latvia,Marine fishes,0.7,2136.51029983
+LVA,Latvia,Salmonids,0.7,1190.07257186
+LVA,Latvia,Bivalves,0.8,74.65322782
+LVA,Latvia,Marine fishes,0.8,2808.43127664
+LVA,Latvia,Salmonids,0.8,1215.26820666
+LVA,Latvia,Bivalves,0.9,87.40896598
+LVA,Latvia,Marine fishes,0.9,3082.30132231
+LVA,Latvia,Salmonids,0.9,1251.44908986
+LVA,Latvia,Bivalves,1,101.854106
+LVA,Latvia,Marine fishes,1,3753.3030044399998
+LVA,Latvia,Salmonids,1,1298.8640354
+LBR,Liberia,Crustaceans,0.1,0.057386069
+LBR,Liberia,Marine fishes,0.1,71.899033534
+LBR,Liberia,Shrimps,0.1,0.017793002999999998
+LBR,Liberia,Tunas,0.1,10.916582742
+LBR,Liberia,Crustaceans,0.2,0.164933043
+LBR,Liberia,Marine fishes,0.2,142.005892687
+LBR,Liberia,Shrimps,0.2,1.719103633
+LBR,Liberia,Tunas,0.2,16.951601361
+LBR,Liberia,Crustaceans,0.3,0.164933043
+LBR,Liberia,Marine fishes,0.3,217.474722511
+LBR,Liberia,Shrimps,0.3,2.595882999
+LBR,Liberia,Tunas,0.3,27.618713699999997
+LBR,Liberia,Crustaceans,0.4,0.385602228
+LBR,Liberia,Marine fishes,0.4,281.656028911
+LBR,Liberia,Shrimps,0.4,7.169627009
+LBR,Liberia,Tunas,0.4,37.652261079
+LBR,Liberia,Crustaceans,0.5,0.804442394
+LBR,Liberia,Marine fishes,0.5,353.54132482
+LBR,Liberia,Shrimps,0.5,8.585933875
+LBR,Liberia,Tunas,0.5,50.50379366
+LBR,Liberia,Crustaceans,0.6,0.804442394
+LBR,Liberia,Marine fishes,0.6,430.080256766
+LBR,Liberia,Shrimps,0.6,8.585933875
+LBR,Liberia,Tunas,0.6,51.922167015
+LBR,Liberia,Crustaceans,0.7,1.938008989
+LBR,Liberia,Marine fishes,0.7,493.079953216
+LBR,Liberia,Shrimps,0.7,8.585933875
+LBR,Liberia,Tunas,0.7,53.598611905999995
+LBR,Liberia,Crustaceans,0.8,2.099947074
+LBR,Liberia,Marine fishes,0.8,583.439628007
+LBR,Liberia,Shrimps,0.8,13.939548725999998
+LBR,Liberia,Tunas,0.8,58.038462599
+LBR,Liberia,Crustaceans,0.9,2.099947074
+LBR,Liberia,Marine fishes,0.9,664.807806978
+LBR,Liberia,Shrimps,0.9,15.348394735
+LBR,Liberia,Tunas,0.9,59.485895535
+LBR,Liberia,Crustaceans,1,2.099947074
+LBR,Liberia,Marine fishes,1,713.538643205
+LBR,Liberia,Shrimps,1,16.050852177
+LBR,Liberia,Tunas,1,60.85727413
+LBY,Libya,Marine fishes,0.1,38.861725281
+LBY,Libya,Tunas,0.1,23.22082927
+LBY,Libya,Marine fishes,0.2,80.03108276500001
+LBY,Libya,Tunas,0.2,44.25063091
+LBY,Libya,Marine fishes,0.3,122.80111363
+LBY,Libya,Tunas,0.3,65.11934287
+LBY,Libya,Marine fishes,0.4,166.38753551
+LBY,Libya,Tunas,0.4,84.6411948
+LBY,Libya,Marine fishes,0.5,207.28247882
+LBY,Libya,Tunas,0.5,106.7373133
+LBY,Libya,Marine fishes,0.6,246.83712228
+LBY,Libya,Tunas,0.6,128.884694
+LBY,Libya,Marine fishes,0.7,286.19543267
+LBY,Libya,Tunas,0.7,151.8046887
+LBY,Libya,Marine fishes,0.8,325.07606405
+LBY,Libya,Tunas,0.8,175.9205354
+LBY,Libya,Marine fishes,0.9,367.07444674
+LBY,Libya,Tunas,0.9,200.9729516
+LBY,Libya,Marine fishes,1,395.02885619
+LBY,Libya,Tunas,1,224.6937601
+LTU,Lithuania,Marine fishes,0.1,194.293553082
+LTU,Lithuania,Salmonids,0.1,0.175637075
+LTU,Lithuania,Shrimps,0.1,8.872575651
+LTU,Lithuania,Tunas,0.1,2.471170917
+LTU,Lithuania,Marine fishes,0.2,389.702152204
+LTU,Lithuania,Salmonids,0.2,0.237438393
+LTU,Lithuania,Shrimps,0.2,19.25009194
+LTU,Lithuania,Tunas,0.2,2.690679192
+LTU,Lithuania,Marine fishes,0.3,584.766272756
+LTU,Lithuania,Salmonids,0.3,0.322072435
+LTU,Lithuania,Shrimps,0.3,29.52318612
+LTU,Lithuania,Tunas,0.3,2.789395765
+LTU,Lithuania,Marine fishes,0.4,781.7239354479999
+LTU,Lithuania,Salmonids,0.4,0.344886036
+LTU,Lithuania,Shrimps,0.4,38.36086662
+LTU,Lithuania,Tunas,0.4,2.841387052
+LTU,Lithuania,Marine fishes,0.5,977.58901282
+LTU,Lithuania,Salmonids,0.5,0.441762853
+LTU,Lithuania,Shrimps,0.5,48.3965343
+LTU,Lithuania,Tunas,0.5,2.906087621
+LTU,Lithuania,Marine fishes,0.6,1172.246406757
+LTU,Lithuania,Salmonids,0.6,0.568104279
+LTU,Lithuania,Shrimps,0.6,58.75031348
+LTU,Lithuania,Tunas,0.6,2.966840004
+LTU,Lithuania,Marine fishes,0.7,1367.612036448
+LTU,Lithuania,Salmonids,0.7,0.665493731
+LTU,Lithuania,Shrimps,0.7,70.19719713
+LTU,Lithuania,Tunas,0.7,3.01695485
+LTU,Lithuania,Marine fishes,0.8,1563.787621906
+LTU,Lithuania,Salmonids,0.8,0.6804285480000001
+LTU,Lithuania,Shrimps,0.8,78.71264347
+LTU,Lithuania,Tunas,0.8,3.042884633
+LTU,Lithuania,Marine fishes,0.9,1762.147234218
+LTU,Lithuania,Salmonids,0.9,0.784725208
+LTU,Lithuania,Shrimps,0.9,86.00077776
+LTU,Lithuania,Tunas,0.9,3.120610414
+LTU,Lithuania,Marine fishes,1,1960.567959934
+LTU,Lithuania,Salmonids,1,0.872021466
+LTU,Lithuania,Shrimps,1,92.80682303
+LTU,Lithuania,Tunas,1,3.163502896
+MDG,Madagascar,Marine fishes,0.1,36.361796327
+MDG,Madagascar,Tunas,0.1,32.426899677
+MDG,Madagascar,Marine fishes,0.2,74.206949534
+MDG,Madagascar,Tunas,0.2,64.677430185
+MDG,Madagascar,Marine fishes,0.3,112.710564496
+MDG,Madagascar,Tunas,0.3,96.690885795
+MDG,Madagascar,Marine fishes,0.4,150.645782346
+MDG,Madagascar,Tunas,0.4,129.489016889
+MDG,Madagascar,Marine fishes,0.5,190.68664899499998
+MDG,Madagascar,Tunas,0.5,161.595884833
+MDG,Madagascar,Marine fishes,0.6,231.071654977
+MDG,Madagascar,Tunas,0.6,193.09555114
+MDG,Madagascar,Marine fishes,0.7,259.534021275
+MDG,Madagascar,Tunas,0.7,226.25954662700002
+MDG,Madagascar,Marine fishes,0.8,303.083340433
+MDG,Madagascar,Tunas,0.8,258.079752199
+MDG,Madagascar,Marine fishes,0.9,347.467856167
+MDG,Madagascar,Tunas,0.9,291.293652987
+MDG,Madagascar,Marine fishes,1,376.335624986
+MDG,Madagascar,Tunas,1,321.128772215
+MYS,Malaysia,Bivalves,0.1,2.021069514
+MYS,Malaysia,Marine fishes,0.1,149.311466365
+MYS,Malaysia,Tunas,0.1,122.528153631
+MYS,Malaysia,Bivalves,0.2,4.617945499
+MYS,Malaysia,Marine fishes,0.2,286.584317184
+MYS,Malaysia,Tunas,0.2,240.792310988
+MYS,Malaysia,Bivalves,0.3,8.928532437
+MYS,Malaysia,Marine fishes,0.3,439.245724081
+MYS,Malaysia,Tunas,0.3,358.943074601
+MYS,Malaysia,Bivalves,0.4,11.06407441
+MYS,Malaysia,Marine fishes,0.4,568.5219339180001
+MYS,Malaysia,Tunas,0.4,464.68331303499997
+MYS,Malaysia,Bivalves,0.5,14.16144262
+MYS,Malaysia,Marine fishes,0.5,748.6365786279999
+MYS,Malaysia,Tunas,0.5,565.603159783
+MYS,Malaysia,Bivalves,0.6,18.29213916
+MYS,Malaysia,Marine fishes,0.6,919.604140066
+MYS,Malaysia,Tunas,0.6,638.333067377
+MYS,Malaysia,Bivalves,0.7,21.71196394
+MYS,Malaysia,Marine fishes,0.7,1062.782824479
+MYS,Malaysia,Tunas,0.7,728.472260977
+MYS,Malaysia,Bivalves,0.8,24.90088792
+MYS,Malaysia,Marine fishes,0.8,1203.503461899
+MYS,Malaysia,Tunas,0.8,856.597014101
+MYS,Malaysia,Bivalves,0.9,28.29047797
+MYS,Malaysia,Marine fishes,0.9,1410.211226089
+MYS,Malaysia,Tunas,0.9,1009.199514036
+MYS,Malaysia,Bivalves,1,31.19528936
+MYS,Malaysia,Marine fishes,1,1487.364001802
+MYS,Malaysia,Tunas,1,1053.378248134
+MDV,Maldives,Marine fishes,0.1,2.291136664
+MDV,Maldives,Tunas,0.1,5463.265934055999
+MDV,Maldives,Marine fishes,0.2,4.5570906110000005
+MDV,Maldives,Tunas,0.2,10660.165940804
+MDV,Maldives,Marine fishes,0.3,6.801093786999999
+MDV,Maldives,Tunas,0.3,15492.005366092
+MDV,Maldives,Marine fishes,0.4,9.309431933
+MDV,Maldives,Tunas,0.4,20601.983218528
+MDV,Maldives,Marine fishes,0.5,11.890512311999998
+MDV,Maldives,Tunas,0.5,26254.844708832
+MDV,Maldives,Marine fishes,0.6,14.142587864
+MDV,Maldives,Tunas,0.6,32400.81006195
+MDV,Maldives,Marine fishes,0.7,16.35090333
+MDV,Maldives,Tunas,0.7,36253.307611762
+MDV,Maldives,Marine fishes,0.8,18.154187036
+MDV,Maldives,Tunas,0.8,42583.036462682
+MDV,Maldives,Marine fishes,0.9,20.496347573
+MDV,Maldives,Tunas,0.9,46597.768578139
+MDV,Maldives,Marine fishes,1,22.695059921000002
+MDV,Maldives,Tunas,1,52537.76322136
+MLT,Malta,Marine fishes,0.1,3.431949595
+MLT,Malta,Shrimps,0.1,0.093984253
+MLT,Malta,Tunas,0.1,13.657660044
+MLT,Malta,Marine fishes,0.2,7.213210729
+MLT,Malta,Shrimps,0.2,0.151313501
+MLT,Malta,Tunas,0.2,27.703562291
+MLT,Malta,Marine fishes,0.3,10.35904395
+MLT,Malta,Shrimps,0.3,0.205266377
+MLT,Malta,Tunas,0.3,41.44318791
+MLT,Malta,Marine fishes,0.4,14.102980006000001
+MLT,Malta,Shrimps,0.4,0.252499162
+MLT,Malta,Tunas,0.4,55.436949525
+MLT,Malta,Marine fishes,0.5,20.347140089
+MLT,Malta,Shrimps,0.5,0.296803141
+MLT,Malta,Tunas,0.5,66.662677112
+MLT,Malta,Marine fishes,0.6,27.254782527
+MLT,Malta,Shrimps,0.6,0.349289166
+MLT,Malta,Tunas,0.6,77.482610027
+MLT,Malta,Marine fishes,0.7,33.708037697
+MLT,Malta,Shrimps,0.7,0.395088544
+MLT,Malta,Tunas,0.7,88.300268007
+MLT,Malta,Marine fishes,0.8,39.462131766
+MLT,Malta,Shrimps,0.8,0.398015993
+MLT,Malta,Tunas,0.8,98.49922394
+MLT,Malta,Marine fishes,0.9,47.392918067000004
+MLT,Malta,Shrimps,0.9,0.473824744
+MLT,Malta,Tunas,0.9,109.346796647
+MLT,Malta,Marine fishes,1,54.662474511999996
+MLT,Malta,Shrimps,1,0.52585901
+MLT,Malta,Tunas,1,119.61133708700001
+MHL,Marshall Is,Marine fishes,0.1,22.29848512
+MHL,Marshall Is,Tunas,0.1,691.045512661
+MHL,Marshall Is,Marine fishes,0.2,44.67797996
+MHL,Marshall Is,Tunas,0.2,1388.31999754
+MHL,Marshall Is,Marine fishes,0.3,66.58379262
+MHL,Marshall Is,Tunas,0.3,2079.229984224
+MHL,Marshall Is,Marine fishes,0.4,88.81015954
+MHL,Marshall Is,Tunas,0.4,2773.989058649
+MHL,Marshall Is,Marine fishes,0.5,106.379064
+MHL,Marshall Is,Tunas,0.5,3460.986720485
+MHL,Marshall Is,Marine fishes,0.6,134.5910305
+MHL,Marshall Is,Tunas,0.6,4154.583157937
+MHL,Marshall Is,Marine fishes,0.7,148.3496358
+MHL,Marshall Is,Tunas,0.7,4851.735493896
+MHL,Marshall Is,Marine fishes,0.8,172.1333441
+MHL,Marshall Is,Tunas,0.8,5551.208559918
+MHL,Marshall Is,Marine fishes,0.9,199.8249299
+MHL,Marshall Is,Tunas,0.9,6246.73168162
+MHL,Marshall Is,Marine fishes,1,213.2408679
+MHL,Marshall Is,Tunas,1,6937.40332529
+MTQ,Martinique,Marine fishes,0.1,0.10992047099999999
+MTQ,Martinique,Tunas,0.1,0.886667903
+MTQ,Martinique,Marine fishes,0.2,2.387280782
+MTQ,Martinique,Tunas,0.2,1.014883942
+MTQ,Martinique,Bivalves,0.3,5.102269716
+MTQ,Martinique,Marine fishes,0.3,2.387280782
+MTQ,Martinique,Tunas,0.3,1.552543075
+MTQ,Martinique,Bivalves,0.4,5.102269716
+MTQ,Martinique,Marine fishes,0.4,2.387280782
+MTQ,Martinique,Tunas,0.4,1.773250757
+MTQ,Martinique,Bivalves,0.5,5.102269716
+MTQ,Martinique,Marine fishes,0.5,2.387280782
+MTQ,Martinique,Tunas,0.5,1.8666527960000001
+MTQ,Martinique,Bivalves,0.6,6.876555315
+MTQ,Martinique,Marine fishes,0.6,2.387280782
+MTQ,Martinique,Tunas,0.6,2.156063998
+MTQ,Martinique,Bivalves,0.7,14.56512625
+MTQ,Martinique,Marine fishes,0.7,2.967591535
+MTQ,Martinique,Tunas,0.7,2.608818932
+MTQ,Martinique,Bivalves,0.8,14.56512625
+MTQ,Martinique,Marine fishes,0.8,8.542233530999999
+MTQ,Martinique,Tunas,0.8,5.696031033
+MTQ,Martinique,Bivalves,0.9,14.56512625
+MTQ,Martinique,Marine fishes,0.9,18.551624155000003
+MTQ,Martinique,Tunas,0.9,8.825806282
+MTQ,Martinique,Bivalves,1,14.56512625
+MTQ,Martinique,Marine fishes,1,19.639720366
+MTQ,Martinique,Tunas,1,9.025001934
+MUS,Mauritius,Marine fishes,0.1,0.6736844740000001
+MUS,Mauritius,Tunas,0.1,634.315378374
+MUS,Mauritius,Marine fishes,0.2,1.313263078
+MUS,Mauritius,Tunas,0.2,1256.785451464
+MUS,Mauritius,Marine fishes,0.3,1.993678208
+MUS,Mauritius,Tunas,0.3,1923.020968779
+MUS,Mauritius,Marine fishes,0.4,2.718823962
+MUS,Mauritius,Tunas,0.4,2563.98830014
+MUS,Mauritius,Marine fishes,0.5,3.4744557929999997
+MUS,Mauritius,Tunas,0.5,3148.94930255
+MUS,Mauritius,Marine fishes,0.6,4.181553335
+MUS,Mauritius,Tunas,0.6,3782.10786079
+MUS,Mauritius,Marine fishes,0.7,18.678637974
+MUS,Mauritius,Tunas,0.7,4401.1288284600005
+MUS,Mauritius,Marine fishes,0.8,19.437992616
+MUS,Mauritius,Tunas,0.8,5076.56708691
+MUS,Mauritius,Marine fishes,0.9,20.098789105
+MUS,Mauritius,Tunas,0.9,5663.01637412
+MUS,Mauritius,Marine fishes,1,20.855944618000002
+MUS,Mauritius,Tunas,1,6314.35544063
+MYT,Mayotte,Marine fishes,0.1,0.657576849
+MYT,Mayotte,Tunas,0.1,28.087059937
+MYT,Mayotte,Marine fishes,0.2,0.732144719
+MYT,Mayotte,Tunas,0.2,55.168537324
+MYT,Mayotte,Marine fishes,0.3,0.966816197
+MYT,Mayotte,Tunas,0.3,86.384964663
+MYT,Mayotte,Marine fishes,0.4,2.005554717
+MYT,Mayotte,Tunas,0.4,113.518145738
+MYT,Mayotte,Marine fishes,0.5,2.136513309
+MYT,Mayotte,Tunas,0.5,136.59263573200002
+MYT,Mayotte,Marine fishes,0.6,2.188702662
+MYT,Mayotte,Tunas,0.6,169.31360855
+MYT,Mayotte,Marine fishes,0.7,3.632985762
+MYT,Mayotte,Tunas,0.7,191.550575502
+MYT,Mayotte,Marine fishes,0.8,3.8273995540000003
+MYT,Mayotte,Tunas,0.8,237.630315308
+MYT,Mayotte,Marine fishes,0.9,3.8273995540000003
+MYT,Mayotte,Tunas,0.9,254.449315563
+MYT,Mayotte,Marine fishes,1,4.498658974
+MYT,Mayotte,Tunas,1,266.281111804
+MEX,Mexico,Crustaceans,0.1,641.4098302
+MEX,Mexico,Marine fishes,0.1,3086.693337279
+MEX,Mexico,Shrimps,0.1,547.9743049
+MEX,Mexico,Tunas,0.1,7314.044092047
+MEX,Mexico,Crustaceans,0.2,1305.53394
+MEX,Mexico,Marine fishes,0.2,6723.04125631
+MEX,Mexico,Shrimps,0.2,1063.80152
+MEX,Mexico,Tunas,0.2,14098.39382478
+MEX,Mexico,Crustaceans,0.3,1821.868558
+MEX,Mexico,Marine fishes,0.3,10421.79598705
+MEX,Mexico,Shrimps,0.3,1597.152214
+MEX,Mexico,Tunas,0.3,20838.120394690002
+MEX,Mexico,Crustaceans,0.4,2498.263352
+MEX,Mexico,Marine fishes,0.4,13858.31904973
+MEX,Mexico,Shrimps,0.4,1991.610696
+MEX,Mexico,Tunas,0.4,27925.410782209998
+MEX,Mexico,Crustaceans,0.5,3265.535032
+MEX,Mexico,Marine fishes,0.5,17507.02858335
+MEX,Mexico,Shrimps,0.5,2332.05599365
+MEX,Mexico,Tunas,0.5,34827.60960821
+MEX,Mexico,Crustaceans,0.6,3862.579606
+MEX,Mexico,Marine fishes,0.6,21158.70546518
+MEX,Mexico,Shrimps,0.6,2819.6882388000004
+MEX,Mexico,Tunas,0.6,41643.44437056
+MEX,Mexico,Crustaceans,0.7,4580.300667
+MEX,Mexico,Marine fishes,0.7,24687.805944660002
+MEX,Mexico,Shrimps,0.7,3097.0790446
+MEX,Mexico,Tunas,0.7,48817.56304359
+MEX,Mexico,Crustaceans,0.8,5085.522169
+MEX,Mexico,Marine fishes,0.8,28090.578057500003
+MEX,Mexico,Shrimps,0.8,3503.5847403000002
+MEX,Mexico,Tunas,0.8,55964.69020759
+MEX,Mexico,Crustaceans,0.9,5856.500669
+MEX,Mexico,Marine fishes,0.9,31697.808542540002
+MEX,Mexico,Shrimps,0.9,3862.206693
+MEX,Mexico,Tunas,0.9,63010.900020580004
+MEX,Mexico,Crustaceans,1,6395.603657
+MEX,Mexico,Marine fishes,1,35280.72549656
+MEX,Mexico,Shrimps,1,4232.676468199999
+MEX,Mexico,Tunas,1,69875.73063445
+FSM,Micronesia,Marine fishes,0.1,137.65084251099998
+FSM,Micronesia,Tunas,0.1,783.043005987
+FSM,Micronesia,Marine fishes,0.2,267.87725818
+FSM,Micronesia,Tunas,0.2,1567.597523842
+FSM,Micronesia,Marine fishes,0.3,402.88149980500003
+FSM,Micronesia,Tunas,0.3,2348.6477647839997
+FSM,Micronesia,Crustaceans,0.4,0.923012416
+FSM,Micronesia,Marine fishes,0.4,535.916799915
+FSM,Micronesia,Tunas,0.4,3138.719450255
+FSM,Micronesia,Crustaceans,0.5,0.936114572
+FSM,Micronesia,Marine fishes,0.5,666.80548623
+FSM,Micronesia,Tunas,0.5,3922.503755903
+FSM,Micronesia,Crustaceans,0.6,1.015758231
+FSM,Micronesia,Marine fishes,0.6,825.1216961450001
+FSM,Micronesia,Tunas,0.6,4701.834611801
+FSM,Micronesia,Crustaceans,0.7,1.981093056
+FSM,Micronesia,Marine fishes,0.7,943.6887258280001
+FSM,Micronesia,Tunas,0.7,5489.497950183
+FSM,Micronesia,Crustaceans,0.8,1.987398252
+FSM,Micronesia,Marine fishes,0.8,1060.432999645
+FSM,Micronesia,Tunas,0.8,6269.02448666
+FSM,Micronesia,Crustaceans,0.9,2.005312403
+FSM,Micronesia,Marine fishes,0.9,1242.982521991
+FSM,Micronesia,Tunas,0.9,7052.338793041
+FSM,Micronesia,Crustaceans,1,2.079488661
+FSM,Micronesia,Marine fishes,1,1379.6371585979998
+FSM,Micronesia,Tunas,1,7850.3970651750005
+MNE,Montenegro,Crustaceans,0.1,0.167068043
+MNE,Montenegro,Marine fishes,0.1,0.9819593440000001
+MNE,Montenegro,Crustaceans,0.2,0.866124227
+MNE,Montenegro,Marine fishes,0.2,2.809582156
+MNE,Montenegro,Crustaceans,0.3,2.163415
+MNE,Montenegro,Marine fishes,0.3,3.787475756
+MNE,Montenegro,Crustaceans,0.4,2.163415
+MNE,Montenegro,Marine fishes,0.4,3.787475756
+MNE,Montenegro,Crustaceans,0.5,2.163415
+MNE,Montenegro,Marine fishes,0.5,5.757181509
+MNE,Montenegro,Crustaceans,0.6,2.163415
+MNE,Montenegro,Marine fishes,0.6,9.946685069
+MNE,Montenegro,Crustaceans,0.7,2.992991176
+MNE,Montenegro,Marine fishes,0.7,10.894259339
+MNE,Montenegro,Crustaceans,0.8,3.346352632
+MNE,Montenegro,Marine fishes,0.8,14.129823636000001
+MNE,Montenegro,Crustaceans,0.9,3.346352632
+MNE,Montenegro,Marine fishes,0.9,16.394546806
+MNE,Montenegro,Crustaceans,1,3.346352632
+MNE,Montenegro,Marine fishes,1,16.394546806
+MAR,Morocco,Crustaceans,0.1,16.052324931
+MAR,Morocco,Marine fishes,0.1,388.958045421
+MAR,Morocco,Shrimps,0.1,12.72577164
+MAR,Morocco,Tunas,0.1,442.775598318
+MAR,Morocco,Crustaceans,0.2,17.270217606
+MAR,Morocco,Marine fishes,0.2,825.2026963760001
+MAR,Morocco,Shrimps,0.2,37.7470436
+MAR,Morocco,Tunas,0.2,833.3485663089999
+MAR,Morocco,Crustaceans,0.3,17.270217606
+MAR,Morocco,Marine fishes,0.3,1458.615961931
+MAR,Morocco,Shrimps,0.3,40.03540613
+MAR,Morocco,Tunas,0.3,1017.3199420249999
+MAR,Morocco,Crustaceans,0.4,17.270217606
+MAR,Morocco,Marine fishes,0.4,2024.055539772
+MAR,Morocco,Shrimps,0.4,40.03540613
+MAR,Morocco,Tunas,0.4,1185.2268126689999
+MAR,Morocco,Crustaceans,0.5,18.558637126
+MAR,Morocco,Marine fishes,0.5,2802.831366382
+MAR,Morocco,Shrimps,0.5,41.89333918
+MAR,Morocco,Tunas,0.5,1336.454142374
+MAR,Morocco,Crustaceans,0.6,20.331252577
+MAR,Morocco,Marine fishes,0.6,3316.723582579
+MAR,Morocco,Shrimps,0.6,41.89333918
+MAR,Morocco,Tunas,0.6,1461.444126892
+MAR,Morocco,Crustaceans,0.7,20.394151451
+MAR,Morocco,Marine fishes,0.7,4070.913769365
+MAR,Morocco,Shrimps,0.7,41.89333918
+MAR,Morocco,Tunas,0.7,1645.121434922
+MAR,Morocco,Crustaceans,0.8,20.394151451
+MAR,Morocco,Marine fishes,0.8,5031.416057258
+MAR,Morocco,Shrimps,0.8,77.64462433
+MAR,Morocco,Tunas,0.8,1818.533015991
+MAR,Morocco,Crustaceans,0.9,21.813088141
+MAR,Morocco,Marine fishes,0.9,5453.117717475
+MAR,Morocco,Shrimps,0.9,77.64462433
+MAR,Morocco,Tunas,0.9,1923.393875378
+MAR,Morocco,Crustaceans,1,21.813088141
+MAR,Morocco,Marine fishes,1,6387.270336764
+MAR,Morocco,Shrimps,1,119.8383886
+MAR,Morocco,Tunas,1,2037.233262054
+MOZ,Mozambique,Crustaceans,0.1,29.971903658000002
+MOZ,Mozambique,Marine fishes,0.1,900.0551302770001
+MOZ,Mozambique,Shrimps,0.1,10.65731241
+MOZ,Mozambique,Crustaceans,0.2,55.328029154999996
+MOZ,Mozambique,Marine fishes,0.2,1809.34467657
+MOZ,Mozambique,Shrimps,0.2,14.64785799
+MOZ,Mozambique,Crustaceans,0.3,82.243292537
+MOZ,Mozambique,Marine fishes,0.3,2594.101378969
+MOZ,Mozambique,Shrimps,0.3,86.804814907
+MOZ,Mozambique,Crustaceans,0.4,110.599346532
+MOZ,Mozambique,Marine fishes,0.4,3393.7654281299997
+MOZ,Mozambique,Shrimps,0.4,230.698067084
+MOZ,Mozambique,Crustaceans,0.5,128.33105863
+MOZ,Mozambique,Marine fishes,0.5,3930.9466588060004
+MOZ,Mozambique,Shrimps,0.5,611.598537684
+MOZ,Mozambique,Crustaceans,0.6,164.8849964
+MOZ,Mozambique,Marine fishes,0.6,4425.501718863
+MOZ,Mozambique,Shrimps,0.6,1095.3927547199999
+MOZ,Mozambique,Crustaceans,0.7,164.8849964
+MOZ,Mozambique,Marine fishes,0.7,5006.8127003
+MOZ,Mozambique,Shrimps,0.7,1471.33915974
+MOZ,Mozambique,Crustaceans,0.8,186.41538702
+MOZ,Mozambique,Marine fishes,0.8,5742.832058724
+MOZ,Mozambique,Shrimps,0.8,1598.1608372399999
+MOZ,Mozambique,Crustaceans,0.9,211.60812418
+MOZ,Mozambique,Marine fishes,0.9,6312.700969806
+MOZ,Mozambique,Shrimps,0.9,1867.2408168700001
+MOZ,Mozambique,Crustaceans,1,229.80695571
+MOZ,Mozambique,Marine fishes,1,7067.1302783950005
+MOZ,Mozambique,Shrimps,1,1958.89892983
+MNP,N Marianas,Marine fishes,0.1,0.018286772
+MNP,N Marianas,Tunas,0.1,1.250757684
+MNP,N Marianas,Marine fishes,0.2,0.029697715
+MNP,N Marianas,Tunas,0.2,2.502516714
+MNP,N Marianas,Marine fishes,0.3,0.039973587
+MNP,N Marianas,Tunas,0.3,3.76267928
+MNP,N Marianas,Marine fishes,0.4,0.057524148
+MNP,N Marianas,Tunas,0.4,5.034567255
+MNP,N Marianas,Marine fishes,0.5,0.064998114
+MNP,N Marianas,Tunas,0.5,6.295196720000001
+MNP,N Marianas,Marine fishes,0.6,0.068294515
+MNP,N Marianas,Tunas,0.6,7.546689560000001
+MNP,N Marianas,Marine fishes,0.7,0.078183717
+MNP,N Marianas,Tunas,0.7,8.810324192
+MNP,N Marianas,Marine fishes,0.8,0.102256929
+MNP,N Marianas,Tunas,0.8,10.069876166
+MNP,N Marianas,Marine fishes,0.9,0.133638416
+MNP,N Marianas,Tunas,0.9,11.322173552
+MNP,N Marianas,Marine fishes,1,0.14076539200000002
+MNP,N Marianas,Tunas,1,12.597932785
+NRU,Nauru,Marine fishes,0.1,0.0407809
+NRU,Nauru,Tunas,0.1,24.614241001
+NRU,Nauru,Marine fishes,0.2,0.14020882
+NRU,Nauru,Tunas,0.2,49.258328818
+NRU,Nauru,Marine fishes,0.3,0.14020882
+NRU,Nauru,Tunas,0.3,73.889499299
+NRU,Nauru,Marine fishes,0.4,0.270566873
+NRU,Nauru,Tunas,0.4,98.53323297
+NRU,Nauru,Marine fishes,0.5,0.270566873
+NRU,Nauru,Tunas,0.5,123.16197867199999
+NRU,Nauru,Marine fishes,0.6,0.270566873
+NRU,Nauru,Tunas,0.6,147.811703243
+NRU,Nauru,Marine fishes,0.7,0.46644721
+NRU,Nauru,Tunas,0.7,172.477351605
+NRU,Nauru,Marine fishes,0.8,0.46644721
+NRU,Nauru,Tunas,0.8,197.164777973
+NRU,Nauru,Marine fishes,0.9,0.46644721
+NRU,Nauru,Tunas,0.9,221.808769291
+NRU,Nauru,Marine fishes,1,0.486854885
+NRU,Nauru,Tunas,1,246.32209012299998
+NLD,Netherlands,Bivalves,0.1,25.447033232000003
+NLD,Netherlands,Crustaceans,0.1,5.727316345
+NLD,Netherlands,Marine fishes,0.1,1195.213902988
+NLD,Netherlands,Shrimps,0.1,9.269362719
+NLD,Netherlands,Tunas,0.1,78.575110399
+NLD,Netherlands,Bivalves,0.2,49.32481342
+NLD,Netherlands,Crustaceans,0.2,7.741920507
+NLD,Netherlands,Marine fishes,0.2,2417.084532301
+NLD,Netherlands,Salmonids,0.2,1.148641945
+NLD,Netherlands,Shrimps,0.2,10.290564755
+NLD,Netherlands,Tunas,0.2,137.84281629400002
+NLD,Netherlands,Bivalves,0.3,73.171265338
+NLD,Netherlands,Crustaceans,0.3,9.090403036
+NLD,Netherlands,Marine fishes,0.3,3650.631083182
+NLD,Netherlands,Salmonids,0.3,1.403846152
+NLD,Netherlands,Shrimps,0.3,11.056177376
+NLD,Netherlands,Tunas,0.3,191.070418263
+NLD,Netherlands,Bivalves,0.4,95.573103472
+NLD,Netherlands,Crustaceans,0.4,11.010379917
+NLD,Netherlands,Marine fishes,0.4,4885.998813006
+NLD,Netherlands,Salmonids,0.4,1.635436026
+NLD,Netherlands,Shrimps,0.4,22.70336658
+NLD,Netherlands,Tunas,0.4,228.819203598
+NLD,Netherlands,Bivalves,0.5,120.837674502
+NLD,Netherlands,Crustaceans,0.5,61.591208961
+NLD,Netherlands,Marine fishes,0.5,6096.549954517
+NLD,Netherlands,Salmonids,0.5,2.427908714
+NLD,Netherlands,Shrimps,0.5,25.049873852
+NLD,Netherlands,Tunas,0.5,253.51239178
+NLD,Netherlands,Bivalves,0.6,148.227936378
+NLD,Netherlands,Crustaceans,0.6,81.994125115
+NLD,Netherlands,Marine fishes,0.6,7345.519244511
+NLD,Netherlands,Salmonids,0.6,3.276946416
+NLD,Netherlands,Shrimps,0.6,27.571316083
+NLD,Netherlands,Tunas,0.6,270.756315273
+NLD,Netherlands,Bivalves,0.7,163.212762672
+NLD,Netherlands,Crustaceans,0.7,132.28633897100002
+NLD,Netherlands,Marine fishes,0.7,8581.739791849
+NLD,Netherlands,Salmonids,0.7,3.39464097
+NLD,Netherlands,Shrimps,0.7,27.986449768
+NLD,Netherlands,Tunas,0.7,279.634846887
+NLD,Netherlands,Bivalves,0.8,195.167331667
+NLD,Netherlands,Crustaceans,0.8,155.144953581
+NLD,Netherlands,Marine fishes,0.8,9807.995715513
+NLD,Netherlands,Salmonids,0.8,4.108411187
+NLD,Netherlands,Shrimps,0.8,53.683792103
+NLD,Netherlands,Tunas,0.8,288.713039514
+NLD,Netherlands,Bivalves,0.9,218.65031163
+NLD,Netherlands,Crustaceans,0.9,191.749560783
+NLD,Netherlands,Marine fishes,0.9,11061.778548673
+NLD,Netherlands,Salmonids,0.9,4.508312537
+NLD,Netherlands,Shrimps,0.9,54.66438372
+NLD,Netherlands,Tunas,0.9,289.62392662999997
+NLD,Netherlands,Bivalves,1,244.45922252399998
+NLD,Netherlands,Crustaceans,1,215.325856184
+NLD,Netherlands,Marine fishes,1,12286.451032989
+NLD,Netherlands,Salmonids,1,5.052638863
+NLD,Netherlands,Shrimps,1,56.353630627
+NLD,Netherlands,Tunas,1,294.09057393999996
+NCL,New Caledonia,Marine fishes,0.1,6.625202575
+NCL,New Caledonia,Tunas,0.1,76.522388866
+NCL,New Caledonia,Marine fishes,0.2,11.793039926
+NCL,New Caledonia,Tunas,0.2,155.182751068
+NCL,New Caledonia,Marine fishes,0.3,16.429153479
+NCL,New Caledonia,Tunas,0.3,232.556182848
+NCL,New Caledonia,Marine fishes,0.4,23.614366523999998
+NCL,New Caledonia,Tunas,0.4,307.441703577
+NCL,New Caledonia,Marine fishes,0.5,28.707573909
+NCL,New Caledonia,Tunas,0.5,388.221631201
+NCL,New Caledonia,Marine fishes,0.6,34.529274699
+NCL,New Caledonia,Tunas,0.6,465.928747666
+NCL,New Caledonia,Marine fishes,0.7,39.661118079
+NCL,New Caledonia,Tunas,0.7,542.97661113
+NCL,New Caledonia,Marine fishes,0.8,45.691980767
+NCL,New Caledonia,Tunas,0.8,620.471680987
+NCL,New Caledonia,Marine fishes,0.9,50.379356048
+NCL,New Caledonia,Tunas,0.9,699.610371493
+NCL,New Caledonia,Marine fishes,1,57.314011739
+NCL,New Caledonia,Tunas,1,772.918771832
+NZL,New Zealand,Bivalves,0.1,8.400354407
+NZL,New Zealand,Crustaceans,0.1,25.329828618
+NZL,New Zealand,Marine fishes,0.1,974.677357063
+NZL,New Zealand,Tunas,0.1,129.293903568
+NZL,New Zealand,Bivalves,0.2,16.78700042
+NZL,New Zealand,Crustaceans,0.2,36.871809778999996
+NZL,New Zealand,Marine fishes,0.2,1992.069349339
+NZL,New Zealand,Tunas,0.2,208.650464753
+NZL,New Zealand,Bivalves,0.3,25.471289897000002
+NZL,New Zealand,Crustaceans,0.3,50.818587695
+NZL,New Zealand,Marine fishes,0.3,3074.850164595
+NZL,New Zealand,Tunas,0.3,261.840417453
+NZL,New Zealand,Bivalves,0.4,38.969558531000004
+NZL,New Zealand,Crustaceans,0.4,62.895847494
+NZL,New Zealand,Marine fishes,0.4,4121.203269989
+NZL,New Zealand,Tunas,0.4,308.799819425
+NZL,New Zealand,Bivalves,0.5,47.568462881
+NZL,New Zealand,Crustaceans,0.5,80.380412881
+NZL,New Zealand,Marine fishes,0.5,5110.850825494
+NZL,New Zealand,Tunas,0.5,355.865367667
+NZL,New Zealand,Bivalves,0.6,58.706399128
+NZL,New Zealand,Crustaceans,0.6,95.321404136
+NZL,New Zealand,Marine fishes,0.6,6249.019008919
+NZL,New Zealand,Tunas,0.6,389.871920374
+NZL,New Zealand,Bivalves,0.7,66.313225803
+NZL,New Zealand,Crustaceans,0.7,111.028686289
+NZL,New Zealand,Marine fishes,0.7,7229.104999765
+NZL,New Zealand,Tunas,0.7,433.641230705
+NZL,New Zealand,Bivalves,0.8,75.414164563
+NZL,New Zealand,Crustaceans,0.8,124.327989694
+NZL,New Zealand,Marine fishes,0.8,8416.539709917999
+NZL,New Zealand,Tunas,0.8,468.976421808
+NZL,New Zealand,Bivalves,0.9,87.109772856
+NZL,New Zealand,Crustaceans,0.9,136.938643452
+NZL,New Zealand,Marine fishes,0.9,9458.022170257
+NZL,New Zealand,Tunas,0.9,502.79508744
+NZL,New Zealand,Bivalves,1,97.933869297
+NZL,New Zealand,Crustaceans,1,151.007508903
+NZL,New Zealand,Marine fishes,1,10411.542059888
+NZL,New Zealand,Tunas,1,535.09452878
+NIC,Nicaragua,Crustaceans,0.1,52.07391587
+NIC,Nicaragua,Marine fishes,0.1,152.89086175
+NIC,Nicaragua,Shrimps,0.1,36.63404339
+NIC,Nicaragua,Tunas,0.1,615.367457443
+NIC,Nicaragua,Crustaceans,0.2,104.4381573
+NIC,Nicaragua,Marine fishes,0.2,258.20839738
+NIC,Nicaragua,Shrimps,0.2,125.1902453
+NIC,Nicaragua,Tunas,0.2,1227.40592902
+NIC,Nicaragua,Crustaceans,0.3,151.7240854
+NIC,Nicaragua,Marine fishes,0.3,336.96568772
+NIC,Nicaragua,Shrimps,0.3,249.9130842
+NIC,Nicaragua,Tunas,0.3,1832.526599274
+NIC,Nicaragua,Crustaceans,0.4,202.609662
+NIC,Nicaragua,Marine fishes,0.4,432.85630683
+NIC,Nicaragua,Shrimps,0.4,375.0972271
+NIC,Nicaragua,Tunas,0.4,2437.197196644
+NIC,Nicaragua,Crustaceans,0.5,253.6968032
+NIC,Nicaragua,Marine fishes,0.5,529.51070502
+NIC,Nicaragua,Shrimps,0.5,472.647331
+NIC,Nicaragua,Tunas,0.5,3043.829220407
+NIC,Nicaragua,Crustaceans,0.6,304.1289315
+NIC,Nicaragua,Marine fishes,0.6,592.49224128
+NIC,Nicaragua,Shrimps,0.6,578.9521306
+NIC,Nicaragua,Tunas,0.6,3643.0923868
+NIC,Nicaragua,Crustaceans,0.7,361.7714958
+NIC,Nicaragua,Marine fishes,0.7,663.36758949
+NIC,Nicaragua,Shrimps,0.7,744.1738249
+NIC,Nicaragua,Tunas,0.7,4243.99188377
+NIC,Nicaragua,Crustaceans,0.8,420.8941042
+NIC,Nicaragua,Marine fishes,0.8,729.34327053
+NIC,Nicaragua,Shrimps,0.8,839.2037273
+NIC,Nicaragua,Tunas,0.8,4857.74836058
+NIC,Nicaragua,Crustaceans,0.9,453.4787537
+NIC,Nicaragua,Marine fishes,0.9,830.23719449
+NIC,Nicaragua,Shrimps,0.9,1013.389646
+NIC,Nicaragua,Tunas,0.9,5457.70430037
+NIC,Nicaragua,Crustaceans,1,507.93743919999997
+NIC,Nicaragua,Marine fishes,1,869.13132445
+NIC,Nicaragua,Shrimps,1,1140.615244
+NIC,Nicaragua,Tunas,1,6066.17993137
+NGA,Nigeria,Bivalves,0.1,6.14769852
+NGA,Nigeria,Crustaceans,0.1,6.469061916
+NGA,Nigeria,Marine fishes,0.1,972.950920871
+NGA,Nigeria,Shrimps,0.1,10.3984437
+NGA,Nigeria,Tunas,0.1,7.087895606
+NGA,Nigeria,Bivalves,0.2,27.24167627
+NGA,Nigeria,Crustaceans,0.2,36.23743219
+NGA,Nigeria,Marine fishes,0.2,2118.090994336
+NGA,Nigeria,Shrimps,0.2,10.3984437
+NGA,Nigeria,Tunas,0.2,7.545058049
+NGA,Nigeria,Bivalves,0.3,49.65640117
+NGA,Nigeria,Crustaceans,0.3,87.09334639
+NGA,Nigeria,Marine fishes,0.3,3556.505822529
+NGA,Nigeria,Shrimps,0.3,10.3984437
+NGA,Nigeria,Tunas,0.3,8.747679768
+NGA,Nigeria,Bivalves,0.4,61.0335586
+NGA,Nigeria,Crustaceans,0.4,133.77123152000001
+NGA,Nigeria,Marine fishes,0.4,4356.574838322
+NGA,Nigeria,Shrimps,0.4,548.3626332
+NGA,Nigeria,Tunas,0.4,10.31133812
+NGA,Nigeria,Bivalves,0.5,101.4987772
+NGA,Nigeria,Crustaceans,0.5,133.77123152000001
+NGA,Nigeria,Marine fishes,0.5,4627.319703612
+NGA,Nigeria,Shrimps,0.5,548.3626332
+NGA,Nigeria,Tunas,0.5,11.70589672
+NGA,Nigeria,Bivalves,0.6,101.4987772
+NGA,Nigeria,Crustaceans,0.6,133.77123152000001
+NGA,Nigeria,Marine fishes,0.6,6538.93786356
+NGA,Nigeria,Shrimps,0.6,548.3626332
+NGA,Nigeria,Tunas,0.6,12.56810816
+NGA,Nigeria,Bivalves,0.7,101.4987772
+NGA,Nigeria,Crustaceans,0.7,156.12123861999999
+NGA,Nigeria,Marine fishes,0.7,6983.77837825
+NGA,Nigeria,Shrimps,0.7,548.3626332
+NGA,Nigeria,Tunas,0.7,13.53740769
+NGA,Nigeria,Bivalves,0.8,170.6160874
+NGA,Nigeria,Crustaceans,0.8,312.57128862
+NGA,Nigeria,Marine fishes,0.8,9087.54530665
+NGA,Nigeria,Shrimps,0.8,674.4101323
+NGA,Nigeria,Tunas,0.8,14.30361665
+NGA,Nigeria,Bivalves,0.9,183.7718481
+NGA,Nigeria,Crustaceans,0.9,312.57128862
+NGA,Nigeria,Marine fishes,0.9,9654.736644999999
+NGA,Nigeria,Shrimps,0.9,687.4495287
+NGA,Nigeria,Tunas,0.9,15.33810184
+NGA,Nigeria,Bivalves,1,191.0107012
+NGA,Nigeria,Crustaceans,1,312.57128862
+NGA,Nigeria,Marine fishes,1,9734.44812045
+NGA,Nigeria,Shrimps,1,1629.6050785
+NGA,Nigeria,Tunas,1,15.79490034
+NOR,Norway,Bivalves,0.1,59.818355509
+NOR,Norway,Crustaceans,0.1,10184.861688486
+NOR,Norway,Marine fishes,0.1,80637.544124176
+NOR,Norway,Salmonids,0.1,9.211298741
+NOR,Norway,Shrimps,0.1,5180.499504007
+NOR,Norway,Tunas,0.1,7.451940334
+NOR,Norway,Bivalves,0.2,109.188640951
+NOR,Norway,Crustaceans,0.2,15045.404879495001
+NOR,Norway,Marine fishes,0.2,167421.990508796
+NOR,Norway,Salmonids,0.2,11.992448371
+NOR,Norway,Shrimps,0.2,9325.155006441
+NOR,Norway,Tunas,0.2,10.075213948999998
+NOR,Norway,Bivalves,0.3,146.152136996
+NOR,Norway,Crustaceans,0.3,19840.497526729003
+NOR,Norway,Marine fishes,0.3,256084.425964539
+NOR,Norway,Salmonids,0.3,14.041581066000001
+NOR,Norway,Shrimps,0.3,11830.357448519
+NOR,Norway,Tunas,0.3,12.16829987
+NOR,Norway,Bivalves,0.4,192.88869976499998
+NOR,Norway,Crustaceans,0.4,24460.497143153
+NOR,Norway,Marine fishes,0.4,345925.340789877
+NOR,Norway,Salmonids,0.4,14.826813746000001
+NOR,Norway,Shrimps,0.4,13352.415928556
+NOR,Norway,Tunas,0.4,13.138051765
+NOR,Norway,Bivalves,0.5,250.252185403
+NOR,Norway,Crustaceans,0.5,28066.310018842
+NOR,Norway,Marine fishes,0.5,436924.775020786
+NOR,Norway,Salmonids,0.5,16.915492024
+NOR,Norway,Shrimps,0.5,14800.735865404999
+NOR,Norway,Tunas,0.5,15.547977088
+NOR,Norway,Bivalves,0.6,296.905285783
+NOR,Norway,Crustaceans,0.6,33227.872153669
+NOR,Norway,Marine fishes,0.6,526920.541768702
+NOR,Norway,Salmonids,0.6,17.500530303999998
+NOR,Norway,Shrimps,0.6,15771.557531523
+NOR,Norway,Tunas,0.6,16.500999348
+NOR,Norway,Bivalves,0.7,328.543369031
+NOR,Norway,Crustaceans,0.7,39327.500681495
+NOR,Norway,Marine fishes,0.7,616242.272040223
+NOR,Norway,Salmonids,0.7,17.964417474999998
+NOR,Norway,Shrimps,0.7,16675.526239075
+NOR,Norway,Tunas,0.7,17.361882033
+NOR,Norway,Bivalves,0.8,394.997538016
+NOR,Norway,Crustaceans,0.8,48317.001607337
+NOR,Norway,Marine fishes,0.8,701606.210473922
+NOR,Norway,Salmonids,0.8,18.845781261
+NOR,Norway,Shrimps,0.8,17263.529617506
+NOR,Norway,Tunas,0.8,18.600834283
+NOR,Norway,Bivalves,0.9,425.697684307
+NOR,Norway,Crustaceans,0.9,52078.510903149
+NOR,Norway,Marine fishes,0.9,792786.335530286
+NOR,Norway,Salmonids,0.9,19.459787598
+NOR,Norway,Shrimps,0.9,17800.046445124
+NOR,Norway,Tunas,0.9,19.518670567999997
+NOR,Norway,Bivalves,1,480.336335491
+NOR,Norway,Crustaceans,1,56959.749332164996
+NOR,Norway,Marine fishes,1,884609.978530077
+NOR,Norway,Salmonids,1,19.917610217
+NOR,Norway,Shrimps,1,18349.548305819
+NOR,Norway,Tunas,1,20.408492212
+OMN,Oman,Marine fishes,0.1,706.98952149
+OMN,Oman,Tunas,0.1,657.023519574
+OMN,Oman,Marine fishes,0.2,1492.17597086
+OMN,Oman,Tunas,0.2,1389.144603879
+OMN,Oman,Marine fishes,0.3,2213.20087794
+OMN,Oman,Tunas,0.3,2093.229463408
+OMN,Oman,Marine fishes,0.4,2957.88346938
+OMN,Oman,Tunas,0.4,2777.149393908
+OMN,Oman,Marine fishes,0.5,3693.0932523
+OMN,Oman,Tunas,0.5,3466.815134875
+OMN,Oman,Marine fishes,0.6,4567.6655171
+OMN,Oman,Tunas,0.6,4195.758797092
+OMN,Oman,Marine fishes,0.7,5172.1596399
+OMN,Oman,Tunas,0.7,4920.289587288
+OMN,Oman,Marine fishes,0.8,5893.8940149
+OMN,Oman,Tunas,0.8,5665.125366915
+OMN,Oman,Marine fishes,0.9,6709.6268351
+OMN,Oman,Tunas,0.9,6325.03115816
+OMN,Oman,Marine fishes,1,7581.2719751
+OMN,Oman,Tunas,1,7101.207991196
+NA,Other nei,Marine fishes,0.1,11.320544104
+NA,Other nei,Shrimps,0.1,7.51e-5
+NA,Other nei,Tunas,0.1,29.519647573
+NA,Other nei,Marine fishes,0.2,22.339342786
+NA,Other nei,Shrimps,0.2,7.51e-5
+NA,Other nei,Tunas,0.2,59.706485632
+NA,Other nei,Marine fishes,0.3,32.860955752
+NA,Other nei,Shrimps,0.3,7.51e-5
+NA,Other nei,Tunas,0.3,90.025260214
+NA,Other nei,Marine fishes,0.4,43.312515158000004
+NA,Other nei,Shrimps,0.4,0.025075029
+NA,Other nei,Tunas,0.4,120.491071128
+NA,Other nei,Marine fishes,0.5,54.662037845
+NA,Other nei,Shrimps,0.5,0.025075029
+NA,Other nei,Tunas,0.5,151.037461493
+NA,Other nei,Marine fishes,0.6,64.989948944
+NA,Other nei,Shrimps,0.6,0.02950723
+NA,Other nei,Tunas,0.6,181.657311499
+NA,Other nei,Marine fishes,0.7,75.049980132
+NA,Other nei,Shrimps,0.7,0.038115508
+NA,Other nei,Tunas,0.7,212.332254535
+NA,Other nei,Marine fishes,0.8,85.719296616
+NA,Other nei,Shrimps,0.8,0.078630081
+NA,Other nei,Tunas,0.8,242.908296098
+NA,Other nei,Marine fishes,0.9,94.823179248
+NA,Other nei,Shrimps,0.9,0.078630081
+NA,Other nei,Tunas,0.9,273.523826635
+NA,Other nei,Marine fishes,1,105.76603373799999
+NA,Other nei,Shrimps,1,0.078630081
+NA,Other nei,Tunas,1,304.20987940000003
+PAK,Pakistan,Bivalves,0.1,42.0524413
+PAK,Pakistan,Marine fishes,0.1,439.995755703
+PAK,Pakistan,Tunas,0.1,451.59363881
+PAK,Pakistan,Bivalves,0.2,89.33476231
+PAK,Pakistan,Marine fishes,0.2,985.76366928
+PAK,Pakistan,Shrimps,0.2,24.86143543
+PAK,Pakistan,Tunas,0.2,777.4044218199999
+PAK,Pakistan,Bivalves,0.3,114.1065538
+PAK,Pakistan,Marine fishes,0.3,1582.73630651
+PAK,Pakistan,Shrimps,0.3,30.56842053
+PAK,Pakistan,Tunas,0.3,1068.80679916
+PAK,Pakistan,Bivalves,0.4,117.9462934
+PAK,Pakistan,Marine fishes,0.4,1957.99402541
+PAK,Pakistan,Shrimps,0.4,66.31289555000001
+PAK,Pakistan,Tunas,0.4,1370.68577585
+PAK,Pakistan,Bivalves,0.5,125.3158795
+PAK,Pakistan,Marine fishes,0.5,2796.42695317
+PAK,Pakistan,Shrimps,0.5,74.82968002999999
+PAK,Pakistan,Tunas,0.5,1557.6047348500001
+PAK,Pakistan,Bivalves,0.6,126.7287842
+PAK,Pakistan,Marine fishes,0.6,3396.39314801
+PAK,Pakistan,Shrimps,0.6,84.84993362
+PAK,Pakistan,Tunas,0.6,1844.45227462
+PAK,Pakistan,Bivalves,0.7,136.1166856
+PAK,Pakistan,Marine fishes,0.7,4200.13222959
+PAK,Pakistan,Shrimps,0.7,92.5552008
+PAK,Pakistan,Tunas,0.7,1988.21862775
+PAK,Pakistan,Bivalves,0.8,137.0723609
+PAK,Pakistan,Marine fishes,0.8,5060.72100364
+PAK,Pakistan,Shrimps,0.8,92.5552008
+PAK,Pakistan,Tunas,0.8,2111.81147799
+PAK,Pakistan,Bivalves,0.9,137.175016
+PAK,Pakistan,Crustaceans,0.9,406.9749669
+PAK,Pakistan,Marine fishes,0.9,5373.45872105
+PAK,Pakistan,Shrimps,0.9,90.37089762
+PAK,Pakistan,Tunas,0.9,2174.61417795
+PAK,Pakistan,Bivalves,1,141.4775715
+PAK,Pakistan,Crustaceans,1,420.5728749
+PAK,Pakistan,Marine fishes,1,6132.09276415
+PAK,Pakistan,Shrimps,1,90.37089762
+PAK,Pakistan,Tunas,1,2226.30239632
+PAN,Panama,Marine fishes,0.1,63.748670552
+PAN,Panama,Shrimps,0.1,7.18502039
+PAN,Panama,Tunas,0.1,3079.136708756
+PAN,Panama,Marine fishes,0.2,109.19889652
+PAN,Panama,Shrimps,0.2,34.515525260000004
+PAN,Panama,Tunas,0.2,6155.078078256
+PAN,Panama,Marine fishes,0.3,154.33016249899998
+PAN,Panama,Shrimps,0.3,77.40425772
+PAN,Panama,Tunas,0.3,9240.266246846
+PAN,Panama,Marine fishes,0.4,183.860638171
+PAN,Panama,Shrimps,0.4,96.23848212
+PAN,Panama,Tunas,0.4,12336.805660787
+PAN,Panama,Marine fishes,0.5,221.732046561
+PAN,Panama,Shrimps,0.5,135.25273198
+PAN,Panama,Tunas,0.5,15430.92242859
+PAN,Panama,Marine fishes,0.6,267.939059912
+PAN,Panama,Shrimps,0.6,164.58223227000002
+PAN,Panama,Tunas,0.6,18517.55435909
+PAN,Panama,Marine fishes,0.7,289.907556542
+PAN,Panama,Shrimps,0.7,194.37491451
+PAN,Panama,Tunas,0.7,21623.73073151
+PAN,Panama,Marine fishes,0.8,323.199869975
+PAN,Panama,Shrimps,0.8,224.68360803000002
+PAN,Panama,Tunas,0.8,24713.93253848
+PAN,Panama,Marine fishes,0.9,360.933199051
+PAN,Panama,Shrimps,0.9,261.39486775
+PAN,Panama,Tunas,0.9,27798.29079218
+PAN,Panama,Marine fishes,1,370.758563455
+PAN,Panama,Shrimps,1,264.19690317000004
+PAN,Panama,Tunas,1,30874.27592566
+PNG,Papua N Guin,Crustaceans,0.1,5.943890417
+PNG,Papua N Guin,Marine fishes,0.1,19.74592943
+PNG,Papua N Guin,Tunas,0.1,4978.981195507
+PNG,Papua N Guin,Crustaceans,0.2,14.22178649
+PNG,Papua N Guin,Marine fishes,0.2,37.76382598
+PNG,Papua N Guin,Tunas,0.2,9923.218463010999
+PNG,Papua N Guin,Crustaceans,0.3,20.10054246
+PNG,Papua N Guin,Marine fishes,0.3,58.62536494
+PNG,Papua N Guin,Tunas,0.3,14944.937967971
+PNG,Papua N Guin,Crustaceans,0.4,25.82288878
+PNG,Papua N Guin,Marine fishes,0.4,78.64168218
+PNG,Papua N Guin,Tunas,0.4,19950.529411513
+PNG,Papua N Guin,Crustaceans,0.5,34.94998607
+PNG,Papua N Guin,Marine fishes,0.5,95.14052764
+PNG,Papua N Guin,Shrimps,0.5,0.030396749
+PNG,Papua N Guin,Tunas,0.5,24876.927416876002
+PNG,Papua N Guin,Crustaceans,0.6,41.85273877
+PNG,Papua N Guin,Marine fishes,0.6,115.5103414
+PNG,Papua N Guin,Shrimps,0.6,0.030396749
+PNG,Papua N Guin,Tunas,0.6,29991.36564036
+PNG,Papua N Guin,Crustaceans,0.7,48.3287743
+PNG,Papua N Guin,Marine fishes,0.7,133.687653
+PNG,Papua N Guin,Shrimps,0.7,1.316780816
+PNG,Papua N Guin,Tunas,0.7,35005.232036815
+PNG,Papua N Guin,Crustaceans,0.8,53.58583167
+PNG,Papua N Guin,Marine fishes,0.8,152.7382442
+PNG,Papua N Guin,Shrimps,0.8,2.192641689
+PNG,Papua N Guin,Tunas,0.8,40181.064454915
+PNG,Papua N Guin,Crustaceans,0.9,58.6301377
+PNG,Papua N Guin,Marine fishes,0.9,173.3720218
+PNG,Papua N Guin,Shrimps,0.9,3.167889984
+PNG,Papua N Guin,Tunas,0.9,45231.192546098
+PNG,Papua N Guin,Crustaceans,1,61.5833814
+PNG,Papua N Guin,Marine fishes,1,195.1283032
+PNG,Papua N Guin,Shrimps,1,3.167889984
+PNG,Papua N Guin,Tunas,1,50180.887072030004
+PER,Peru,Bivalves,0.1,75.22734556
+PER,Peru,Crustaceans,0.1,21.23874001
+PER,Peru,Marine fishes,0.1,2628.206780602
+PER,Peru,Shrimps,0.1,750.3508857
+PER,Peru,Tunas,0.1,920.12798417
+PER,Peru,Bivalves,0.2,155.8442927
+PER,Peru,Crustaceans,0.2,39.24863475
+PER,Peru,Marine fishes,0.2,5143.751710231
+PER,Peru,Shrimps,0.2,1452.082127
+PER,Peru,Tunas,0.2,1832.50923381
+PER,Peru,Bivalves,0.3,229.6395419
+PER,Peru,Crustaceans,0.3,57.52630617
+PER,Peru,Marine fishes,0.3,7614.622036347
+PER,Peru,Shrimps,0.3,2445.252132
+PER,Peru,Tunas,0.3,2768.51421992
+PER,Peru,Bivalves,0.4,316.5708908
+PER,Peru,Crustaceans,0.4,75.05372531
+PER,Peru,Marine fishes,0.4,9713.889963937001
+PER,Peru,Shrimps,0.4,3653.306561
+PER,Peru,Tunas,0.4,3702.87580303
+PER,Peru,Bivalves,0.5,410.9133391
+PER,Peru,Crustaceans,0.5,79.19473923
+PER,Peru,Marine fishes,0.5,12191.781320237
+PER,Peru,Shrimps,0.5,4563.298211
+PER,Peru,Tunas,0.5,4609.14491703
+PER,Peru,Bivalves,0.6,495.8135287
+PER,Peru,Crustaceans,0.6,84.26359042
+PER,Peru,Marine fishes,0.6,13868.950317906001
+PER,Peru,Shrimps,0.6,5508.841872
+PER,Peru,Tunas,0.6,5509.72289494
+PER,Peru,Bivalves,0.7,591.2726442
+PER,Peru,Crustaceans,0.7,92.44964379
+PER,Peru,Marine fishes,0.7,16989.465777856
+PER,Peru,Shrimps,0.7,6495.058965
+PER,Peru,Tunas,0.7,6413.00699309
+PER,Peru,Bivalves,0.8,679.6779716
+PER,Peru,Crustaceans,0.8,105.3311883
+PER,Peru,Marine fishes,0.8,18119.864322936
+PER,Peru,Shrimps,0.8,7543.209091
+PER,Peru,Tunas,0.8,7312.35305679
+PER,Peru,Bivalves,0.9,795.686482
+PER,Peru,Crustaceans,0.9,110.3561139
+PER,Peru,Marine fishes,0.9,21273.642758218
+PER,Peru,Shrimps,0.9,8949.621824
+PER,Peru,Tunas,0.9,8212.77140709
+PER,Peru,Bivalves,1,857.4677946
+PER,Peru,Crustaceans,1,116.5508874
+PER,Peru,Marine fishes,1,22011.2960868
+PER,Peru,Shrimps,1,10661.84492
+PER,Peru,Tunas,1,9010.61478199
+PHL,Philippines,Bivalves,0.1,33.70952886
+PHL,Philippines,Crustaceans,0.1,3.533088609
+PHL,Philippines,Marine fishes,0.1,4508.736151917
+PHL,Philippines,Shrimps,0.1,23.593441118999998
+PHL,Philippines,Tunas,0.1,4924.415149108
+PHL,Philippines,Bivalves,0.2,37.16467525
+PHL,Philippines,Crustaceans,0.2,3.533088609
+PHL,Philippines,Marine fishes,0.2,9085.848781338
+PHL,Philippines,Shrimps,0.2,86.74571779
+PHL,Philippines,Tunas,0.2,9961.333181737
+PHL,Philippines,Bivalves,0.3,40.72537874
+PHL,Philippines,Crustaceans,0.3,3.533088609
+PHL,Philippines,Marine fishes,0.3,13654.803994844
+PHL,Philippines,Shrimps,0.3,96.82429922
+PHL,Philippines,Tunas,0.3,14870.672145334
+PHL,Philippines,Bivalves,0.4,42.6567585
+PHL,Philippines,Crustaceans,0.4,3.533088609
+PHL,Philippines,Marine fishes,0.4,18439.080049207
+PHL,Philippines,Shrimps,0.4,100.67709157
+PHL,Philippines,Tunas,0.4,19755.643845345
+PHL,Philippines,Bivalves,0.5,44.36846876
+PHL,Philippines,Crustaceans,0.5,3.533088609
+PHL,Philippines,Marine fishes,0.5,23142.454706827
+PHL,Philippines,Shrimps,0.5,109.77935818
+PHL,Philippines,Tunas,0.5,24661.886531541
+PHL,Philippines,Bivalves,0.6,46.16931425
+PHL,Philippines,Crustaceans,0.6,39.29777637
+PHL,Philippines,Marine fishes,0.6,28080.683384747
+PHL,Philippines,Shrimps,0.6,113.03800589
+PHL,Philippines,Tunas,0.6,29431.210070139
+PHL,Philippines,Bivalves,0.7,48.25421761
+PHL,Philippines,Crustaceans,0.7,39.29777637
+PHL,Philippines,Marine fishes,0.7,32784.356795757
+PHL,Philippines,Shrimps,0.7,113.03800589
+PHL,Philippines,Tunas,0.7,34258.464020361
+PHL,Philippines,Bivalves,0.8,50.74575568
+PHL,Philippines,Crustaceans,0.8,39.29777637
+PHL,Philippines,Marine fishes,0.8,37360.375108037
+PHL,Philippines,Shrimps,0.8,116.82819927
+PHL,Philippines,Tunas,0.8,39062.949917368
+PHL,Philippines,Bivalves,0.9,52.36798709
+PHL,Philippines,Crustaceans,0.9,108.2673144
+PHL,Philippines,Marine fishes,0.9,42395.72999389
+PHL,Philippines,Shrimps,0.9,140.0465792
+PHL,Philippines,Tunas,0.9,43699.456122063
+PHL,Philippines,Bivalves,1,54.43265284
+PHL,Philippines,Crustaceans,1,163.3040437
+PHL,Philippines,Marine fishes,1,47535.3664609
+PHL,Philippines,Shrimps,1,215.75558221
+PHL,Philippines,Tunas,1,48385.149301430996
+POL,Poland,Marine fishes,0.1,3037.780090867
+POL,Poland,Salmonids,0.1,107.11587277000001
+POL,Poland,Tunas,0.1,2.696675132
+POL,Poland,Marine fishes,0.2,6165.437513104001
+POL,Poland,Salmonids,0.2,143.238408326
+POL,Poland,Tunas,0.2,10.26417432
+POL,Poland,Marine fishes,0.3,9330.899293016
+POL,Poland,Salmonids,0.3,181.34772272200001
+POL,Poland,Tunas,0.3,16.66050855
+POL,Poland,Marine fishes,0.4,12392.62025242
+POL,Poland,Salmonids,0.4,274.66235826999997
+POL,Poland,Tunas,0.4,29.58325039
+POL,Poland,Marine fishes,0.5,15481.869826119999
+POL,Poland,Salmonids,0.5,281.67486363
+POL,Poland,Tunas,0.5,29.58656195
+POL,Poland,Marine fishes,0.6,18497.36578168
+POL,Poland,Salmonids,0.6,283.21001737
+POL,Poland,Tunas,0.6,29.61191921
+POL,Poland,Marine fishes,0.7,21904.78862689
+POL,Poland,Salmonids,0.7,282.02847951
+POL,Poland,Tunas,0.7,29.07292737
+POL,Poland,Marine fishes,0.8,25141.174262099998
+POL,Poland,Salmonids,0.8,284.75219035
+POL,Poland,Tunas,0.8,29.35792009
+POL,Poland,Marine fishes,0.9,28315.01013572
+POL,Poland,Salmonids,0.9,286.08456592
+POL,Poland,Tunas,0.9,29.35792009
+POL,Poland,Marine fishes,1,28714.96672325
+POL,Poland,Salmonids,1,289.3255705
+POL,Poland,Tunas,1,29.8810046
+PRT,Portugal,Bivalves,0.1,73.482305476
+PRT,Portugal,Crustaceans,0.1,75.21002789
+PRT,Portugal,Marine fishes,0.1,2101.010692107
+PRT,Portugal,Shrimps,0.1,95.947101816
+PRT,Portugal,Tunas,0.1,378.350396729
+PRT,Portugal,Bivalves,0.2,149.39395046
+PRT,Portugal,Crustaceans,0.2,100.890589129
+PRT,Portugal,Marine fishes,0.2,4372.298860162
+PRT,Portugal,Shrimps,0.2,100.25463979
+PRT,Portugal,Tunas,0.2,737.284770699
+PRT,Portugal,Bivalves,0.3,221.965647846
+PRT,Portugal,Crustaceans,0.3,129.028966048
+PRT,Portugal,Marine fishes,0.3,6692.7181376339995
+PRT,Portugal,Shrimps,0.3,116.82012143600001
+PRT,Portugal,Tunas,0.3,1027.65304722
+PRT,Portugal,Bivalves,0.4,308.13875249800003
+PRT,Portugal,Crustaceans,0.4,142.632778819
+PRT,Portugal,Marine fishes,0.4,9029.256128246
+PRT,Portugal,Shrimps,0.4,120.117224106
+PRT,Portugal,Tunas,0.4,1238.920170102
+PRT,Portugal,Bivalves,0.5,391.859932555
+PRT,Portugal,Crustaceans,0.5,153.226387812
+PRT,Portugal,Marine fishes,0.5,11566.185598484
+PRT,Portugal,Shrimps,0.5,121.93777652
+PRT,Portugal,Tunas,0.5,1427.410950151
+PRT,Portugal,Bivalves,0.6,487.737117261
+PRT,Portugal,Crustaceans,0.6,171.457757531
+PRT,Portugal,Marine fishes,0.6,13893.954800105
+PRT,Portugal,Shrimps,0.6,125.220550937
+PRT,Portugal,Tunas,0.6,1617.250440109
+PRT,Portugal,Bivalves,0.7,579.413540537
+PRT,Portugal,Crustaceans,0.7,183.038809588
+PRT,Portugal,Marine fishes,0.7,16346.462012493
+PRT,Portugal,Shrimps,0.7,127.639798808
+PRT,Portugal,Tunas,0.7,1818.457402411
+PRT,Portugal,Bivalves,0.8,603.057613005
+PRT,Portugal,Crustaceans,0.8,191.261180592
+PRT,Portugal,Marine fishes,0.8,18834.32472877
+PRT,Portugal,Shrimps,0.8,128.31542626200002
+PRT,Portugal,Tunas,0.8,2003.979143881
+PRT,Portugal,Bivalves,0.9,738.9544769409999
+PRT,Portugal,Crustaceans,0.9,205.568292995
+PRT,Portugal,Marine fishes,0.9,21288.078820407998
+PRT,Portugal,Shrimps,0.9,132.141393908
+PRT,Portugal,Tunas,0.9,2201.891444128
+PRT,Portugal,Bivalves,1,830.934429588
+PRT,Portugal,Crustaceans,1,253.909451145
+PRT,Portugal,Marine fishes,1,23593.160147947
+PRT,Portugal,Shrimps,1,143.408866523
+PRT,Portugal,Tunas,1,2420.296359543
+PRI,Puerto Rico,Marine fishes,0.1,0.388628292
+PRI,Puerto Rico,Tunas,0.1,0.082057803
+PRI,Puerto Rico,Marine fishes,0.2,0.77915326
+PRI,Puerto Rico,Tunas,0.2,0.163521952
+PRI,Puerto Rico,Marine fishes,0.3,1.150203852
+PRI,Puerto Rico,Tunas,0.3,0.224712299
+PRI,Puerto Rico,Marine fishes,0.4,1.549308892
+PRI,Puerto Rico,Tunas,0.4,0.30987985900000004
+PRI,Puerto Rico,Marine fishes,0.5,2.052347229
+PRI,Puerto Rico,Tunas,0.5,0.325885798
+PRI,Puerto Rico,Marine fishes,0.6,2.399527146
+PRI,Puerto Rico,Tunas,0.6,0.373329886
+PRI,Puerto Rico,Marine fishes,0.7,2.765026464
+PRI,Puerto Rico,Tunas,0.7,0.42085359
+PRI,Puerto Rico,Marine fishes,0.8,3.280034822
+PRI,Puerto Rico,Tunas,0.8,0.49514756800000004
+PRI,Puerto Rico,Marine fishes,0.9,3.478535905
+PRI,Puerto Rico,Tunas,0.9,0.553751525
+PRI,Puerto Rico,Marine fishes,1,3.523451135
+PRI,Puerto Rico,Tunas,1,0.6221312090000001
+REU,Reunion,Marine fishes,0.1,6.5952010229999996
+REU,Reunion,Tunas,0.1,59.811680353
+REU,Reunion,Marine fishes,0.2,12.257208757999999
+REU,Reunion,Tunas,0.2,120.536036536
+REU,Reunion,Marine fishes,0.3,18.015422485000002
+REU,Reunion,Tunas,0.3,181.218265279
+REU,Reunion,Marine fishes,0.4,23.444632178
+REU,Reunion,Tunas,0.4,240.17374781
+REU,Reunion,Marine fishes,0.5,29.324016435
+REU,Reunion,Tunas,0.5,300.83151072699997
+REU,Reunion,Marine fishes,0.6,34.617758519
+REU,Reunion,Tunas,0.6,357.050327536
+REU,Reunion,Marine fishes,0.7,40.405355461000006
+REU,Reunion,Tunas,0.7,420.566369997
+REU,Reunion,Marine fishes,0.8,44.687035111
+REU,Reunion,Tunas,0.8,479.724932449
+REU,Reunion,Marine fishes,0.9,50.582014150000006
+REU,Reunion,Tunas,0.9,540.385016401
+REU,Reunion,Marine fishes,1,56.243791227
+REU,Reunion,Tunas,1,596.457489732
+RUS,Russian Fed,Bivalves,0.1,1600.61445929
+RUS,Russian Fed,Crustaceans,0.1,927.336269529
+RUS,Russian Fed,Marine fishes,0.1,71887.122807978
+RUS,Russian Fed,Salmonids,0.1,20684.386100516
+RUS,Russian Fed,Shrimps,0.1,1429.3364785909998
+RUS,Russian Fed,Tunas,0.1,726.94396843
+RUS,Russian Fed,Bivalves,0.2,3263.643469845
+RUS,Russian Fed,Crustaceans,0.2,1967.308793008
+RUS,Russian Fed,Marine fishes,0.2,149412.89580813498
+RUS,Russian Fed,Salmonids,0.2,36602.58378884
+RUS,Russian Fed,Shrimps,0.2,2322.507756592
+RUS,Russian Fed,Tunas,0.2,824.562383239
+RUS,Russian Fed,Bivalves,0.3,4931.552411427
+RUS,Russian Fed,Crustaceans,0.3,3072.8719988089997
+RUS,Russian Fed,Marine fishes,0.3,228787.53630208698
+RUS,Russian Fed,Salmonids,0.3,50692.191144776
+RUS,Russian Fed,Shrimps,0.3,3437.7915864620004
+RUS,Russian Fed,Tunas,0.3,856.890909473
+RUS,Russian Fed,Bivalves,0.4,6785.6542939010005
+RUS,Russian Fed,Crustaceans,0.4,3953.040389475
+RUS,Russian Fed,Marine fishes,0.4,308527.301830548
+RUS,Russian Fed,Salmonids,0.4,64434.873225804
+RUS,Russian Fed,Shrimps,0.4,4385.12508239
+RUS,Russian Fed,Tunas,0.4,872.480952549
+RUS,Russian Fed,Bivalves,0.5,8452.219018279
+RUS,Russian Fed,Crustaceans,0.5,4962.707485092999
+RUS,Russian Fed,Marine fishes,0.5,388187.351266278
+RUS,Russian Fed,Salmonids,0.5,78342.468771238
+RUS,Russian Fed,Shrimps,0.5,5340.633203971
+RUS,Russian Fed,Tunas,0.5,874.381476367
+RUS,Russian Fed,Bivalves,0.6,10073.731011905
+RUS,Russian Fed,Crustaceans,0.6,6011.169284711
+RUS,Russian Fed,Marine fishes,0.6,468077.15954109
+RUS,Russian Fed,Salmonids,0.6,92219.362042007
+RUS,Russian Fed,Shrimps,0.6,6274.932814954999
+RUS,Russian Fed,Tunas,0.6,890.8859460189999
+RUS,Russian Fed,Bivalves,0.7,11764.999931491
+RUS,Russian Fed,Crustaceans,0.7,7003.282393788
+RUS,Russian Fed,Marine fishes,0.7,549496.344497201
+RUS,Russian Fed,Salmonids,0.7,104210.143669625
+RUS,Russian Fed,Shrimps,0.7,7381.047804337
+RUS,Russian Fed,Tunas,0.7,892.8089533479999
+RUS,Russian Fed,Bivalves,0.8,13332.078506670001
+RUS,Russian Fed,Crustaceans,0.8,8088.997899523
+RUS,Russian Fed,Marine fishes,0.8,632288.5032655731
+RUS,Russian Fed,Salmonids,0.8,114994.804398192
+RUS,Russian Fed,Shrimps,0.8,8484.22786245
+RUS,Russian Fed,Tunas,0.8,907.214767507
+RUS,Russian Fed,Bivalves,0.9,14870.75398277
+RUS,Russian Fed,Crustaceans,0.9,9151.911223661
+RUS,Russian Fed,Marine fishes,0.9,716074.055155022
+RUS,Russian Fed,Salmonids,0.9,124899.392341939
+RUS,Russian Fed,Shrimps,0.9,9269.13449921
+RUS,Russian Fed,Tunas,0.9,925.536042202
+RUS,Russian Fed,Bivalves,1,16573.049989534
+RUS,Russian Fed,Crustaceans,1,10005.604179607
+RUS,Russian Fed,Marine fishes,1,800499.455113383
+RUS,Russian Fed,Salmonids,1,133996.35188451302
+RUS,Russian Fed,Shrimps,1,10071.11062222
+RUS,Russian Fed,Tunas,1,931.076238645
+WSM,Samoa,Crustaceans,0.1,1.389109745
+WSM,Samoa,Marine fishes,0.1,16.01405357
+WSM,Samoa,Tunas,0.1,3.927151668
+WSM,Samoa,Crustaceans,0.2,1.389109745
+WSM,Samoa,Marine fishes,0.2,31.917885669
+WSM,Samoa,Tunas,0.2,7.712558672
+WSM,Samoa,Crustaceans,0.3,1.389109745
+WSM,Samoa,Marine fishes,0.3,47.899751259
+WSM,Samoa,Tunas,0.3,11.385783627
+WSM,Samoa,Bivalves,0.4,8.31369063
+WSM,Samoa,Crustaceans,0.4,1.389109745
+WSM,Samoa,Marine fishes,0.4,63.776896789
+WSM,Samoa,Tunas,0.4,15.191620974
+WSM,Samoa,Bivalves,0.5,8.31369063
+WSM,Samoa,Crustaceans,0.5,1.389109745
+WSM,Samoa,Marine fishes,0.5,79.954537969
+WSM,Samoa,Tunas,0.5,18.829201409
+WSM,Samoa,Bivalves,0.6,8.31369063
+WSM,Samoa,Crustaceans,0.6,1.389109745
+WSM,Samoa,Marine fishes,0.6,96.11049198900001
+WSM,Samoa,Tunas,0.6,22.497030330999998
+WSM,Samoa,Bivalves,0.7,13.22809795
+WSM,Samoa,Crustaceans,0.7,1.389109745
+WSM,Samoa,Marine fishes,0.7,111.90071980900001
+WSM,Samoa,Tunas,0.7,26.541103542000002
+WSM,Samoa,Bivalves,0.8,13.22809795
+WSM,Samoa,Crustaceans,0.8,1.389109745
+WSM,Samoa,Marine fishes,0.8,127.469940209
+WSM,Samoa,Tunas,0.8,30.219701577000002
+WSM,Samoa,Bivalves,0.9,17.46333773
+WSM,Samoa,Crustaceans,0.9,1.479772432
+WSM,Samoa,Marine fishes,0.9,143.151133409
+WSM,Samoa,Tunas,0.9,33.871362061
+WSM,Samoa,Bivalves,1,38.6395366
+WSM,Samoa,Crustaceans,1,10.658623040999998
+WSM,Samoa,Marine fishes,1,159.687786709
+WSM,Samoa,Tunas,1,37.470632945
+STP,Sao Tome Prn,Marine fishes,0.1,35.618081022
+STP,Sao Tome Prn,Tunas,0.1,38.836324069
+STP,Sao Tome Prn,Marine fishes,0.2,73.725025077
+STP,Sao Tome Prn,Tunas,0.2,74.62261219
+STP,Sao Tome Prn,Marine fishes,0.3,111.337146359
+STP,Sao Tome Prn,Tunas,0.3,103.187728027
+STP,Sao Tome Prn,Marine fishes,0.4,150.033247815
+STP,Sao Tome Prn,Tunas,0.4,141.146261354
+STP,Sao Tome Prn,Marine fishes,0.5,184.52763400999999
+STP,Sao Tome Prn,Tunas,0.5,173.961149313
+STP,Sao Tome Prn,Marine fishes,0.6,231.590800699
+STP,Sao Tome Prn,Tunas,0.6,193.088041172
+STP,Sao Tome Prn,Marine fishes,0.7,259.869164709
+STP,Sao Tome Prn,Tunas,0.7,218.939488336
+STP,Sao Tome Prn,Marine fishes,0.8,308.288024469
+STP,Sao Tome Prn,Tunas,0.8,251.035407139
+STP,Sao Tome Prn,Marine fishes,0.9,339.626938757
+STP,Sao Tome Prn,Tunas,0.9,278.446605834
+STP,Sao Tome Prn,Marine fishes,1,370.063541402
+STP,Sao Tome Prn,Tunas,1,289.229609305
+SAU,Saudi Arabia,Marine fishes,0.1,2.291854005
+SAU,Saudi Arabia,Shrimps,0.1,0.156688079
+SAU,Saudi Arabia,Tunas,0.1,1.638495681
+SAU,Saudi Arabia,Marine fishes,0.2,4.845669416
+SAU,Saudi Arabia,Shrimps,0.2,0.160982903
+SAU,Saudi Arabia,Tunas,0.2,3.1848656159999997
+SAU,Saudi Arabia,Marine fishes,0.3,8.416251109
+SAU,Saudi Arabia,Shrimps,0.3,0.155795988
+SAU,Saudi Arabia,Tunas,0.3,4.668177689999999
+SAU,Saudi Arabia,Marine fishes,0.4,12.255065873
+SAU,Saudi Arabia,Shrimps,0.4,0.16019792
+SAU,Saudi Arabia,Tunas,0.4,6.151592385000001
+SAU,Saudi Arabia,Marine fishes,0.5,14.177151633000001
+SAU,Saudi Arabia,Shrimps,0.5,0.801503607
+SAU,Saudi Arabia,Tunas,0.5,7.75699437
+SAU,Saudi Arabia,Marine fishes,0.6,17.954847244
+SAU,Saudi Arabia,Shrimps,0.6,1.1299293
+SAU,Saudi Arabia,Tunas,0.6,9.245510836
+SAU,Saudi Arabia,Marine fishes,0.7,21.482157033
+SAU,Saudi Arabia,Shrimps,0.7,1.139268167
+SAU,Saudi Arabia,Tunas,0.7,10.693398852
+SAU,Saudi Arabia,Marine fishes,0.8,23.977756964999998
+SAU,Saudi Arabia,Shrimps,0.8,2.200071545
+SAU,Saudi Arabia,Tunas,0.8,12.212594309999998
+SAU,Saudi Arabia,Marine fishes,0.9,25.652697586
+SAU,Saudi Arabia,Shrimps,0.9,2.623197132
+SAU,Saudi Arabia,Tunas,0.9,13.617054372
+SAU,Saudi Arabia,Marine fishes,1,30.003860556
+SAU,Saudi Arabia,Shrimps,1,2.640025558
+SAU,Saudi Arabia,Tunas,1,14.777728846999999
+SEN,Senegal,Marine fishes,0.1,71.135135786
+SEN,Senegal,Tunas,0.1,101.355871854
+SEN,Senegal,Marine fishes,0.2,169.50656590100002
+SEN,Senegal,Tunas,0.2,197.047716754
+SEN,Senegal,Marine fishes,0.3,258.781266405
+SEN,Senegal,Tunas,0.3,283.871784512
+SEN,Senegal,Marine fishes,0.4,273.722745545
+SEN,Senegal,Tunas,0.4,381.269486954
+SEN,Senegal,Marine fishes,0.5,419.35723959300003
+SEN,Senegal,Tunas,0.5,460.92102004599997
+SEN,Senegal,Marine fishes,0.6,473.446511331
+SEN,Senegal,Tunas,0.6,524.981640393
+SEN,Senegal,Marine fishes,0.7,509.703290348
+SEN,Senegal,Tunas,0.7,618.8084687740001
+SEN,Senegal,Marine fishes,0.8,744.201637027
+SEN,Senegal,Tunas,0.8,672.162403812
+SEN,Senegal,Marine fishes,0.9,790.828384886
+SEN,Senegal,Tunas,0.9,795.973319828
+SEN,Senegal,Marine fishes,1,827.062606786
+SEN,Senegal,Tunas,1,842.127696401
+SYC,Seychelles,Marine fishes,0.1,288.522306132
+SYC,Seychelles,Tunas,0.1,3732.658968828
+SYC,Seychelles,Marine fishes,0.2,405.798825304
+SYC,Seychelles,Tunas,0.2,7598.448330695
+SYC,Seychelles,Marine fishes,0.3,446.281589448
+SYC,Seychelles,Tunas,0.3,11477.235864455
+SYC,Seychelles,Marine fishes,0.4,489.930441341
+SYC,Seychelles,Tunas,0.4,15372.582426249
+SYC,Seychelles,Marine fishes,0.5,517.279773722
+SYC,Seychelles,Tunas,0.5,19436.813400253
+SYC,Seychelles,Marine fishes,0.6,544.519121205
+SYC,Seychelles,Tunas,0.6,23633.643138073
+SYC,Seychelles,Marine fishes,0.7,572.941319807
+SYC,Seychelles,Tunas,0.7,27242.094511146002
+SYC,Seychelles,Marine fishes,0.8,599.8240883
+SYC,Seychelles,Tunas,0.8,31321.314094967
+SYC,Seychelles,Marine fishes,0.9,626.9836662050001
+SYC,Seychelles,Tunas,0.9,35413.592773446
+SYC,Seychelles,Marine fishes,1,653.125101999
+SYC,Seychelles,Tunas,1,39428.308843174
+SLE,Sierra Leone,Bivalves,0.1,0.667248515
+SLE,Sierra Leone,Crustaceans,0.1,0.110850102
+SLE,Sierra Leone,Marine fishes,0.1,180.290113999
+SLE,Sierra Leone,Tunas,0.1,14.11203388
+SLE,Sierra Leone,Bivalves,0.2,1.443135221
+SLE,Sierra Leone,Crustaceans,0.2,0.110850102
+SLE,Sierra Leone,Marine fishes,0.2,308.516012685
+SLE,Sierra Leone,Shrimps,0.2,58.58039621
+SLE,Sierra Leone,Tunas,0.2,19.39450277
+SLE,Sierra Leone,Bivalves,0.3,1.472839919
+SLE,Sierra Leone,Crustaceans,0.3,2.060069274
+SLE,Sierra Leone,Marine fishes,0.3,418.54421145599997
+SLE,Sierra Leone,Shrimps,0.3,58.58039621
+SLE,Sierra Leone,Tunas,0.3,25.10824735
+SLE,Sierra Leone,Bivalves,0.4,2.49175351
+SLE,Sierra Leone,Crustaceans,0.4,2.060069274
+SLE,Sierra Leone,Marine fishes,0.4,607.176489181
+SLE,Sierra Leone,Shrimps,0.4,58.58039621
+SLE,Sierra Leone,Tunas,0.4,31.27175975
+SLE,Sierra Leone,Bivalves,0.5,2.49175351
+SLE,Sierra Leone,Crustaceans,0.5,2.806105767
+SLE,Sierra Leone,Marine fishes,0.5,811.279021156
+SLE,Sierra Leone,Shrimps,0.5,58.58039621
+SLE,Sierra Leone,Tunas,0.5,35.48836523
+SLE,Sierra Leone,Bivalves,0.6,3.280616098
+SLE,Sierra Leone,Crustaceans,0.6,10.01779187
+SLE,Sierra Leone,Marine fishes,0.6,896.911483046
+SLE,Sierra Leone,Shrimps,0.6,58.58039621
+SLE,Sierra Leone,Tunas,0.6,41.35827156
+SLE,Sierra Leone,Bivalves,0.7,4.816503496
+SLE,Sierra Leone,Crustaceans,0.7,12.547159742
+SLE,Sierra Leone,Marine fishes,0.7,1251.24587312
+SLE,Sierra Leone,Shrimps,0.7,79.25697287
+SLE,Sierra Leone,Tunas,0.7,45.57125883
+SLE,Sierra Leone,Bivalves,0.8,7.546386501
+SLE,Sierra Leone,Crustaceans,0.8,12.547159742
+SLE,Sierra Leone,Marine fishes,0.8,1395.38619218
+SLE,Sierra Leone,Shrimps,0.8,79.25697287
+SLE,Sierra Leone,Tunas,0.8,51.22091298
+SLE,Sierra Leone,Bivalves,0.9,7.613266668
+SLE,Sierra Leone,Crustaceans,0.9,12.547159742
+SLE,Sierra Leone,Marine fishes,0.9,1443.941833435
+SLE,Sierra Leone,Shrimps,0.9,79.25697287
+SLE,Sierra Leone,Tunas,0.9,53.02234087
+SLE,Sierra Leone,Bivalves,1,7.613266668
+SLE,Sierra Leone,Crustaceans,1,12.547159742
+SLE,Sierra Leone,Marine fishes,1,1685.552023995
+SLE,Sierra Leone,Shrimps,1,79.25697287
+SLE,Sierra Leone,Tunas,1,53.03462258
+SVN,Slovenia,Marine fishes,0.3,0.344284871
+SVN,Slovenia,Marine fishes,0.4,0.344284871
+SVN,Slovenia,Marine fishes,0.5,1.1030218170000001
+SVN,Slovenia,Marine fishes,0.6,1.3916450949999999
+SVN,Slovenia,Marine fishes,0.7,1.3916450949999999
+SVN,Slovenia,Marine fishes,0.8,1.726490547
+SVN,Slovenia,Marine fishes,0.9,1.726490547
+SVN,Slovenia,Marine fishes,1,1.998785844
+SLB,Solomon Is.,Bivalves,0.1,0.11303095
+SLB,Solomon Is.,Marine fishes,0.1,0.988397455
+SLB,Solomon Is.,Shrimps,0.1,0.106572111
+SLB,Solomon Is.,Tunas,0.1,2794.341754834
+SLB,Solomon Is.,Bivalves,0.2,0.26519941
+SLB,Solomon Is.,Marine fishes,0.2,1.770661668
+SLB,Solomon Is.,Shrimps,0.2,0.302068864
+SLB,Solomon Is.,Tunas,0.2,5596.263059456
+SLB,Solomon Is.,Bivalves,0.3,0.375407023
+SLB,Solomon Is.,Marine fishes,0.3,2.38030245
+SLB,Solomon Is.,Shrimps,0.3,0.759624096
+SLB,Solomon Is.,Tunas,0.3,8403.683662331
+SLB,Solomon Is.,Bivalves,0.4,0.484792213
+SLB,Solomon Is.,Marine fishes,0.4,3.081126346
+SLB,Solomon Is.,Shrimps,0.4,1.234320292
+SLB,Solomon Is.,Tunas,0.4,11224.366865162001
+SLB,Solomon Is.,Bivalves,0.5,0.62427184
+SLB,Solomon Is.,Marine fishes,0.5,3.595984229
+SLB,Solomon Is.,Shrimps,0.5,1.845328465
+SLB,Solomon Is.,Tunas,0.5,14032.697694285
+SLB,Solomon Is.,Bivalves,0.6,0.772626805
+SLB,Solomon Is.,Marine fishes,0.6,3.885220104
+SLB,Solomon Is.,Shrimps,0.6,2.499279468
+SLB,Solomon Is.,Tunas,0.6,16834.983919979
+SLB,Solomon Is.,Bivalves,0.7,0.937277091
+SLB,Solomon Is.,Marine fishes,0.7,4.129507854
+SLB,Solomon Is.,Shrimps,0.7,3.556389608
+SLB,Solomon Is.,Tunas,0.7,19646.682528998997
+SLB,Solomon Is.,Bivalves,0.8,1.081621029
+SLB,Solomon Is.,Marine fishes,0.8,4.459044695
+SLB,Solomon Is.,Shrimps,0.8,4.264899034
+SLB,Solomon Is.,Tunas,0.8,22441.292397954
+SLB,Solomon Is.,Bivalves,0.9,1.199906117
+SLB,Solomon Is.,Marine fishes,0.9,4.891318411
+SLB,Solomon Is.,Shrimps,0.9,4.950035179
+SLB,Solomon Is.,Tunas,0.9,25262.248019935
+SLB,Solomon Is.,Bivalves,1,1.312982261
+SLB,Solomon Is.,Marine fishes,1,5.244156689
+SLB,Solomon Is.,Shrimps,1,5.40424803
+SLB,Solomon Is.,Tunas,1,28076.397006307
+ZAF,South Africa,Crustaceans,0.1,3.946247555
+ZAF,South Africa,Marine fishes,0.1,10.033539695
+ZAF,South Africa,Tunas,0.1,3.689791961
+ZAF,South Africa,Crustaceans,0.2,4.205168878
+ZAF,South Africa,Marine fishes,0.2,19.16349255
+ZAF,South Africa,Tunas,0.2,8.062346389
+ZAF,South Africa,Crustaceans,0.3,4.466876458
+ZAF,South Africa,Marine fishes,0.3,28.08399266
+ZAF,South Africa,Tunas,0.3,12.263162821
+ZAF,South Africa,Crustaceans,0.4,4.779257623
+ZAF,South Africa,Marine fishes,0.4,36.646242165
+ZAF,South Africa,Tunas,0.4,16.921197348
+ZAF,South Africa,Crustaceans,0.5,5.122678587
+ZAF,South Africa,Marine fishes,0.5,45.176623138000004
+ZAF,South Africa,Tunas,0.5,21.888701776
+ZAF,South Africa,Crustaceans,0.6,5.52749405
+ZAF,South Africa,Marine fishes,0.6,52.675389612
+ZAF,South Africa,Tunas,0.6,27.30686819
+ZAF,South Africa,Crustaceans,0.7,5.847496722
+ZAF,South Africa,Marine fishes,0.7,62.151703004
+ZAF,South Africa,Tunas,0.7,32.057178402
+ZAF,South Africa,Crustaceans,0.8,6.166111737
+ZAF,South Africa,Marine fishes,0.8,72.01455581
+ZAF,South Africa,Tunas,0.8,36.554944137999996
+ZAF,South Africa,Crustaceans,0.9,6.544418255
+ZAF,South Africa,Marine fishes,0.9,78.778892036
+ZAF,South Africa,Tunas,0.9,41.656617365
+ZAF,South Africa,Crustaceans,1,6.922508325
+ZAF,South Africa,Marine fishes,1,86.123895111
+ZAF,South Africa,Tunas,1,46.641848287
+ESP,Spain,Bivalves,0.1,259.223311377
+ESP,Spain,Crustaceans,0.1,260.1335457
+ESP,Spain,Marine fishes,0.1,8543.942126714
+ESP,Spain,Salmonids,0.1,483.83732635499996
+ESP,Spain,Shrimps,0.1,92.670273236
+ESP,Spain,Tunas,0.1,3964.6997485399997
+ESP,Spain,Bivalves,0.2,501.633365821
+ESP,Spain,Crustaceans,0.2,533.607539058
+ESP,Spain,Marine fishes,0.2,17833.764709107
+ESP,Spain,Salmonids,0.2,509.62781944
+ESP,Spain,Shrimps,0.2,209.340724952
+ESP,Spain,Tunas,0.2,7611.003581151999
+ESP,Spain,Bivalves,0.3,721.766029268
+ESP,Spain,Crustaceans,0.3,806.631926869
+ESP,Spain,Marine fishes,0.3,27026.569319196
+ESP,Spain,Salmonids,0.3,625.5311440889999
+ESP,Spain,Shrimps,0.3,441.937558683
+ESP,Spain,Tunas,0.3,11188.602814677
+ESP,Spain,Bivalves,0.4,893.99554989
+ESP,Spain,Crustaceans,0.4,1083.49812339
+ESP,Spain,Marine fishes,0.4,36530.22349088
+ESP,Spain,Salmonids,0.4,764.07480039
+ESP,Spain,Shrimps,0.4,538.57754502
+ESP,Spain,Tunas,0.4,14566.23257388
+ESP,Spain,Bivalves,0.5,1083.53987906
+ESP,Spain,Crustaceans,0.5,1364.5816176
+ESP,Spain,Marine fishes,0.5,46137.09716712
+ESP,Spain,Salmonids,0.5,782.5613374999999
+ESP,Spain,Shrimps,0.5,706.68997038
+ESP,Spain,Tunas,0.5,17897.189763540002
+ESP,Spain,Bivalves,0.6,1270.66480251
+ESP,Spain,Crustaceans,0.6,1521.72432685
+ESP,Spain,Marine fishes,0.6,55779.18817792
+ESP,Spain,Salmonids,0.6,792.10188874
+ESP,Spain,Shrimps,0.6,821.2239485
+ESP,Spain,Tunas,0.6,21456.691375219998
+ESP,Spain,Bivalves,0.7,1459.36327526
+ESP,Spain,Crustaceans,0.7,1719.86356311
+ESP,Spain,Marine fishes,0.7,65414.8359027
+ESP,Spain,Salmonids,0.7,800.56176584
+ESP,Spain,Shrimps,0.7,1025.0267341
+ESP,Spain,Tunas,0.7,24734.82676553
+ESP,Spain,Bivalves,0.8,1637.93046982
+ESP,Spain,Crustaceans,0.8,1920.67662457
+ESP,Spain,Marine fishes,0.8,75202.45916417
+ESP,Spain,Salmonids,0.8,811.24568541
+ESP,Spain,Shrimps,0.8,1131.93734407
+ESP,Spain,Tunas,0.8,28127.39396539
+ESP,Spain,Bivalves,0.9,1794.74691854
+ESP,Spain,Crustaceans,0.9,2008.97748107
+ESP,Spain,Marine fishes,0.9,85002.53576817
+ESP,Spain,Salmonids,0.9,816.26594228
+ESP,Spain,Shrimps,0.9,1310.36640054
+ESP,Spain,Tunas,0.9,31369.46840699
+ESP,Spain,Bivalves,1,1973.15922478
+ESP,Spain,Crustaceans,1,2192.15481244
+ESP,Spain,Marine fishes,1,94634.39855797
+ESP,Spain,Salmonids,1,825.10386265
+ESP,Spain,Shrimps,1,1443.80135543
+ESP,Spain,Tunas,1,34832.04158374
+LKA,Sri Lanka,Crustaceans,0.1,498.2196198
+LKA,Sri Lanka,Marine fishes,0.1,694.845271639
+LKA,Sri Lanka,Tunas,0.1,1989.439009811
+LKA,Sri Lanka,Crustaceans,0.2,995.1682683
+LKA,Sri Lanka,Marine fishes,0.2,1437.90123144
+LKA,Sri Lanka,Tunas,0.2,3857.944006043
+LKA,Sri Lanka,Crustaceans,0.3,1496.791791
+LKA,Sri Lanka,Marine fishes,0.3,2224.872171854
+LKA,Sri Lanka,Tunas,0.3,5807.785704606
+LKA,Sri Lanka,Crustaceans,0.4,1948.419171
+LKA,Sri Lanka,Marine fishes,0.4,2994.07662172
+LKA,Sri Lanka,Tunas,0.4,7848.749645571
+LKA,Sri Lanka,Crustaceans,0.5,2459.061496
+LKA,Sri Lanka,Marine fishes,0.5,3801.545325989
+LKA,Sri Lanka,Tunas,0.5,9718.202981112001
+LKA,Sri Lanka,Crustaceans,0.6,2924.541531
+LKA,Sri Lanka,Marine fishes,0.6,4514.808498589
+LKA,Sri Lanka,Tunas,0.6,11665.02214986
+LKA,Sri Lanka,Crustaceans,0.7,3504.611627
+LKA,Sri Lanka,Marine fishes,0.7,5223.184367429
+LKA,Sri Lanka,Tunas,0.7,13678.069027656
+LKA,Sri Lanka,Crustaceans,0.8,3959.690352
+LKA,Sri Lanka,Marine fishes,0.8,6020.365716829
+LKA,Sri Lanka,Tunas,0.8,15723.820041991
+LKA,Sri Lanka,Crustaceans,0.9,4473.538423
+LKA,Sri Lanka,Marine fishes,0.9,6841.58937099
+LKA,Sri Lanka,Tunas,0.9,17668.608903481
+LKA,Sri Lanka,Crustaceans,1,4984.163728
+LKA,Sri Lanka,Marine fishes,1,7591.2327548700005
+LKA,Sri Lanka,Tunas,1,19487.281973265
+SHN,St Helena,Marine fishes,0.1,3.390431178
+SHN,St Helena,Tunas,0.1,1.778920314
+SHN,St Helena,Marine fishes,0.2,6.540946644
+SHN,St Helena,Tunas,0.2,3.8118569320000004
+SHN,St Helena,Marine fishes,0.3,9.760463437
+SHN,St Helena,Tunas,0.3,5.755846044
+SHN,St Helena,Marine fishes,0.4,13.07118149
+SHN,St Helena,Tunas,0.4,7.630873411
+SHN,St Helena,Marine fishes,0.5,16.32232094
+SHN,St Helena,Tunas,0.5,9.55510608
+SHN,St Helena,Marine fishes,0.6,19.56345883
+SHN,St Helena,Tunas,0.6,11.479997358
+SHN,St Helena,Marine fishes,0.7,22.74434931
+SHN,St Helena,Tunas,0.7,13.49617706
+SHN,St Helena,Marine fishes,0.8,25.82394897
+SHN,St Helena,Tunas,0.8,15.602808911
+SHN,St Helena,Marine fishes,0.9,28.86086727
+SHN,St Helena,Tunas,0.9,17.728263743
+SHN,St Helena,Marine fishes,1,31.85344044
+SHN,St Helena,Tunas,1,19.899704539000002
+LCA,St Lucia,Bivalves,0.1,12.22381682
+LCA,St Lucia,Crustaceans,0.1,7.487652512
+LCA,St Lucia,Marine fishes,0.1,9.152250696
+LCA,St Lucia,Tunas,0.1,17.530651229
+LCA,St Lucia,Bivalves,0.2,19.7309854
+LCA,St Lucia,Crustaceans,0.2,8.371619571
+LCA,St Lucia,Marine fishes,0.2,19.715510913000003
+LCA,St Lucia,Tunas,0.2,32.432433749
+LCA,St Lucia,Bivalves,0.3,35.00991417
+LCA,St Lucia,Crustaceans,0.3,8.371619571
+LCA,St Lucia,Marine fishes,0.3,48.703486823
+LCA,St Lucia,Tunas,0.3,52.125594608
+LCA,St Lucia,Bivalves,0.4,43.0479593
+LCA,St Lucia,Crustaceans,0.4,8.371619571
+LCA,St Lucia,Marine fishes,0.4,70.668277143
+LCA,St Lucia,Tunas,0.4,55.167850992000005
+LCA,St Lucia,Bivalves,0.5,58.62946501
+LCA,St Lucia,Crustaceans,0.5,9.241694285
+LCA,St Lucia,Marine fishes,0.5,149.687778784
+LCA,St Lucia,Tunas,0.5,79.94927348899999
+LCA,St Lucia,Bivalves,0.6,89.00899376
+LCA,St Lucia,Crustaceans,0.6,9.545083913
+LCA,St Lucia,Marine fishes,0.6,183.41655443800002
+LCA,St Lucia,Tunas,0.6,97.652535562
+LCA,St Lucia,Bivalves,0.7,91.76198298
+LCA,St Lucia,Crustaceans,0.7,9.545083913
+LCA,St Lucia,Marine fishes,0.7,243.83814184
+LCA,St Lucia,Tunas,0.7,116.920257215
+LCA,St Lucia,Bivalves,0.8,105.3376887
+LCA,St Lucia,Crustaceans,0.8,9.545083913
+LCA,St Lucia,Marine fishes,0.8,244.234906282
+LCA,St Lucia,Tunas,0.8,130.38594615099998
+LCA,St Lucia,Bivalves,0.9,136.4933078
+LCA,St Lucia,Crustaceans,0.9,9.545083913
+LCA,St Lucia,Marine fishes,0.9,244.276539487
+LCA,St Lucia,Tunas,0.9,133.293054748
+LCA,St Lucia,Bivalves,1,163.3487505
+LCA,St Lucia,Crustaceans,1,9.545083913
+LCA,St Lucia,Marine fishes,1,248.60337977100002
+LCA,St Lucia,Tunas,1,143.612018158
+SPM,St Pier Mq,Marine fishes,0.1,127.378691896
+SPM,St Pier Mq,Marine fishes,0.2,251.989463925
+SPM,St Pier Mq,Marine fishes,0.3,383.472695171
+SPM,St Pier Mq,Marine fishes,0.4,513.436109025
+SPM,St Pier Mq,Marine fishes,0.5,650.4885851299999
+SPM,St Pier Mq,Marine fishes,0.6,788.084321066
+SPM,St Pier Mq,Marine fishes,0.7,908.4744713810001
+SPM,St Pier Mq,Marine fishes,0.8,1056.861700287
+SPM,St Pier Mq,Marine fishes,0.9,1167.940557147
+SPM,St Pier Mq,Marine fishes,1,1300.691718648
+VCT,St Vincent,Marine fishes,0.1,1.371780906
+VCT,St Vincent,Tunas,0.1,12.28150699
+VCT,St Vincent,Marine fishes,0.2,2.6571484570000004
+VCT,St Vincent,Tunas,0.2,24.486490445
+VCT,St Vincent,Marine fishes,0.3,4.044288113
+VCT,St Vincent,Tunas,0.3,36.669209553
+VCT,St Vincent,Marine fishes,0.4,10.378783011000001
+VCT,St Vincent,Tunas,0.4,49.046376168
+VCT,St Vincent,Marine fishes,0.5,11.73492412
+VCT,St Vincent,Tunas,0.5,61.306524088
+VCT,St Vincent,Marine fishes,0.6,13.052750481
+VCT,St Vincent,Tunas,0.6,73.556914459
+VCT,St Vincent,Marine fishes,0.7,14.450548573999999
+VCT,St Vincent,Tunas,0.7,85.481404225
+VCT,St Vincent,Marine fishes,0.8,15.747482931
+VCT,St Vincent,Tunas,0.8,98.13015585400001
+VCT,St Vincent,Marine fishes,0.9,17.163939473
+VCT,St Vincent,Tunas,0.9,110.10065157
+VCT,St Vincent,Marine fishes,1,28.938614687
+VCT,St Vincent,Tunas,1,122.670498435
+SUR,Suriname,Marine fishes,0.1,20.00930135
+SUR,Suriname,Shrimps,0.1,41.67223315
+SUR,Suriname,Tunas,0.1,284.50247203
+SUR,Suriname,Marine fishes,0.2,36.45770091
+SUR,Suriname,Shrimps,0.2,69.12369616
+SUR,Suriname,Tunas,0.2,549.9597255
+SUR,Suriname,Marine fishes,0.3,53.01942412
+SUR,Suriname,Shrimps,0.3,127.2471896
+SUR,Suriname,Tunas,0.3,860.53708058
+SUR,Suriname,Marine fishes,0.4,63.8724267
+SUR,Suriname,Shrimps,0.4,149.8647892
+SUR,Suriname,Tunas,0.4,1135.21914853
+SUR,Suriname,Marine fishes,0.5,75.57968885
+SUR,Suriname,Shrimps,0.5,212.355609
+SUR,Suriname,Tunas,0.5,1469.34495221
+SUR,Suriname,Marine fishes,0.6,84.58006513
+SUR,Suriname,Shrimps,0.6,244.8392634
+SUR,Suriname,Tunas,0.6,1732.88327829
+SUR,Suriname,Marine fishes,0.7,96.67441374
+SUR,Suriname,Shrimps,0.7,283.3909396
+SUR,Suriname,Tunas,0.7,2049.6168189
+SUR,Suriname,Marine fishes,0.8,104.0187825
+SUR,Suriname,Shrimps,0.8,332.7413564
+SUR,Suriname,Tunas,0.8,2344.899736
+SUR,Suriname,Marine fishes,0.9,116.8947344
+SUR,Suriname,Shrimps,0.9,367.8928228
+SUR,Suriname,Tunas,0.9,2643.9712332
+SUR,Suriname,Marine fishes,1,129.0567798
+SUR,Suriname,Shrimps,1,406.2992017
+SUR,Suriname,Tunas,1,2964.1107592000003
+SWE,Sweden,Bivalves,0.1,4.840334335
+SWE,Sweden,Crustaceans,0.1,6.65513301
+SWE,Sweden,Marine fishes,0.1,754.570842923
+SWE,Sweden,Salmonids,0.1,89.190305922
+SWE,Sweden,Shrimps,0.1,42.75449751
+SWE,Sweden,Bivalves,0.2,12.616766221999999
+SWE,Sweden,Crustaceans,0.2,17.614675578
+SWE,Sweden,Marine fishes,0.2,1495.038902629
+SWE,Sweden,Salmonids,0.2,148.39074647500001
+SWE,Sweden,Shrimps,0.2,130.0452469
+SWE,Sweden,Bivalves,0.3,28.115773760000003
+SWE,Sweden,Crustaceans,0.3,40.33246844
+SWE,Sweden,Marine fishes,0.3,2237.48596442
+SWE,Sweden,Salmonids,0.3,222.36405593
+SWE,Sweden,Shrimps,0.3,178.0352578
+SWE,Sweden,Bivalves,0.4,53.68108781
+SWE,Sweden,Crustaceans,0.4,52.06226032
+SWE,Sweden,Marine fishes,0.4,2941.5028392
+SWE,Sweden,Salmonids,0.4,281.36929258
+SWE,Sweden,Shrimps,0.4,243.5523356
+SWE,Sweden,Bivalves,0.5,61.18770904
+SWE,Sweden,Crustaceans,0.5,59.35803027
+SWE,Sweden,Marine fishes,0.5,3725.2701462699997
+SWE,Sweden,Salmonids,0.5,322.841329
+SWE,Sweden,Shrimps,0.5,309.4559646
+SWE,Sweden,Bivalves,0.6,78.86247334000001
+SWE,Sweden,Crustaceans,0.6,251.74586286
+SWE,Sweden,Marine fishes,0.6,4338.5038618300005
+SWE,Sweden,Salmonids,0.6,383.40009825
+SWE,Sweden,Shrimps,0.6,316.2860563
+SWE,Sweden,Bivalves,0.7,89.57419359
+SWE,Sweden,Crustaceans,0.7,521.95471871
+SWE,Sweden,Marine fishes,0.7,4907.73460738
+SWE,Sweden,Salmonids,0.7,442.35149301
+SWE,Sweden,Shrimps,0.7,355.0143362
+SWE,Sweden,Bivalves,0.8,125.47450055
+SWE,Sweden,Crustaceans,0.8,526.94639501
+SWE,Sweden,Marine fishes,0.8,5740.16010995
+SWE,Sweden,Salmonids,0.8,473.30722076999996
+SWE,Sweden,Shrimps,0.8,356.6782283
+SWE,Sweden,Bivalves,0.9,131.31434638000002
+SWE,Sweden,Crustaceans,0.9,531.0995258500001
+SWE,Sweden,Marine fishes,0.9,6485.278919750001
+SWE,Sweden,Salmonids,0.9,512.55183162
+SWE,Sweden,Shrimps,0.9,489.0988608
+SWE,Sweden,Bivalves,1,137.93353955999999
+SWE,Sweden,Crustaceans,1,535.7635643
+SWE,Sweden,Marine fishes,1,7280.57632883
+SWE,Sweden,Salmonids,1,560.96264559
+SWE,Sweden,Shrimps,1,490.651802
+SYR,Syria,Marine fishes,0.1,1.1047870530000001
+SYR,Syria,Tunas,0.1,0.47116216499999997
+SYR,Syria,Marine fishes,0.2,2.211509507
+SYR,Syria,Tunas,0.2,0.779006279
+SYR,Syria,Marine fishes,0.3,5.107832507
+SYR,Syria,Tunas,0.3,0.9268813579999999
+SYR,Syria,Marine fishes,0.4,6.157926235
+SYR,Syria,Tunas,0.4,0.8761294000000001
+SYR,Syria,Marine fishes,0.5,7.239349615
+SYR,Syria,Tunas,0.5,1.441408925
+SYR,Syria,Marine fishes,0.6,10.547246702999999
+SYR,Syria,Tunas,0.6,1.485245406
+SYR,Syria,Marine fishes,0.7,13.213925009
+SYR,Syria,Tunas,0.7,1.50036337
+SYR,Syria,Marine fishes,0.8,16.445131103
+SYR,Syria,Tunas,0.8,1.668765716
+SYR,Syria,Marine fishes,0.9,16.445131103
+SYR,Syria,Tunas,0.9,1.671712356
+SYR,Syria,Marine fishes,1,16.962459889
+SYR,Syria,Tunas,1,1.671712356
+TWN,Taiwan,Bivalves,0.1,6.1208860839999994
+TWN,Taiwan,Crustaceans,0.1,17.869520066
+TWN,Taiwan,Marine fishes,0.1,4294.112267201
+TWN,Taiwan,Shrimps,0.1,169.06874352999998
+TWN,Taiwan,Tunas,0.1,3122.743177166
+TWN,Taiwan,Bivalves,0.2,12.296789037
+TWN,Taiwan,Crustaceans,0.2,36.307961727
+TWN,Taiwan,Marine fishes,0.2,8406.504761697
+TWN,Taiwan,Shrimps,0.2,553.703131476
+TWN,Taiwan,Tunas,0.2,6194.097144106
+TWN,Taiwan,Bivalves,0.3,17.558983941
+TWN,Taiwan,Crustaceans,0.3,51.457753984
+TWN,Taiwan,Marine fishes,0.3,12349.049213922
+TWN,Taiwan,Shrimps,0.3,1060.2352709279999
+TWN,Taiwan,Tunas,0.3,9307.758881959
+TWN,Taiwan,Bivalves,0.4,22.133427972
+TWN,Taiwan,Crustaceans,0.4,71.233016834
+TWN,Taiwan,Marine fishes,0.4,16536.919443889
+TWN,Taiwan,Shrimps,0.4,1422.857687751
+TWN,Taiwan,Tunas,0.4,12333.771842873999
+TWN,Taiwan,Bivalves,0.5,27.637992203000003
+TWN,Taiwan,Crustaceans,0.5,89.816668777
+TWN,Taiwan,Marine fishes,0.5,20701.946288508
+TWN,Taiwan,Shrimps,0.5,1829.2803787320001
+TWN,Taiwan,Tunas,0.5,15410.396618215
+TWN,Taiwan,Bivalves,0.6,32.19768325
+TWN,Taiwan,Crustaceans,0.6,103.35763336
+TWN,Taiwan,Marine fishes,0.6,24875.850730938
+TWN,Taiwan,Shrimps,0.6,2098.3516411749997
+TWN,Taiwan,Tunas,0.6,18514.871726491
+TWN,Taiwan,Bivalves,0.7,38.268632898999996
+TWN,Taiwan,Crustaceans,0.7,124.931136377
+TWN,Taiwan,Marine fishes,0.7,28423.546386288
+TWN,Taiwan,Shrimps,0.7,3175.392467667
+TWN,Taiwan,Tunas,0.7,21434.683330073
+TWN,Taiwan,Bivalves,0.8,41.830318048
+TWN,Taiwan,Crustaceans,0.8,140.513019561
+TWN,Taiwan,Marine fishes,0.8,32229.504803627002
+TWN,Taiwan,Shrimps,0.8,3988.994291509
+TWN,Taiwan,Tunas,0.8,24484.82805364
+TWN,Taiwan,Bivalves,0.9,47.497087434
+TWN,Taiwan,Crustaceans,0.9,166.266668612
+TWN,Taiwan,Marine fishes,0.9,35843.01671162
+TWN,Taiwan,Shrimps,0.9,5054.436641982
+TWN,Taiwan,Tunas,0.9,27369.810873968
+TWN,Taiwan,Bivalves,1,52.390484846
+TWN,Taiwan,Crustaceans,1,185.657271839
+TWN,Taiwan,Marine fishes,1,39399.427774532
+TWN,Taiwan,Shrimps,1,6327.966146011
+TWN,Taiwan,Tunas,1,30259.342056379
+TZA,Tanzania,Marine fishes,0.1,290.37574905
+TZA,Tanzania,Tunas,0.1,219.555645208
+TZA,Tanzania,Marine fishes,0.2,649.95769111
+TZA,Tanzania,Tunas,0.2,402.872205708
+TZA,Tanzania,Marine fishes,0.3,910.6165016
+TZA,Tanzania,Shrimps,0.3,36.7553747
+TZA,Tanzania,Tunas,0.3,574.1914941050001
+TZA,Tanzania,Marine fishes,0.4,1227.8130166199999
+TZA,Tanzania,Shrimps,0.4,36.7553747
+TZA,Tanzania,Tunas,0.4,753.6678106630001
+TZA,Tanzania,Marine fishes,0.5,1552.54212882
+TZA,Tanzania,Shrimps,0.5,36.7553747
+TZA,Tanzania,Tunas,0.5,917.308320318
+TZA,Tanzania,Marine fishes,0.6,1774.68085163
+TZA,Tanzania,Shrimps,0.6,93.03752254
+TZA,Tanzania,Tunas,0.6,1105.200482882
+TZA,Tanzania,Marine fishes,0.7,2264.2008904
+TZA,Tanzania,Shrimps,0.7,108.655219
+TZA,Tanzania,Tunas,0.7,1258.75016047
+TZA,Tanzania,Marine fishes,0.8,2452.99435108
+TZA,Tanzania,Shrimps,0.8,108.655219
+TZA,Tanzania,Tunas,0.8,1334.28093261
+TZA,Tanzania,Marine fishes,0.9,2859.14025281
+TZA,Tanzania,Shrimps,0.9,108.655219
+TZA,Tanzania,Tunas,0.9,1581.49241706
+TZA,Tanzania,Marine fishes,1,3165.5866979
+TZA,Tanzania,Shrimps,1,151.4271529
+TZA,Tanzania,Tunas,1,1851.428640792
+THA,Thailand,Crustaceans,0.1,1.705149829
+THA,Thailand,Marine fishes,0.1,1477.5703256
+THA,Thailand,Shrimps,0.1,32.238508582
+THA,Thailand,Tunas,0.1,992.959798073
+THA,Thailand,Crustaceans,0.2,2.575807189
+THA,Thailand,Marine fishes,0.2,2990.6147229999997
+THA,Thailand,Shrimps,0.2,43.224695615
+THA,Thailand,Tunas,0.2,1940.134154891
+THA,Thailand,Crustaceans,0.3,12.69843165
+THA,Thailand,Marine fishes,0.3,4551.460499847
+THA,Thailand,Shrimps,0.3,71.009316134
+THA,Thailand,Tunas,0.3,2905.839029066
+THA,Thailand,Crustaceans,0.4,16.03907662
+THA,Thailand,Marine fishes,0.4,6090.33016341
+THA,Thailand,Shrimps,0.4,93.678117251
+THA,Thailand,Tunas,0.4,3814.520320103
+THA,Thailand,Crustaceans,0.5,57.84471891
+THA,Thailand,Marine fishes,0.5,7751.43384521
+THA,Thailand,Shrimps,0.5,171.52082873
+THA,Thailand,Tunas,0.5,4470.702056402
+THA,Thailand,Crustaceans,0.6,130.0219001
+THA,Thailand,Marine fishes,0.6,9576.37121711
+THA,Thailand,Shrimps,0.6,295.36616426
+THA,Thailand,Tunas,0.6,5010.0968506809995
+THA,Thailand,Crustaceans,0.7,170.4652343
+THA,Thailand,Marine fishes,0.7,11507.31346899
+THA,Thailand,Shrimps,0.7,371.6092355
+THA,Thailand,Tunas,0.7,5458.491430411
+THA,Thailand,Crustaceans,0.8,228.9935423
+THA,Thailand,Marine fishes,0.8,13295.98588626
+THA,Thailand,Shrimps,0.8,476.17913368
+THA,Thailand,Tunas,0.8,5976.4600824300005
+THA,Thailand,Crustaceans,0.9,322.8525669
+THA,Thailand,Marine fishes,0.9,15113.9416831
+THA,Thailand,Shrimps,0.9,624.44054471
+THA,Thailand,Tunas,0.9,6367.68856934
+THA,Thailand,Crustaceans,1,434.6557329
+THA,Thailand,Marine fishes,1,17057.4474305
+THA,Thailand,Shrimps,1,725.95728265
+THA,Thailand,Tunas,1,6788.798980709999
+TLS,Timor Leste,Marine fishes,0.1,0.103586988
+TLS,Timor Leste,Tunas,0.1,0.152645599
+TLS,Timor Leste,Marine fishes,0.2,0.184252329
+TLS,Timor Leste,Tunas,0.2,0.330779029
+TLS,Timor Leste,Marine fishes,0.3,0.267700252
+TLS,Timor Leste,Tunas,0.3,0.529578922
+TLS,Timor Leste,Marine fishes,0.4,0.34604414
+TLS,Timor Leste,Tunas,0.4,0.725969914
+TLS,Timor Leste,Marine fishes,0.5,0.437187844
+TLS,Timor Leste,Tunas,0.5,0.88800427
+TLS,Timor Leste,Marine fishes,0.6,0.518981614
+TLS,Timor Leste,Tunas,0.6,1.070817759
+TLS,Timor Leste,Marine fishes,0.7,0.623332855
+TLS,Timor Leste,Tunas,0.7,1.259379167
+TLS,Timor Leste,Marine fishes,0.8,0.782629588
+TLS,Timor Leste,Tunas,0.8,1.390689848
+TLS,Timor Leste,Marine fishes,0.9,0.907923127
+TLS,Timor Leste,Tunas,0.9,1.539129149
+TLS,Timor Leste,Marine fishes,1,1.009826571
+TLS,Timor Leste,Tunas,1,1.679954051
+TGO,Togo,Marine fishes,0.1,0.077856796
+TGO,Togo,Tunas,0.1,0.729302926
+TGO,Togo,Marine fishes,0.2,0.098257512
+TGO,Togo,Tunas,0.2,1.521098815
+TGO,Togo,Marine fishes,0.3,0.11518341
+TGO,Togo,Tunas,0.3,2.326105955
+TGO,Togo,Marine fishes,0.4,0.137467983
+TGO,Togo,Tunas,0.4,3.12451888
+TGO,Togo,Marine fishes,0.5,0.148936144
+TGO,Togo,Tunas,0.5,3.929445759
+TGO,Togo,Marine fishes,0.6,0.168093747
+TGO,Togo,Tunas,0.6,4.718880353
+TGO,Togo,Marine fishes,0.7,0.187466285
+TGO,Togo,Tunas,0.7,5.536345707
+TGO,Togo,Marine fishes,0.8,0.211056311
+TGO,Togo,Tunas,0.8,6.334573318
+TGO,Togo,Marine fishes,0.9,0.257011469
+TGO,Togo,Tunas,0.9,7.109206377
+TGO,Togo,Marine fishes,1,0.266122828
+TGO,Togo,Tunas,1,7.906050688
+TKL,Tokelau,Tunas,0.1,8.166256204
+TKL,Tokelau,Tunas,0.2,17.254801944
+TKL,Tokelau,Tunas,0.3,24.960676053
+TKL,Tokelau,Tunas,0.4,33.741826757
+TKL,Tokelau,Tunas,0.5,50.324273186999996
+TKL,Tokelau,Marine fishes,0.6,0.295909534
+TKL,Tokelau,Tunas,0.6,57.618727805
+TKL,Tokelau,Marine fishes,0.7,0.295909534
+TKL,Tokelau,Tunas,0.7,65.764778107
+TKL,Tokelau,Marine fishes,0.8,0.295909534
+TKL,Tokelau,Tunas,0.8,79.477134897
+TKL,Tokelau,Marine fishes,0.9,0.295909534
+TKL,Tokelau,Tunas,0.9,86.91053496800001
+TKL,Tokelau,Marine fishes,1,0.295909534
+TKL,Tokelau,Tunas,1,105.134867233
+TON,Tonga,Crustaceans,0.1,0.335066721
+TON,Tonga,Marine fishes,0.1,8.279578556
+TON,Tonga,Tunas,0.1,19.794374069
+TON,Tonga,Crustaceans,0.2,0.391848704
+TON,Tonga,Marine fishes,0.2,16.995387005999998
+TON,Tonga,Tunas,0.2,39.730016158
+TON,Tonga,Crustaceans,0.3,0.425958305
+TON,Tonga,Marine fishes,0.3,24.312497749000002
+TON,Tonga,Tunas,0.3,60.675545879
+TON,Tonga,Crustaceans,0.4,0.499973537
+TON,Tonga,Marine fishes,0.4,31.208633534999997
+TON,Tonga,Tunas,0.4,81.44945364
+TON,Tonga,Crustaceans,0.5,0.558221571
+TON,Tonga,Marine fishes,0.5,39.489641215
+TON,Tonga,Tunas,0.5,104.344752967
+TON,Tonga,Crustaceans,0.6,0.6213305
+TON,Tonga,Marine fishes,0.6,47.304978481000006
+TON,Tonga,Tunas,0.6,124.886737757
+TON,Tonga,Crustaceans,0.7,0.623667868
+TON,Tonga,Marine fishes,0.7,54.289583359999995
+TON,Tonga,Tunas,0.7,146.13739031400002
+TON,Tonga,Crustaceans,0.8,0.693137383
+TON,Tonga,Marine fishes,0.8,59.00657734
+TON,Tonga,Tunas,0.8,170.791220092
+TON,Tonga,Crustaceans,0.9,0.765831187
+TON,Tonga,Marine fishes,0.9,66.82195055
+TON,Tonga,Tunas,0.9,192.883968995
+TON,Tonga,Crustaceans,1,0.779158708
+TON,Tonga,Marine fishes,1,73.04001840000001
+TON,Tonga,Tunas,1,214.78233991899998
+TTO,Trinidad Tob,Marine fishes,0.1,114.801867148
+TTO,Trinidad Tob,Tunas,0.1,55.62686242
+TTO,Trinidad Tob,Marine fishes,0.2,223.620758084
+TTO,Trinidad Tob,Tunas,0.2,111.867610368
+TTO,Trinidad Tob,Marine fishes,0.3,335.541854375
+TTO,Trinidad Tob,Tunas,0.3,165.457164574
+TTO,Trinidad Tob,Marine fishes,0.4,456.30150816500003
+TTO,Trinidad Tob,Tunas,0.4,220.01229750899998
+TTO,Trinidad Tob,Marine fishes,0.5,628.896893722
+TTO,Trinidad Tob,Tunas,0.5,255.06910457499998
+TTO,Trinidad Tob,Marine fishes,0.6,695.7131059330001
+TTO,Trinidad Tob,Tunas,0.6,326.556790128
+TTO,Trinidad Tob,Marine fishes,0.7,817.150039306
+TTO,Trinidad Tob,Shrimps,0.7,22.21930064
+TTO,Trinidad Tob,Tunas,0.7,377.276985581
+TTO,Trinidad Tob,Marine fishes,0.8,945.511017756
+TTO,Trinidad Tob,Shrimps,0.8,39.76884172
+TTO,Trinidad Tob,Tunas,0.8,435.669272101
+TTO,Trinidad Tob,Marine fishes,0.9,999.6551837510001
+TTO,Trinidad Tob,Shrimps,0.9,137.1468217
+TTO,Trinidad Tob,Tunas,0.9,487.18471414600003
+TTO,Trinidad Tob,Marine fishes,1,1046.4043243449998
+TTO,Trinidad Tob,Shrimps,1,137.1474827
+TTO,Trinidad Tob,Tunas,1,546.816548411
+TUN,Tunisia,Marine fishes,0.1,42.204195969
+TUN,Tunisia,Tunas,0.1,55.032809261000004
+TUN,Tunisia,Marine fishes,0.2,73.561619991
+TUN,Tunisia,Tunas,0.2,128.2190752
+TUN,Tunisia,Marine fishes,0.3,94.877122621
+TUN,Tunisia,Tunas,0.3,186.10116481
+TUN,Tunisia,Marine fishes,0.4,129.87513493
+TUN,Tunisia,Tunas,0.4,249.92064321
+TUN,Tunisia,Marine fishes,0.5,174.43162519999998
+TUN,Tunisia,Tunas,0.5,306.45182963
+TUN,Tunisia,Marine fishes,0.6,221.134820693
+TUN,Tunisia,Tunas,0.6,364.32262662
+TUN,Tunisia,Marine fishes,0.7,252.491578265
+TUN,Tunisia,Tunas,0.7,426.85476237
+TUN,Tunisia,Marine fishes,0.8,296.71934514599997
+TUN,Tunisia,Tunas,0.8,490.91767031
+TUN,Tunisia,Marine fishes,0.9,326.710889584
+TUN,Tunisia,Tunas,0.9,562.34278353
+TUN,Tunisia,Marine fishes,1,372.754689843
+TUN,Tunisia,Tunas,1,614.2366322
+TUR,Turkey,Marine fishes,0.1,33.110036185
+TUR,Turkey,Tunas,0.1,62.90835111
+TUR,Turkey,Marine fishes,0.2,65.26119805399999
+TUR,Turkey,Tunas,0.2,124.727238103
+TUR,Turkey,Marine fishes,0.3,97.595325311
+TUR,Turkey,Tunas,0.3,184.148409375
+TUR,Turkey,Marine fishes,0.4,131.677715952
+TUR,Turkey,Tunas,0.4,254.13218481400003
+TUR,Turkey,Marine fishes,0.5,170.517670877
+TUR,Turkey,Tunas,0.5,318.515851473
+TUR,Turkey,Marine fishes,0.6,206.60409016699998
+TUR,Turkey,Tunas,0.6,374.163873668
+TUR,Turkey,Marine fishes,0.7,242.11478590899998
+TUR,Turkey,Tunas,0.7,434.08612171000004
+TUR,Turkey,Marine fishes,0.8,274.186492914
+TUR,Turkey,Tunas,0.8,501.75662443799996
+TUR,Turkey,Marine fishes,0.9,311.643515656
+TUR,Turkey,Tunas,0.9,569.374156564
+TUR,Turkey,Marine fishes,1,340.149219089
+TUR,Turkey,Tunas,1,624.270997566
+TUV,Tuvalu,Tunas,0.1,41.568500108
+TUV,Tuvalu,Tunas,0.2,83.191922525
+TUV,Tuvalu,Tunas,0.3,124.241354064
+TUV,Tuvalu,Tunas,0.4,166.175681122
+TUV,Tuvalu,Tunas,0.5,207.345795296
+TUV,Tuvalu,Tunas,0.6,248.317178531
+TUV,Tuvalu,Tunas,0.7,290.552558373
+TUV,Tuvalu,Tunas,0.8,332.44501434
+TUV,Tuvalu,Tunas,0.9,373.896556588
+TUV,Tuvalu,Tunas,1,415.289019846
+GBR,UK,Bivalves,0.1,1303.715662711
+GBR,UK,Crustaceans,0.1,531.0039583
+GBR,UK,Marine fishes,0.1,10578.004602858
+GBR,UK,Salmonids,0.1,0.391049823
+GBR,UK,Shrimps,0.1,1.148802318
+GBR,UK,Tunas,0.1,134.132526882
+GBR,UK,Bivalves,0.2,2592.923203081
+GBR,UK,Crustaceans,0.2,1182.006322205
+GBR,UK,Marine fishes,0.2,21140.794627618
+GBR,UK,Salmonids,0.2,0.762268607
+GBR,UK,Shrimps,0.2,3.038853446
+GBR,UK,Tunas,0.2,172.990282235
+GBR,UK,Bivalves,0.3,3967.287377996
+GBR,UK,Crustaceans,0.3,1917.589784578
+GBR,UK,Marine fishes,0.3,31574.586677735
+GBR,UK,Salmonids,0.3,0.907756767
+GBR,UK,Shrimps,0.3,15.910013584
+GBR,UK,Tunas,0.3,183.502390416
+GBR,UK,Bivalves,0.4,5358.861075402
+GBR,UK,Crustaceans,0.4,2645.986940768
+GBR,UK,Marine fishes,0.4,41939.278826769
+GBR,UK,Salmonids,0.4,1.164787958
+GBR,UK,Shrimps,0.4,37.088403019
+GBR,UK,Tunas,0.4,192.59779747299999
+GBR,UK,Bivalves,0.5,6829.329551838
+GBR,UK,Crustaceans,0.5,3217.092442935
+GBR,UK,Marine fishes,0.5,52313.556529324
+GBR,UK,Salmonids,0.5,1.3362490500000002
+GBR,UK,Shrimps,0.5,42.938111801
+GBR,UK,Tunas,0.5,202.50388236
+GBR,UK,Bivalves,0.6,8754.692857551001
+GBR,UK,Crustaceans,0.6,3957.109782216
+GBR,UK,Marine fishes,0.6,62345.551787577
+GBR,UK,Salmonids,0.6,1.4207567879999998
+GBR,UK,Shrimps,0.6,56.226748102
+GBR,UK,Tunas,0.6,210.19312762200002
+GBR,UK,Bivalves,0.7,10355.488588951
+GBR,UK,Crustaceans,0.7,4513.846285796
+GBR,UK,Marine fishes,0.7,72557.14053273501
+GBR,UK,Salmonids,0.7,1.553920239
+GBR,UK,Shrimps,0.7,72.105168772
+GBR,UK,Tunas,0.7,219.137043454
+GBR,UK,Bivalves,0.8,11825.296534746001
+GBR,UK,Crustaceans,0.8,5183.096182417
+GBR,UK,Marine fishes,0.8,83051.875510475
+GBR,UK,Salmonids,0.8,1.632353273
+GBR,UK,Shrimps,0.8,79.661216036
+GBR,UK,Tunas,0.8,226.786122337
+GBR,UK,Bivalves,0.9,13422.287438225001
+GBR,UK,Crustaceans,0.9,6153.743951105
+GBR,UK,Marine fishes,0.9,93052.992168242
+GBR,UK,Salmonids,0.9,1.796792003
+GBR,UK,Shrimps,0.9,80.405782237
+GBR,UK,Tunas,0.9,234.10125657199998
+GBR,UK,Bivalves,1,14935.076910184
+GBR,UK,Crustaceans,1,6774.568472426
+GBR,UK,Marine fishes,1,103371.02109822001
+GBR,UK,Salmonids,1,2.1999168449999997
+GBR,UK,Shrimps,1,82.492714444
+GBR,UK,Tunas,1,243.373499346
+VIR,US Virgin Is,Marine fishes,0.1,0.178890415
+VIR,US Virgin Is,Tunas,0.1,0.013607892
+VIR,US Virgin Is,Marine fishes,0.2,0.364548651
+VIR,US Virgin Is,Tunas,0.2,0.028960229
+VIR,US Virgin Is,Marine fishes,0.3,0.549333782
+VIR,US Virgin Is,Tunas,0.3,0.04021161
+VIR,US Virgin Is,Marine fishes,0.4,0.7309004920000001
+VIR,US Virgin Is,Tunas,0.4,0.055643243999999994
+VIR,US Virgin Is,Marine fishes,0.5,0.916882848
+VIR,US Virgin Is,Tunas,0.5,0.064799539
+VIR,US Virgin Is,Marine fishes,0.6,1.0996522039999999
+VIR,US Virgin Is,Tunas,0.6,0.083834787
+VIR,US Virgin Is,Marine fishes,0.7,1.2859212249999998
+VIR,US Virgin Is,Tunas,0.7,0.09521043800000001
+VIR,US Virgin Is,Marine fishes,0.8,1.467681975
+VIR,US Virgin Is,Tunas,0.8,0.102312334
+VIR,US Virgin Is,Marine fishes,0.9,1.6476129990000001
+VIR,US Virgin Is,Tunas,0.9,0.128747476
+VIR,US Virgin Is,Marine fishes,1,1.8257382229999999
+VIR,US Virgin Is,Tunas,1,0.13634659100000002
+USA,USA,Bivalves,0.1,271.694369172
+USA,USA,Crustaceans,0.1,17.58228433
+USA,USA,Marine fishes,0.1,2148.631736502
+USA,USA,Salmonids,0.1,558.7810884
+USA,USA,Shrimps,0.1,25.39232147
+USA,USA,Tunas,0.1,455.353918968
+USA,USA,Bivalves,0.2,540.292253109
+USA,USA,Crustaceans,0.2,74.238571386
+USA,USA,Marine fishes,0.2,3640.606174616
+USA,USA,Salmonids,0.2,1783.556828
+USA,USA,Shrimps,0.2,86.36795589
+USA,USA,Tunas,0.2,851.526152217
+USA,USA,Bivalves,0.3,809.3883096540001
+USA,USA,Crustaceans,0.3,85.105223782
+USA,USA,Marine fishes,0.3,5389.15609726
+USA,USA,Salmonids,0.3,2784.935107
+USA,USA,Shrimps,0.3,126.062113
+USA,USA,Tunas,0.3,1238.858555255
+USA,USA,Bivalves,0.4,1081.7833577810002
+USA,USA,Crustaceans,0.4,120.8058377
+USA,USA,Marine fishes,0.4,6951.769436488
+USA,USA,Salmonids,0.4,4091.619004
+USA,USA,Shrimps,0.4,162.0829797
+USA,USA,Tunas,0.4,1609.1961806260001
+USA,USA,Bivalves,0.5,1313.6090239450002
+USA,USA,Crustaceans,0.5,158.892364447
+USA,USA,Marine fishes,0.5,8533.691894648
+USA,USA,Salmonids,0.5,5232.11471
+USA,USA,Shrimps,0.5,234.3628794
+USA,USA,Tunas,0.5,1964.025980607
+USA,USA,Bivalves,0.6,1507.480487634
+USA,USA,Crustaceans,0.6,251.680291279
+USA,USA,Marine fishes,0.6,9998.421670493
+USA,USA,Salmonids,0.6,6630.624934
+USA,USA,Shrimps,0.6,277.7679601
+USA,USA,Tunas,0.6,2336.438118394
+USA,USA,Bivalves,0.7,1677.988923348
+USA,USA,Crustaceans,0.7,373.760962001
+USA,USA,Marine fishes,0.7,11250.650973063
+USA,USA,Salmonids,0.7,8179.075436
+USA,USA,Shrimps,0.7,337.2063598
+USA,USA,Tunas,0.7,2699.391327503
+USA,USA,Bivalves,0.8,1689.4557825129998
+USA,USA,Crustaceans,0.8,445.352946954
+USA,USA,Marine fishes,0.8,13061.139311998
+USA,USA,Salmonids,0.8,9091.594379
+USA,USA,Shrimps,0.8,487.8750566
+USA,USA,Tunas,0.8,3059.9288171939997
+USA,USA,Bivalves,0.9,1916.129667722
+USA,USA,Crustaceans,0.9,565.574766893
+USA,USA,Marine fishes,0.9,14952.199667687
+USA,USA,Salmonids,0.9,10015.61017
+USA,USA,Shrimps,0.9,554.77038943
+USA,USA,Tunas,0.9,3451.2253108130003
+USA,USA,Bivalves,1,2169.994042594
+USA,USA,Crustaceans,1,697.209225144
+USA,USA,Marine fishes,1,16642.811399064
+USA,USA,Salmonids,1,11036.19751
+USA,USA,Shrimps,1,560.82077151
+USA,USA,Tunas,1,3830.8045921030002
+UKR,Ukraine,Bivalves,0.1,0.949312063
+UKR,Ukraine,Crustaceans,0.1,6.112613363
+UKR,Ukraine,Marine fishes,0.1,110.121804703
+UKR,Ukraine,Bivalves,0.2,1.756059502
+UKR,Ukraine,Crustaceans,0.2,16.771505484000002
+UKR,Ukraine,Marine fishes,0.2,213.61662306899998
+UKR,Ukraine,Bivalves,0.3,2.494941287
+UKR,Ukraine,Crustaceans,0.3,40.921066745
+UKR,Ukraine,Marine fishes,0.3,304.569161356
+UKR,Ukraine,Bivalves,0.4,3.419169202
+UKR,Ukraine,Crustaceans,0.4,68.902246136
+UKR,Ukraine,Marine fishes,0.4,399.549752494
+UKR,Ukraine,Bivalves,0.5,4.376017218
+UKR,Ukraine,Crustaceans,0.5,93.903551138
+UKR,Ukraine,Marine fishes,0.5,481.511852897
+UKR,Ukraine,Bivalves,0.6,5.319940641
+UKR,Ukraine,Crustaceans,0.6,115.98282846
+UKR,Ukraine,Marine fishes,0.6,569.433343229
+UKR,Ukraine,Bivalves,0.7,6.156910898
+UKR,Ukraine,Crustaceans,0.7,139.292755081
+UKR,Ukraine,Marine fishes,0.7,667.359343444
+UKR,Ukraine,Bivalves,0.8,7.378199917
+UKR,Ukraine,Crustaceans,0.8,165.772797341
+UKR,Ukraine,Marine fishes,0.8,771.652738754
+UKR,Ukraine,Bivalves,0.9,8.365049367000001
+UKR,Ukraine,Crustaceans,0.9,195.118146225
+UKR,Ukraine,Marine fishes,0.9,828.685953713
+UKR,Ukraine,Bivalves,1,9.634510054
+UKR,Ukraine,Crustaceans,1,226.757560467
+UKR,Ukraine,Marine fishes,1,947.535318059
+URY,Uruguay,Bivalves,0.1,0.015155587
+URY,Uruguay,Crustaceans,0.1,2.256983125
+URY,Uruguay,Marine fishes,0.1,25.485043955
+URY,Uruguay,Bivalves,0.2,0.030913115
+URY,Uruguay,Crustaceans,0.2,8.316384498
+URY,Uruguay,Marine fishes,0.2,44.517676438
+URY,Uruguay,Bivalves,0.3,0.043964871999999995
+URY,Uruguay,Crustaceans,0.3,9.279312008
+URY,Uruguay,Marine fishes,0.3,74.165457987
+URY,Uruguay,Bivalves,0.4,0.049655057999999995
+URY,Uruguay,Crustaceans,0.4,10.48749506
+URY,Uruguay,Marine fishes,0.4,93.249210143
+URY,Uruguay,Bivalves,0.5,0.08477028
+URY,Uruguay,Crustaceans,0.5,11.2418697
+URY,Uruguay,Marine fishes,0.5,120.715295997
+URY,Uruguay,Bivalves,0.6,0.103661549
+URY,Uruguay,Crustaceans,0.6,17.01261534
+URY,Uruguay,Marine fishes,0.6,144.544955627
+URY,Uruguay,Bivalves,0.7,0.11584820800000001
+URY,Uruguay,Crustaceans,0.7,17.8440497
+URY,Uruguay,Marine fishes,0.7,176.057476386
+URY,Uruguay,Bivalves,0.8,0.126490286
+URY,Uruguay,Crustaceans,0.8,19.08465662
+URY,Uruguay,Marine fishes,0.8,202.753346616
+URY,Uruguay,Bivalves,0.9,0.165801834
+URY,Uruguay,Crustaceans,0.9,20.04166873
+URY,Uruguay,Marine fishes,0.9,218.71819747199999
+URY,Uruguay,Bivalves,1,0.20798814599999998
+URY,Uruguay,Crustaceans,1,21.05817199
+URY,Uruguay,Marine fishes,1,254.31247506100001
+VUT,Vanuatu,Bivalves,0.1,0.029660785
+VUT,Vanuatu,Crustaceans,0.1,3.056911165
+VUT,Vanuatu,Marine fishes,0.1,252.04797722
+VUT,Vanuatu,Tunas,0.1,267.287614173
+VUT,Vanuatu,Bivalves,0.2,0.030246531
+VUT,Vanuatu,Crustaceans,0.2,7.105190969
+VUT,Vanuatu,Marine fishes,0.2,502.49432598
+VUT,Vanuatu,Tunas,0.2,533.173850839
+VUT,Vanuatu,Bivalves,0.3,0.030246531
+VUT,Vanuatu,Crustaceans,0.3,10.378007829
+VUT,Vanuatu,Marine fishes,0.3,767.12816558
+VUT,Vanuatu,Tunas,0.3,799.130897389
+VUT,Vanuatu,Bivalves,0.4,0.032740906
+VUT,Vanuatu,Crustaceans,0.4,12.46495731
+VUT,Vanuatu,Marine fishes,0.4,1009.45793738
+VUT,Vanuatu,Tunas,0.4,1063.606193969
+VUT,Vanuatu,Bivalves,0.5,0.036821073
+VUT,Vanuatu,Crustaceans,0.5,16.962411347
+VUT,Vanuatu,Marine fishes,0.5,1272.34903287
+VUT,Vanuatu,Tunas,0.5,1328.728638433
+VUT,Vanuatu,Bivalves,0.6,0.036821073
+VUT,Vanuatu,Crustaceans,0.6,19.056129544999997
+VUT,Vanuatu,Marine fishes,0.6,1511.87739377
+VUT,Vanuatu,Tunas,0.6,1595.298288635
+VUT,Vanuatu,Bivalves,0.7,0.036821073
+VUT,Vanuatu,Crustaceans,0.7,21.997435462
+VUT,Vanuatu,Marine fishes,0.7,1783.3698568700001
+VUT,Vanuatu,Tunas,0.7,1859.0508220479999
+VUT,Vanuatu,Bivalves,0.8,0.0386316
+VUT,Vanuatu,Crustaceans,0.8,25.9132276
+VUT,Vanuatu,Marine fishes,0.8,2064.81030737
+VUT,Vanuatu,Tunas,0.8,2125.833141011
+VUT,Vanuatu,Bivalves,0.9,0.039864503
+VUT,Vanuatu,Crustaceans,0.9,29.512187821
+VUT,Vanuatu,Marine fishes,0.9,2216.29311047
+VUT,Vanuatu,Tunas,0.9,2392.079501176
+VUT,Vanuatu,Bivalves,1,0.039864503
+VUT,Vanuatu,Crustaceans,1,33.383201740000004
+VUT,Vanuatu,Marine fishes,1,2592.09288397
+VUT,Vanuatu,Tunas,1,2656.15230842
+VEN,Venezuela,Crustaceans,0.1,517.9181275
+VEN,Venezuela,Marine fishes,0.1,697.806682282
+VEN,Venezuela,Shrimps,0.1,48.69094506
+VEN,Venezuela,Tunas,0.1,2506.169383572
+VEN,Venezuela,Crustaceans,0.2,1043.399976
+VEN,Venezuela,Marine fishes,0.2,1229.616872507
+VEN,Venezuela,Shrimps,0.2,260.033454
+VEN,Venezuela,Tunas,0.2,4994.336789934
+VEN,Venezuela,Crustaceans,0.3,1428.129547
+VEN,Venezuela,Marine fishes,0.3,1758.789252519
+VEN,Venezuela,Shrimps,0.3,462.1625559
+VEN,Venezuela,Tunas,0.3,7479.006572824
+VEN,Venezuela,Crustaceans,0.4,2069.228124
+VEN,Venezuela,Marine fishes,0.4,2354.173195422
+VEN,Venezuela,Shrimps,0.4,614.9033353
+VEN,Venezuela,Tunas,0.4,9966.86382444
+VEN,Venezuela,Crustaceans,0.5,2581.530104
+VEN,Venezuela,Marine fishes,0.5,2912.939368133
+VEN,Venezuela,Shrimps,0.5,867.2150715
+VEN,Venezuela,Tunas,0.5,12443.76590441
+VEN,Venezuela,Crustaceans,0.6,3100.208674
+VEN,Venezuela,Marine fishes,0.6,3414.812640044
+VEN,Venezuela,Shrimps,0.6,1095.558648
+VEN,Venezuela,Tunas,0.6,14931.8615585
+VEN,Venezuela,Crustaceans,0.7,3318.83248
+VEN,Venezuela,Marine fishes,0.7,4083.00312368
+VEN,Venezuela,Shrimps,0.7,1230.853653
+VEN,Venezuela,Tunas,0.7,17412.76925181
+VEN,Venezuela,Crustaceans,0.8,4118.101579
+VEN,Venezuela,Marine fishes,0.8,4711.8131823
+VEN,Venezuela,Shrimps,0.8,1379.812313
+VEN,Venezuela,Tunas,0.8,19892.22430833
+VEN,Venezuela,Crustaceans,0.9,4411.784483
+VEN,Venezuela,Marine fishes,0.9,5332.803724813
+VEN,Venezuela,Shrimps,0.9,1416.705751
+VEN,Venezuela,Tunas,0.9,22373.31467089
+VEN,Venezuela,Crustaceans,1,5130.785106
+VEN,Venezuela,Marine fishes,1,6041.2165912929995
+VEN,Venezuela,Shrimps,1,1578.627081
+VEN,Venezuela,Tunas,1,24852.99408316
+VNM,Viet Nam,Tunas,0.1,2481.87062152
+VNM,Viet Nam,Tunas,0.2,4987.81504795
+VNM,Viet Nam,Tunas,0.3,7519.28579099
+VNM,Viet Nam,Tunas,0.4,10041.69168061
+VNM,Viet Nam,Tunas,0.5,12551.14399619
+VNM,Viet Nam,Tunas,0.6,15083.83354163
+VNM,Viet Nam,Tunas,0.7,17608.57268142
+VNM,Viet Nam,Tunas,0.8,20096.783182180003
+VNM,Viet Nam,Tunas,0.9,22602.365174090002
+VNM,Viet Nam,Tunas,1,25193.1980117
+YEM,Yemen,Marine fishes,0.1,1410.25411458
+YEM,Yemen,Shrimps,0.1,3.906273385
+YEM,Yemen,Tunas,0.1,941.01247073
+YEM,Yemen,Marine fishes,0.2,2839.07857083
+YEM,Yemen,Shrimps,0.2,3.906273385
+YEM,Yemen,Tunas,0.2,1854.584476403
+YEM,Yemen,Marine fishes,0.3,4224.27360961
+YEM,Yemen,Shrimps,0.3,8.862704904
+YEM,Yemen,Tunas,0.3,2808.509138816
+YEM,Yemen,Marine fishes,0.4,5761.85652882
+YEM,Yemen,Shrimps,0.4,36.47025043
+YEM,Yemen,Tunas,0.4,3720.499937955
+YEM,Yemen,Marine fishes,0.5,7372.98210082
+YEM,Yemen,Shrimps,0.5,79.49208636
+YEM,Yemen,Tunas,0.5,4525.704912364
+YEM,Yemen,Marine fishes,0.6,8750.37877701
+YEM,Yemen,Shrimps,0.6,109.7989672
+YEM,Yemen,Tunas,0.6,5426.806354191
+YEM,Yemen,Marine fishes,0.7,10444.8721558
+YEM,Yemen,Shrimps,0.7,120.3298212
+YEM,Yemen,Tunas,0.7,6227.532940852
+YEM,Yemen,Marine fishes,0.8,11835.0775722
+YEM,Yemen,Shrimps,0.8,146.9289884
+YEM,Yemen,Tunas,0.8,7084.617936905999
+YEM,Yemen,Marine fishes,0.9,13113.794169699999
+YEM,Yemen,Shrimps,0.9,198.1976833
+YEM,Yemen,Tunas,0.9,7880.813176821999
+YEM,Yemen,Marine fishes,1,15122.6423937
+YEM,Yemen,Shrimps,1,238.1968311
+YEM,Yemen,Tunas,1,8741.62203185

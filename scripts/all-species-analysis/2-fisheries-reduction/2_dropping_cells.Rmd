@@ -184,6 +184,11 @@ fwrite(catch_loss_list,
 catch_loss <- fread("/home/shares/aquaculture/ARF/data/LostCatchByCountryAndSpecies.csv")
 saveRDS(object = catch_loss,file = here::here("data/generated-data/LostCatchByCountryAndSpecies.rds"))
 
+
+effort_data |> pull(Binary) |> unique()
+effort_data |> filter(Binary == "CBA") |> pull(CommonName) |> unique()
+effort_data |> filter(Binary == "Domestic") |> pull(CommonName) |> unique()
+
 ```
 
 # 3) Calculate the proportional reduction in fishing pressure in each cell, by gear type -----
