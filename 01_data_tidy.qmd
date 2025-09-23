@@ -5,17 +5,19 @@ editor: visual
 ---
 
 Set up
+
 ```{r}
 library(tidyverse)
 library(janitor)
 library(here)
+library(data.table)
+library(dtplyr)
 
 source("src/functions.R")
 
-
 #point to aquaculture folder on aurora
 dir_a <- c('Windows' = '//aurora.nceas.ucsb.edu/aquaculture',
-           'Linux'   = '/home/shares/aquaculture')[[ Sys.info()[['sysname']] ]]
+           'Linux'   = '/shares/aquaculture')[[ Sys.info()[['sysname']] ]]
 
 library(RColorBrewer)
 library(terra)
@@ -30,14 +32,13 @@ cols <- rev(colorRampPalette(brewer.pal(9, 'Spectral'))(255)) # rainbow color sc
 
 ```
 
-
 # Prepare the fisheries data
 
-
 Bring in data
+
 ```{r}
 
-
+setwd("/home")
 
 catch <- fread(file.path(dir_a, "input/Watson/v5.0/Catch2015_2019.csv")) |> lazy_dt(immutable = FALSE) |> filter(IYear == 2017)
 
@@ -66,7 +67,6 @@ catch_joined |> pull(ReportedNIND) |> sum(na.rm=TRUE) + catch_joined |> pull(Rep
 
 ```
 
-
 Need to filter the catch data by which groups we are considering too.
 
 ```{r}
@@ -79,9 +79,6 @@ catch_joined
 
 
 ```
-
-
-
 
 Create a raster of cell numbers
 
@@ -121,4 +118,3 @@ catch_density <-
 sum(catch_density$Reported)
 sum(data$Reported)
 ```
-

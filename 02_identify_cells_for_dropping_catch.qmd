@@ -4,15 +4,9 @@ format: html
 editor: visual
 ---
 
-Overview: Takes "ShrinkingFishingAreas_Analysis.R" and converts it to use real Watson data:
-shrinking the fisheries areas by iteratively dropping out the least productive cells.
+Overview: Takes "ShrinkingFishingAreas_Analysis.R" and converts it to use real Watson data: shrinking the fisheries areas by iteratively dropping out the least productive cells.
 
-Procedure is to:
-1) Load catch (effort) data and country-specific AQ targets1b) Calculate targets from 1-100% of total catches
-2) Order catch cells by catch and sum up cumulative catch data
-3) Calculate the target to be met by each gear type
-4) drop cells until the catch reduction target is met
-
+Procedure is to: 1) Load catch (effort) data and country-specific AQ targets1b) Calculate targets from 1-100% of total catches 2) Order catch cells by catch and sum up cumulative catch data 3) Calculate the target to be met by each gear type 4) drop cells until the catch reduction target is met
 
 ```{r setup, include=FALSE}
 
@@ -25,7 +19,7 @@ library(here)
 options(dplyr.width = Inf)
 ```
 
-1) Clean up, load catch data, cell info and country-specific AQ targets. We do not drop catch across only 'aquaculture-suitable species' but across all species except forage fish.
+1)  Clean up, load catch data, cell info and country-specific AQ targets. We do not drop catch across only 'aquaculture-suitable species' but across all species except forage fish.
 
 ```{r}
 
@@ -107,8 +101,8 @@ targets %>%
   .$x %>% sum()
 ```
 
-1b) Calculate targets from 10-100% of total catches -----
-First need to sum up totals across countries as we're not setting species-specific targets 
+1b) Calculate targets from 10-100% of total catches ----- First need to sum up totals across countries as we're not setting species-specific targets
+
 ```{r}
 
 targets <- targets %>%
@@ -125,7 +119,6 @@ targets <- data.table(targets)
 effort_data <- data.table(effort_data)
 
 ```
-
 
 ```{r}
 
@@ -161,7 +154,8 @@ catch_groupings[, cumulative_catch := cumsum(cpua_catch_total),
 
 
 ```
-3) Calculate the target to be met by each gear type -----
+
+3)  Calculate the target to be met by each gear type -----
 
 Calculate the proportion of total catch of each country that comes from each gear type
 
@@ -183,9 +177,11 @@ target_gear[, gear_target := target * prop_gear_catch]
 
 
 ```
-4) Drop cells until catch reduction is met ----
+
+4)  Drop cells until catch reduction is met ----
 
 4a) Work out which cells we need to pick from -----
+
 ```{r}
 
 # Join the tables, put whether the target is met for each CPUA grouping
@@ -219,11 +215,7 @@ some_selected <- to_select %>%
 
 ```
 
-
-
-4b) Replicate effort data and assign cells to "definitely", "definitely not" or "possibly" picked -----
-Because of its size, convert effort to a datatable 
-
+4b) Replicate effort data and assign cells to "definitely", "definitely not" or "possibly" picked ----- Because of its size, convert effort to a datatable
 
 ```{r}
 #I've now saved this and import it below for speed / ease
@@ -266,8 +258,8 @@ rm(effort_dt)
 
 ```
 
-
 4c) Adjust targets by whatever is definitely selected ----
+
 ```{r}
 
 catch_all_selected <- effort_all_selected[, list(target_met = sum(total_catch_per_km * ocean_area)), 
@@ -296,7 +288,9 @@ fwrite(effort_some_selected,
 rm(list = ls())
 
 ```
+
 Continuation of Dave's code
+
 ```{r}
 
 # 4c) Pick the cells that need it -----
@@ -354,8 +348,8 @@ cell_sample_fun <- function(target, effort){
 
 ```
 
-
 Split the targets across cores
+
 ```{r}
 
 # Keep this kinda low to avoid killing aurora
@@ -384,7 +378,7 @@ Sys.time() - t1 #11 minutes
 
 ```
 
-4) How many times is each cell dropped?
+4)  How many times is each cell dropped?
 
 ```{r}
 cell_summary_fun <- function(df){
@@ -406,8 +400,8 @@ rm(effort_some_selected, df_list, split_df, target_gear)
 
 ```
 
+5)  Bind all the cells back together ----
 
- 5) Bind all the cells back together ----
 ```{r}
 
 always_selected <- fread("/home/shares/aquaculture/ARF/data/cells_all_selected.csv")
@@ -434,12 +428,11 @@ selected_cells <- rbindlist(list(selected_cells,
 selected_cells[CountryName == "Cura\xe7ao", CountryName := "Curacao"]
 ```
 
-6) Save file -----
+6)  Save file -----
+
 ```{r}
 
 fwrite(selected_cells, 
        file = paste("/home/shares/aquaculture/ARF/data/cells_selected_for_no_fishing",
                     n_reps, "runs.csv", sep = "_"))
 ```
-
-
