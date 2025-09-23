@@ -12,16 +12,8 @@ library(janitor)
 library(here)
 library(data.table)
 library(dtplyr)
-
-source("src/functions.R")
-
-#point to aquaculture folder on aurora
-dir_a <- c('Windows' = '//aurora.nceas.ucsb.edu/aquaculture',
-           'Linux'   = '/shares/aquaculture')[[ Sys.info()[['sysname']] ]]
-
 library(RColorBrewer)
 library(terra)
-library(tidyverse)
 library(readxl)
 library(here)
 
@@ -34,25 +26,25 @@ cols <- rev(colorRampPalette(brewer.pal(9, 'Spectral'))(255)) # rainbow color sc
 
 # Prepare the fisheries data
 
-Bring in data
+Fishery data from Watson et al., 2018 - Mapping nearly a century and a half of global marine fishing: 1869–2015
 
 ```{r}
 
 setwd("/home")
 
-catch <- fread(file.path(dir_a, "input/Watson/v5.0/Catch2015_2019.csv")) |> lazy_dt(immutable = FALSE) |> filter(IYear == 2017)
+# catch data per pixel coordinates, country code, gear type, and taxa.
+catch <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Catch2015_2019.csv")) |> lazy_dt(immutable = FALSE) |> filter(IYear == 2017)
 
-cells <- fread(file.path(dir_a, "input/Watson/v5.0/Codes_cells.csv")) |> lazy_dt(immutable = FALSE)
+cells <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_cells.csv")) |> lazy_dt(immutable = FALSE)
 
-country <- fread(file.path(dir_a, "input/Watson/v5.0/Codes_country.csv")) |> lazy_dt(immutable = FALSE)
+country <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_country.csv")) |> lazy_dt(immutable = FALSE)
 
-gears <- fread(file.path(dir_a, "input/Watson/v5.0/Codes_gear.csv")) |> lazy_dt(immutable = FALSE) |> select(Gear, FleetGearName, VBDesc) |> distinct() 
+gears <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_gear.csv")) |> lazy_dt(immutable = FALSE) |> select(Gear, FleetGearName, VBDesc) |> distinct() 
 
-taxa <- fread(file.path(dir_a, "input/Watson/v5.0/Codes_taxa.csv")) |> lazy_dt(immutable = FALSE)
+taxa <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_taxa.csv")) |> lazy_dt(immutable = FALSE)
 
-#join the catch and reference data
-
-catch_joined <- 
+## join the catch and reference data
+catch_density <- 
     catch |> 
     left_join(cells, by = "Cell") |>
     left_join(country, by = c("CNumber" = "Cnumber")) |>
@@ -62,21 +54,15 @@ catch_joined <-
 
 
 #checks - Industrial and non industrial reported ~ = 83 Million tonnes we'll use reported quantities for Industrial - 77 million
-  
-catch_joined |> pull(ReportedNIND) |> sum(na.rm=TRUE) + catch_joined |> pull(ReportedIND) |> sum(na.rm=TRUE)
+catch_density |> pull(ReportedNIND) |> sum(na.rm=TRUE) + catch_density |> pull(ReportedIND) |> sum(na.rm=TRUE)
 
-```
+catch_density <- catch_density |> 
+  select(Cell,LonCentre, LatCentre, Reported = ReportedIND, Taxonkey, Gear, FGearCode, CNumber,OceanAreasqkm)  |>  #Reported is in tonnes/cell
+  mutate(catch_per_km = Reported/OceanAreasqkm, 
+         catch_per_km_log=log(Reported/OceanAreasqkm))
 
-Need to filter the catch data by which groups we are considering too.
-
-```{r}
-
-#need to join ISSCAAP data for groupings
-
-
-catch_joined
-
-
+#check integrity of data is maintained
+sum(catch_density$Reported)
 
 ```
 
@@ -84,37 +70,25 @@ Create a raster of cell numbers
 
 ```{r}
 
-cells_raster <- 
-  cells |> 
-  rename(x = LonCentre, y = LatCentre, z = Cell) |>  #I renamed these xyz to use in the rasterFromXYZ() function below
-  select(x,y,z) |> 
-  rast(type = "xyz")
+## Calculate extent
+ext <- ext(min(catch_density$LonCentre,na.rm = T), max(catch_density$LonCentre,na.rm = T), min(catch_density$LatCentre,na.rm = T), max(catch_density$LatCentre,na.rm = T))
 
+# Create raster template
+r_template <- rast(ext, resolution = 0.1, crs = "EPSG:4326")
 
+# Vectorize catch data
+cells_vector <- vect(catch_density, geom = c("LonCentre", "LatCentre"), crs = "EPSG:4326")
 
+# Rasterize catch data
+cells_raster <- rasterize(cells_vector, r_template, field = "catch_per_km_log")
 
 ```
 
-Create catch density data i.e., tonnes per unit area
+Filter the catch data by species that are also found in aquaculture.
 
 ```{r}
 
-catch_density <- 
-  data |> 
-  select(-IUU, -Discards) |> 
-  left_join(index, by = "ID")  |>
-  select(ID, Cell, Reported = Reported.x, Taxonkey, Gear, FGearCode, CNumber)  |>  #Reported is in tonnes/cell
-  left_join(gears) |> 
-  select(-FAOGearName, -FAOGearCode)  |>  #these are causing duplicates because one gear has multiple FAO names
-  distinct() |> 
-  left_join(country_id, by = c("CNumber" = "Country"))  |> 
-  left_join(taxa, by = c("Taxonkey" = "TaxonKey")) |> 
-  left_join(cells)  |> 
-  mutate(catch_per_km = Reported/OceanAreasqkm) #dividing catch by cell area
+#need to join ISSCAAP data for groupings
 
 
-#check integrity of data is maintained
-
-sum(catch_density$Reported)
-sum(data$Reported)
 ```
