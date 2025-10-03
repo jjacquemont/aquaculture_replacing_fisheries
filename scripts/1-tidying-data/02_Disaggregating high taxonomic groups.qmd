@@ -232,38 +232,75 @@ map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
   
   ## Get species IDs
   # vector of Aquamaps IDs (among species that have Aquamaps distribution) 
-  am_sids <- spp_in_taxon %>% filter(source == 'aquamaps') %>% .$am_sid 
-  am_sids_restricted <- spp_in_taxon %>% filter(source == 'aquamaps') %>%
-    filter(present==TRUE) %>% .$am_sid 
+  am_sids_ben <- spp_in_taxon %>%
+    filter(source == 'aquamaps' & wcol!="pel") %>% # we consider that all species (benthic, benthopelagic and reef) except strictly pelagic species could be caught by benthic gear
+    .$am_sid 
+  am_sids_ben_restricted <- spp_in_taxon %>%
+    filter(source == 'aquamaps' & wcol!="pel" & present==TRUE) %>%
+    .$am_sid 
+  am_sids_pel <- spp_in_taxon %>% 
+    filter(source == 'aquamaps' & wcol!="ben") %>% .$am_sid 
+  am_sids_pel_restricted <- spp_in_taxon %>% 
+    filter(source == 'aquamaps' & wcol!="ben" & present==TRUE) %>% 
+    .$am_sid 
+  
    # vector of IUCN IDs (among species that have IUCN distribution) 
-  iucn_sids <- spp_in_taxon %>% filter(source == 'iucn') %>% .$iucn_sid 
-  iucn_sids_restricted <- spp_in_taxon %>% filter(source == 'iucn') %>%
-    filter(present==TRUE) %>% .$iucn_sid 
+  iucn_sids_ben <- spp_in_taxon %>% 
+    filter(source == 'iucn' & wcol!="pel") %>%
+    .$iucn_sid 
+  iucn_sids_ben_restricted <- spp_in_taxon %>%
+  filter(source == 'iucn' & wcol!="pel" & present==TRUE) %>%
+     .$iucn_sid 
+    iucn_sids_pel <- spp_in_taxon %>% filter(source == 'iucn' & wcol!="ben") %>%
+      .$iucn_sid 
+  iucn_sids_pel_restricted <- spp_in_taxon %>%
+    filter(source == 'iucn' & wcol!="ben" & present==TRUE)  %>%
+    .$iucn_sid 
   
   ## Identify all cells were species are present
   # Aquamaps cells 
-  am_tx_cells <- am_spp_cells %>%filter(am_sid %in% am_sids) %>%rename(id = am_sid)
-  am_tx_cells_restricted <- am_spp_cells %>%filter(am_sid %in% am_sids_restricted) %>%
-    rename(id = am_sid)
+  am_tx_cells_ben <- am_spp_cells %>%filter(am_sid %in% am_sids_ben) %>%
+    rename(id = am_sid) %>%
+    mutate(wcol='ben',restricted='FALSE')
+  am_tx_cells_pel <- am_spp_cells %>%filter(am_sid %in% am_sids_pel) %>%
+    rename(id = am_sid)%>%
+    mutate(wcol='pel',restricted='FALSE')
+  am_tx_cells_ben_restricted <- am_spp_cells %>%filter(am_sid %in% am_sids_ben_restricted) %>%
+    rename(id = am_sid)%>%
+    mutate(wcol='ben',restricted='TRUE')
+  am_tx_cells_pel_restricted <- am_spp_cells %>%filter(am_sid %in% am_sids_pel_restricted) %>%
+    rename(id = am_sid)%>%
+    mutate(wcol='pel',restricted='TRUE')
   # IUCN cells
-  iucn_tx_cells <- iucn_spp_cells %>%filter(iucn_sid %in% iucn_sids) %>%
-    mutate(id = as.character(iucn_sid)) ### to bind with Aquamaps cells
-  iucn_tx_cells_restricted <- iucn_spp_cells %>%filter(iucn_sid %in% iucn_sids_restricted) %>%
-    mutate(id = as.character(iucn_sid)) ### to bind with Aquamaps cells
+  iucn_tx_cells_ben <- iucn_spp_cells %>%filter(iucn_sid %in% iucn_sids_ben) %>%
+    mutate(id = as.character(iucn_sid))%>%
+    mutate(wcol='ben',restricted='FALSE') ### to bind with Aquamaps cells
+  iucn_tx_cells_ben_restricted <- iucn_spp_cells %>%
+    filter(iucn_sid %in% iucn_sids_ben_restricted) %>%
+    mutate(id = as.character(iucn_sid))%>%
+    mutate(wcol='ben',restricted='TRUE') ### to bind with Aquamaps cells
+   iucn_tx_cells_pel <- iucn_spp_cells %>%
+     filter(iucn_sid %in% iucn_sids_pel) %>%
+     mutate(id = as.character(iucn_sid), wcol='pel',restricted='FALSE') 
+  iucn_tx_cells_pel_restricted <- iucn_spp_cells %>%
+    filter(iucn_sid %in% iucn_sids_pel_restricted) %>%
+    mutate(id = as.character(iucn_sid),wcol='pel',restricted='TRUE')
+
   
   ## Nb of affiliated species in each cell of the higher taxa distribution
-  tx_cell_sum <- am_tx_cells %>%
-    bind_rows(iucn_tx_cells) %>%
-    group_by(loiczid) %>%
+  tx_cell_sum <- am_tx_cells_ben %>%
+    bind_rows(iucn_tx_cells_ben,iucn_tx_cells_pel,am_tx_cells_pel) %>%
+    group_by(loiczid,wcol) %>%
     summarize(n_spp = n_distinct(id))
   
-  tx_cell_sum_restricted <- am_tx_cells_restricted %>%
-    bind_rows(iucn_tx_cells_restricted) %>%
-    group_by(loiczid) %>%
+  tx_cell_sum_restricted <- am_tx_cells_ben_restricted %>%
+    bind_rows(iucn_tx_cells_ben_restricted,iucn_tx_cells_pel_restricted,
+              am_tx_cells_pel_restricted) %>%
+    group_by(loiczid,wcol) %>%
     summarize(n_spp_restricted = n_distinct(id))
   
   tx_cell_sum <- tx_cell_sum %>%
-    left_join(tx_cell_sum_restricted)
+    left_join(tx_cell_sum_restricted,by=c("loiczid","wcol"))
   
   # case when no cells is detected for that taxa
   if(nrow(tx_cell_sum) == 0) {
