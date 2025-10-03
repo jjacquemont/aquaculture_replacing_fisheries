@@ -1,0 +1,384 @@
+---
+title: "Disaggregating high taxonomic groups"
+format: html
+editor: visual
+execute:
+  working-directory: /home/jacquemont/aquaculture_replacing_fisheries
+---
+
+### Summary
+
+Read in data from Watson (2018) and collapse down to targeted catch by taxon and cell, across benthic gear types and pelagic gear types separately. Save out as rasters (or csvs) per species.
+
+## Higher-order taxonomic catch data
+
+For higher-order taxonomic fishing data (i.e., not at species level):
+
+-   Identify all spp in that taxon with species distributions in AquaMaps and IUCN.
+    -   Prioritize AquaMaps range maps with occurcells \>= 10, then IUCN.
+-   Generate a map of spp richness for the taxon (unique spp in each cell).
+    -   For AquaMaps maps, use probability threshold of 50%.
+-   Map out total catch across pelagic and benthic gear types for this taxon.
+-   Save out as a dataframe of cell ID, total catch, number of species. Alternately: raster of catch, raster of species. Use Watson `taxonkey` in filename.
+    -   It is quite convenient that Watson's cell ID is identical to LOICZID.
+    -   should it be an `inner_join` to reduce resulting files and duplicated info? the taxon-level map is unimportant beyond this step (for now) so yes.
+    -   Number of species can be used to portion out catch uniformly among members of the taxon present in the cell.
+
+Note that there are many duplicates at higher orders - e.g., there are three separate `taxonkey` values for general marine fishes (Actinopterygii). But since catch values are assigned to each of these, it is possible that in a single cell, some catch is associated with each of the taxon keys... so the catch is additive across all.
+
+```{r setup, echo = TRUE, message = FALSE, warning = FALSE}
+setwd("/home/jacquemont/aquaculture_replacing_fisheries")
+library(oharac) ### remotes::install_github('oharac/oharac')
+  ### includes some helper functions, e.g., dt_join
+library(tidyverse)
+library(here)
+library(dtplyr)
+library(dplyr)
+library(data.table)
+
+source(file.path('data/raw-data/disaggregation_Casey/common_fxns.R'))
+source(file.path('data/raw-data/disaggregation_Casey/stressor_fxns.R')) 
+```
+
+**Establish taxa list occurring in the Watson dataset**, including species belonging to higher taxonomic groupings listed in the dataset. Species included within higher taxonomic groupings are established using the taxonomic data from Worms.
+
+This expanded list of species is then joined with IUCN and Aquamaps species IDs using scientific names.
+
+> '**watson_maps_spp_df'** is the final table containing all species in the watson datasets (+ those potentially within higher taxonomic groupings) matched with IDs from other datasets.
+
+```{r TAXA: read in watson and aquamaps taxa data}
+setwd("/home/jacquemont/aquaculture_replacing_fisheries")
+
+#### 1 - Download datasets
+# Aquamaps species ID
+am_spp_ids <- as_tibble(get_am_spp_info()) %>%
+  filter(occur_cells >= 10) %>%
+  dplyr::select(am_sid, sciname) %>%
+  distinct()
+
+# IUCN species ID
+iucn_spp_ids <- read_csv(file.path('data/raw-data/disaggregation_Casey/iucn_spp/iucn_to_worms_match.csv')) %>%
+  filter(mapped) %>%
+  dplyr::select(iucn_sid, worms_name) %>%
+  distinct()
+
+# table assigning the genus, family, order, class, and phylum of each WorMS species
+worms_long <- assemble_worms(aspect = 'long')
+
+# Watson taxa recoded to match with WoRMS:  for each Watson taxonkey/common name, the Worms species name is given the worms scientific name
+watson_worms_tx_df <- read_csv(file.path('data/raw-data/disaggregation_Casey/_raw/worms_to_watson_lookup.csv')) 
+
+#### 2 - Join taxa lists from Watson, Worms, Aquamaps, and IUCN
+# Watson taxa, with higher taxonomic groupings expanded to species, joined to Aquamaps and IUCN IDs
+# includes correspondence between higher taxonomic groupings and species level
+watson_worms_spp_df <- watson_worms_tx_df %>%
+  left_join(worms_long, by = c('worms_name' = 'name')) %>%
+  left_join(am_spp_ids, by = c('spp' = 'sciname')) %>%
+  left_join(iucn_spp_ids, by = c('spp' = 'worms_name'))
+# watson_worms_spp_df$spp %>% n_distinct()  # 96053 total species
+
+# Keep just the species with maps:
+watson_maps_spp_df <- watson_worms_spp_df %>%
+  filter(!is.na(am_sid) | !is.na(iucn_sid)) %>%
+  mutate(source = ifelse(!is.na(am_sid), 'aquamaps', 'iucn')) %>% 
+
+# whether the Worms species was already listed in the Watson dataset before disaggregating (column present = TRUE / FALSE)
+  mutate(present= spp %in% watson_worms_tx_df$worms_name)
+
+# nb of distinct species present in the Watson dataset: 992 
+  # watson_maps_spp_df %>% filter(present==TRUE) %>% distinct(spp) 
+
+# watson_maps_spp_df %>% filter(!is.na(am_sid)) %>% .$am_sid %>% n_distinct() 
+    # 18368 spp ids in AquaMaps (25099 if no occurcells cut)
+ #watson_maps_spp_df %>% filter(!is.na(iucn_sid)) %>% .$iucn_sid %>% n_distinct() 
+    # 5079 spp ids in IUCN
+ #watson_maps_spp_df$spp %>% n_distinct() 
+    # 20326 distinct species across AquaMaps and IUCN (26169 if no occur_cells cut)
+
+#how many spp from each source, prioritizing AquaMaps?
+ #table(watson_maps_spp_df %>% dplyr::select(iucn_sid, am_sid, source) %>% distinct() %>% .$source)
+    # aquamaps     iucn 
+    #    18393     2179
+```
+
+**Import catch data and info on gear & cells**
+
+```{r CATCH: read in watson catch data}
+setwd("/home")
+# Original location in Casey's repo: w_dir <- here_anx('shares/ohi/git-annex/globalprep/_raw_data', 'IMAS_GlobalFisheriesLandings/d2020')
+
+w_cell_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_cells.csv")) %>%
+  janitor::clean_names() 
+
+w_taxa_raw_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_taxa.csv")) %>% 
+  janitor::clean_names()  
+
+w_gear_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_gear.csv")) %>%
+  janitor::clean_names() 
+### Benthic gears: trap (f_gear_code = 4), dredge (5), trawl (6)
+
+w_catch_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Catch2015_2019.csv")) %>%
+  janitor::clean_names() %>%
+  mutate(benthic = f_gear_code %in% 4:6) %>%
+  left_join(w_gear_df %>%
+              dplyr::select(gear, fleet_gear_name, vb_desc) %>%
+                              distinct(), by='gear') %>%
+  left_join(w_cell_df)
+
+# checking that gear types are correctly assigned to benthic vs. pelagic:
+  # unique(w_catch_df$fleet_gear_name[w_catch_df$benthic==FALSE])
+  # unique(w_catch_df$fleet_gear_name[w_catch_df$benthic==TRUE]) 
+    # [1] "Trawl"  "Trap"   "Dredge" OK. 
+```
+
+Check 2017 catch to get an idea of how much catch is aggregated into higher-order taxa.
+
+```{r test - summarize catch data across taxa for inspection}
+summary_catch_by_tx <- w_catch_df %>%
+  filter(i_year == 2017) %>%
+  group_by(taxonkey) %>%
+  summarize(tot_ind = sum(reported_ind + iuuind),
+            tot_nind = sum(reported_nind + iuunind),
+            tot_catch = tot_ind + tot_nind) %>%
+  mutate(level = floor(taxonkey / 1e5))
+
+tx_missing <- w_taxa_raw_df %>%
+  filter(!taxonkey %in% summary_catch_by_tx$taxonkey)
+
+ggplot(summary_catch_by_tx, aes(x = level, y = tot_catch)) +
+  geom_jitter(width = .2, height = 0) +
+  geom_label()
+
+# The large outlier is taxon 100039 (Marine fishes not identified, demersal <30 cm, Misc Finfishes)
+#w_catch_df %>%
+#  filter(taxonkey == 100039) %>%
+ # filter(i_year == 2017) %>%
+  #summarize(tot_ind_catch = sum(reported_ind + iuuind),
+   #         tot_nind_catch = sum(reported_nind + iuunind),
+    #        tot_catch = tot_ind_catch + tot_nind_catch)
+#w_catch_df %>%
+ # filter(i_year == 2017) %>%
+  #summarize(tot_ind_catch = sum(reported_ind + iuuind),
+   #         tot_nind_catch = sum(reported_nind + iuunind),
+    #        tot_catch = tot_ind_catch + tot_nind_catch)
+```
+
+**NOTE:** taxon 100039 (Marine fishes not identified, demersal \<30 cm, Misc Finfishes) is a huge catch, nearly 1/10th total catch (reported and iuu). Most is industrial. This could skew results when assigning aggregated higher-level catch to species, unless we filter out the big fish (\> 30 cm). We can get length estimates from our functional entities post-imputation dataset. Assume non-listed species are smaller than 30 cm; large spp are easier to identify.
+
+Apply the same size-sorting method to other higher-level taxa to the family level (4XXXXX and below), using descriptors of species as small (≤ 30 cm), large (≥ 90 cm), or in between (\< 90 cm)
+
+```{r TRAIT_FILTER: clean species associated with disaggregated taxa by filtering based on size, echo=FALSE}
+setwd("/home/jacquemont")
+
+### 1 - Joining traits with Watson taxa
+
+spp_traits <- read_csv('aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/grouping_traits_post_imputation.csv') %>%
+  mutate(len = exp(log_l)) %>%
+  dplyr::select(species,len,wcol)
+
+watson_maps_spp_df <- watson_maps_spp_df %>%
+  left_join(spp_traits, by=c("spp"="species"))
+
+# types of position in water column present
+unique(watson_maps_spp_df$wcol) # [1] "pel"; "ben"; "rf" (reef);  "bp" (benthopelagic);  NA 
+unique(watson_maps_spp_df$wcol[watson_maps_spp_df$present==TRUE]) # same 
+
+# creating lists of fish size 
+big_spp <- spp_traits %>%
+  filter(len > 30) %>%
+  .$species
+
+huge_spp <- spp_traits %>%
+  filter(len >= 90) %>%
+  .$species
+
+small_taxa <- w_taxa_raw_df %>%
+  filter(taxonkey < 500000) %>%
+  filter(str_detect(descript, '<30 cm')) %>% 
+  .$taxonkey
+
+mid_taxa   <- w_taxa_raw_df %>%
+  filter(taxonkey < 500000) %>%
+  filter(str_detect(descript, '<90 cm')) %>% 
+  .$taxonkey
+
+large_taxa <- w_taxa_raw_df %>%
+  filter(taxonkey < 500000) %>%
+  filter(str_detect(descript, '>=90 cm')) %>% 
+  .$taxonkey
+
+watson_maps_spp_df <- watson_maps_spp_df %>%
+  ### for small taxa, drop big_spp:
+  filter(!(taxonkey %in% small_taxa & spp %in% big_spp)) %>%
+  ### for medium taxa, drop huge_spp:
+  filter(!(taxonkey %in% mid_taxa & spp %in% huge_spp)) %>%
+  ### for large taxa, include only huge_spp:
+  filter(!(taxonkey %in% large_taxa & !spp %in% huge_spp))
+
+#write_csv(watson_maps_spp_df,file.path('aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/watson_maps_spp_df.csv'))
+```
+
+### Process catch totals for higher level taxa
+
+Functions to map the taxon species richness and total catch per cell for the taxon:
+
+-   `map_tx_spp_richness(spp_in_taxon, am_spp_cells, iucn_spp_cells)`
+-   `map_tx_catch(tx_id, catch_df)`
+
+```{r FUNCTIONS}
+
+#### 1 - function returns all cells in which a list of species are present (i.e., all the species belonging to a higher taxa)
+map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
+  
+  am_sids <- spp_in_taxon %>%
+    filter(source == 'aquamaps') %>%
+    .$am_sid
+  iucn_sids <- spp_in_taxon %>%
+    filter(source == 'iucn') %>%
+    .$iucn_sid
+  
+  ## Identify all cells were taxa is present
+  # Aquamaps cells 
+  am_tx_cells <- am_spp_cells %>%
+    filter(am_sid %in% am_sids) %>%
+    rename(id = am_sid)
+  # IUCN cells
+  iucn_tx_cells <- iucn_spp_cells %>%
+    filter(iucn_sid %in% iucn_sids) %>%
+    mutate(id = as.character(iucn_sid)) ### to join with character am_sid
+  # Aquamaps + IUCN cells
+  tx_cell_sum <- am_tx_cells %>%
+    bind_rows(iucn_tx_cells) %>%
+    group_by(loiczid) %>%
+    summarize(n_spp = n_distinct(id))
+  
+  # case when no cells is detected for that taxa
+  if(nrow(tx_cell_sum) == 0) {
+    message('  ... no species range found for ', paste(am_sids, iucn_sids, sep = ';', collapse = ';'), '!')
+  }
+  
+  return(tx_cell_sum)
+}
+
+#### 2 - calculate total catch per cell, distinguishing between benthic / pelagic and ind / nind / iuu
+map_tx_catch <- function(tx_id, catch_df) {
+  tx_catch_sum <- catch_df %>%
+    filter(taxonkey %in% tx_id) %>%
+    # JJ: here changed what is included in categories to match goals of ARF
+    mutate(pel_ind_catch  = reported_ind  * (!benthic),
+           pel_catch  = (reported_ind  + iuuind + iuunind) * (!benthic),
+           ben_ind_catch  = reported_ind  * (benthic),
+           ben_nind_catch = (reported_nind + iuuind + iuunind) * (benthic)) %>%
+    group_by(cell) %>%
+    summarize(pel_ind_catch  = sum(pel_ind_catch),
+              pel_nind_catch = sum(pel_nind_catch),
+              ben_ind_catch  = sum(ben_ind_catch),
+              ben_nind_catch = sum(ben_nind_catch),
+              pel_tot_catch  = pel_ind_catch + pel_nind_catch,
+              ben_tot_catch  = ben_ind_catch + ben_nind_catch) %>%
+    ## JJ: only interested in industrial cath for ARF project
+    dplyr::select(cell, pel_tot_catch, ben_tot_catch, pel_ind_catch, ben_ind_catch) 
+  
+  if(nrow(tx_catch_sum) == 0) {
+    message('  ... no observed catch for taxon ', tx_id, '!')
+  }
+  return(tx_catch_sum)
+}
+
+#### 3 - function creates the spatial distribution of higher taxonomic groupings catches (Watson data)
+  # output of function are written as csv. in 1_total_catch_by_tx_cell
+
+process_higher_taxa <- function(i, tx_high) {
+  # ID and name of higher taxa
+  tx_id <- tx_high$taxonkey[i]
+  tx_nm <- tx_high$worms_name[i]
+  
+  # location and name of csv to be created  
+  tx_map_fstem <- here_anx('stressors/fishing', 
+                           '1_total_catch_by_tx_cell/tx_catch_%s_%s.csv')
+  # unlink(list.files(dirname(tx_map_fstem), full.names = TRUE))
+  tx_map_f <- sprintf(tx_map_fstem, tx_id, tx_nm) # creates name of file
+  
+  # if the file doesnt exist yet (could exist from previous aborted run)
+  if(!file.exists(tx_map_f)) {
+    message('Processing ', basename(tx_map_f), '...')
+    ## identify species belonging to higher taxa
+    spp_in_taxon <- watson_maps_spp_df %>% 
+      filter(taxonkey == tx_id) %>% # species belonging to the higher taxonomic grouping
+      select(am_sid, iucn_sid, source) %>%
+      distinct()
+    
+    ## all cells where species belonging to higher taxonomic grouping are present
+    tx_spp_rich <- map_tx_spp_rich(spp_in_taxon, am_spp_cells = am_spp_cells, 
+                                   iucn_spp_cells = iucn_spp_cells)
+  
+    tx_catch <- map_tx_catch(tx_id = tx_id, catch_df = w_catch_df)
+    tx_catch_total <- tx_catch %>%
+      summarize(tot_catch = sum(pel_tot_catch + ben_tot_catch)) %>%
+      .$tot_catch %>% round(2)
+    
+    ## intersection between where species are present and where a group has been caught
+    tx_map_out <- inner_join(tx_spp_rich, tx_catch, by = c('loiczid' = 'cell'))
+    
+    if(nrow(tx_map_out) == 0) {
+      if(nrow(tx_spp_rich > 0) & nrow(tx_catch > 0)) {
+        message('  ... no observed overlap of catch and species range for ', tx_id, ': ', tx_nm,
+                '\n      this drops ', tx_catch_total, ' tonnes of catch...')
+      }
+      tx_map_out <- data.frame(loiczid = -1, n_spp = NA,
+                               pel_tot_catch = 0, ben_tot_catch = 0)
+    }
+    
+    write_csv(tx_map_out, tx_map_f)
+  } else {
+    # message('File ', basename(tx_map_f), ' already exists... skipping!')
+  }
+}
+```
+
+Loop over higher-order taxa and generate taxon catch summary files.
+
+For 100039, filter out big species specifically for a more accurate species richness value. Write out to \`stressors/fishing/1_total_catch_by_tx_cell\` in the Mazu annex directory.
+
+```{r RUN - species distribution maps from Aquamaps and IUCN, echo=FALSE}
+#### 1. Download Aquamaps and IUCN maps
+am_spp_cells <- get_am_spp_cells(occurcells_cut = 10, prob_cut = 0.50)
+
+setwd("/home/jacquemont")
+iucn_spp_cells <- data.table::fread(file.path('transversal-data/files4species-maps/iucn_spp_hcaf.csv'))
+
+#### 2. Compilation of functions 
+# Select high taxonomic groupings
+tx_high <- watson_worms_tx_df %>%
+  filter(tax_level < 6) # 325 groups to disaggregate
+
+# output of function are written as csv. in 1_total_catch_by_tx_cell
+tmp <- parallel::mclapply(1:nrow(tx_high), mc.cores = 12,
+                          FUN = process_higher_taxa, 
+                          tx_high = tx_high)
+```
+
+```{r }
+setwd("/home/jacquemont/aquaculture_replacing_fisheries/")
+file_list <- list.files('data/raw-data/disaggregation_Casey/2_total_catch_by_spp_cell/', full.names = TRUE, pattern = '.csv')
+
+catch_list <- lapply(file_list, read_csv, show_col_types = FALSE) %>%
+### results in a list of dataframes
+  setNames(basename(file_list))
+
+catch_df <- #bind_rows(catch_list, .id = 'file_name') %>%
+  catch_df %>%
+  mutate(species=sub("^([^_]+_){3}", "", file_name)) %>% # remove first 3 parts separated by "_"
+  mutate(species=sub("\\.csv$", "", species)) %>%
+  mutate(species=sub("_", " ", species))
+
+
+```
+
+For each higher taxonomic level reported:
+
+-   
+
+```{r}
+
+```
