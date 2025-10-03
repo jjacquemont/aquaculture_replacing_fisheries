@@ -227,57 +227,68 @@ Functions to map the taxon species richness and total catch per cell for the tax
 
 ```{r FUNCTIONS}
 
-#### 1 - function returns all cells in which a list of species are present (i.e., all the species belonging to a higher taxa)
+#### 1 - function returns the nb of affiliated species in each cell where the higher taxa is distributed
 map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
   
-  am_sids <- spp_in_taxon %>%
-    filter(source == 'aquamaps') %>%
-    .$am_sid
-  iucn_sids <- spp_in_taxon %>%
-    filter(source == 'iucn') %>%
-    .$iucn_sid
+  ## Get species IDs
+  # vector of Aquamaps IDs (among species that have Aquamaps distribution) 
+  am_sids <- spp_in_taxon %>% filter(source == 'aquamaps') %>% .$am_sid 
+  am_sids_restricted <- spp_in_taxon %>% filter(source == 'aquamaps') %>%
+    filter(present==TRUE) %>% .$am_sid 
+   # vector of IUCN IDs (among species that have IUCN distribution) 
+  iucn_sids <- spp_in_taxon %>% filter(source == 'iucn') %>% .$iucn_sid 
+  iucn_sids_restricted <- spp_in_taxon %>% filter(source == 'iucn') %>%
+    filter(present==TRUE) %>% .$iucn_sid 
   
-  ## Identify all cells were taxa is present
+  ## Identify all cells were species are present
   # Aquamaps cells 
-  am_tx_cells <- am_spp_cells %>%
-    filter(am_sid %in% am_sids) %>%
+  am_tx_cells <- am_spp_cells %>%filter(am_sid %in% am_sids) %>%rename(id = am_sid)
+  am_tx_cells_restricted <- am_spp_cells %>%filter(am_sid %in% am_sids_restricted) %>%
     rename(id = am_sid)
   # IUCN cells
-  iucn_tx_cells <- iucn_spp_cells %>%
-    filter(iucn_sid %in% iucn_sids) %>%
-    mutate(id = as.character(iucn_sid)) ### to join with character am_sid
-  # Aquamaps + IUCN cells
+  iucn_tx_cells <- iucn_spp_cells %>%filter(iucn_sid %in% iucn_sids) %>%
+    mutate(id = as.character(iucn_sid)) ### to bind with Aquamaps cells
+  iucn_tx_cells_restricted <- iucn_spp_cells %>%filter(iucn_sid %in% iucn_sids_restricted) %>%
+    mutate(id = as.character(iucn_sid)) ### to bind with Aquamaps cells
+  
+  ## Nb of affiliated species in each cell of the higher taxa distribution
   tx_cell_sum <- am_tx_cells %>%
     bind_rows(iucn_tx_cells) %>%
     group_by(loiczid) %>%
     summarize(n_spp = n_distinct(id))
   
+  tx_cell_sum_restricted <- am_tx_cells_restricted %>%
+    bind_rows(iucn_tx_cells_restricted) %>%
+    group_by(loiczid) %>%
+    summarize(n_spp_restricted = n_distinct(id))
+  
+  tx_cell_sum <- tx_cell_sum %>%
+    left_join(tx_cell_sum_restricted)
+  
   # case when no cells is detected for that taxa
   if(nrow(tx_cell_sum) == 0) {
     message('  ... no species range found for ', paste(am_sids, iucn_sids, sep = ';', collapse = ';'), '!')
   }
-  
+  print(tx_cell_sum)
   return(tx_cell_sum)
 }
 
-#### 2 - calculate total catch per cell, distinguishing between benthic / pelagic and ind / nind / iuu
+#### 2 - calculate total catch per cell for higher taxa, distinguishing between benthic / pelagic and ind / nind / iuu
 map_tx_catch <- function(tx_id, catch_df) {
   tx_catch_sum <- catch_df %>%
     filter(taxonkey %in% tx_id) %>%
     # JJ: here changed what is included in categories to match goals of ARF
     mutate(pel_ind_catch  = reported_ind  * (!benthic),
-           pel_catch  = (reported_ind  + iuuind + iuunind) * (!benthic),
+           pel_nind_catch  = (reported_nind  + iuuind + iuunind) * (!benthic),
            ben_ind_catch  = reported_ind  * (benthic),
            ben_nind_catch = (reported_nind + iuuind + iuunind) * (benthic)) %>%
     group_by(cell) %>%
     summarize(pel_ind_catch  = sum(pel_ind_catch),
-              pel_nind_catch = sum(pel_nind_catch),
               ben_ind_catch  = sum(ben_ind_catch),
-              ben_nind_catch = sum(ben_nind_catch),
-              pel_tot_catch  = pel_ind_catch + pel_nind_catch,
-              ben_tot_catch  = ben_ind_catch + ben_nind_catch) %>%
+              pel_nind_catch  = sum(pel_nind_catch),
+              ben_nind_catch  = sum(ben_nind_catch)) %>%
     ## JJ: only interested in industrial cath for ARF project
-    dplyr::select(cell, pel_tot_catch, ben_tot_catch, pel_ind_catch, ben_ind_catch) 
+    dplyr::select(cell, pel_ind_catch, ben_ind_catch,pel_nind_catch, ben_nind_catch) 
   
   if(nrow(tx_catch_sum) == 0) {
     message('  ... no observed catch for taxon ', tx_id, '!')
@@ -291,42 +302,47 @@ map_tx_catch <- function(tx_id, catch_df) {
 process_higher_taxa <- function(i, tx_high) {
   # ID and name of higher taxa
   tx_id <- tx_high$taxonkey[i]
+  print(tx_id)
   tx_nm <- tx_high$worms_name[i]
+  print(tx_nm)
   
   # location and name of csv to be created  
-  tx_map_fstem <- here_anx('stressors/fishing', 
-                           '1_total_catch_by_tx_cell/tx_catch_%s_%s.csv')
-  # unlink(list.files(dirname(tx_map_fstem), full.names = TRUE))
+  tx_map_fstem <- 'data/generated-data/1_total_catch_by_tx_cell_JJ/tx_catch_%s_%s.csv'
+        # unlink(list.files(dirname(tx_map_fstem), full.names = TRUE))
   tx_map_f <- sprintf(tx_map_fstem, tx_id, tx_nm) # creates name of file
   
-  # if the file doesnt exist yet (could exist from previous aborted run)
-  if(!file.exists(tx_map_f)) {
+  # identify species belonging to higher taxa
+  if(!file.exists(tx_map_f)) { # if the file doesnt exist yet (could exist from previous aborted run)
     message('Processing ', basename(tx_map_f), '...')
-    ## identify species belonging to higher taxa
+    
     spp_in_taxon <- watson_maps_spp_df %>% 
       filter(taxonkey == tx_id) %>% # species belonging to the higher taxonomic grouping
-      select(am_sid, iucn_sid, source) %>%
+      dplyr::select(am_sid, iucn_sid, source,spp,present,wcol) %>%
       distinct()
+    print(spp_in_taxon)
+  
     
-    ## all cells where species belonging to higher taxonomic grouping are present
+    # nb of species in each cell where the higher taxa was caught
     tx_spp_rich <- map_tx_spp_rich(spp_in_taxon, am_spp_cells = am_spp_cells, 
                                    iucn_spp_cells = iucn_spp_cells)
-  
+    
+    # returns total catch per cell for that higher taxa
     tx_catch <- map_tx_catch(tx_id = tx_id, catch_df = w_catch_df)
     tx_catch_total <- tx_catch %>%
-      summarize(tot_catch = sum(pel_tot_catch + ben_tot_catch)) %>%
-      .$tot_catch %>% round(2)
+      summarize(tot_ind_catch = sum(pel_ind_catch + ben_ind_catch)) %>%
+      .$tot_ind_catch %>% round(2)
     
     ## intersection between where species are present and where a group has been caught
     tx_map_out <- inner_join(tx_spp_rich, tx_catch, by = c('loiczid' = 'cell'))
     
+    # if no overlap between catch and species range
     if(nrow(tx_map_out) == 0) {
       if(nrow(tx_spp_rich > 0) & nrow(tx_catch > 0)) {
         message('  ... no observed overlap of catch and species range for ', tx_id, ': ', tx_nm,
                 '\n      this drops ', tx_catch_total, ' tonnes of catch...')
       }
       tx_map_out <- data.frame(loiczid = -1, n_spp = NA,
-                               pel_tot_catch = 0, ben_tot_catch = 0)
+                               pel_ind_catch = 0, ben_ind_catch = 0)
     }
     
     write_csv(tx_map_out, tx_map_f)
@@ -352,10 +368,19 @@ iucn_spp_cells <- data.table::fread(file.path('transversal-data/files4species-ma
 tx_high <- watson_worms_tx_df %>%
   filter(tax_level < 6) # 325 groups to disaggregate
 
-# output of function are written as csv. in 1_total_catch_by_tx_cell
+# output of function are written as csv. in 1_total_catch_by_tx_cell_JJ
+setwd("/home/jacquemont/aquaculture_replacing_fisheries/")
 tmp <- parallel::mclapply(1:nrow(tx_high), mc.cores = 12,
                           FUN = process_higher_taxa, 
                           tx_high = tx_high)
+
+setwd("/home/jacquemont/aquaculture_replacing_fisheries/")
+#process_higher_taxa(1,tx_try)
+process_higher_taxa(1,tx_try2)
+tx_try <- tx_high[1,]
+tx_try2 <- tx_high[2,]
+which(tx_high$taxonkey==100039)
+
 ```
 
 ```{r }
