@@ -46,7 +46,7 @@ This expanded list of species is then joined with IUCN and Aquamaps species IDs 
 
 > '**watson_maps_spp_df'** is the final table containing all species in the watson datasets (+ those potentially within higher taxonomic groupings) matched with IDs from other datasets.
 
-```{r TAXA: read in watson and aquamaps taxa data}
+```{r TAXA: read in watson and aquamaps taxa data, echo=FALSE}
 setwd("/home/jacquemont/aquaculture_replacing_fisheries")
 
 #### 1 - Download datasets
@@ -117,13 +117,15 @@ w_gear_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_gear.cs
   janitor::clean_names() 
 ### Benthic gears: trap (f_gear_code = 4), dredge (5), trawl (6)
 
+#w_country_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_country.csv")) %>%
+  #janitor::clean_names() 
+
 w_catch_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Catch2015_2019.csv")) %>%
   janitor::clean_names() %>%
   mutate(benthic = f_gear_code %in% 4:6) %>%
   left_join(w_gear_df %>%
               dplyr::select(gear, fleet_gear_name, vb_desc) %>%
-                              distinct(), by='gear') %>%
-  left_join(w_cell_df)
+                              distinct(), by='gear') 
 
 # checking that gear types are correctly assigned to benthic vs. pelagic:
   # unique(w_catch_df$fleet_gear_name[w_catch_df$benthic==FALSE])
@@ -313,18 +315,18 @@ map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
 map_tx_catch <- function(tx_id, catch_df) {
   tx_catch_sum <- catch_df %>%
     filter(taxonkey %in% tx_id) %>%
-    # JJ: here changed what is included in categories to match goals of ARF
-    mutate(pel_ind_catch  = reported_ind  * (!benthic),
-           pel_nind_catch  = (reported_nind  + iuuind + iuunind) * (!benthic),
-           ben_ind_catch  = reported_ind  * (benthic),
-           ben_nind_catch = (reported_nind + iuuind + iuunind) * (benthic)) %>%
-    group_by(cell) %>%
-    summarize(pel_ind_catch  = sum(pel_ind_catch),
-              ben_ind_catch  = sum(ben_ind_catch),
-              pel_nind_catch  = sum(pel_nind_catch),
-              ben_nind_catch  = sum(ben_nind_catch)) %>%
-    ## JJ: only interested in industrial cath for ARF project
-    dplyr::select(cell, pel_ind_catch, ben_ind_catch,pel_nind_catch, ben_nind_catch) 
+    # JJ: here kept the "benthic TRUE/FALSE" column instead of splitting each catch data column in two as Casey
+    #mutate(pel_ind_catch  = reported_ind  * (!benthic),
+     #      pel_nind_catch  = (reported_nind  + iuuind + iuunind) * (!benthic),
+      #     ben_ind_catch  = reported_ind  * (benthic),
+       #    ben_nind_catch = (reported_nind + iuuind + iuunind) * (benthic)) %>%
+    group_by(cell, benthic, c_number) %>% # keep info on location, water column position, and country
+    summarize(reported_ind  = sum(reported_ind),
+              iuuind  = sum(iuuind),
+              iuunind  = sum(iuunind),
+              reported_nind  = sum(reported_nind),
+              discards_ind  = sum(discards_ind),
+              discards_nind  = sum(discards_nind))
   
   if(nrow(tx_catch_sum) == 0) {
     message('  ... no observed catch for taxon ', tx_id, '!')
