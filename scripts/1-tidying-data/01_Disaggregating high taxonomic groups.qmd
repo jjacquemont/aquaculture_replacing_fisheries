@@ -324,7 +324,7 @@ map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
 map_tx_catch <- function(tx_id, catch_df) {
   tx_catch_sum <- catch_df %>%
     filter(taxonkey %in% tx_id) %>%
-    group_by(cell, benthic, c_number) %>% # keep info on location, water column position of catch, and country
+    group_by(cell, benthic, c_number,f_gear_code) %>% # keep info on location, water column position of catch, and country
     summarize(reported_ind  = sum(reported_ind),
               iuuind  = sum(iuuind),
               iuunind  = sum(iuunind),
@@ -381,7 +381,7 @@ process_higher_taxa <- function(i, tx_high) {
         message('  ... no observed overlap of catch and species range for ', tx_id, ': ', tx_nm,
                 '\n      this drops ', tx_catch_total, ' tonnes of catch...')
       }
-      tx_map_out <- data.frame(loiczid=-1,wcol=NA,n_spp=NA,n_spp_restricted=NA,benthic=NA,c_number=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
+      tx_map_out <- data.frame(loiczid=-1,wcol=NA,n_spp=NA,n_spp_restricted=NA,benthic=NA,c_number=NA,f_gear_code=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
     }
     
     write_csv(tx_map_out, tx_map_f)
@@ -463,14 +463,14 @@ build_spp_catch_map <- function(tx_ids, tx_nms, sp_position, sp_present) {
   print("spp_catch")
   print(spp_catch)
   
-  ## 2 - Calculate catches of higher taxa levels associated with a species (using previously built higher taxa catch maps)
+  #### 2 - Calculate catches of higher taxa levels associated with a species (using previously built higher taxa catch maps)
   hi_taxa_ids <- tx_ids[tx_ids < 600000] # taxonkeys associated with higher levels
   hi_taxa_nms <- tx_nms[tx_ids < 600000]
   print(hi_taxa_nms)
   print(length(hi_taxa_ids))
   print(length(hi_taxa_ids)>0)
   
-  # 2.1 Select all catch associated with higher taxa and divide by nb species
+  ## 2.1 Select all catch associated with higher taxa and divide by nb species
   if(length(hi_taxa_ids) > 0) {
     print("entered high taxa groups")
     fs <- 'shares/aquaculture/ARF/jacquemont_2025/1_total_catch_by_tx_cell_JJ/tx_catch_%s_%s.csv' %>%
@@ -640,7 +640,7 @@ setwd("/home")
 #map_tx_catch(600245, catch_df=w_catch_df) # catch just from the species
 process_species_catch("acanthistius brasilianus", spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
 
-
+## RUN
 x <- list.files("/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ", pattern = 'am_sp', full.names = TRUE)
 # unlink(x)
 
@@ -659,10 +659,6 @@ if(length(am_spp_remaining) > 0) {
                             spp_map_fstem = am_spp_map_fstem)
 }
 
-setwd("/home")
-for (i in am_spp_remaining) {
-  process_species_catch(i, spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
-}
 
 ## Iterate over IUCN species IDs
 # While we prioritized AquaMaps over IUCN, here let's just run all the available IUCN species in case we change our priority later...
@@ -694,19 +690,21 @@ if(length(iucn_spp_vec) > 0) {
 
 ```
 
-```{r check}
-x <- list.files(dirname(spp_map_fstem), full.names = TRUE)
+```{r COMBINE}
 
-### unlink zero-length files if necessary to reprocess
-# df <- data.frame(x, fsize = file.size(x))
-# y <- df %>% filter(fsize < 100) %>% .$x
-# unlink(y)
+catch_maps <- list.files("/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ", pattern = 'am_sp', full.names = TRUE)
 
-spp_with_files <- basename(x) %>% 
-  str_remove_all('^am_|^iucn_|spp_catch_|.csv') %>% 
-  str_replace_all('_', ' ')
+species_names <- basename(catch_maps) %>%
+  str_remove("^am_spp_catch_") %>%
+  str_remove("\\.csv$")
 
-spp_wo_files <- spp_vec[!spp_vec %in% spp_with_files]
-head(spp_wo_files)
+# Read and combine
+catches_combined <- catch_maps %>%
+  set_names(species_names) %>%     # assign readable names to each list element
+  map(read_csv, show_col_types = FALSE) %>% 
+  bind_rows(.id = "species_name")  
+
+# Save file
+write_csv(catches_combined,"/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct8_25.csv")
 
 ```
