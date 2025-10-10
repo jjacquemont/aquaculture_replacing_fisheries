@@ -18,11 +18,12 @@ For higher-order taxonomic fishing data (i.e., not at species level):
     -   Prioritize AquaMaps range maps with occurcells \>= 10, then IUCN.
 -   Generate a map of spp richness for the taxon (unique spp in each cell).
     -   For AquaMaps maps, use probability threshold of 50%.
+    -   Number of species can be used to portion out catch uniformly among members of the taxon present in the cell.
 -   Map out total catch across pelagic and benthic gear types for this taxon.
 -   Save out as a dataframe of cell ID, total catch, number of species. Alternately: raster of catch, raster of species. Use Watson `taxonkey` in filename.
     -   It is quite convenient that Watson's cell ID is identical to LOICZID.
+
     -   should it be an `inner_join` to reduce resulting files and duplicated info? the taxon-level map is unimportant beyond this step (for now) so yes.
-    -   Number of species can be used to portion out catch uniformly among members of the taxon present in the cell.
 
 Note that there are many duplicates at higher orders - e.g., there are three separate `taxonkey` values for general marine fishes (Actinopterygii). But since catch values are assigned to each of these, it is possible that in a single cell, some catch is associated with each of the taxon keys... so the catch is additive across all.
 
@@ -135,7 +136,7 @@ w_catch_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Catch2015_20
 
 Check 2017 catch to get an idea of how much catch is aggregated into higher-order taxa.
 
-```{r test - summarize catch data across taxa for inspection}
+```{r explore - summarize catch data across taxa for inspection}
 summary_catch_by_tx <- w_catch_df %>%
   filter(i_year == 2017) %>%
   group_by(taxonkey) %>%
@@ -209,24 +210,29 @@ large_taxa <- w_taxa_raw_df %>%
   filter(str_detect(descript, '>=90 cm')) %>% 
   .$taxonkey
 
+#### removing species attribution that are correct taxonomically but do not fit the Watson high taxa description
+  ## removes species that are not the right size class
 watson_maps_spp_df <- watson_maps_spp_df %>%
-  ### for small taxa, drop big_spp:
+  # for small taxa, drop big_spp:
   filter(!(taxonkey %in% small_taxa & spp %in% big_spp)) %>%
-  ### for medium taxa, drop huge_spp:
+  # for medium taxa, drop huge_spp:
   filter(!(taxonkey %in% mid_taxa & spp %in% huge_spp)) %>%
-  ### for large taxa, include only huge_spp:
-  filter(!(taxonkey %in% large_taxa & !spp %in% huge_spp))
+  # for large taxa, include only huge_spp:
+  filter(!(taxonkey %in% large_taxa & !spp %in% huge_spp)) %>%
+  ## removes species in the wrong water column area
+  filter(!(str_detect(descript, "demersal") & wcol=="pel")) %>%
+  filter(!(str_detect(descript, "pelagic") & wcol=="ben"))
 
 ## Fill in missing data on water column position
 watson_maps_spp_df <- watson_maps_spp_df %>%
-  mutate(wcol=case_when(descript %in% c("pelagic <30 cm","shrimp","cephalopods","pelagic 30 - 90 cm") ~ "pel",
-                        descript %in% c("demersal <30 cm","lobsters crab","demersal mollusc","demersal 30 - 90 cm",
+  mutate(wcol=case_when(is.na(wcol) & descript %in% c("pelagic <30 cm","shrimp","cephalopods","pelagic 30 - 90 cm") ~ "pel",
+                        is.na(wcol) & descript %in% c("demersal <30 cm","lobsters crab","demersal mollusc","demersal 30 - 90 cm",
                                         "demersal >=90 cm") ~ "ben",
-                        descript %in% c("reef-associated <30 cm","reef-associated 30 - 90 cm") ~ "rf",
-                        descript %in% c("benthopelagic 30 - 90 cm","benthopelagic >=90 cm") ~ "bp",
+                        is.na(wcol) & descript %in% c("reef-associated <30 cm","reef-associated 30 - 90 cm") ~ "rf",
+                        is.na(wcol) & descript %in% c("benthopelagic 30 - 90 cm","benthopelagic >=90 cm") ~ "bp",
                         TRUE ~ wcol))
 
-#write_csv(watson_maps_spp_df,file.path('aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/watson_maps_spp_df.csv'))
+#write_csv(watson_maps_spp_df,file.path('aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/watson_maps_spp_df#.csv'))
 ```
 
 ### Process catch totals for higher level taxa
@@ -246,6 +252,8 @@ map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
   am_sids_ben <- spp_in_taxon %>%
     filter(source == 'aquamaps' & wcol!="pel") %>% # we consider that all species (benthic, benthopelagic and reef) except strictly pelagic species could be caught by benthic gear. A benthopelagic or reef species will be counted in both the pelagic and the benthic catches.
     .$am_sid 
+  #print(am_sids_ben)
+  
   am_sids_ben_restricted <- spp_in_taxon %>%
     filter(source == 'aquamaps' & wcol!="pel" & present==TRUE) %>%
     .$am_sid 
@@ -262,20 +270,26 @@ map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
   iucn_sids_ben_restricted <- spp_in_taxon %>%
   filter(source == 'iucn' & wcol!="pel" & present==TRUE) %>%
      .$iucn_sid 
-    iucn_sids_pel <- spp_in_taxon %>% filter(source == 'iucn' & wcol!="ben") %>%
+  
+  iucn_sids_pel <- spp_in_taxon %>% filter(source == 'iucn' & wcol!="ben") %>%
       .$iucn_sid 
   iucn_sids_pel_restricted <- spp_in_taxon %>%
     filter(source == 'iucn' & wcol!="ben" & present==TRUE)  %>%
     .$iucn_sid 
   
-  ## Identify all cells were species are present
+  ## Identify all cells where each identified species is present for pelagic and benthic zones
   # Aquamaps cells 
   am_tx_cells_ben <- am_spp_cells %>%filter(am_sid %in% am_sids_ben) %>%
     rename(id = am_sid) %>%
     mutate(wcol='ben',restricted='FALSE')
+  
+print(paste("total nb of none restricted species from benthic Aquamaps is", length(unique(am_tx_cells_ben$id))))
+  
   am_tx_cells_pel <- am_spp_cells %>%filter(am_sid %in% am_sids_pel) %>%
     rename(id = am_sid)%>%
     mutate(wcol='pel',restricted='FALSE')
+print(paste("total nb of none restricted species from pelagic Aquamaps is", length(unique(am_tx_cells_pel$id))))
+  
   am_tx_cells_ben_restricted <- am_spp_cells %>%filter(am_sid %in% am_sids_ben_restricted) %>%
     rename(id = am_sid)%>%
     mutate(wcol='ben',restricted='TRUE')
@@ -286,13 +300,17 @@ map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
   iucn_tx_cells_ben <- iucn_spp_cells %>%filter(iucn_sid %in% iucn_sids_ben) %>%
     mutate(id = as.character(iucn_sid))%>%
     mutate(wcol='ben',restricted='FALSE') ### to bind with Aquamaps cells
+print(paste("total nb of none restricted species from benthic IUCN is", length(unique(iucn_tx_cells_ben$id))))
   iucn_tx_cells_ben_restricted <- iucn_spp_cells %>%
     filter(iucn_sid %in% iucn_sids_ben_restricted) %>%
     mutate(id = as.character(iucn_sid))%>%
     mutate(wcol='ben',restricted='TRUE') ### to bind with Aquamaps cells
-   iucn_tx_cells_pel <- iucn_spp_cells %>%
+  
+  iucn_tx_cells_pel <- iucn_spp_cells %>%
      filter(iucn_sid %in% iucn_sids_pel) %>%
      mutate(id = as.character(iucn_sid), wcol='pel',restricted='FALSE') 
+print(paste("total nb of none restricted species from pelagic IUCN is", length(unique(iucn_tx_cells_pel$id))))
+
   iucn_tx_cells_pel_restricted <- iucn_spp_cells %>%
     filter(iucn_sid %in% iucn_sids_pel_restricted) %>%
     mutate(id = as.character(iucn_sid),wcol='pel',restricted='TRUE')
@@ -303,6 +321,7 @@ map_tx_spp_rich <- function(spp_in_taxon, am_spp_cells, iucn_spp_cells) {
     bind_rows(iucn_tx_cells_ben,iucn_tx_cells_pel,am_tx_cells_pel) %>%
     group_by(loiczid,wcol) %>%
     summarize(n_spp = n_distinct(id))
+  print(tx_cell_sum)
   
   tx_cell_sum_restricted <- am_tx_cells_ben_restricted %>%
     bind_rows(iucn_tx_cells_ben_restricted,iucn_tx_cells_pel_restricted,
@@ -338,7 +357,7 @@ map_tx_catch <- function(tx_id, catch_df) {
   return(tx_catch_sum)
 }
 
-#### 3 - function creates the spatial distribution of higher taxonomic groupings catches (Watson data)
+#### 3 - MASTER FUNCTION: function creates the spatial distribution of higher taxonomic groupings catches (Watson data)
   # output of function are written as csv. in 1_total_catch_by_tx_cell
 
 process_higher_taxa <- function(i, tx_high) {
@@ -347,7 +366,7 @@ process_higher_taxa <- function(i, tx_high) {
   tx_nm <- tx_high$worms_name[i]
   
   # location and name of csv to be created  
-  tx_map_f <- sprintf('shares/aquaculture/ARF/jacquemont_2025/1_total_catch_by_tx_cell_JJ/tx_catch_%s_%s.csv', tx_id, tx_nm) # creates name of file
+  tx_map_f <- sprintf('/home/shares/aquaculture/ARF/jacquemont_2025/1_total_catch_by_tx_cell_JJ/tx_catch_%s_%s.csv', tx_id, tx_nm) # creates name of file
   
   # identify species belonging to higher taxa
   if(!file.exists(tx_map_f)) { # if the file doesnt exist yet (could exist from previous aborted run)
@@ -357,25 +376,40 @@ process_higher_taxa <- function(i, tx_high) {
       filter(taxonkey == tx_id) %>% # species belonging to the higher taxonomic grouping
       dplyr::select(am_sid, iucn_sid, source,spp,present,wcol) %>%
       distinct()
+    print(paste("the nb of species belonging to this taxa according to WoRMS is", nrow(spp_in_taxon)))
   
     
     # nb of species in each cell where the higher taxa was caught
-    tx_spp_rich <- map_tx_spp_rich(spp_in_taxon, am_spp_cells = am_spp_cells, 
+    tx_spp_rich <- map_tx_spp_rich(spp_in_taxon, am_spp_cells = am_spp_cells_0.1, 
                                    iucn_spp_cells = iucn_spp_cells)
     
-    # returns total catch per cell for that higher taxa
+    # total catch per cell, country, gear type for that higher taxa
     tx_catch <- map_tx_catch(tx_id = tx_id, catch_df = w_catch_df)
-    tx_catch_total <- tx_catch %>%
-      .$reported_ind %>% sum(.) %>% round(2)
     
-    ## intersection between where species are present and where a group has been caught
-    tx_map_out <- inner_join(tx_spp_rich, tx_catch, by = c('loiczid' = 'cell')) %>%
+    tx_catch_total <- tx_catch %>% .$reported_ind %>% sum(.) %>% round(2)
+    print(paste("tx_catch_total has", tx_catch_total,"total catch"))
+    
+  ## intersection between where species are present and where a group has been caught
+      # if one loiczid appears multiple times in both data frames, the result will have all combinations of matching rows for that key.
+    tx_map_out <- inner_join(tx_spp_rich, tx_catch, by = c('loiczid' = 'cell'))  #%>%
+    # tx_spp_rich has 2 lines per loiczid for pelagic and benthic species. Need to select only one of these lines otherwise the catch is counted twice (inner_join produces many-to-many relationship)
+    group_by(loiczid) %>%
+    # keep the valid water column combination (benthic species, benthic catch OR pelagic species, pelagic catch) if it exists, otherwise keeps the other combination
+    mutate(has_valid = any((wcol == "pel" & benthic==TRUE) | (wcol == "ben" & benthic==FALSE))) %>%
+  filter(if (any(has_valid)) {
+      ((wcol == "pel" & benthic==TRUE)) | (wcol == "ben" & benthic==FALSE)
+    } else { TRUE } ) %>%
+    ungroup()
+      {print(sum(.$reported_ind, na.rm = TRUE)).}
       # remove lines with water column mismatch between species distribution and catch distribution
       filter(!(wcol == "pel" & benthic == TRUE)) %>%
       filter(!(wcol == "ben" & benthic == FALSE)) 
-      
     
-    # if no overlap between catch and species range
+    tx_map_total <-  tx_map_out %>%.$reported_ind %>% sum(.) %>% round(2)
+    print(paste("tx_map_out has", tx_map_total,"total catch"))
+    print(tx_map_out)
+    
+    # when species has no overlap between catch and mapped ranges
     if(nrow(tx_map_out) == 0) {
       if(nrow(tx_spp_rich > 0) & nrow(tx_catch > 0)) {
         message('  ... no observed overlap of catch and species range for ', tx_id, ': ', tx_nm,
@@ -383,6 +417,14 @@ process_higher_taxa <- function(i, tx_high) {
       }
       tx_map_out <- data.frame(loiczid=-1,wcol=NA,n_spp=NA,n_spp_restricted=NA,benthic=NA,c_number=NA,f_gear_code=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
     }
+    
+    # print nb of cells with catch but no species distribution
+      if(tx_map_total<tx_catch_total) {
+      missing_cells2 <- left_join(tx_catch,tx_map_out, by = c('cell'='loiczid')) %>%
+        filter(is.na(n_spp))
+      message('  ... no observed overlap of catch and species range between tx_catch and tx_map_out for ', length(unique(missing_cells2$cell)), 'cells', 
+                '\n      this drops ', sum(tx_catch$reported_ind) - sum(tx_map_out$reported_ind), ' tonnes of catch...')
+      }
     
     write_csv(tx_map_out, tx_map_f)
     rm(tx_map_out,tx_map_f) # make sure that these objects are getting cleared from memory
@@ -399,12 +441,13 @@ For 100039, filter out big species specifically for a more accurate species rich
 
 ```{r RUN - species distribution maps from Aquamaps and IUCN, echo=FALSE}
 #### 1. Download Aquamaps and IUCN maps
-am_spp_cells <- get_am_spp_cells(occurcells_cut = 10, prob_cut = 0.50)
+am_spp_cells_0.1 <- get_am_spp_cells(occurcells_cut = 10, prob_cut = 0.10)
+am_spp_cells_0.5 <- get_am_spp_cells(occurcells_cut = 10, prob_cut = 0.50)
 
 setwd("/home/")
 iucn_spp_cells <- data.table::fread(file.path('jacquemont/transversal-data/files4species-maps/iucn_spp_hcaf.csv'))
 
-## CHECKS
+## TEST
 # taxa for which the catch has overlap with its species distribution
 setwd("/home/")
 tuna <- tx_high[tx_high$worms_name=="thunnus",]
@@ -414,6 +457,11 @@ process_higher_taxa(1,tuna)
 setwd("/home/shares/aquaculture/ARF/jacquemont_2025/")
 salmon <- tx_high[tx_high$worms_name=="oncorhynchus",]
 process_higher_taxa(1,salmon)
+
+# most important high taxa: misc. marine fishes
+setwd("/home/shares/aquaculture/ARF/jacquemont_2025/1_total_catch_by_tx_cell_JJ")
+actino <- tx_high[tx_high$taxonkey=="100039",]
+process_higher_taxa(1,actino)
 
 ## RUN
 # Select high taxonomic groupings
@@ -425,9 +473,15 @@ tmp <- parallel::mclapply(1:nrow(tx_high), mc.cores = 12,
                           FUN = process_higher_taxa, 
                           tx_high = tx_high)
 
-### Check how many files were created > OK: same nb in high taxa list as files
+## Check how many files were created > OK: same nb in high taxa list as files
 length(list.files(path = "1_total_catch_by_tx_cell_JJ")) # 325
 nrow(tx_high) # 325
+
+## Check that the total catch remains the same 
+# Most important one: Miscellaneous marine fishes, taxonkey 100039
+sum(w_catch_df$reported_ind[w_catch_df$taxonkey==100039]) # 26,276,633
+read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_2025/1_total_catch_by_tx_cell_JJ/tx_catch_100039_actinopterygii.csv")) %>% pull(reported_ind) %>% sum(na.rm = TRUE) # 14,868,379: almost half is dropped ! 
+
 ```
 
 #### Species-level catch maps
@@ -571,7 +625,7 @@ process_species_catch <- function(s, spp_vec, spp_map_fstem, source = 'aquamaps'
     
     # associated maps
     spp_map <- map_tx_spp_rich(spp_ids, 
-                               am_spp_cells = am_spp_cells, 
+                               am_spp_cells = am_spp_cells_0.5, 
                                iucn_spp_cells = iucn_spp_cells) %>%
       dplyr::select(loiczid) %>% # only keep info on which cells the species is found
       distinct()
@@ -703,7 +757,12 @@ catches_combined <- catch_maps %>%
   set_names(species_names) %>%     # assign readable names to each list element
   map(read_csv, show_col_types = FALSE) %>% 
   bind_rows(.id = "species_name")  
-length(unique(catches_combined$species_name)) # 17,408: all good
+# total nb of species: length(unique(catches_combined$species_name)) # 17,408: all good
+
+## NOT GOOD: almost half of the reported fishing catch disappear in the disaggregation process 
+# total catch in that dataset: sum(catches_combined$reported_ind) # 128,644,866
+# total catch in original dataset: sum(w_catch_df$reported_ind) # 229,601,808
+
 
 # Save file
 write_csv(catches_combined,"/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct8_25.csv")
