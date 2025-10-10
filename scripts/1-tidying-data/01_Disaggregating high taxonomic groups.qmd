@@ -406,7 +406,7 @@ iucn_spp_cells <- data.table::fread(file.path('jacquemont/transversal-data/files
 
 ## CHECKS
 # taxa for which the catch has overlap with its species distribution
-setwd("/home/shares/aquaculture/ARF/jacquemont_2025/")
+setwd("/home/")
 tuna <- tx_high[tx_high$worms_name=="thunnus",]
 process_higher_taxa(1,tuna)
 
@@ -420,7 +420,7 @@ process_higher_taxa(1,salmon)
 tx_high <- watson_worms_tx_df %>%
   filter(tax_level < 6) # 325 groups to disaggregate
 
-setwd("/home/shares/aquaculture/ARF/jacquemont_2025/")
+setwd("/home/")
 tmp <- parallel::mclapply(1:nrow(tx_high), mc.cores = 12,
                           FUN = process_higher_taxa, 
                           tx_high = tx_high)
@@ -454,12 +454,12 @@ build_spp_catch_map <- function(tx_ids, tx_nms, sp_position, sp_present) {
   ## 1.1. Case when there is no catch reported at the species level
   if(length(spp_ids) == 0) {
     message('  No species-level taxonkey found... proceeding to higher taxa')
-    spp_catch <- data.frame(loiczid=-1,c_number=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
+    spp_catch <- data.frame(loiczid=-1,c_number=NA,f_gear_code=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
   } 
     
   spp_catch <- map_tx_catch(tx_id = spp_ids, catch_df = w_catch_df) %>%
     rename(loiczid = cell) %>%
-    dplyr::select(loiczid,benthic,c_number,reported_ind,iuuind,iuunind,reported_nind,discards_ind,discards_nind)
+    dplyr::select(loiczid,benthic,c_number,f_gear_code,reported_ind,iuuind,iuunind,reported_nind,discards_ind,discards_nind)
   print("spp_catch")
   print(spp_catch)
   
@@ -487,7 +487,7 @@ build_spp_catch_map <- function(tx_ids, tx_nms, sp_position, sp_present) {
         TRUE~n_spp_restricted)) %>%
       
       # sum catch values across taxonomic groupings and divide by total nb of species present
-      group_by(loiczid, wcol,benthic,c_number,restricted_cell) %>%
+      group_by(loiczid, wcol,benthic,c_number,f_gear_code,restricted_cell) %>%
       summarize(reported_ind=sum(reported_ind)/ first(n_spp_restricted),
         iuuind=sum(iuuind)/ first(n_spp_restricted),
         iuunind=sum(iuunind)/ first(n_spp_restricted),
@@ -515,14 +515,14 @@ build_spp_catch_map <- function(tx_ids, tx_nms, sp_position, sp_present) {
     
   } else {
     print("no higher taxa associated with species")
-    taxa_catch = data.frame(loiczid=-1, benthic=NA,c_number=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0) 
+    taxa_catch = data.frame(loiczid=-1, c_number=NA,f_gear_code=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0) 
   }
   
   ## 3 - Sum species-level and higher taxa-level catches to get total for the species
   tot_catch_df <- taxa_catch %>%
-    dplyr::select(loiczid,benthic,c_number,reported_ind,iuuind,iuunind,reported_nind,discards_ind,discards_nind)%>%
+    dplyr::select(loiczid,benthic,c_number,f_gear_code,reported_ind,iuuind,iuunind,reported_nind,discards_ind,discards_nind)%>%
     bind_rows(spp_catch) %>% 
-    group_by(loiczid,c_number) %>%
+    group_by(loiczid,c_number,f_gear_code) %>%
     summarize(reported_ind=sum(reported_ind),
         iuuind=sum(iuuind),
         iuunind=sum(iuunind),
@@ -601,7 +601,7 @@ process_species_catch <- function(s, spp_vec, spp_map_fstem, source = 'aquamaps'
     message('  Found ', nrow(spp_catch_map), ' catch/presence cells for ', s, 
             ' totalling ', tot_catch, ' tonnes...')
     if(nrow(spp_catch_map) == 0) {
-      spp_catch_map <- data.frame(loiczid=-1,wcol=NA,benthic=NA,c_number=NA,restricted_cell=NA,n_spp_restricted=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
+      spp_catch_map <- data.frame(loiczid=-1,c_number=NA,f_gear_code=NA,restricted_cell=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
     }
     
     write_csv(spp_catch_map, spp_map_f)
@@ -641,7 +641,7 @@ setwd("/home")
 process_species_catch("acanthistius brasilianus", spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
 
 ## RUN
-x <- list.files("/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ", pattern = 'am_sp', full.names = TRUE)
+x <- list.files("/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ", pattern = 'am_spp', full.names = TRUE)
 # unlink(x)
 
 # don't rerun species already done...
@@ -692,7 +692,7 @@ if(length(iucn_spp_vec) > 0) {
 
 ```{r COMBINE}
 
-catch_maps <- list.files("/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ", pattern = 'am_sp', full.names = TRUE)
+catch_maps <- list.files("/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ", pattern = 'am_spp', full.names = TRUE)
 
 species_names <- basename(catch_maps) %>%
   str_remove("^am_spp_catch_") %>%
@@ -703,8 +703,8 @@ catches_combined <- catch_maps %>%
   set_names(species_names) %>%     # assign readable names to each list element
   map(read_csv, show_col_types = FALSE) %>% 
   bind_rows(.id = "species_name")  
+length(unique(catches_combined$species_name)) # 17,408: all good
 
 # Save file
 write_csv(catches_combined,"/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct8_25.csv")
-
 ```
