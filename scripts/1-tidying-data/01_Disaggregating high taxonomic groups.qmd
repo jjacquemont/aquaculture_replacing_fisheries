@@ -106,7 +106,6 @@ watson_maps_spp_df <- watson_worms_spp_df %>%
 
 ```{r CATCH: read in watson catch data}
 setwd("/home")
-# Original location in Casey's repo: w_dir <- here_anx('shares/ohi/git-annex/globalprep/_raw_data', 'IMAS_GlobalFisheriesLandings/d2020')
 
 w_cell_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_cells.csv")) %>%
   janitor::clean_names() 
@@ -369,7 +368,7 @@ process_higher_taxa <- function(i, tx_high) {
   # location and name of csv to be created  
   tx_map_f <- sprintf('/home/shares/aquaculture/ARF/jacquemont_2025/1_total_catch_by_tx_cell_JJ/tx_catch_%s_%s.csv', tx_id, tx_nm) # creates name of file
   
-  # identify species belonging to higher taxa
+  ## 3.1. identify species belonging to higher taxa
   if(!file.exists(tx_map_f)) { # if the file doesnt exist yet (could exist from previous aborted run)
     message('Processing ', basename(tx_map_f), '...')
     
@@ -384,21 +383,24 @@ process_higher_taxa <- function(i, tx_high) {
     tx_spp_rich <- map_tx_spp_rich(spp_in_taxon, am_spp_cells = am_spp_cells_0.1, 
                                    iucn_spp_cells = iucn_spp_cells)
     
-    # total catch per cell, country, gear type for that higher taxa
+    ## 3.2. total catch per cell, country, gear type for that higher taxa
     tx_catch <- map_tx_catch(tx_id = tx_id, catch_df = w_catch_df)
     
     tx_catch_total <- tx_catch %>% .$reported_ind %>% sum(.) %>% round(2)
     print(paste("tx_catch_total has", tx_catch_total,"total catch"))
     
-  ## intersection between where species are present and where a group has been caught
+    ## 3.3. apply filtering criteria: geography, water column, presence in W dataset
+    # 3.3.1. Intersection between where species are present and where a group has been caught
       # if one loiczid appears multiple times in both data frames, the result will have all combinations of matching rows for that key.
     tx_map_out <- inner_join(tx_spp_rich, tx_catch, by = c('loiczid' = 'cell'))  %>%
-    # tx_spp_rich has 2 lines per loiczid for pelagic and benthic species. Need to select only one of these lines otherwise the catch is counted twice (inner_join produces many-to-many relationship)
+    
+      # 3.3.2. Water column position 
+      # tx_spp_rich has 2 lines per loiczid for pelagic and benthic species. Need to select only one of these lines otherwise the catch is counted twice (inner_join produces many-to-many relationship)
     group_by(loiczid) %>%
     # keep the valid water column combination (benthic species, benthic catch OR pelagic species, pelagic catch) if it exists, otherwise keeps the other combination
-    mutate(has_valid = any((wcol == "pel" & benthic==TRUE) | (wcol == "ben" & benthic==FALSE))) %>%
+    mutate(has_valid = any((wcol == "pel" & benthic==FALSE) | (wcol == "ben" & benthic==TRUE))) %>%
   filter(if (any(has_valid)) {
-      ((wcol == "pel" & benthic==TRUE)) | (wcol == "ben" & benthic==FALSE)
+      ((wcol == "pel" & benthic==FALSE)) | (wcol == "ben" & benthic==TRUE)
     } else { TRUE } ) %>%
     ungroup()
     
@@ -450,18 +452,28 @@ iucn_spp_cells <- data.table::fread(file.path('jacquemont/transversal-data/files
 ## TEST
 # taxa for which the catch has overlap with its species distribution
 setwd("/home/")
-tuna <- tx_high[tx_high$worms_name=="thunnus",]
-process_higher_taxa(1,tuna)
+tuna <- tx_high[tx_high$worms_name=="thunnus",] 
+process_higher_taxa(1,tuna) # 2,055 tons
+sum(w_catch_df$reported_ind[w_catch_df$taxonkey == "501905"]) # 2,275: OK
 
 # taxa for which the catch has no overlap with its species distribution
 setwd("/home/shares/aquaculture/ARF/jacquemont_2025/")
-salmon <- tx_high[tx_high$worms_name=="oncorhynchus",]
-process_higher_taxa(1,salmon)
+salmon <- tx_high[tx_high$worms_name=="oncorhynchus",] 
+process_higher_taxa(1,salmon) # 0.05 
+sum(w_catch_df$reported_ind[w_catch_df$taxonkey == "502724"]) # 0.86: OK
+
+asteroida <- tx_high[tx_high$taxonkey=="290010",]
+process_higher_taxa(1,asteroida) # 28.59 total catch after disagregation
+# value in raw dataset
+sum(w_catch_df$reported_ind[w_catch_df$taxonkey == "290010"]) # 30.19: OK
+
 
 # most important high taxa: misc. marine fishes
 setwd("/home/shares/aquaculture/ARF/jacquemont_2025/1_total_catch_by_tx_cell_JJ")
 actino <- tx_high[tx_high$taxonkey=="100039",]
-process_higher_taxa(1,actino)
+process_higher_taxa(1,actino) # 26,165,903.58
+sum(w_catch_df$reported_ind[w_catch_df$taxonkey == "100039"]) # 26,276,633: OK
+
 
 ## RUN
 # Select high taxonomic groupings
@@ -495,7 +507,7 @@ catches_tx_combined <- catch_tx_maps %>%
   bind_rows(.id = "species_name")  
 
 catches_tx_combined %>% 
-  pull(reported_ind) %>% sum(na.rm = TRUE) # 68,178,144 = (78384493-68178144)/78384493 = 13% of highly aggregated catches. 
+  pull(reported_ind) %>% sum(na.rm = TRUE) # 69,814,822 = (78384493-68178144)/78384493 = 11% of highly aggregated catches lost, OK. 
 
 ```
 
@@ -523,29 +535,30 @@ build_spp_catch_map <- function(s_df, tx_ids, tx_nms, sp_position, sp_present,so
   spp_ids <- tx_ids[tx_ids >= 600000]
   print(spp_ids)
   
-  ## 1.1. Case when there is no catch reported at the species level
+  ## 1.1. When no catch reported at the species level
   if(length(spp_ids) == 0) {
     message('  No species-level taxonkey found... proceeding to higher taxa')
     spp_catch <- data.frame(loiczid=-1,c_number=NA,f_gear_code=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
   } 
-    
+  
+  ## 1.2. Case catch reported at the species level  
+  if(length(spp_ids) > 0) {
   spp_catch <- map_tx_catch(tx_id = spp_ids, catch_df = w_catch_df) %>%
     rename(loiczid = cell) %>%
     dplyr::select(loiczid,benthic,c_number,f_gear_code,reported_ind,iuuind,iuunind,reported_nind,discards_ind,discards_nind)
-  print("spp_catch")
-  print(spp_catch)
+
   
   message('  Found ', sum(spp_catch$reported_ind), ' tonnes from species-level catch')
+  }
   
   #### 2 - Calculate catches of higher taxa levels associated with a species (using previously built higher taxa catch maps)
   hi_taxa_ids <- tx_ids[tx_ids < 600000] # taxonkeys associated with higher levels
   hi_taxa_nms <- tx_nms[tx_ids < 600000]
   print(hi_taxa_nms)
-  print(length(hi_taxa_ids))
 
   ## 2.1 Select all catches associated with higher taxa and divide by nb species
   if(length(hi_taxa_ids) > 0) {
-    print("entered high taxa groups")
+    print("entering high taxa groups")
     fs <- 'shares/aquaculture/ARF/jacquemont_2025/1_total_catch_by_tx_cell_JJ/tx_catch_%s_%s.csv' %>%
       sprintf(hi_taxa_ids, hi_taxa_nms)
     
@@ -567,8 +580,7 @@ build_spp_catch_map <- function(s_df, tx_ids, tx_nms, sp_position, sp_present,so
         reported_nind=sum(reported_nind)/ first(n_spp_restricted),
         discards_ind=sum(discards_ind)/ first(n_spp_restricted),
         discards_nind=sum(discards_nind)/ first(n_spp_restricted))
-    #print("catch before filtering criteria")
-    #print(taxa_catch)
+    print(paste("catch before filtering criteria is",sum(taxa_catch$reported_ind)))
     
     ## 2.2. Filter off catch by 3 criteria: (1) species distribution, (2) correct water column position & (3) presence in the Watson dataset
   
@@ -587,8 +599,16 @@ build_spp_catch_map <- function(s_df, tx_ids, tx_nms, sp_position, sp_present,so
     
     taxa_catch <- taxa_catch %>% 
       inner_join(spp_map, by = 'loiczid')
+    print(paste("catch after filtering range is ",sum(taxa_catch$reported_ind)))
     
   # 2.2.2. Only keep higher taxonomic catch that took place in the water column position of the species
+#    taxa_catch <- taxa_catch %>%
+#      mutate(has_valid = any((wcol == "pel" & benthic==TRUE) | (wcol == "ben" & benthic==FALSE#))) %>%
+#  filter(if (any(has_valid)) {
+#      ((wcol == "pel" & benthic==TRUE)) | (wcol == "ben" & benthic==FALSE)
+#    } else { TRUE } ) %>%
+#    ungroup()
+    
     if (sp_position=="ben"){
       taxa_catch <- taxa_catch %>%
         filter(benthic==TRUE)}
@@ -596,13 +616,14 @@ build_spp_catch_map <- function(s_df, tx_ids, tx_nms, sp_position, sp_present,so
     if (sp_position=="pel"){
       taxa_catch <- taxa_catch %>%
         filter(benthic==FALSE)}
+    print(paste("catch after filtering water column is ",sum(taxa_catch$reported_ind)))
     
   # 2.2.3. For species not present in the Watson dataset, only attribute cells that are not 'restricted' 
   if (sp_present==FALSE){ 
     taxa_catch <- taxa_catch %>%
       filter(restricted_cell=="all_species")
   }
-    message('  Found ', sum(taxa_catch$reported_ind), ' tonnes from taxa-level catch')
+    message('  Found ', sum(taxa_catch$reported_ind), ' tonnes from taxa-level catch after filtering all criteria')
     
   } else {
     print("no higher taxa associated with species")
@@ -694,11 +715,12 @@ process_species_catch <- function(s, spp_vec, spp_map_fstem, source = 'aquamaps'
     
     message('  Found ', nrow(catch_map), ' catch/presence cells for ', s, 
             ' totalling ', tot_catch, ' tonnes...')
+    
     if(nrow(catch_map) == 0) {
-      spp_catch_map <- data.frame(loiczid=-1,c_number=NA,f_gear_code=NA,restricted_cell=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
+      catch_map <- data.frame(loiczid=-1,c_number=NA,f_gear_code=NA,restricted_cell=NA,reported_ind=0,iuuind=0,iuunind=0,reported_nind=0,discards_ind=0,discards_nind=0)
     }
     
-    write_csv(catch_map, spp_map_f)
+    write_csv(catch_map,spp_map_f)
     rm(catch_map,spp_map_f) # make sure that these objects are getting cleared from memory
     gc() # garbage collect - reduce memory usage in the background
     
@@ -721,20 +743,23 @@ am_spp_vec <- read_csv('/home/jacquemont/aquaculture_replacing_fisheries/data/ra
 am_spp_map_fstem <- '/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ/am_spp_catch_%s.csv'
 
 ## TEST
-# species with no catch in Watson data but catches from higher taxonomic groups 
+# species with no catch in Watson data and no catch from higher taxa because higher taxa always associated with species present in Watson dataset.
 setwd("/home")
 process_species_catch("zozymodes xanthoides", spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
-# find 278 tons as of Oct 13 2025
+# find 278 tons as of Oct 13 2025 >> 0 tons as of Oct 14th 2025
 
-# catch just from the species + higher taxa 
+# catch from the species + higher taxa 
 setwd("/home")
 #map_tx_catch(600245, catch_df=w_catch_df) 
 process_species_catch("oncorhynchus kisutch", spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
-# find 69,726 tons as of Oct 13 2025
+# find 69,726 tons as of Oct 13 2025 >> 67,932 as of Oct 14 2025
 
+# catch from species but not higher taxa
 setwd("/home")
 process_species_catch("acanthistius brasilianus", spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
-# find 4,165 tons as of Oct 13 2025
+# find 4,165 tons as of Oct 13 2025 >> same in Oct 14
+
+
 
 ## RUN
 x <- list.files("/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ", pattern = 'am_spp', full.names = TRUE)
@@ -798,14 +823,15 @@ species_names <- basename(catch_maps) %>%
 catches_combined <- catch_maps %>%
   set_names(species_names) %>%     # assign readable names to each list element
   map(read_csv, show_col_types = FALSE) %>% 
+  discard(~ nrow(.x) == 0) %>% # removes species files with no catch observations
   bind_rows(.id = "species_name")  
 # total nb of species: length(unique(catches_combined$species_name)) # 17,408: all good
 
-## NOT GOOD: almost half of the reported fishing catch disappear in the disaggregation process 
-# total catch in that dataset: sum(catches_combined$reported_ind) # 128,644,866
+## GOOD: disaggregation process drops only 8% of catches
+# total catch in that dataset: sum(catches_combined$reported_ind) # 211,829,186
 # total catch in original dataset: sum(w_catch_df$reported_ind) # 229,601,808
 
 
 # Save file
-write_csv(catches_combined,"/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct8_25.csv")
+write_csv(catches_combined,"/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct15_25.csv")
 ```
