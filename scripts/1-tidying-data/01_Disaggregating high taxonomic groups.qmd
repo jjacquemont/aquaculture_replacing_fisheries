@@ -67,7 +67,8 @@ iucn_spp_ids <- read_csv(file.path('data/raw-data/disaggregation_Casey/iucn_spp/
 worms_long <- assemble_worms(aspect = 'long')
 
 # Watson taxa recoded to match with WoRMS:  for each Watson taxonkey/common name, the Worms species name is given the worms scientific name
-watson_worms_tx_df <- read_csv(file.path('data/raw-data/disaggregation_Casey/_raw/worms_to_watson_lookup.csv')) 
+watson_worms_tx_df <- read_csv('/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/_raw/worms_to_watson_lookup.csv') %>%
+  mutate(taxon_name = tolower(taxon_name))
 
 #### 2 - Join taxa lists from Watson, Worms, Aquamaps, and IUCN
 # Watson taxa, with higher taxonomic groupings expanded to species, joined to Aquamaps and IUCN IDs
@@ -75,7 +76,9 @@ watson_worms_tx_df <- read_csv(file.path('data/raw-data/disaggregation_Casey/_ra
 watson_worms_spp_df <- watson_worms_tx_df %>%
   left_join(worms_long, by = c('worms_name' = 'name')) %>%
   left_join(am_spp_ids, by = c('spp' = 'sciname')) %>%
-  left_join(iucn_spp_ids, by = c('spp' = 'worms_name'))
+  left_join(iucn_spp_ids, by = c('spp' = 'worms_name'))%>%
+  mutate(spp=case_when(taxon_name=="ruditapes philippinarum" ~ "ruditapes philippinarum"
+, TRUE ~ spp))
 # watson_worms_spp_df$spp %>% n_distinct()  # 96053 total species
 
 # Keep just the species with maps:
@@ -84,7 +87,7 @@ watson_maps_spp_df <- watson_worms_spp_df %>%
   mutate(source = ifelse(!is.na(am_sid), 'aquamaps', 'iucn')) %>% 
 
 # whether the Worms species was already listed in the Watson dataset before disaggregating (column present = TRUE / FALSE)
-  mutate(present= spp %in% watson_worms_tx_df$worms_name)
+  mutate(present= spp %in% watson_worms_tx_df$taxon_name)
 
 # nb of distinct species present in the Watson dataset: 992 
   # watson_maps_spp_df %>% filter(present==TRUE) %>% distinct(spp) 
@@ -120,6 +123,7 @@ w_gear_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_gear.cs
 #w_country_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_country.csv")) %>%
   #janitor::clean_names() 
 
+setwd("/home")
 w_catch_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Catch2015_2019.csv")) %>%
   janitor::clean_names() %>%
   mutate(benthic = f_gear_code %in% 4:6) %>%
@@ -232,7 +236,7 @@ watson_maps_spp_df <- watson_maps_spp_df %>%
                         is.na(wcol) & descript %in% c("benthopelagic 30 - 90 cm","benthopelagic >=90 cm") ~ "bp",
                         TRUE ~ wcol))
 
-#write_csv(watson_maps_spp_df,file.path('/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/watson_maps_spp_df.csv'))
+#write_csv(watson_maps_spp_df,file.path('/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data#/disaggregation_Casey/watson_maps_spp_df.csv'))
 ```
 
 ### Process catch totals for higher level taxa
@@ -602,12 +606,6 @@ build_spp_catch_map <- function(s_df, tx_ids, tx_nms, sp_position, sp_present,so
     print(paste("catch after filtering range is ",sum(taxa_catch$reported_ind)))
     
   # 2.2.2. Only keep higher taxonomic catch that took place in the water column position of the species
-#    taxa_catch <- taxa_catch %>%
-#      mutate(has_valid = any((wcol == "pel" & benthic==TRUE) | (wcol == "ben" & benthic==FALSE#))) %>%
-#  filter(if (any(has_valid)) {
-#      ((wcol == "pel" & benthic==TRUE)) | (wcol == "ben" & benthic==FALSE)
-#    } else { TRUE } ) %>%
-#    ungroup()
     
     if (sp_position=="ben"){
       taxa_catch <- taxa_catch %>%
@@ -652,10 +650,6 @@ build_spp_catch_map <- function(s_df, tx_ids, tx_nms, sp_position, sp_present,so
   # s: the species being mapped; spp_vec: entire list of species; spp_map_fstem: whether IUCN or Aquamaps mapping
 
 process_species_catch <- function(s, spp_vec, spp_map_fstem, source = 'aquamaps') {
-  # s <- 'gadus macrocephalus' ### multiple taxonkey at spp level
-  # s <- 'platybelone argalus' ### multiple am_sid
-  # s <- 'lepas anatifera' ### file not being created
-  # s <- am_spp_vec[1]
   i <- which(s == spp_vec)
   
   spp_map_f <- sprintf(spp_map_fstem, str_replace_all(s, ' +', '_'))
@@ -673,20 +667,8 @@ process_species_catch <- function(s, spp_vec, spp_map_fstem, source = 'aquamaps'
     
     ## 1. map of the species distribution from Aquamaps / IUCN sources
     # Aquamaps / IUCN IDs of the groups linked to the species
-#    spp_ids <- s_df %>%
-#      dplyr::select(am_sid, iucn_sid, wcol, present) %>%
-#      mutate(source = source) %>%
-#      distinct() 
     print(sp_present)
     print(sp_position)
-    
-    # associated maps
-#    spp_map <- map_tx_spp_rich(spp_ids, 
-#                               am_spp_cells = am_spp_cells_0.1, 
-#                               iucn_spp_cells = iucn_spp_cells) %>%
-#      dplyr::select(loiczid) %>% # only keep info on which cells the species is found
-#      distinct()
-#    print(spp_map)
     
     ## spatial distribution of the species catch + high taxonomic group associated
     # Taxonkey and Worms_Name of the high taxa linked to the species
@@ -704,7 +686,6 @@ process_species_catch <- function(s, spp_vec, spp_map_fstem, source = 'aquamaps'
     print(catch_map)
 
 # this is now done within the build_spp_catch_map() function and is only applied to high taxonomic levels in order not to drop species-level reported catch that dont fit Aquamaps/ IUCN ranges 
-    
 #    spp_catch_map <- spp_map %>% #
 #      inner_join(catch_map, by = 'loiczid')
     
@@ -759,7 +740,13 @@ setwd("/home")
 process_species_catch("acanthistius brasilianus", spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
 # find 4,165 tons as of Oct 13 2025 >> same in Oct 14
 
+setwd("/home")
+file.remove('/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ/am_spp_catch_ruditapes_philippinarum.csv')
+process_species_catch("ruditapes philippinarum", spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
 
+setwd("/home")
+file.remove('/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ/am_spp_catch_ruditapes_decussatus.csv')
+process_species_catch("ruditapes decussatus", spp_vec = am_spp_vec, spp_map_fstem = am_spp_map_fstem, source = 'aquamaps')
 
 ## RUN
 x <- list.files("/home/shares/aquaculture/ARF/jacquemont_2025/2_total_catch_by_sp_cell_JJ", pattern = 'am_spp', full.names = TRUE)
