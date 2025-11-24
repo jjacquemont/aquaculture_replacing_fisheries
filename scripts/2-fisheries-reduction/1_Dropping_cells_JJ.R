@@ -232,10 +232,12 @@ catch_drop <- cell_drop_df_1 %>%
   # when cell x gear type is dropped, dropped catch = total farmable * proportion of the target
   mutate(catch_drop_init=case_when(drop=="yes" ~ tot_replaceable_gear*target_level,
                                    TRUE ~ 0)) %>%
-  mutate(prop_drop=catch_drop_init/tot_reported_gear) %>%
+  mutate(prop_drop_init=catch_drop_init/tot_reported_gear) %>%
   ## 3.1.2. when proportion of catch drop > 50%, all catches (even non farmable) are dropped 
-  mutate(catch_drop_final=case_when(prop_drop>=0.5 ~ tot_reported_gear,
-                                    TRUE ~ catch_drop_init))
+  mutate(catch_drop_final=case_when(prop_drop_init>=0.5 ~ tot_reported_gear,
+                                    TRUE ~ catch_drop_init),
+         prop_drop_final=case_when(prop_drop_init>=0.5 ~ 1,
+                                    TRUE ~ prop_drop_init))
 
 ## 3.2. drop in benthic gear 
 catch_drop_benthic <- spatial_ext_benthic %>%
@@ -269,9 +271,32 @@ ggplot()+
   scale_fill_gradientn(colours = my_colors,limits = c(0, 100)) +  # fixes max color to value 100
   theme_classic()
 
+## 3.4. Summing catch drop per species 
+species_drop_1 <- catch_data_filtered %>%
+  left_join(catch_drop, by=c("new_lat","new_lon","f_gear_code","fao_name"))
+
+farmed_species_drop_1 <- species_drop_1 %>%
+  filter(species_name %in% aqua_prod$scientific_name) %>%
+  mutate(species_drop=reported_ind*prop_drop_final) %>%
+  group_by(species_name) %>%
+  summarize(catch_drop=sum(species_drop))
+
+unfarmed_species_drop_1 <- species_drop_1 %>%
+  filter(!species_name %in% aqua_prod$scientific_name) %>%
+  # unfarmed species are only dropped when the catch dropped is larger than half
+  filter(prop_drop_init>=0.5) %>%
+  group_by(species_name) %>%
+  summarize(catch_drop=sum(reported_ind)) %>% # 5461 spp because of disaggregation proces...
+  filter(catch_drop>1) # 2946 species when filtering out neglectable amounts
+
+species_drop_final <- rbind(farmed_species_drop_1,unfarmed_species_drop_1)
+#write_csv(species_drop_final,
+#          "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_1")
+  
+
 #### -------- 3.2. Function to choose target level ------------ ####
-funk_catch_drop <- function(cell_drop_df, spatial_ext_benthic, spatial_ext_tot,target_value) {
-  catch_drop <- cell_drop_df %>%
+funk_catch_drop <- function(cell_drop_df,catch_data,spatial_ext_benthic, spatial_ext_tot,target_value) {
+  catch_drop_funk <- cell_drop_df %>%
     filter(target_level==as.numeric(target_value)) %>%
     dplyr::select(new_lat,new_lon,fao_name,f_gear_code,drop,target_level,
                   tot_reported_gear,tot_replaceable_gear,drop) %>%
@@ -279,34 +304,69 @@ funk_catch_drop <- function(cell_drop_df, spatial_ext_benthic, spatial_ext_tot,t
     # when cell x gear type is dropped, dropped catch = total farmable * proportion of the target
     mutate(catch_drop_init=case_when(drop=="yes" ~ tot_replaceable_gear*target_level,
                                      TRUE ~ 0)) %>%
-    mutate(prop_drop=catch_drop_init/tot_reported_gear) %>%
+    mutate(prop_drop_init=catch_drop_init/tot_reported_gear) %>%
     ## 3.1.2. when proportion of catch drop > 50%, all catches (even non farmable) are dropped 
-    mutate(catch_drop_final=case_when(prop_drop>=0.5 ~ tot_reported_gear,
-                                      TRUE ~ catch_drop_init))
+    mutate(catch_drop_final=case_when(prop_drop_init>=0.5 ~ tot_reported_gear,
+                                      TRUE ~ catch_drop_init),
+           prop_drop_final=case_when(prop_drop_init>=0.5 ~ 1,
+                                     TRUE ~ prop_drop_init))
   
   ## 3.2. drop in benthic catches
   catch_drop_benthic <- spatial_ext_benthic %>%
-    left_join(catch_drop,by=c("new_lat","new_lon","fao_name","f_gear_code")) %>%
+    left_join(catch_drop_funk,by=c("new_lat","new_lon","fao_name","f_gear_code")) %>%
     group_by(new_lat,new_lon) %>%
     summarize(tot_reported_benthic=sum(tot_reported_cell,na.rm=T),
               catch_drop=sum(catch_drop_final,na.rm=T)) %>%
     mutate(prop_drop=catch_drop/tot_reported_benthic*100) 
   
   ## 3.3. drop in total catches
-  catch_drop_tot <- spatial_ext_tot %>%
-    left_join(catch_drop,by=c("new_lat","new_lon","fao_name","f_gear_code")) %>%
+  catch_drop_tot_funk <- spatial_ext_tot %>%
+    left_join(catch_drop_funk,by=c("new_lat","new_lon","fao_name","f_gear_code"))%>%
     group_by(new_lat,new_lon) %>%
     summarize(tot_reported=sum(tot_reported_cell,na.rm=T),
               catch_drop=sum(catch_drop_final,na.rm=T)) %>%
     mutate(prop_drop=catch_drop/tot_reported*100) 
   
+  species_drop <- catch_data_filtered %>%
+    left_join(catch_drop_funk, by=c("new_lat","new_lon","f_gear_code","fao_name"))
   
-  drops <- list(catch_drop_benthic,catch_drop_tot)
+  farmed_species_drop <- species_drop %>%
+    filter(species_name %in% aqua_prod$scientific_name) %>%
+    mutate(species_drop=reported_ind*prop_drop_final) %>%
+    group_by(species_name) %>%
+    summarize(catch_drop=sum(species_drop))
+  
+  unfarmed_species_drop <- species_drop %>%
+    filter(!species_name %in% aqua_prod$scientific_name) %>%
+    # unfarmed species are only dropped when the catch dropped is larger than half
+    filter(prop_drop_init>=0.5) %>%
+    group_by(species_name) %>%
+    summarize(catch_drop=sum(reported_ind)) %>% # 5461 spp because of disaggregation proces...
+    filter(catch_drop>1) # 2946 species when filtering out neglectable amounts
+  
+  species_drop_final <- rbind(farmed_species_drop,unfarmed_species_drop)
+  
+  drops <- list(catch_drop_benthic,catch_drop_tot, species_drop_final)
   return(drops)
 }
 
+## Checking that function gives same results as manually computed target level 1 - OK 
+#test_drops_1 <- funk_catch_drop(cell_drop_df, catch_data_filtered,spatial_ext_benthic,
+ #                               spatial_ext_tot, 1)
+#test_drop_1 <- test_drops_1[[3]]
+
+
 #### -------- 3.3. 50% replacement ------------ ####
-drops_0.5 <- funk_catch_drop(cell_drop_df, spatial_ext_benthic, spatial_ext_tot, 0.5)
+
+
+
+drops_0.5 <- funk_catch_drop(cell_drop_df, catch_data_filtered,spatial_ext_benthic,
+                             spatial_ext_tot, 0.5)
+
+species_drop_0.5 <- drops_0.5[[3]]
+#write_csv(species_drop_final,
+ #         "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_0.5")
+
   
 ## map representation: benthic
 catch_drop_benthic_0.5 <- drops_0.5[[1]]
@@ -323,7 +383,11 @@ ggplot()+
   theme_classic()
 
 #### -------- 3.4. 10% replacement ------------ ####
-drops_0.1 <- funk_catch_drop(cell_drop_df, spatial_ext_benthic, spatial_ext_tot, 0.1)
+drops_0.1 <- funk_catch_drop(cell_drop_df,catch_data_filtered, spatial_ext_benthic, spatial_ext_tot, 0.1)
+species_drop_0.1 <- drops_0.1[[3]]
+#write_csv(species_drop_final,
+ #        "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_0.5")
+
 
 ## map representation: benthic
 catch_drop_benthic_0.1 <- drops_0.1[[1]]
@@ -338,4 +402,34 @@ ggplot()+
   geom_raster(data=catch_drop_tot_0.1, aes(x=new_lon,y=new_lat,fill=prop_drop))+
   scale_fill_gradientn(colours = my_colors,limits = c(0, 100)) +  # fixes max color to value 100
   theme_classic()
+
+
+
+#### -------- 3.5. Other levels, just species drop ----------------
+catch_drop_levels <- list()
+
+for(k in 1:10){
+  target <- k/10
+  drops <- funk_catch_drop(cell_drop_df,catch_data_filtered, spatial_ext_benthic, spatial_ext_tot, target)
+  catch_drop_levels[[paste("target_",target)]] <- drops
+  species_drop <- drops[[3]]
+  #write_csv(species_drop_final,
+   #       paste("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_",target))
+  
+}
+
+total_drops <- data_frame(target=1:10/10,total_drop=c())
+
+for(k in 1:10){
+  total_drop <- catch_drop_levels[[k]][[3]] %>%
+    dplyr::pull(catch_drop) %>%
+    sum(.)
+  total_drops$total_drop[k] <- total_drop
+  }
+
+ggplot(total_drops)+
+  geom_point(aes(x=target, y=total_drop))+
+  labs(x="replacement level", y="drop in catch (tonnes)")+
+  theme_classic()
+
 
