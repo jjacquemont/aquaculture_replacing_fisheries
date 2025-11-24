@@ -193,7 +193,7 @@ cell_drop_df <- cell_drop_df %>%
 
 #### ------------- 3. Calculating catch reductions --------------------- ####
 #### 3.0. Data download ####
-cell_drop_df <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/cells_selected_for_no_fishing_19Nov25")
+cell_drop_df <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/cells_selected_for_no_fishing_20Nov25")
 
 spatial_ext_tot <- catch_disag_df %>%
   group_by(new_lon,new_lat,fao_name,f_gear_code) %>%
@@ -269,7 +269,7 @@ ggplot()+
   scale_fill_gradientn(colours = my_colors,limits = c(0, 100)) +  # fixes max color to value 100
   theme_classic()
 
-#### -------- 3.2. Function to chose target level ------------ ####
+#### -------- 3.2. Function to choose target level ------------ ####
 funk_catch_drop <- function(cell_drop_df, spatial_ext_benthic, spatial_ext_tot,target_value) {
   catch_drop <- cell_drop_df %>%
     filter(target_level==as.numeric(target_value)) %>%
