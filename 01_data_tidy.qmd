@@ -4,9 +4,12 @@ format: html
 editor: visual
 ---
 
-Set up
-
 ```{r}
+#| echo: false
+#| results: 'hide'
+#| message: false
+#| warning: false
+
 library(tidyverse)
 library(janitor)
 library(here)
@@ -28,7 +31,7 @@ cols <- rev(colorRampPalette(brewer.pal(9, 'Spectral'))(255)) # rainbow color sc
 
 ## Joining all fishery data tables
 
-Fishery data from Watson et al., 2018 - Mapping nearly a century and a half of global marine fishing: 1869–2015
+Fishery data from Watson et al., 2018 - "Mapping nearly a century and a half of global marine fishing: 1869–2015"
 
 ```{r}
 
@@ -96,7 +99,10 @@ cells_raster <- rasterize(cells_vector, r_template, field = "catch_per_km_log")
 ## Examining aquaculture files present from past project
 
 ```{r}
-
+#| echo: false
+#| results: 'hide'
+#| message: false
+#| warning: false
 setwd("/home/jacquemont")
 
 ## scientific & common name of fished species, fishing area & region (code and name), stock ID and name, and value
@@ -124,11 +130,15 @@ Workflow:
 ## Joining species list from fishery dataset with FAO species list
 
 ```{r joining with FAO data and resolving taxonomic inconsistencies}
+#| message: false
+#| warning: false
 
 setwd("/home/jacquemont/aquaculture_replacing_fisheries")
-ASFIS_2025 <- read_csv(file.path("data/raw-data/Aquaculture_2025/ASFIS_sp_2025.csv"))
+ASFIS_2025 <- read_csv(file.path("data/raw-data/Aquaculture_2025/ASFIS_sp_2025.csv"),
+                       show_col_types = FALSE)
 
-CL_FI_sp_2025 <- read_csv(file.path("data/raw-data/Aquaculture_2025/CL_FI_SPECIES_GROUPS.csv")) %>%
+CL_FI_sp_2025 <- read_csv(file.path("data/raw-data/Aquaculture_2025/CL_FI_SPECIES_GROUPS.csv"),
+                          show_col_types = FALSE) %>%
   select("3A_Code","Taxonomic_Code","Identifier","Name_En", "Scientific_Name","Major_Group","Yearbook_Group_En","ISSCAAP_Group_En","CPC_Class_En")
 
 catch_join_aqua <- catch_density %>%
@@ -160,7 +170,8 @@ length(unique(catch_join_aqua$TaxonName)) # 795 using common names
 "joined_taxa.csv" file was manually curated to match species for which changes in scientific names or in reporting higher taxonomic levels (e.g. Carangidae vs Carangidae spp.) resulted in mismatched between datasets. Also curated for when a same scientific name (typically highest taxonomic groupings like "Crustacea" were linked to freshwater and marine. Only marine codes were kept.
 
 ```{r joining wildcapture fisheries with aquaculture production}
-resolved_taxonomy <- read_csv("data/generated-data/filled_taxa.csv")
+resolved_taxonomy <- read_csv("data/generated-data/filled_taxa.csv",
+                       show_col_types = FALSE)
 which(duplicated(resolved_taxonomy$TaxonName)) # check for duplicated taxa
 
 
@@ -188,7 +199,8 @@ aquaculture_quantity <- read_csv("data/raw-data/Aquaculture_2025/Aquaculture_Qua
   # maybe dont need to filter environments as we will inner join with marine species caught    anyways
   #filter(ENVIRONMENT.ALPHA_2_CODE=="MA" | ENVIRONMENT.ALPHA_2_CODE=="BW")
   group_by(SPECIES.ALPHA_3_CODE) %>%
-  summarize(tons_aquac=sum(VALUE)) %>%
+  summarize(tons_aquac=sum(VALUE),
+            ENVIRONMENT.ALPHA_2_CODE=paste(ENVIRONMENT.ALPHA_2_CODE, collapse = ", ")) %>%
   left_join(CL_FI_sp_2025, by=c("SPECIES.ALPHA_3_CODE"="3A_Code"))
 
 which(duplicated(aquaculture_quantity$SPECIES.ALPHA_3_CODE)) # no duplicates
@@ -199,7 +211,7 @@ catch_join_aqua <- catch_summarized %>%
             by=c("3A_Code"="SPECIES.ALPHA_3_CODE")) %>%
   arrange(desc(tons_wild_caught)) 
 
-print(catch_join_aqua[0:20,])
+print(catch_join_aqua[0:20,]%>%select("Name_En.x","tons_wild_caught","tons_aquac"))
 
 ## data integrity check: both values should be the same: OK
 tot_fisheries <- sum(catch_density$Reported)
@@ -239,8 +251,8 @@ aqua_inner_catch <- aquaculture_quantity %>%
   select("Name_En.x","tons_wild_caught","SPECIES.ALPHA_3_CODE","tons_aquac") %>%
   arrange(desc(tons_wild_caught))
 
-# 25% of fishery production can be replaced by aquaculture
-prop_suitable_biomass <- sum(aqua_inner_catch$tons_wild_caught)/tot_fisheries
+# prop suitable biomass: 26% of fishery production can be replaced by aquaculture
+sum(aqua_inner_catch$tons_wild_caught)/tot_fisheries
 
 ## top suitable species 
 print(aqua_inner_catch)

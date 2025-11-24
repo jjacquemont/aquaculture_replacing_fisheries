@@ -32,7 +32,7 @@ catch_data <-
   lazy_dt() |> 
   filter(!is.na(Binary))
 
-# We  combining two sets of forage species species
+# We combine two sets of forage species list
 aq_groups <- fread("/home/shares/aquaculture/ARF/data/CL_FI_SPECIES_GROUPS.csv") %>% 
   lazy_dt()
 

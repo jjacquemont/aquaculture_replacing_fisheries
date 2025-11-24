@@ -815,10 +815,10 @@ catches_combined <- catch_maps %>%
 # total nb of species: length(unique(catches_combined$species_name)) # 17,408: all good
 
 ## GOOD: disaggregation process drops only 8% of catches
-# total catch in that dataset: sum(catches_combined$reported_ind) # 211,829,186
+# total catch in that dataset: sum(catches_combined$reported_ind) # 211,676,123
 # total catch in original dataset: sum(w_catch_df$reported_ind) # 229,601,808
 
 
 # Save file
-write_csv(catches_combined,"/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct15_25.csv")
+#write_csv(catches_combined,"/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct27_25.csv")
 ```

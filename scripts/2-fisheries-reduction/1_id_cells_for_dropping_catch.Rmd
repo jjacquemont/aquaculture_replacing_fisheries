@@ -9,7 +9,8 @@ Overview: Takes "ShrinkingFishingAreas_Analysis.R" and converts it to use real W
 shrinking the fisheries areas by iteratively dropping out the least productive cells.
 
 Procedure is to:
-1) Load catch (effort) data and country-specific AQ targets1b) Calculate targets from 1-100% of total catches
+1) Load catch (effort) data and country-specific AQ targets
+  1b) Calculate targets from 1-100% of total catches
 2) Order catch cells by catch and sum up cumulative catch data
 3) Calculate the target to be met by each gear type
 4) drop cells until the catch reduction target is met
@@ -38,7 +39,7 @@ rm(list=ls()) # we want good memory for this
 effort_data <- fread("/home/shares/aquaculture/ARF/watson/spp_catch_by_cell_v4.0.csv",
                      stringsAsFactors = FALSE)
 
-# We  combining two sets of forage species species
+# We  combining two sets of forage species
 aq_groups <- fread("/home/shares/aquaculture/ARF/data/CL_FI_SPECIES_GROUPS.csv") %>% 
   lazy_dt()
 
@@ -97,9 +98,8 @@ targets <- fread("/home/shares/aquaculture/ARF/watson/watson_country_totals_v4.c
 #targets <- targets[Binary != ""] #filter targets so we only keep species that are also farmed
 
 # eed to take out duplicated rows for various marine fishes and shark species
-targets <- targets %>% lazy_dt() %>% filter(!duplicated(paste(CountryName, TaxonName))) %>% as_tibble() 
-
-
+targets <- targets %>% lazy_dt() %>% 
+  filter(!duplicated(paste(CountryName, TaxonName))) %>% as_tibble() 
 
 targets %>% 
   group_by(CountryName) %>% 

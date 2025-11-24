@@ -1,0 +1,347 @@
+---
+title: "Identifying aquaculture-replaceable biomass from disaggregated catch data"
+format: html
+editor: visual
+---
+
+```{r}
+#| echo: false
+#| results: 'hide'
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(janitor)
+library(here)
+library(data.table)
+library(dtplyr)
+library(RColorBrewer)
+library(terra)
+library(readxl)
+library(here)
+
+select <- dplyr::select
+
+cols <- rev(colorRampPalette(brewer.pal(9, 'Spectral'))(255)) # rainbow color scheme
+
+
+```
+
+# 1. Prepare the fisheries data
+
+## Joining all fishery data tables
+
+Fishery data from Watson et al., 2018 - "Mapping nearly a century and a half of global marine fishing: 1869–2015"
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+
+# catch data per pixel coordinates, country code, gear type, and taxa.
+catch <- read_csv("/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct15_25.csv")
+
+w_cells <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_cells.csv")  %>% janitor::clean_names() 
+
+w_country <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_country.csv") %>% janitor::clean_names() 
+
+w_gears <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_gear.csv") |> dplyr::select(Gear, FleetGearName, VBDesc) |> distinct() %>% janitor::clean_names() 
+
+w_taxa <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_taxa.csv") %>% janitor::clean_names() 
+
+## join the catch and reference data
+catch_density <- 
+    catch |> 
+    left_join(w_cells, by = c("loiczid"="cell")) |>
+    #left_join(w_country, by = c("c_number" = "c_number")) |>
+    #left_join(w_gears, by = c("gear")) |>
+    #left_join(w_taxa, by = "taxonkey")|>
+    as.data.table()
+
+
+#checks - Industrial and non industrial reported over 3 years
+catch_density |> pull(reported_ind) |> sum(na.rm=TRUE) # 208 million tons
+catch_density |> pull(reported_nind) |> sum(na.rm=TRUE) # 14 million tons
+
+
+catch_density <- catch_density %>%
+  dplyr::select(species_name, loiczid, c_number, f_gear_code,reported_ind, ocean_areasqkm) %>%
+  mutate(catch_per_km = reported_ind/(ocean_areasqkm*3), # per km2 and per year
+         catch_per_km_log=log(reported_ind/(ocean_areasqkm*3)))
+
+
+```
+
+# 2. Filtering caught species with species produced in aquaculture.
+
+Workflow:
+
+1.  joining catch data from Watson with ASFIS data using scientific names (after resolving inconsistencies)
+2.  join data with "Aquaculture Quantity" data table using species letter code (3A code). Filter species that were produced in the latest 3 years (do we want a min threshold of production?)
+3.  Those are the species to keep in the study.
+
+## Joining species from catch dataset to FAO species list
+
+```{r joining with FAO data and resolving taxonomic inconsistencies}
+#| message: false
+#| warning: false
+
+#### 1. Joining catch data with FAO species list ####
+setwd("/home/jacquemont/aquaculture_replacing_fisheries")
+ASFIS_2025 <- read_csv(file.path("data/raw-data/Aquaculture_2025/ASFIS_sp_2025.csv"),
+                       show_col_types = FALSE) %>% janitor::clean_names()
+
+CL_FI_sp_2025 <- read_csv(file.path("data/raw-data/Aquaculture_2025/CL_FI_SPECIES_GROUPS.csv"),
+                          show_col_types = FALSE) %>%
+  dplyr::select("3A_Code","Taxonomic_Code","Identifier","Name_En", "Scientific_Name","Major_Group","Yearbook_Group_En","ISSCAAP_Group_En","CPC_Class_En") %>%
+  janitor::clean_names() %>%
+  mutate(scientific_name=tolower(scientific_name))
+
+catch_summarized <- catch_density %>%
+  group_by(species_name) %>%
+  summarize(reported_ind=sum(reported_ind)) %>%
+  filter(!reported_ind==0) %>% # 8421 / 17408 Aquamaps spp with no associated catch after disagg.
+  filter(reported_ind>1) %>% # 2599 more species with less than a ton of catch: we also drop. 
+  # 939/1,235 spp matches using scientific names
+  mutate(species_name=str_replace_all(species_name, "_", " ")) %>%
+  # modify species name mismatch
+  mutate(species_name=case_when(species_name=="pagrus auratus"~"chrysophrys auratus",
+                                species_name=="thyrsites atun"~"leionura atun",
+                                TRUE ~ species_name)) %>%
+  left_join(CL_FI_sp_2025, by=c("species_name"="scientific_name")) # matches 3054/6388 species
+
+##### 2. Joining catch data with aquaculture species ####
+aqua_prod <- read_csv("data/raw-data/Aquaculture_2025/Aquaculture_Quantity.csv") %>%
+  janitor::clean_names() %>%
+  filter(period>2020) %>% # 3 most recent years of data
+  # maybe dont need to filter environments as we will inner join with marine species caught    anyways
+  #filter(ENVIRONMENT.ALPHA_2_CODE=="MA" | ENVIRONMENT.ALPHA_2_CODE=="BW")
+  group_by(species_alpha_3_code) %>%
+  summarize(tons_aqua=sum(value)/3, # tons / year
+            environment_alpha_2_code=paste(unique(environment_alpha_2_code), collapse = ", ")) %>%
+  left_join(CL_FI_sp_2025, by=c("species_alpha_3_code"="x3a_code")) %>%
+  # when no common name, use scientific name
+  mutate(name_en=case_when(is.na(name_en)~scientific_name, 
+                           TRUE~name_en))
+
+which(duplicated(aqua_prod$species_alpha_3_code)) # no duplicates
+
+catch_join_aqua <- catch_summarized %>%
+  left_join(aqua_prod %>% dplyr::select(species_alpha_3_code,tons_aqua, environment_alpha_2_code),
+            by=c("x3a_code"="species_alpha_3_code")) %>%
+  arrange(desc(reported_ind)) %>%
+  mutate(tons_aqua=case_when(is.na(tons_aqua) ~ 0,
+         TRUE ~ tons_aqua))
+
+
+## data integrity check: both values should be the same: OK
+sum(catch_density$reported_ind)
+sum(catch_join_aqua$reported_ind)
+
+## checking for non-marine species in 'aquaculture suitable species'
+# all species reported as brackish or inland are at least partly marine (e.g., salmon / trout) so good.
+catch_join_aqua %>%
+  filter(tons_aqua!=0) %>%
+  filter(environment_alpha_2_code!="MA") %>%
+  dplyr::select("species_name","name_en","reported_ind","x3a_code","environment_alpha_2_code","tons_aqua") %>%
+  filter(environment_alpha_2_code=="IN")
+
+```
+
+Visualization of top fisheries-caught and aquaculture-produced species
+
+```{r plots}
+#| message: false
+#| warning: false
+#| 
+## Top 20 species fishery caught and their aquaculture production
+catch_join_aqua <- catch_join_aqua %>%
+  arrange(desc(reported_ind))
+
+catch_join_aqua[0:20,]%>%
+  dplyr::select("name_en","reported_ind","tons_aqua")
+
+data_plot <- catch_join_aqua[0:20,] %>%
+      pivot_longer(cols = c(reported_ind, tons_aqua), 
+               names_to = "prod_type", 
+               values_to = "tons")%>%
+  mutate(name_en=factor(name_en, levels = unique(rev(catch_join_aqua$name_en))))
+
+ggplot(data_plot,aes(x=name_en,y=sqrt(tons),fill=rev(prod_type)))+
+  geom_bar(stat="identity",position="dodge")+
+  scale_fill_manual(values=c("#EF9A9A","#039BE5"),labels = c("aquaculture","wild-caught"))+
+  labs(fill = " ",xlab=" ",ylab= "production (sqrt tons)") +
+  coord_flip()+
+  theme_classic()
+
+
+## Top 20 species farmed species 
+aqua_join_catch <- aqua_prod %>%
+  left_join(catch_summarized %>%
+              dplyr::select(species_name,reported_ind,x3a_code),
+            by=c("species_alpha_3_code"="x3a_code")) %>%
+  dplyr::select("species_alpha_3_code","tons_aqua","reported_ind","name_en","scientific_name") %>% mutate(reported_ind=case_when(is.na(reported_ind) ~ 0,
+         TRUE ~ reported_ind)) %>%
+  arrange(desc(tons_aqua))
+
+print(aqua_join_catch[0:20,])%>%dplyr::select("name_en","reported_ind","tons_aqua")
+  
+data_plot <- aqua_join_catch[0:20,] %>%
+      pivot_longer(cols = c( tons_aqua,reported_ind), 
+               names_to = "prod_type", 
+               values_to = "tons")%>%
+  mutate(name_en=factor(name_en, levels = unique(rev(aqua_join_catch$name_en))))
+
+ggplot(data_plot,aes(x=name_en,y=sqrt(tons),fill=prod_type))+
+  geom_bar(stat="identity",position="dodge")+
+  scale_fill_manual(values=c("#039BE5","#EF9A9A"))+
+  coord_flip()+
+  theme_classic()
+
+## Top 20 species farmed that are marine and not algae
+aqua_join_catch2 <- aqua_prod %>%
+  filter(major_group!="PLANTAE AQUATICAE") %>% # removing algae 
+  # removing strictly freshwater sp
+  filter(str_detect(environment_alpha_2_code, "MA|BW")) %>% # removes strictly freshwater sp
+  filter(cpc_class_en!="Freshwater fish, live, fresh or chilled") %>%
+  left_join(catch_summarized %>%
+              dplyr::select(species_name,reported_ind,x3a_code),
+            by=c("species_alpha_3_code"="x3a_code")) %>%
+  dplyr::select("species_alpha_3_code","tons_aqua","reported_ind","name_en","scientific_name") %>% mutate(reported_ind=case_when(is.na(reported_ind) ~ 0,
+         TRUE ~ reported_ind)) %>%
+  arrange(desc(tons_aqua))
+
+print(aqua_join_catch2[0:20,])%>% dplyr::select("name_en","reported_ind","tons_aqua")
+  
+data_plot <- aqua_join_catch2[0:20,] %>%
+      pivot_longer(cols = c(reported_ind, tons_aqua), 
+               names_to = "prod_type", 
+               values_to = "tons") %>%
+  mutate(name_en=factor(name_en, levels = unique(rev(aqua_join_catch2$name_en))))
+
+ggplot(data_plot,aes(x=name_en,y=sqrt(tons),fill=prod_type))+
+  geom_bar(stat="identity",position="dodge")+
+  scale_fill_manual(values=c("#039BE5","#EF9A9A"))+
+  coord_flip()+
+  theme_classic()
+
+## Top 20 species caught and also farmed
+aqua_inner_catch <- aqua_prod %>%
+  inner_join(catch_summarized %>%
+              dplyr::select(species_name,reported_ind,x3a_code),
+            by=c("species_alpha_3_code"="x3a_code")) %>%
+  dplyr::select("species_alpha_3_code","tons_aqua","reported_ind","name_en","scientific_name") %>% arrange(desc(reported_ind))
+
+data_plot <- aqua_inner_catch[0:20,] %>%
+      pivot_longer(cols = c(reported_ind, tons_aqua), 
+               names_to = "prod_type", 
+               values_to = "tons") %>%
+  mutate(name_en=factor(name_en, levels = unique(rev(aqua_inner_catch$name_en))))
+
+ggplot(data_plot,aes(x=name_en,y=sqrt(tons),fill=prod_type)) +
+  geom_bar(stat="identity",position="dodge") +
+  scale_fill_manual(values=c("#039BE5","#EF9A9A")) +
+  theme_classic() +
+  coord_flip()
+
+## Top 20 species farmed and also caught
+aqua_inner_catch <- aqua_inner_catch %>%
+  arrange(desc(tons_aqua))
+
+data_plot <- aqua_inner_catch[0:20,] %>%
+      pivot_longer(cols = c(reported_ind, tons_aqua), 
+               names_to = "prod_type", 
+               values_to = "tons") %>%
+  mutate(name_en=factor(name_en, levels = unique(rev(aqua_inner_catch$name_en))))
+
+ggplot(data_plot,aes(x=name_en,y=sqrt(tons),fill=prod_type)) +
+  geom_bar(stat="identity",position="dodge") +
+  scale_fill_manual(values=c("#039BE5","#EF9A9A")) +
+  theme_classic() +
+  coord_flip()
+```
+
+## Some info on 'suitable species'
+
+Proportion of suitable biomass to total fished
+
+```{r proportion of aquaculture-suitable species}
+
+#### proportion of fisheries' biomass suitable for aquaculture ####
+## before filtering for anything
+aqua_inner_catch <- aquaculture_quantity %>%
+  inner_join(catch_summarized,by=c("SPECIES.ALPHA_3_CODE"="3A_Code")) %>%
+  select("Name_En.x","TaxonName","Scientific_Name.x","tons_wild_caught","SPECIES.ALPHA_3_CODE","tons_aquac","Taxonomic_Code.x") %>%
+  arrange(desc(tons_wild_caught))
+
+# nb of suitable species between aquaculture and fisheries: 168 
+length(unique(aqua_inner_catch$Name_En.x)) 
+
+# prop suitable biomass: 26% of fishery production can be replaced by aquaculture
+sum(aqua_inner_catch$tons_wild_caught)/tot_fisheries
+
+## top suitable species 
+print(aqua_inner_catch)
+```
+
+Suitable species with low farming production (\< 1 ton)
+
+```{r}
+
+#### filtering out very low aquaculture production (< 1 ton/year globally)
+aqua_suitable <- aqua_inner_catch %>%
+  filter(tons_aquac>1)
+
+# nb of suitable species between aquaculture and fisheries: 152
+length(unique(aqua_suitable$Name_En.x)) # 152: 16 species with < 1 ton /year 
+
+less_than_1ton <- aqua_inner_catch%>%
+  filter(tons_aquac<1)
+print(less_than_1ton)
+```
+
+Proportion of suitable species at higher taxonomic levels
+
+```{r}
+
+## Converting taxonomic identifiers to taxonomic levels
+suitable_taxonomic_level <- aqua_inner_catch  %>%
+  # remove the "X" at the end of identifiers of higher taxonomic levels
+   mutate(Taxonomic_Root = as.numeric(gsub("X+$", "", Taxonomic_Code.x))) %>%
+  # in 3 cases (marine fishes, crustacea, molluska) there are nb after X, just retain 3 first nb     of these codes 
+   mutate(Taxonomic_Root=case_when(
+     is.na(Taxonomic_Root)~as.numeric(str_sub(Taxonomic_Code.x, 1, 3)),
+     TRUE~Taxonomic_Root)) %>%
+  # the length of taxonomic identifiers provides the taxonomic level
+    mutate(taxo_level = nchar(as.character(Taxonomic_Root))) 
+
+## main outlier is Marine fishes
+ggplot(suitable_taxonomic_level, aes(x = taxo_level, y = tons_wild_caught)) +
+  geom_jitter(width = .2, height = 0)
+
+suitable_taxonomic_level <- suitable_taxonomic_level %>%
+  group_by(taxo_level) %>%
+  summarize(tot_catch=sum(tons_wild_caught))
+
+## half of the suitable catch is grouped in the highest taxonomic levels (fish, molluska, crustacea)
+ggplot(suitable_taxonomic_level, aes(x = taxo_level, y = tot_catch)) +
+  geom_bar(stat='identity')
+```
+
+## Comparing with categories found in previous analyses
+
+```{r}
+setwd("/home/jacquemont")
+
+## Info on which species are produced through aquaculture and whether produced domestically or capture-based (CBA) by Jamie Afflerbach. This file was created in script "AquacultureToSaveTheWorld/Scripts/prep_watson_data_v4.0.Rmd" from binding 3 files that had info on fish, mollusks, and crustaceans separately. Unclear where these 3 files originated from. 
+
+aq_sp_2019 <- read_csv("aquaculture_replacing_fisheries/data/generated-data/farmed_species_output2019.csv") %>%
+  left_join(catch_summarized, by=c("Sp_name"="CommonName"))
+
+aq_sp_2019bis <- Catch_Spp_Grps %>%
+  left_join(catch_summarized, by="TaxonName")
+
+aq_sp_2019ter <- aqua_inner_catch %>%
+  left_join(Catch_Spp_Grps, by="TaxonName") %>%
+  #select("TaxonName","tons_wild_caught","Aquaculture_spp")
+  left_join(aq_sp_2019, by=c("Scientific_Name.x"="Sci_name"))
+
+### Conclusion: tables dont quite match either using scientific or common name, dont know if because of different nomenclature or differences in results. 
+```
