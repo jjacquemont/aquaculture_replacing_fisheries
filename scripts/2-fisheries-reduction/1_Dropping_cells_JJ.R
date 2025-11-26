@@ -95,8 +95,8 @@ ext <- ext(min(catch_disag_df$new_lon,na.rm = T),
 
 r_template_0.5 <- rast(ext, resolution=0.5, crs="EPSG:4326")
 
-#### --------------- 1. Calculating countries targets----------------------- ####
-#### 1.1. Total catch reduction targets ####
+#### --------------- 1. Calculating countries targets - OUTPUTS SAVED --------####
+#### 1.1. Total catch reduction targets 
 targets <-  catch_data_filtered %>%
   # 1. identify part of the catch that is farmable
   group_by(fao_name,species_name) %>%
@@ -219,8 +219,8 @@ spatial_ext_benthic <- catch_disag_df %>%
 # when loss catches > 50% in a cell
 # 3.4.2. for non-farmable species = what is dropped when loss catches > 50% in a cell
 
-#### 3.0. Test for target level = 100 % #### 
-## 3.1. Dropped catch per cell, country, gear type, target level
+#### 3.1. Test for target level = 100 % #### 
+## 3.1.1 Dropped catch per cell, country, gear type, target level
 ## Calculate proportion of dropped catch = farmable catch / total catch
 cell_drop_df_1 <- cell_drop_df %>%
   filter(target_level==1)
@@ -327,26 +327,27 @@ funk_catch_drop <- function(cell_drop_df,catch_data,spatial_ext_benthic, spatial
               catch_drop=sum(catch_drop_final,na.rm=T)) %>%
     mutate(prop_drop=catch_drop/tot_reported*100) 
   
+  ## 3.4. catch drops by species and country
   species_drop <- catch_data_filtered %>%
     left_join(catch_drop_funk, by=c("new_lat","new_lon","f_gear_code","fao_name"))
   
   farmed_species_drop <- species_drop %>%
     filter(species_name %in% aqua_prod$scientific_name) %>%
     mutate(species_drop=reported_ind*prop_drop_final) %>%
-    group_by(species_name) %>%
+    group_by(species_name,fao_name) %>%
     summarize(catch_drop=sum(species_drop))
   
   unfarmed_species_drop <- species_drop %>%
     filter(!species_name %in% aqua_prod$scientific_name) %>%
     # unfarmed species are only dropped when the catch dropped is larger than half
     filter(prop_drop_init>=0.5) %>%
-    group_by(species_name) %>%
+    group_by(species_name,fao_name) %>%
     summarize(catch_drop=sum(reported_ind)) %>% # 5461 spp because of disaggregation proces...
     filter(catch_drop>1) # 2946 species when filtering out neglectable amounts
   
   species_drop_final <- rbind(farmed_species_drop,unfarmed_species_drop)
   
-  drops <- list(catch_drop_benthic,catch_drop_tot, species_drop_final)
+  drops <- list(catch_drop_benthic,catch_drop_tot_funk, species_drop_final)
   return(drops)
 }
 
@@ -407,25 +408,21 @@ ggplot()+
 
 #### -------- 3.5. Other levels, just species drop ----------------
 catch_drop_levels <- list()
+total_drops <- data_frame(target=1:10/10,total_drop=c())
 
 for(k in 1:10){
   target <- k/10
   drops <- funk_catch_drop(cell_drop_df,catch_data_filtered, spatial_ext_benthic, spatial_ext_tot, target)
   catch_drop_levels[[paste("target_",target)]] <- drops
   species_drop <- drops[[3]]
-  #write_csv(species_drop_final,
-   #       paste("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_",target))
+  #write_csv(species_drop,
+   #      paste("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_",target))
   
-}
-
-total_drops <- data_frame(target=1:10/10,total_drop=c())
-
-for(k in 1:10){
-  total_drop <- catch_drop_levels[[k]][[3]] %>%
+  total_drop <- species_drop %>%
     dplyr::pull(catch_drop) %>%
     sum(.)
   total_drops$total_drop[k] <- total_drop
-  }
+}
 
 ggplot(total_drops)+
   geom_point(aes(x=target, y=total_drop))+
