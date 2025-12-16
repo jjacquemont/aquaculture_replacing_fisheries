@@ -7,6 +7,7 @@ library(raster)
 #library(rgeos)
 library(rmapshaper)
 library(mapview)
+library(rnaturalearth)
 
 # load in crs, coastlines, eez, masks, country shapes, ports, depth, and rasters
 source("/home/jacquemont/AquacultureToSaveTheWorld/src/template_raster.R")
@@ -18,18 +19,17 @@ blank_raster <- food_raster
 blank_raster[] <- 1
 
 # load in coastlines, eez, country shapes, ports, depth
-gadm_diss <- st_read("/home/shares/food-systems/Global_datasets/World_map/World_ISO_dissolve.shp") #countries boundary (land)
-gadm_full <- st_read("/home/shares/food-systems/Global_datasets/World_map/gadm36.shp")
+gadm_diss <- vect("/home/shares/food-systems/Global_datasets/World_map/World_ISO_dissolve.shp") #countries boundary (land)
+gadm_full <- vect("/home/shares/food-systems/Global_datasets/World_map/gadm36.shp")
 land_mask <- raster("/home/shares/food-systems/Food_footprint/_raw_data/Aquaculture_locations/global_maps/land_mask.tif")
-eez_mask <- raster("/home/shares/food-systems/Food_footprint/_raw_data/Aquaculture_locations/global_maps/eez_mask.tif")
+eez_mask <- rast("/home/shares/food-systems/Food_footprint/_raw_data/Aquaculture_locations/global_maps/eez_mask.tif")
 eez_sf <- st_read("/home/shares/food-systems/Global_datasets/EEZ/eez_v10.shp")
-coastline <- readRDS("/home/shares/food-systems/Food_footprint/_raw_data/Aquaculture_locations/global_maps/outline.rds")
 
-# consider removing "L" HARB_SIZE_ points
 ports_raw <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/world_port_index/UpdatedPub150.csv") %>% 
   janitor::clean_names() %>%
   select(oid, main_port_name, harbor_size, harbor_use,longitude,latitude) %>%
   filter(!harbor_use=="Military") %>%
+  filter(!harbor_size=="L") %>%
   st_as_sf(coords = c("longitude", "latitude"), crs = the_crs)
 
 # read in the aquaculture farms from Gage's work (both real and modeled)
@@ -62,23 +62,6 @@ unique(tonnage_to_map$iso3c)[which(!(unique(tonnage_to_map$iso3c) %in% unique(ga
 tonnage_to_map <-tonnage_to_map  %>%
   filter(iso3c!="TMP")
 
-## add in land mask and arctic mask
-inverted_land <- land_mask
-inverted_land[is.na(inverted_land[])] <- .5
-inverted_land[inverted_land[]==1] <- NA
-inverted_land[inverted_land[]==.5] <- 1
-
-# create arctic raster 
-arctic_raster <- raster("/home/shares/food-systems/Aquaculture_mapping/latitude_abs.tif")
-crs(arctic_raster) <- crs(fake_raster)
-m <- c(-1000, -66, 1, 1000, 66, 1,  -66, 66, NA)
-rclmat <- matrix(m, ncol=3, byrow=TRUE)
-arctic_raster <- reclassify(arctic_raster, c(66,Inf, NA, 0,66,1))
-
-arctic_fixed <- resample(arctic_raster, blank_raster, method = "ngb")
-arctic_fixed <- inverted_land + arctic_fixed
-arctic_fixed[arctic_fixed[]==2] <- 1
-
 #check each country has data for each replacement target and create 0s for those where not TRUE
 #targets_by_country <- tonnage_to_map %>% 
  # group_by(fao_name) %>% 
@@ -97,25 +80,51 @@ arctic_fixed[arctic_fixed[]==2] <- 1
 
 
 
-
-#### Run the loop ####
-#------------------------------------------------------------------------------#
-
 #turn off spherical geometry
 sf_use_s2(FALSE)
 
-# for (i in 115:length(unique(tonnage_to_map$fao_name))) {
-for (i in 142:length(unique(tonnage_to_map$iso3c))) {
+latitudes <- init(eez_mask,"y") # eez raster with latitude values 
+## salmon constraint
+mask_salmons <- (latitudes < -40 | latitudes > 40)
+latitude_salmons <- mask(latitudes, mask_salmons, maskvalues = FALSE) %>%
+  as.polygons()
+  
+## shrimp constraint
+mask_shrimps <- (latitudes > -35 & latitudes < 35)
+latitude_shrimps <- mask(latitudes, mask_shrimps, maskvalues = FALSE) %>%
+  as.polygons()
+
+## arctic constraint
+mask_arctic <- (latitudes > -60 & latitudes < 66)
+latitude_arctic <- mask(latitudes, mask_arctic, maskvalues = FALSE) %>%
+  as.polygons()
+
+## 200 m buffer
+countries <- vect(ne_countries(scale = "medium", returnclass = "sf"))
+
+#coastal_distance_moll <- project(countries,"+proj=moll") %>%
+ # buffer(200)
+
+# keep track of farms that cannot be assigned because lack of suitable areas
+impossible_farms <- tibble(country=c(), species_group=c(), nb_farms=c()) 
+
+
+#### 1. Farm allocations ####
+#### 1.1 Loop ####
+for (i in 152:length(unique(tonnage_to_map$iso3c))) {
+  this_impossible_farms <- NULL
   this_iso3 <- unique(tonnage_to_map$iso3c)[i]
   #set.seed(001)
+  this_iso3 <- "USA"
+  print(this_iso3)
   
   ## 1.a get country shape file
-  this_country <- gadm_full %>% 
-    filter(GID_0 == this_iso3) %>% 
-    group_by(GID_0) %>% 
-    st_union() %>% # union all touching polygons
-    sf::st_as_sf() %>%
-    ungroup()
+  this_coastline <- gadm_full[gadm_full$GID_0 == this_iso3, ] %>% 
+    aggregate(by="GID_0", dissolve=TRUE) %>%
+    st_as_sf() %>%
+    st_cast("MULTILINESTRING") %>%
+    ms_simplify(keep=0.05) %>%
+    st_transform("+proj=moll")
   
   ## 1.b get eez
   this_eez <- eez_sf %>% 
@@ -123,47 +132,45 @@ for (i in 142:length(unique(tonnage_to_map$iso3c))) {
     group_by(ISO_Ter1)%>% 
     st_union() %>% 
     sf::st_as_sf() %>% 
-    ungroup() 
+    ungroup() %>%
+    st_transform(the_crs)
   
-  ## 1.c both country and eez
-  this_area <- this_country %>% 
-    bind_rows(this_eez)
+  this_eez_ext <- ext(this_eez) # extent of the eez
+  this_eez_rast <-rast(ext = this_eez_ext, resolution = res(blank_raster),crs = the_crs)
+  #this_bbox_moll <- project(this_bbox, "+proj=moll")
   
-  ## 1.d get bounding box
-  this_bbox <- st_bbox(this_area)
+  #this_eez_rast <- rasterize(this_eez,eez_mask) 
+
+  
   
   # 2 Calculate the dist to shore and port
   ## 2.a filter suitable coastal area for aquaculture: < 200 m from shore 
-  coastal_dist_suitability <- this_country %>%
-    st_union() %>%
-    sf::st_as_sf() %>%
-    st_cast("MULTILINESTRING") %>% 
-    ms_simplify() %>%
-    st_transform(this_simplified_coast, crs = "+proj=moll") %>% ## transform to a crs that can buffer in meters 
-    st_buffer(dist = 200) %>% # buffer in meters
-    st_cast("MULTILINESTRING") %>% 
-    st_transform(crs = crs(the_crs)) %>%
-    st_difference(this_country) %>% 
-    mutate(info = "names")
+  #this_coastline <- as.lines(this_country) 
+  coastal_distance <- vect(this_coastline) %>%
+    buffer(200) %>%
+    project(the_crs)
   
-  ## 2.b. filter distance from ports + arctic crop out
-  this_raster_area <- crop(fake_raster, this_eez)
-  these_ports <- st_crop(ports_raw, this_bbox) 
+  ## 2.b. filter distance from ports
+  these_ports <- vect(ports_raw)[this_eez_ext,] 
   
-  dis_to_port_rast <- distanceFromPoints(this_raster_area, these_ports) # distance are in meters
-  dis_to_port_rast[dis_to_port_rast >35000 ] <- NA # cut off distance to port: < 35km
+  if (nrow(these_ports)>0) {
+  dis_to_port <- buffer(these_ports, width = 35000)
   
-  port_dist_suitability <- (dis_to_port_rast+arctic_fixed) %>% # filters distance to port + outside of arctic
-    raster::rasterToPolygons() %>% 
-    st_as_sf() %>% 
-    st_union()%>% 
-    sf::st_as_sf()
-  
-  ## 2.b. filter distance from ports + arctic crop out
+  ## 2.c. filter distance from ports + arctic crop out
   # suitable coast = < 35km from ports, outside arctic, and within 200 m from coast 
-  this_suitable_coast <- st_intersection(coastal_dist_suitability, port_dist_suitability) %>% 
-    st_collection_extract("LINESTRING") %>% 
-    as_Spatial()
+  this_suitable_coast <- intersect(dis_to_port, coastal_distance) %>%
+    intersect(latitude_arctic)%>%
+    aggregate() %>%
+    st_as_sf() %>% ms_simplify(0.1) %>% vect()
+  }
+  
+  if (nrow(these_ports)==0){
+    print(paste("no port detected for country", this_iso3))
+    this_suitable_coast <- intersect(coastal_distance, latitude_arctic) %>%
+      aggregate()%>%
+      st_as_sf() %>% ms_simplify(0.1) %>% vect()
+  }
+
 
 #}
   
@@ -184,45 +191,133 @@ for (i in 142:length(unique(tonnage_to_map$iso3c))) {
       #unnest(c(data, production_transferred_to_aquaculture)) %>% 
       mutate(number_farms = case_when(catch_drop>=1 ~ ceiling(catch_drop/avg_tonnes_per_farm), #rounds to upper integer
                                       catch_drop/avg_tonnes_per_farm<1 ~0 )) %>% 
-      drop_na(number_farms)
+      filter(number_farms!=0)
     
     this_farm_number <- sum(these_tonnes$number_farms)
     
     print(paste("total additional farms for",these_tonnes$iso3c[1], "is", this_farm_number))
     
     if (this_farm_number == 0) next
-    ####
     
-    ## creates a vector of strings with the farm categories, with as many repetition
+    salmon_points <- NULL
+    if ("Salmonidae fish" %in% these_tonnes$species_group){
+      
+      salmon_farms <- these_tonnes %>%
+        filter(species_group=="Salmonidae fish") %>%
+        pull(number_farms)
+      
+      suitable_salmon_coast <- intersect(this_suitable_coast, latitude_salmons) %>%
+        aggregate() %>%
+        st_as_sf() %>%
+        ms_simplify(0.1)
+      
+      if(nrow(suitable_salmon_coast)==0){
+        this_impossible_farms <- rbind(this_impossible_farms,
+                                       data.frame(country = this_iso3,
+                                                  species_group = "Salmonidae fish",
+                                                  nb_farms = salmon_farms))
+      }
+      
+      else{
+  salmon_points <- sp::spsample(as_Spatial(suitable_salmon_coast),
+                                    n=salmon_farms, type = "random") %>% 
+        sf::st_as_sf() %>%
+        mutate(iso3 = this_iso3,
+               type = "Salmonidae fish",
+               target_level=this_prop_target) %>%
+        select(geometry,iso3,type, target_level)
+      }
+    }
+    
+    shrimp_points <- NULL
+    if ("Shrimps and prawns" %in% these_tonnes$species_group){
+      shrimp_farms <- these_tonnes %>%
+        filter(species_group=="Shrimps and prawns") %>%
+        pull(number_farms)
+      
+      #coastal_distance_shrimp <- project(this_coastline,"+proj=moll") %>%
+        #buffer(10)
+      #coastal_distance_shrimp <- project(coastal_distance_shrimp, the_crs)
+      
+      suitable_shrimp_coast <- intersect(this_suitable_coast, latitude_shrimps) %>%
+        aggregate() %>%
+        st_as_sf() %>%
+        ms_simplify(0.1)
+      
+      if(nrow(suitable_shrimp_coast)==0){
+        this_impossible_farms <- rbind(this_impossible_farms,
+                                       data.frame(country = this_iso3,
+                                         species_group = "Shrimps and prawns",
+                                         nb_farms = shrimp_farms))
+      
+        
+        
+      }
+      
+      else{
+      #shrimp_points <- terra::spatSample(suitable_shrimp_coast,
+                                 #        size = shrimp_farms*10, method = "random") %>%
+        #sf::st_as_sf() %>% 
+        #sample_n(shrimp_farms) %>%
+        #mutate(iso3 = this_iso3,
+              # type = "Shrimps and prawns",
+              # target_level=this_prop_target) %>%
+       # select(geometry,iso3,type, target_level)
+      
+      shrimp_points <- sp::spsample(as_Spatial(st_as_sf(suitable_shrimp_coast)), n=shrimp_farms, type = "random") %>% 
+        sf::st_as_sf() %>%
+        mutate(iso3 = this_iso3,
+               type = "Shrimps and prawns",
+               target_level=this_prop_target) %>%
+        select(geometry,iso3,type, target_level)
+      }
+    }
+    
+    other_farm_points <- NULL
+    other_farms <- these_tonnes %>%
+      filter(species_group %in% c("General marine fish", "Non-shrimp crustaceans",
+      "Unfed or algae fed bivalve molluscs","Bluefin tuna"))
+    nb_other_farms <- sum(other_farms$number_farms)
+    
+    if (nb_other_farms>0){
+      ## creates a vector of strings with the farm categories, with as many repetition
       # of each category as number of farms for that category
-    this_farm_category_vector <- these_tonnes %>%
-      filter(number_farms!=0)%>%
-      group_by(species_group) %>% 
-      expand(types = seq(1:number_farms)) %>%
-      pull(species_group) %>% 
-      sample()
+      other_farm_category_vector <- other_farms %>%
+        filter(number_farms!=0) %>%
+        group_by(species_group) %>% 
+        expand(types = seq(1:number_farms)) %>%
+        pull(species_group) %>% 
+        sample()
+      
+      other_farm_points <- sp::spsample(as_Spatial(st_as_sf(this_suitable_coast)),
+                                        n=nb_other_farms, type = "random") %>% 
+        sf::st_as_sf() %>%
+        mutate(iso3 = this_iso3,
+               type = other_farm_category_vector,
+               target_level=this_prop_target) %>%
+        select(geometry,iso3,type, target_level)
+    }
     
-    ## create (n+1)*100 points in the suitable coast area and samples farm locations among these
-    this_farm_points <- sp::spsample(this_suitable_coast, n=(this_farm_number+1)*100, type = "random") %>% 
-      sf::st_as_sf() %>% 
-      sample_n(this_farm_number) %>% 
-      mutate(iso3 = this_iso3,
-        type = this_farm_category_vector,
-        target_level=this_prop_target)
+    ## bind everything together
+    this_farm_points <- rbind(other_farm_points,shrimp_points,
+                              salmon_points)
     
-    if (nrow(this_farm_points) != this_farm_number) break
     
+    if ((nrow(this_farm_points)+sum(this_impossible_farms$nb_farms)) != this_farm_number){
+      print(paste("not the right nb of farms for",this_iso3))
+     break }
+      
     write_rds(this_farm_points, paste0("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/modelled_farms/new_farms",
                                        this_prop_target, this_iso3,   ".rds"))
     
  # }
   
   print(paste0(this_iso3, " has been saved"))
+  impossible_farms <- rbind(impossible_farms,this_impossible_farms)
   
 }
 
-
-# bind the replacement files by replacement target and country
+#### 1.2 Bind all countries files and save master file ####
 
 results_files <- dir(file.path("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/modelled_farms/"),
                      full.names = TRUE) #get all files
@@ -245,7 +340,14 @@ all_farms <- bind_rows(
     dplyr::select(-c(data_type_2, details, data_year)) %>% 
     st_as_sf(coords = c("X", "Y"), crs = 4326) %>% 
     dplyr::select(iso3c, species_group, target_level, data_type, data_source,tonnes_per_farm, geometry)) %>% 
-    arrange(iso3c, target_level)
+  arrange(iso3c, target_level) %>%
+  st_as_sf()
+
+#saveRDS(object = all_farms, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/all_farms_1_16Dec25.rds")
+
+
+#### 2.1 Spatial representation of farm locations ####
+
 
 ## global map
 ggplot()+
@@ -261,12 +363,12 @@ ggplot()+
 #japan_map <- st_crop(gadm_diss,st_bbox(all_farms %>% filter(iso3c=="JPN"))) 
 
 ggplot()+
-  geom_sf(data=st_as_sf(all_farms %>% filter(iso3c=="JPN")),
+  geom_sf(data=all_farms %>% filter(iso3c=="JPN"),
           aes(color=data_source,alpha=data_source),size=2)+
   scale_color_manual(values=c("gold","#00A9FF"))+
   scale_alpha_manual(values = c(1,0.4))+
   #geom_sf(data=st_as_sf(japan_map))+
-  geom_sf(data=st_as_sf(gadm_full%>% filter(GID_0=="JPN")))+
+  geom_sf(data=(st_as_sf(gadm_full) %>% filter(GID_0=="JPN")))+
   #scale_fill_continuous()+
   #coord_sf(expand=TRUE)+
   theme_classic()
@@ -299,20 +401,14 @@ ggplot()+
   #coord_sf(expand=TRUE)+
   theme_classic()
 
-saveRDS(object = all_farms, "home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/all_farms_1_8Dec25.rds")
-
-
-
-#### Spatial representation of aquaculture tonnage
 
 rasterized_tonnage <- terra::rasterize(st_as_sf(all_farms), blank_raster, field = "tonnes_per_farm", 
                                 fun = sum)
 plot(log(rasterized_tonnage))
 
 
-#### Summary stats on added farms ####
 
-## Existing and additional farms per country
+#### 2.2 Summary stats on added farms ####
 all_farms_tots <- all_farms %>%
   group_by(iso3c,data_source) %>%
   summarize(nb_farms=n()) %>%
@@ -335,10 +431,6 @@ ggplot(all_farms_tots,aes(x=1,y=nb_farms,fill=data_source, label=iso3c)) +
   geom_bar(position="stack",stat="identity",
             color="black",linewidth=0.3) +
   scale_fill_manual(values=c("gold","#00A9FF"))+
-  #geom_text(data = all_farms_tot %>% filter(tot_farms > 5000),
-   #         #aes(x = 1, y = tot_prod/1000000, label = Country),
-    #        position=position_stack(vjust=0.5),
-     #       stat="identity") +
   theme_classic()+
   coord_flip()
 
