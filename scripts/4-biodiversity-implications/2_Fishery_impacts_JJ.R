@@ -42,20 +42,24 @@ habitat_rasters <- dir(file.path("/home/jacquemont/aquaculture_replacing_fisheri
   setNames(tools::file_path_sans_ext(basename(.))) %>%
   lapply(rast)
 
+crs_habitat <- crs(habitat_rasters$beach)
+res_habitat <- res(habitat_rasters$beach) # resolution: 10000x10000
+ext_habitat <- ext(habitat_rasters$beach)
+raster_template_habitat <- rast(xmin=ext(habitat_rasters$beach)[1],xmax=ext(habitat_rasters$beach)[2],
+                        ymin=ext(habitat_rasters$beach)[3],ymax=ext(habitat_rasters$beach)[4],
+                        resolution=res_habitat,crs=crs_habitat)
+
 #summary(habitat_rasters$beach) # values 0 to 1
-#res(habitat_rasters$beach) # resolution: 10000x10000
-#crs(habitat_rasters$beach)
 
 ## vulnerability scores
 habitat_vuln <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/habitat_vuln.csv")
 
 #### 1. Physical habitat disturbance ####
 ### STEPS: 
-  # 1.1. Calculating relative max values for benthic disturbance exposure = 99th percentile
-    # of max benthic catches 
-  # 1.2. Calculating relative decrease in benthic disturbance exposure in each raster cell
-    # scaled 0 to 1 with 1 = 99th percentile
-  # 1.3. Overlapping each habitat raster with exposure raster and 
+  # 1.1. Calculating relative max values for fishing disturbance = 99.9th percentile
+    #  and scaling relative decrease in benthic disturbance exposure in each raster cell
+    # scaled 0 to 1 with 1 = 99.9 th percentile
+  # 1.2. Overlapping habitat rasters with exposure raster and 
     # and calculating impact score = vulnerability x exposure
 
 
@@ -63,6 +67,9 @@ habitat_vuln <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/
 catch_drop_cells <- catch_drop %>%
   group_by(new_lat,new_lon,f_gear_code)%>%
   summarize(catch_drop=sum(catch_drop_final))
+
+raster_template_fishing <- rast(xmin=-180,xmax=180,ymin=-90,ymax=90,
+                                resolution=0.5,crs="EPSG:4326")
 
 #### 1.1. 99th exposure threshold ####
 #### 1.1.1. demersal destructive ####
@@ -99,6 +106,15 @@ exp_d_dem <-exp_d_dem %>%
   mutate(exp_decrease=case_when(exp_decrease>1~1,
                                 TRUE ~ exp_decrease))
 
+## rasterize and project in ellipsoid
+exp_d_dem_vect <-vect(exp_d_dem, geom = c("new_lon", "new_lat"), crs = "EPSG:4326")
+exp_d_dem_rast <- rasterize(exp_d_dem_vect, raster_template_fishing, field = "exp_decrease") %>%
+  # from degrees to meters
+  project(crs_habitat) %>%
+  # adjusting resolution to habitat layer
+  #bilinear: interpolation for continuous variables
+  resample(raster_template_habitat, method = "bilinear") 
+
 #### 1.1.2. demersal non-destructive high bycatch ####
 # fgeartype = 4: traps
 # fgeartype = 9: beach seines, boat seines
@@ -134,6 +150,15 @@ exp_ndhb_dem <-exp_ndhb_dem %>%
   mutate(exp_decrease=case_when(exp_decrease>1~1,
                                 TRUE ~ exp_decrease))
 
+## rasterize and project in ellipsoid
+exp_ndhb_dem_vect <-vect(exp_ndhb_dem, geom = c("new_lon", "new_lat"), crs = "EPSG:4326")
+exp_ndhb_dem_rast <- rasterize(exp_ndhb_dem_vect, raster_template_fishing, field = "exp_decrease") %>%
+  # from degrees to meters
+  project(crs_habitat) %>%
+  # adjusting resolution to habitat layer
+  #bilinear: interpolation for continuous variables
+  resample(raster_template_habitat, method = "bilinear") 
+
 #### 1.1.3. demersal non-destructive low bycatch ####
 ## fgearcode = 1: highly targeted (diving/hand grabbed/harpoon/spears);
 
@@ -166,6 +191,15 @@ exp_ndlb_dem <-exp_ndlb_dem %>%
   # (a few values > 1 when catch drops > 99.9th of fishing exposure in cells)
   mutate(exp_decrease=case_when(exp_decrease>1~1,
                                 TRUE ~ exp_decrease))
+
+## rasterize and project in ellipsoid
+exp_ndlb_dem_vect <-vect(exp_ndlb_dem, geom = c("new_lon", "new_lat"), crs = "EPSG:4326")
+exp_ndlb_dem_rast <- rasterize(exp_ndlb_dem_vect, raster_template_fishing, field = "exp_decrease") %>%
+  # from degrees to meters
+  project(crs_habitat) %>%
+  # adjusting resolution to habitat layer
+  #bilinear: interpolation for continuous variables
+  resample(raster_template_habitat, method = "bilinear") 
 
 #### 1.1.4. pelagic low bycatch ####
 # fgeartype = 2: hook and line, trolling lines (non tuna), squid jiggers
@@ -204,6 +238,15 @@ exp_lb_pel <-exp_lb_pel %>%
   mutate(exp_decrease=case_when(exp_decrease>1~1,
                                 TRUE ~ exp_decrease))
 
+## rasterize and project in ellipsoid
+exp_lb_pel_vect <-vect(exp_lb_pel, geom = c("new_lon", "new_lat"), crs = "EPSG:4326")
+exp_lb_pel_rast <- rasterize(exp_lb_pel_vect, raster_template_fishing, field = "exp_decrease") %>%
+  # from degrees to meters
+  project(crs_habitat) %>%
+  # adjusting resolution to habitat layer
+  #bilinear: interpolation for continuous variables
+  resample(raster_template_habitat, method = "bilinear") 
+
 #### 1.1.5. pelagic high bycatch ####
 # fgeartype = 8: midwater otter trawls
 # fgeartype = 13: tuna long-line
@@ -237,5 +280,35 @@ exp_hb_pel <-exp_hb_pel %>%
   # (a few values > 1 when catch drops > 99.9th of fishing exposure in cells)
   mutate(exp_decrease=case_when(exp_decrease>1~1,
                                 TRUE ~ exp_decrease))
+
+nrow(exp_hb_pel %>%filter(exp_decrease>0.1)) ## only 76 cells with 10% reduction in pressure exposure
+
+## rasterize and project in ellipsoid
+exp_hb_pel_vect <-vect(exp_hb_pel, geom = c("new_lon", "new_lat"), crs = "EPSG:4326")
+exp_hb_pel_rast <- rasterize(exp_hb_pel_vect, raster_template_fishing, field = "exp_decrease") %>%
+  # from degrees to meters
+  project(crs_habitat) %>%
+  # adjusting resolution to habitat layer
+  #bilinear: interpolation for continuous variables
+  resample(raster_template_habitat, method = "bilinear") 
+
+plot(exp_hb_pel_rast)
+
+#### 1.2. Overlap with habitat rasters ####
+#### 1.2.1. Test with "hard slopes" and "pelagic high by-catch ####
+hard_slopes_rast <- habitat_rasters$`hard-slope`
+plot(hard_slopes_rast)
+
+hard_slopes_vuln <- habitat_vuln %>%
+  dplyr::select(pressure,hard_slope)
+
+### hard slopes x pelagic high by-catch
+hard_slopes_hb_pel <- hard_slopes_rast * exp_hb_pel_rast 
+plot(hard_slopes_hb_pel)
+
+vuln_hard_slopes_hb_pel <- hard_slopes_vuln$hard_slope[hard_slopes_vuln$pressure=="pel_hb"]
+hard_slopes_hb_pel_vuln <- hard_slopes_rast * exp_hb_pel_rast*vuln_hard_slopes_hb_pel
+
+
 
 #### 2. Species vulnerability ####
