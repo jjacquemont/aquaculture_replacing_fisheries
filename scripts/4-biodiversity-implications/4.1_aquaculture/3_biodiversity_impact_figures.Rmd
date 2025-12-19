@@ -1,0 +1,560 @@
+---
+title: "Figures for species impacts from aquaculture expansion"
+author: "Richard Cottrell"
+date: "24/06/2021"
+output: html_document
+---
+#libraries and set up
+```{r}
+
+library(tidyverse)
+library(ggpubr)
+library(gameofthrones)
+library(here)
+library(RColorBrewer)
+
+
+dir_aquaculture <- file.path("/home/shares/aquaculture")
+dir_arf <- file.path("/home/shares/aquaculture/ARF")
+
+dir_iucn_output <- file.path(here("iucn_threats", "_output"))
+
+dir_iucn_data <- file.path(here("iucn_threats", "_data"))
+
+#set rainbow color scheme
+cols          = rev(colorRampPalette(brewer.pal(9, 'Spectral'))(255)) # rainbow color scheme
+blues         = colorRampPalette(brewer.pal(5, 'Blues'))(255)
+
+white_walkers = got(255, option = "White_Walkers")
+daenerys      = got(255, option = "daenerys")
+wildfire      = got(255, option = "wildfire")
+tully         = got(255, option = "tully")
+got           = got(255, option = "game_of_thrones")
+baratheon           = got(255, option = "Baratheon")
+john_snow     = got(255, option = "Jon_Snow")
+martell       = got(255, option = "martell")
+lannister     = got(255, option = "lannister")
+
+
+
+```
+
+#import species impacts and benefits data
+
+```{r}
+#from aquaculture
+spp_impacts <-read_csv(here(dir_iucn_output, "spp_threats_from_aquaculture_all_scenario_joined_to_baseline.csv")) %>% 
+  rename(aqua_pct_range_pre = pct_range,
+         aqua_pct_range_post = pct_range_post,
+         total_range_aqua = tot_range
+         )
+
+#from fisheries
+spp_benefits <- map_df(list.files(dir_iucn_output, pattern = 'spp_benefits.*pct.csv', 
+                                 full.names = TRUE),
+    read_csv) %>% 
+  rename(rep_scenario = red_scen,
+         fish_pct_range_pre = pct_range_pre,
+         fish_pct_range_post = pct_range_post) %>% 
+  mutate(pct_range_increase = fish_pct_range_pre-fish_pct_range_post) %>%
+  mutate(rep_scenario = as.numeric(str_extract(rep_scenario, pattern = "[0-9]+"))) %>% 
+  dplyr::select(iucn_sid, tot_range, impact_reduc, fish_pct_range_pre, fish_pct_range_post, pct_range_increase, gear_types, rep_scenario)
+ 
+
+spp_info <- read_csv(here(dir_iucn_data, "iucn_risk_current_2019-1.csv"))
+
+spp_impacts_info <- left_join(spp_impacts, spp_info %>% dplyr::select(iucn_sid, sciname, main_common_name, cat)) %>% 
+  filter(!cat=="EX") #remove extinct species in list. Although range loss is NA 
+
+
+```
+
+
+
+```{r}
+
+ggarrange(
+  
+  ggplot(spp_impacts %>% drop_na(range_loss), 
+         aes(x = rep_scenario, y= (range_loss)))+
+    #geom_jitter(aes())+
+    geom_boxplot(alpha=0.1, aes(group=rep_scenario, colour=rep_scenario))+
+    theme_pubr()+
+     theme(text = element_text(size=10))+
+    scale_color_gradientn(colours =  colorRampPalette(brewer.pal(4, "YlOrRd"))(255))+
+    #theme(panel.background = element_rect(fill = "grey70"))+
+    scale_x_continuous(breaks = c(0,10,20,30,40,50,60,70,80,90,100))+
+    guides(colour=FALSE)+
+    labs(x="Fisheries replacement scenario (%)", y=bquote(Marine~species~range~loss~(km^2)))+
+
+  ggsave(here("exploratory", "cottrell_explore", "absolute_range_loss_all_spp.jpg")),
+  
+  ggplot(spp_impacts %>% drop_na(), 
+         aes(x = rep_scenario, y= (pct_range_loss*100)))+
+    #geom_jitter(aes())+
+    geom_boxplot(alpha=0.1, aes(group=rep_scenario, colour=rep_scenario))+
+    theme_pubr()+
+    theme(text = element_text(size=10))+
+    scale_color_gradientn(colours =  colorRampPalette(brewer.pal(9, "YlOrRd"))(255))+
+    #theme(panel.background = element_rect(fill = "grey70"))+
+    scale_x_continuous(breaks = c(0,10,20,30,40,50,60,70,80,90,100))+
+    labs(x="Fisheries replacement scenario (%)", y="Marine species range loss (%)")+
+    guides(colour=FALSE)+
+    ggsave(here("exploratory", "cottrell_explore", "pct_range_loss_all_spp.jpg")),
+  
+  nrow=1,
+  ncol = 2)
+  ggsave(here("exploratory", "cottrell_explore", "spp_loss_all_spp.jpg"), height = 10, width = 18, units = "cm")
+  
+
+
+
+```
+
+
+```{r}
+
+quantile_loss_area <- quantile(spp_impacts_info$range_loss,0.9)
+quantile_loss_prop <- quantile(spp_impacts_info$pct_range_loss,0.9, na.rm=TRUE)
+
+
+
+ggplot(spp_impacts_info %>% filter(range_loss<quantile_loss_area), 
+         aes(x=reorder(cat, -range_loss), y=(range_loss), colour=cat, group=cat))+
+  geom_boxplot()+
+    theme_pubr()+
+     theme(text = element_text(size=10))+
+    scale_color_manual(values = (white_walkers)[c(1,40,80,120,160,200,240)])+
+    #theme(panel.background = element_rect(fill = "grey70"))+
+    #scale_x_continuous(breaks = c(0,10,20,30,40,50,60,70,80,90,100))+
+    guides(colour=FALSE)+
+    labs(x="Fisheries replacement scenario (%)", y=bquote(Marine~species~range~loss~(km^2)))
+
+ggplot(spp_impacts_info %>% filter(pct_range_loss<quantile_loss_prop), 
+         aes(x=reorder(cat, -pct_range_loss), y=(pct_range_loss), colour=cat, group=cat))+
+  geom_boxplot()+
+    theme_pubr()+
+     theme(text = element_text(size=10))+
+    scale_color_manual(values = (white_walkers)[c(1,50,100,150,200,250)])+
+    #theme(panel.background = element_rect(fill = "grey70"))+
+    #scale_x_continuous(breaks = c(0,10,20,30,40,50,60,70,80,90,100))+
+    guides(colour=FALSE)+
+    labs(x="Fisheries replacement scenario (%)", y=bquote(Marine~species~range~loss~("%")))
+
+
+
+
+```
+#Fishing reduction  benefits
+```{r}
+
+
+percentile_area <- quantile(spp_benefits$impact_reduc, 0.90) 
+percentile_prop <- quantile(spp_benefits$pct_range_increase, 0.90, na.rm=TRUE) 
+
+ggarrange(
+  ggplot(spp_benefits %>% filter(impact_reduc<percentile_area), 
+         aes(x = rep_scenario, y= (impact_reduc)*100))+
+    #geom_jitter(aes())+
+    geom_boxplot(alpha=0.1, aes(group=rep_scenario, colour=rep_scenario))+
+    theme_pubr()+
+     theme(text = element_text(size=10))+
+    scale_color_gradientn(colours = (white_walkers))+
+    #theme(panel.background = element_rect(fill = "grey70"))+
+    scale_x_continuous(breaks = c(0,10,20,30,40,50,60,70,80,90,100))+
+    guides(colour=FALSE)+
+    labs(x="Fisheries replacement scenario (%)", y=bquote(Marine~species~range~expansion~(km^2))),
+
+
+
+
+  ggplot(spp_benefits %>% filter(pct_range_increase<percentile_prop), 
+         aes(x = rep_scenario, y= (pct_range_increase)*100))+
+    #geom_jitter(aes())+
+    
+    geom_boxplot(alpha=0.1, aes(group=rep_scenario, colour=rep_scenario))+
+    theme_pubr()+
+    theme(text = element_text(size=10))+
+    scale_color_gradientn(colours =  martell)+
+    #theme(panel.background = element_rect(fill = "grey70"))+
+    scale_x_continuous(breaks = c(0,10,20,30,40,50,60,70,80,90,100))+
+    labs(x="Fisheries replacement scenario (%)", y="Marine species range expansion (%)")+
+    guides(colour=FALSE),
+  
+  nrow = 1,
+  ncol=2)
+    
+    
+    
+  
+  ggsave(here("exploratory", "cottrell_explore", "spp_gain_all_spp.jpg"), height = 10, width = 18, units = "cm")
+  
+
+class(spp_benefits$rep_scenario)
+
+
+
+
+```
+
+
+## Combining fisheries reduction benefits with aquaculture expansion
+```{r}
+
+nrow(spp_impacts_info)+nrow(spp_benefits) #130250
+
+fish_aqua_combine <- full_join(spp_impacts_info, spp_benefits)
+
+fish_aqua_plot_df <- fish_aqua_combine %>% dplyr::select(iucn_sid, total_range_aqua, tot_range, pct_range_loss, pct_range_increase, cat, rep_scenario) %>% 
+  rename(`Fisheries reduction` = pct_range_increase,
+         `Aquaculture expansion` = pct_range_loss) %>% 
+  pivot_longer(-c(iucn_sid, cat, total_range_aqua, tot_range, rep_scenario), names_to = "sector", values_to = "change") %>% 
+  mutate(change = case_when(sector == "Aquaculture expansion" & !is.na(change) ~ (change*-1)*100,
+                            TRUE ~ change*100),
+         total_range_aqua = case_when(is.na(total_range_aqua) | (total_range_aqua==0 & tot_range>0) ~ tot_range,
+                                      TRUE ~total_range_aqua)) %>% 
+  filter(!total_range_aqua==0)
+
+#number of species affected
+spp_richness <- fish_aqua_plot_df %>%
+  drop_na(change) %>% 
+  filter(change!=0) %>% 
+  group_by(cat, sector, rep_scenario) %>% 
+  summarise(spp_affected = n())
+
+
+
+
+
+
+
+
+```
+
+#species richness affected 
+
+```{r}
+
+#species richness influence from fisheries reduction vs aquaculture expansion
+(spp_affected <- ggplot(data = spp_richness %>% filter(rep_scenario %in% c(10,50,100) & !is.na(cat)), aes(x=reorder(cat, spp_affected), y= spp_affected, fill=sector))+
+    geom_bar(stat = "identity", position = "dodge", width = 0.8, alpha=0.8) +
+    geom_text(aes(label = spp_affected, x = reorder(cat, spp_affected), y = spp_affected), position = position_dodge(width = 0.8), hjust=-0.1, size=1.8)+
+coord_flip()+
+  scale_fill_manual(values=rev(c(white_walkers[150], martell[150])))+
+  facet_grid(~rep_scenario)+
+    ylim(c(0,6700))+
+  theme_bw()+
+  theme(
+        strip.background = element_blank(),
+        strip.text = element_text(face = "italic"),
+        text = element_text(size=10),
+         panel.grid.minor.x = element_blank(),
+        panel.grid.minor.y = element_blank(),
+        legend.text = element_text(size=7),
+        legend.key.size = unit(0.4, "cm"),
+        plot.background = element_rect(fill="transparent"),
+        panel.background = element_rect(fill = "transparent"),
+        plot.margin = unit(c(0,0,0,0), "cm"),
+        axis.text.x = element_text(angle=45, hjust=1),
+        legend.title = element_blank(),
+        legend.position = c(0.9, 0.18),
+        legend.background = element_rect(fill="transparent", colour = "transparent"),
+        axis.line = element_line(size=0.3, colour="grey20")
+        )+
+  labs(y="Number of species affected", x="IUCN threat status")
+)
+
+ggsave(here("exploratory", "cottrell_explore", "spp_affected_by_IUCN.pdf"), device=pdf, dpi=300, width = 18, height=11, units="cm")
+
+ggsave(here("exploratory", "cottrell_explore", "spp_affected_by_IUCN.jpg"), device="jpg", dpi=300, width = 18, height=11, units="cm")
+
+
+```
+
+
+## Plot comparisons among sectors
+```{r}
+#range change from fishing 
+
+
+(fisheries_reduction_benefits <- 
+  ggplot(data = fish_aqua_plot_df %>% filter(rep_scenario %in% c(10, 50, 100) & sector=="Fisheries reduction") %>% 
+           mutate(rep_scenario = as.character(rep_scenario)) %>% 
+           mutate(rep_scenario = paste(rep_scenario, "%", sep = "")) %>% 
+           mutate(rep_scenario = factor(rep_scenario, levels = c("10%", "50%", "100%"))))+
+  geom_point(aes(x=total_range_aqua, y = change, colour=tot_range),size=.5)+
+  geom_segment(aes(x=tot_range, xend= tot_range, y = 0, yend = change, colour = tot_range), size=0.4)+
+   geom_smooth(aes(x=total_range_aqua, y = change), colour="grey70", fill="grey90", size = .5, 
+              se = TRUE, method = 'lm') +
+  facet_grid(~rep_scenario)+
+  theme_bw()+
+  scale_color_gradientn(colours = rev(brewer.pal(9, "YlGnBu")), trans="log")+
+  theme(
+        strip.background = element_blank(),
+        #  strip.text = element_blank(),
+        axis.text.x = element_blank(),
+        panel.grid.minor.x = element_blank(),
+        panel.grid.minor.y = element_blank(),
+        axis.title.x = element_blank(),
+        text = element_text(size=10),
+        plot.margin = unit(c(0.15,0,0,0), "cm"),
+        axis.ticks.x = element_blank())+
+  scale_x_log10(labels=scales::comma)+
+   guides(colour=FALSE)+
+  labs(y = "Fisheries impact reduction (% range)"))
+
+
+#range change from aquaculture expansion
+
+(aquaculture_expansion_impacts <- ggplot(data = fish_aqua_plot_df %>% filter(rep_scenario %in% c(10, 50,100) & sector=="Aquaculture expansion"))+
+  geom_point(aes(x=total_range_aqua, y = change, colour = total_range_aqua), size=.5)+
+  geom_segment(aes(x=total_range_aqua, xend= total_range_aqua, y = 0, yend = change, col=total_range_aqua), size=0.5)+
+    geom_smooth(aes(x=total_range_aqua, y = change), colour="grey70", fill="grey90", size = .5, 
+              se = TRUE, method = 'lm') +
+  scale_colour_gradientn(colours = rev(brewer.pal(9, "YlOrRd")), trans="log10")+
+  theme_bw()+
+  ylim(c(-2.7,0))+
+    facet_grid(~rep_scenario)+
+  theme_bw()+
+  theme(
+        strip.background = element_blank(),
+        strip.text = element_blank(),
+        axis.text.x = element_text(angle=45, hjust=1),
+        panel.grid.minor.x = element_blank(),
+        panel.grid.minor.y = element_blank(),
+        text = element_text(size=10),
+        plot.margin = unit(c(0.15,0,0,0.15), "cm"))+
+  scale_x_log10(labels=scales::comma)+
+  labs(x= bquote(Species~total~range~area~(km^2)), y = "Aquaculture impact expansion (% range)")+
+    guides(colour=FALSE)
+  #annotation_custom(ggplotGrob(spp_affected_10), xmin = 2.1e+8,xmax=3.5e+8, ymin = -2.7, ymax = -0.5)
+  
+)
+
+
+
+
+
+
+ggarrange(fisheries_reduction_benefits,
+          aquaculture_expansion_impacts,
+          ncol = 1,
+          nrow=2,
+          heights = c(0.4,0.485)
+          )+
+  ggsave(here("exploratory", "cottrell_explore", "benefits_impacts_richness.jpg"), device = "jpg", dpi=600, width = 18, height=15, units = "cm")+
+  ggsave(here("exploratory", "cottrell_explore", "benefits_impacts_richness.png"), device = "png", dpi=600, width = 18, height=15, units = "cm")
+  
+
+
+```
+
+
+#get taxonomic groupings for species - taxize is a no go
+```{r}
+
+
+
+
+```
+
+
+#Find species of different combination of nearshore versus farshore
+```{r}
+all_species <- fish_aqua_combine %>% 
+  dplyr::select(iucn_sid, total_range_aqua, tot_range, rep_scenario, aqua_pct_range_post, pct_range_increase, cat, sciname,main_common_name) %>% 
+  rename(aqua_impacts = aqua_pct_range_post, 
+         fisheries_reduction = pct_range_increase) %>% 
+  mutate(fisheries_reduction = fisheries_reduction*100)
+
+
+
+#small range influenced by both fisheries and aqua - and endangered or critically - ORnate Sleeper Ray
+
+
+all_species %>% 
+  filter(total_range_aqua<=5000 & rep_scenario %in% c(10, 50, 100)) %>% 
+  filter(!is.na(aqua_impacts) & !is.na(fisheries_reduction) & !cat %in% c("DD", "LC")) %>% 
+  arrange(-aqua_impacts)
+
+
+#small range influenced by aqua expansion but not by fisheries reduction - and endangered or critically - Kirk Ander's Cone
+(cone_snail <- all_species %>% 
+  filter(total_range_aqua<=5000 & rep_scenario %in% c(10, 50, 100)) %>% 
+  filter(!is.na(aqua_impacts) & !cat %in% c("DD", "LC")) %>% 
+  arrange(-aqua_impacts) %>% 
+  filter(main_common_name=="Kirk Ander's Cone")
+)
+```
+#large range species    
+```{r}
+
+
+#small range influenced by both fisheries and aqua - and endangered or critically - ORnate Sleeper Ray
+
+
+all_species %>% 
+  filter(total_range_aqua>=100000 & rep_scenario %in% c(10, 50, 100)) %>% 
+  filter(!is.na(aqua_impacts) & !is.na(fisheries_reduction) & !cat %in% c("DD", "LC")) %>% 
+  arrange(-aqua_impacts)
+
+
+#small range influenced by aqua expansion but not by fisheries reduction - and endangered or critically - Kirk Ander's Cone
+(otter <- all_species %>% 
+ filter(total_range_aqua>=100000 & rep_scenario %in% c(10, 50, 100)) %>% 
+  filter(!is.na(aqua_impacts) & !cat %in% c("DD", "LC")) %>% 
+  arrange(-aqua_impacts) %>% 
+  filter(main_common_name=="Eurasian Otter")
+)
+```
+
+
+
+
+
+#aquaculture locations under replacement scenarios
+```{r}
+
+farms <- read_rds(here(aquaculture_dir, "ARF", "aquaculture_farms_raw", "farms_for_all_replacement_targets.rds")) %>% filter(replacement %in% c(0.1, 0.5, 1)) %>% 
+  st_transform(crs = gp_proj4)
+
+
+
+```
+
+
+
+#map
+```{r}
+
+#spatial base elements
+base_rast <- raster::raster(here('iucn_threats/_spatial/cell_id_rast.tif'))
+land_map <- read_sf(here('iucn_threats/_spatial/ne_10m_land/ne_10m_land.shp')) %>%
+  st_transform(crs(base_rast))
+
+# mapping species range from Casey's code
+map_spp_range <- function(spp_id) {
+  spp_cells_file <- file.path(dir_arf, 'spp_rasters', sprintf('iucn_sid_%s.csv', spp_id))
+  spp_cells <- read_csv(spp_cells_file, col_types = 'di') %>%
+    filter(presence != 5) ### omit extinct
+  
+  spp_rast <- raster::subs(base_rast, spp_cells, by = 'cell_id', which = 'presence')
+
+  # plot(spp_rast)  
+  return(spp_rast)
+}
+
+
+
+
+
+#cone snail
+
+#species distribution
+spp_map <- map_spp_range(192643) %>%
+    raster::trim()
+
+#crop base raster to this distribution
+spp_extent_cells <- base_rast %>%
+    crop(spp_map) %>%
+    rast_to_df() %>%
+    setNames(c('x', 'y', 'cell_id'))
+
+#crop land map to spp distribution
+spp_land_map <- land_map %>%
+    st_crop(extent(spp_map))
+
+spp_map_df <- spp_map %>%
+    rast_to_df()
+
+all_replacement_cone_snail <- 
+  bind_rows(
+    replacement_10_farms <- farms  %>%
+      st_crop(extent(spp_map))%>% 
+      filter(replacement == 0.1) %>% 
+      mutate(replacement_pct = "10%"),
+    
+    replacement_50_farms <- farms  %>% 
+      st_crop(extent(spp_map))%>% 
+      filter(replacement %in% c(0.1, 0.5))%>% 
+      mutate(replacement_pct = "50%"),
+    
+    replacement_100_farms <- farms %>% 
+      st_crop(extent(spp_map)) %>% 
+      filter(replacement %in% c(0.1, 0.5, 1.0)) %>% 
+      mutate(replacement_pct = "100%")
+  ) %>% mutate(replacement_pct = factor(replacement_pct, levels = c("10%", "50%", "100%")))
+
+
+
+ggplot() +
+    theme(strip.background = element_blank()) +
+    geom_tile(data = spp_map_df, aes(x, y, fill = presence)) +
+    geom_sf(data = spp_land_map, fill = 'grey90', color = 'grey70', size = .25) +
+  geom_sf(data = all_replacement_cone_snail, aes(colour=type), size=0.8)+
+  facet_wrap(facets=~replacement_pct)+
+  theme_bw()+
+  coord_sf(datum = NA)+
+  guides(fill=FALSE) 
+ 
+
+ggsave(here("exploratory", "cottrell_explore", "cone_shell.jpg"), device = "jpg", width = 14, height = 7, units="cm")
+
+
+
+#eurasian otter
+
+#species distribution
+spp_map <- map_spp_range(12419) %>%
+    raster::trim()
+
+#crop base raster to this distribution
+spp_extent_cells <- base_rast %>%
+    crop(spp_map) %>%
+    rast_to_df() %>%
+    setNames(c('x', 'y', 'cell_id'))
+
+#crop land map to spp distribution
+spp_land_map <- land_map %>%
+    st_crop(extent(spp_map))
+
+spp_map_df <- spp_map %>%
+    rast_to_df()
+
+all_replacement_otter <- 
+  bind_rows(
+    replacement_10_farms <- farms  %>%
+      st_crop(extent(spp_map))%>% 
+      filter(replacement == 0.1) %>% 
+      mutate(replacement_pct = "10%"),
+    
+    replacement_50_farms <- farms  %>% 
+      st_crop(extent(spp_map))%>% 
+      filter(replacement %in% c(0.1, 0.5))%>% 
+      mutate(replacement_pct = "50%"),
+    
+    replacement_100_farms <- farms %>% 
+      st_crop(extent(spp_map)) %>% 
+      filter(replacement %in% c(0.1, 0.5, 1.0)) %>% 
+      mutate(replacement_pct = "100%")
+  ) %>% mutate(replacement_pct = factor(replacement_pct, levels = c("10%", "50%", "100%")))
+
+
+
+ggplot() +
+    theme(strip.background = element_blank()) +
+    geom_tile(data = spp_map_df, aes(x, y, fill = presence)) +
+    geom_sf(data = spp_land_map, fill = 'grey90', color = 'grey70', size = .25) +
+  geom_sf(data = all_replacement_otter, aes(colour=type), size=0.8)+
+  facet_wrap(facets=~replacement_pct)+
+  theme_bw()+
+  coord_sf(datum = NA)+
+  guides(fill=FALSE) 
+ 
+
+ggsave(here("exploratory", "cottrell_explore", "otter.jpg"), device = "jpg", width = 14, height = 7, units="cm")
+
+
+
+```
+

@@ -1,0 +1,428 @@
+---
+title: "Marine biodiversity effects of aquaculture expansion"
+author: "Richard Cottrell"
+date: "09/06/2021"
+output: html_document
+---
+#libraries and set up
+
+```{r}
+
+library(data.table)
+library(janitor)
+library(tidyverse)
+library(raster)
+library(vroom)
+library(here)
+library(RColorBrewer)
+library(gameofthrones) 
+library(furrr)
+
+
+
+dir_aquaculture <- file.path("/home/shares/aquaculture")
+dir_arf <- file.path("/home/shares/aquaculture/ARF")
+
+
+#set rainbow color scheme
+cols          = rev(colorRampPalette(brewer.pal(9, 'Spectral'))(255)) # rainbow color scheme
+blues         = colorRampPalette(brewer.pal(5, 'Blues'))(255)
+white_walkers = got(255, option = "White_Walkers")
+daenerys      = got(255, option = "daenerys")
+wildfire      = got(255, option = "wildfire")
+tully         = got(255, option = "tully")
+got           = got(255, option = "game_of_thrones")
+baratheon     = got(255, option = "Baratheon")
+john_snow     = got(255, option = "Jon_Snow")
+martell       = got(255, option = "martell")
+lannister     = got(255, option = "lannister")
+
+
+```
+
+
+#shapefiles and projections
+```{r}
+
+gp_proj4 <- '+proj=cea +lon_0=0 +lat_ts=45 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs' 
+
+world_shp <- rnaturalearth::ne_countries(scale = "medium", returnclass = "sf") #global land mass shape file from natural earth
+world_shp_gp <- sf::st_transform(world_shp, crs = gp_proj4) #reproject 
+
+bbox_map <- rnaturalearth::ne_download(scale = 50, type = "wgs84_bounding_box", category = "physical", returnclass = "sf") #bounding box from natural earth
+bbox_gp <- sf::st_transform(bbox_map, crs = gp_proj4) #reproject
+
+```
+
+
+Other raster layers necessary for biodiversity analysis
+```{r}
+
+equal_area_raster <- raster(here("data", "ea_cell_id_rast.tif")) #cell ids for gall peters
+ocean_area_raster <- raster(here("data", "ocean_area_rast.tif")) # has representative cell areas in equal area projection
+watson_reprojected_id <- raster(here("data", "watson_cell_id_rast.tif")) #useful for cell id's in reprojected data from WGS84 to equal area 
+
+plot(ocean_area_raster)
+unique(raster::values(ocean_area_raster))
+```
+
+
+Current aquaculture area assignation 
+```{r}
+current_aqua <- 
+  readRDS(here("data/aquaculture_mapping/farms_for_original_and_all_replacement_targets.rds")) %>% 
+  filter(replacement ==0 )
+
+
+set.seed(111)
+
+
+
+current_aqua <- 
+  current_aqua %>% 
+  mutate(area = case_when(species_group == "Salmonidae fish" ~ round(runif(n=nrow(.), min = 0.008, max = 0.0254), digits = 4),
+                          species_group == "Bluefin tuna" ~ round(runif(n = nrow(.), min = 0.2, max = 0.3), digits=4),
+                          species_group == "Unfed or algae fed bivalve molluscs" ~ round(runif(n = nrow(.), min = 0.00405, max = 0.1), digits=4),
+                          species_group == "Shrimps and prawns" ~ round(runif(n = nrow(.), min = 0.01, max = 1), digits=4),
+                          species_group == "Non-shrimp crustaceans" ~ round(runif(n = nrow(.), min = 0.01, max = 1), digits=4),
+                          species_group == "General marine fish" ~ round(runif(n = nrow(.), min = 0.01, max = 0.2), digits=4)))
+
+
+#reproject aquaculture locations to Gall-Peters
+current_aqua_gp <- sf::st_transform(current_aqua, crs = gp_proj4)
+```
+
+
+Rasterize aquaculture onto equal area cells to check correct plotting
+```{r}
+#rasterise aquaculture farm point data on equal area raster parameters
+point_coords_aqua <- data.frame(sf::st_coordinates(current_aqua_gp$geometry)) 
+# base_raster <- raster()
+# crs(base_raster) <- crs(equal_area_raster)
+# extent(base_raster) <- extent(equal_area_raster)
+# res(base_raster) <- res(equal_area_raster)
+
+aqua_raster <- raster::rasterize(point_coords_aqua, equal_area_raster, field=current_aqua_gp$area, fun=sum)
+
+
+breaks <- c(0, 2.718282, 7.389056, 20.085537,54.598150)
+
+
+#check plotting properly
+ggplot()+
+  theme_void()+
+  theme(
+    #panel.background = element_rect(colour=NA, fill="grey95"),
+    legend.position = c(0.5, 0.1),
+    legend.direction = "horizontal",
+    legend.text = element_text(size=6),
+    legend.title = element_text(size=6))+
+  #geom_sf(data = sf::st_transform(bbox_map, crs = raster::crs(equal_area_raster)), fill="grey40", colour=NA, size=0.1)+
+  #geom_sf(data = sf::st_transform(world_shp, crs = raster::crs(equal_area_raster)), fill="grey60", colour=NA)+
+  
+  geom_tile(data = aqua_raster %>% as("SpatialPixelsDataFrame") %>% as.data.frame(), 
+       aes(x=x, y=y, fill=layer+1))+
+  
+ scale_fill_gradientn(colors=colorRampPalette(brewer.pal(9, "PuBu"))(200) , trans = "log10")+
+  labs(fill= bquote(Spatial~extent~(km^2)))+
+  guides(fill = guide_colorbar(title.position = "top", title.hjust = 0.5, barwidth = 7, barheight=0.2, units="cm"))
+  
+  
+  ggsave(here("exploratory", "cottrell_explore", "draft_aqua_raster.jpg" ), device = "jpg", dpi=600, height = 7, width = 12, units="cm")
+  
+  plot(aqua_raster, col="black")
+  
+```
+
+## Create lookup table for aquaculture area in each cell - baseline (no replacement)
+```{r}
+
+
+(
+  aqua_ref_table <- tibble(equal_area_cell_id = raster::values(equal_area_raster),
+                           reprojected_cell_id = raster::values(watson_reprojected_id),
+                           cell_ocean_area = raster::values(ocean_area_raster),
+                           aquaculture_area = raster::values(aqua_raster)) %>% 
+    mutate(aquaculture_area = case_when(is.na(aquaculture_area) ~ 0,
+                                        TRUE ~ aquaculture_area)) %>% 
+    mutate(aquaculture_prop = aquaculture_area/cell_ocean_area)
+)
+
+
+```
+
+Calculate overall biodiversity range impacts from current aquaculture locations per species (no replacement)
+```{r}
+
+spp_rasters <- list.files(file.path(dir_arf, "spp_rasters"))
+#spp_rasters_test <- spp_rasters[1:100]
+
+
+#Function to calculate range impacted by expansion to use under fisheries reduction scenarios - takes ~40 mins to run
+
+spp_impacts_from_aquaculture <- function(this_spp_raster){
+  
+  #bring in species layer
+  this_spp_layer <- vroom(file.path(dir_arf, "spp_rasters", this_spp_raster)) %>% 
+    filter(presence == 1) ### omit extinct
+  
+  #iucn_sid
+  spp_id <- gsub("[A-z \\.\\(\\)]", "", this_spp_raster)
+  
+  #cells with species presence
+  this_spp_cells <- this_spp_layer$cell_id
+  
+  # isolate which cells in range have aquaculture 
+  this_spp_aqua_area <- aqua_ref_table %>% filter(equal_area_cell_id %in% this_spp_cells)
+  
+  #spp range
+  this_spp_total_range <- sum(this_spp_aqua_area$cell_ocean_area)
+  
+  #impact range from aquaculture
+  this_spp_aqua_impact_range <- sum(this_spp_aqua_area$aquaculture_area)
+  
+  
+  #aquaculture proportional range incursion by aquaculture
+  this_pct_range <- this_spp_aqua_impact_range/this_spp_total_range
+  
+  
+  #farm types - not sure if this doable yet
+  these_farm_types <- NA
+  
+  #construct row
+  this_row <- data.table(iucn_sid = spp_id,
+                         tot_range = this_spp_total_range,
+                         impact_range = this_spp_aqua_impact_range,
+                         pct_range = this_pct_range,
+                         farm_types = these_farm_types)
+  
+  return(this_row)
+  
+}
+
+
+spp_range_impacted <- map_df(spp_rasters, spp_impacts_from_aquaculture) %>% 
+  write_csv(here("iucn_threats", "_output", "spp_threats_from_aquaculture_0_pct.csv"))
+
+
+read_csv(here("iucn_threats", "_output", "spp_threats_from_aquaculture_0_pct.csv"))
+
+```
+
+## Create lookups for each scenario of replacement as per 0 replacement above
+```{r}
+
+aquaculture_replacement_list <- readRDS(file.path(dir_arf, "aquaculture_farms_raw/farms_for_original_and_all_replacement_targets.rds")) %>% 
+  filter(replacement!=0) %>% 
+  group_split(replacement)
+
+
+#function to read in, reproject , rasterize, and calculate aquaculture area per cell, and generate cell_id lookup table as above
+
+rasterize_aqua_layers <- function(this_scenario){ 
+  
+  this_replacement <- unique(this_scenario$replacement)
+  
+  #bring in the scenario and reproject points
+  this_scenario_locations <- this_scenario %>%  
+    mutate(area = case_when(species_group == "Salmonidae fish" ~  0.0254,
+                            species_group == "Bluefin tuna" ~ 0.3,
+                            species_group == "Unfed or algae fed bivalve molluscs" ~  0.1,
+                            species_group == "Shrimps and prawns" ~ 1,
+                            species_group == "Non-shrimp crustaceans" ~ 1,
+                            species_group == "General marine fish" ~  0.2)) %>% 
+    sf::st_transform(crs = gp_proj4)
+  
+  # get the point coordinates
+  this_scenario_coordinates <- data.frame(sf::st_coordinates(this_scenario_locations$geometry))
+  
+  #rasterize points and sum farm areas within cells
+  this_scenario_raster <- rasterize(this_scenario_coordinates, equal_area_raster, field = this_scenario_locations$area, fun=sum)
+  
+  #create look up table for each scenario
+  this_scenario_lookup <- 
+    tibble(equal_area_cell_id = raster::values(equal_area_raster), 
+           cell_ocean_area = raster::values(ocean_area_raster),
+           aquaculture_area = raster::values(this_scenario_raster)) %>% 
+    mutate(aquaculture_area = case_when(is.na(aquaculture_area) ~ 0,
+                                        TRUE ~ aquaculture_area)) %>% 
+    mutate(aquaculture_prop = aquaculture_area/cell_ocean_area) %>% 
+    mutate(replacement = this_replacement)
+    
+  
+  return(this_scenario_lookup)
+  
+}
+
+
+scenario_lookups_list <- map(aquaculture_replacement_list, rasterize_aqua_layers)
+
+
+#individual scenario files - need to progressively add files to each otehr for each scenario as each one is new farm splacement not all farms with additions
+
+
+
+```
+
+
+## Calculate spp impacts from each replacement scenario
+
+```{r}
+
+spp_rasters <- list.files(file.path(dir_arf, "spp_rasters"))
+spp_rasters_test <- spp_rasters[1:100]
+
+scenarios <- seq(10,100, by=10)
+
+scenario_list <- vector(mode = "list", length = length(scenarios))
+
+for(s in scenarios){
+  
+  position <- which(scenarios==s)
+  
+  aqua_ref_table <- scenario_lookups_list[[position]]
+  
+  spp_impacts <- map_df(spp_rasters, spp_impacts_from_aquaculture)
+  
+  scenario_list[[s]] <- spp_impacts %>% mutate(rep_scenario = s)
+  
+}
+  
+#combine all list elements - nrow should be 10075spp *10 replacement scenarios
+spp_impacts_by_scenario <- bind_rows(scenario_list)
+write_csv(spp_impacts_by_scenario, here("iucn_threats", "_output", "spp_threats_from_aquaculture_all_scenario_no_join.csv"))  
+
+  
+# Join each replacement scenario to baseline (0 replacement)
+
+
+#create list by replacement scenario from bound dataframe (for some reason this does not work on scenario list)
+spp_impacts_scenario_list <- spp_impacts_by_scenario %>% 
+  group_by(rep_scenario) %>% 
+  group_split()
+
+
+#function to join each replacement scenario to baseline reference
+join_replacement_to_baseline <- function(this_scenario){
+  
+  this_scenario_df <- this_scenario %>%
+    rename(additional_impact_range = impact_range,
+           additional_percent_range = pct_range)
+  
+  replacement <- unique(this_scenario_df$rep_scenario)
+
+  rep_0 <- read_csv(here("iucn_threats", "_output", "spp_threats_from_aquaculture_0_pct.csv")) %>%
+    select(iucn_sid, tot_range, impact_range, pct_range) %>% 
+    mutate(iucn_sid = as.character(iucn_sid))
+
+  replacement_join <- rep_0 %>%
+    left_join(this_scenario_df, by=c("iucn_sid", "tot_range")) %>% 
+    mutate(impact_range_post = impact_range+additional_impact_range,
+           pct_range_post = pct_range+additional_percent_range,
+           range_loss = impact_range_post-impact_range,
+           pct_range_loss = pct_range_post-pct_range 
+           ) %>% 
+    select(-farm_types)
+    
+    
+  
+  write_csv(replacement_join, here("iucn_threats", "_output", sprintf('spp_threats_from_aquaculture_%s_pct.csv', replacement)))
+  
+}
+
+#export individual files
+impact_comparison_list <- map(spp_impacts_scenario_list, join_replacement_to_baseline)
+
+bind_rows(impact_comparison_list) %>% 
+  write_csv(here("iucn_threats", "_output", "spp_threats_from_aquaculture_all_scenario_joined_to_baseline.csv"))
+
+```
+
+
+This might not be useful to calculate the mean area change per cell.
+
+Calculate species range occupation from current aquaculture locations per species PER CELL so that this can be mapped if necessary
+```{r}
+
+spp_rasters <- list.files(file.path(dir_arf, "spp_rasters"))
+
+spp_rasters_test <- spp_rasters[1:10]
+
+# initialise list
+raster_list <- vector(mode="list", length=length(spp_rasters_test))
+
+
+# function for calculating area of spp ranges used per cell
+
+aqua_range_incursion <- function(target_raster){
+  
+  #iteration id
+  this_element_id <- which(spp_rasters==target_raster)
+  
+  #isolate species
+this_spp_layer <- vroom(file.path(dir_arf, "spp_rasters", target_raster)) %>%
+    filter(presence == 1) ### omit extinct
+
+  #iucn_sid
+  spp_id <- gsub("[A-z \\.\\(\\)]", "", target_raster)
+
+  #column_id
+  col_id <- paste0("iucn_sid_",spp_id)
+
+
+  #cells with species presence
+  this_spp_cells <- this_spp_layer$cell_id
+
+  # isolate which cells in range have aquaculture
+  this_spp_aqua_area <- aqua_ref_table %>% filter(equal_area_cell_id %in% this_spp_cells) %>%
+    select(equal_area_cell_id, aquaculture_prop) %>%
+    rename(!!col_id := aquaculture_prop) #use spp_id as the column
+
+
+  # substitute values from this_spp_aqua_area on to the equal area raster and store in list
+  # raster_list[[this_element_id]] <-  rasterDT::subsDT(equal_area_raster, this_spp_aqua_area, by=1, which=2)
+  
+  saveRDS(this_spp_aqua_area, file = file.path(dir_arf, "aquaculture_displacement_rasters", "replacement_scenario_0", paste0(col_id, ".rds")))
+  
+  
+
+}
+
+#mutlicore session
+# future::plan(strategy = multisession, workers = 24)
+# 
+# raster_list <- furrr::future_map(spp_rasters, aqua_range_incursion)
+
+
+# raster_list <- parallel::mclapply(spp_rasters, mc.cores = 24, 
+#       FUN = aqua_range_incursion)
+
+
+```
+
+## Combine rds files from 0 replacement
+```{r}
+
+spp_rds <- list.files(file.path(dir_arf, "aquaculture_displacement_rasters", "replacement_scenario_0"))
+
+import_rds <- function(this_file){
+  this_object <- readRDS(file.path(dir_arf, "aquaculture_displacement_rasters", "replacement_scenario_0", this_file))
+  this_long_object <- this_object %>% pivot_longer(names_to = "spp", values_to = "aquaculture_area", -equal_area_cell_id)
+  return(this_long_object)
+}
+
+rds_map <- map_df(spp_rds, import_rds)
+
+
+cell_impacts <- 
+  rds_map %>% 
+  group_by(equal_area_cell_id) %>% 
+  summarise(mean_area = mean(aquaculture_area),
+            sd_area = sd(aquaculture_area))
+
+
+```
+
+
+
+
