@@ -35,9 +35,13 @@ catch_disag_df <- read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_20
                                 TRUE ~ species_name)) %>%
   mutate(species_name=str_replace_all(species_name, "_", " "))
 
+## NPP data
+npp <- dir("/home/shares/ohi/git-annex/impact_acceleration/stressors/comm_fish/int/npp_annual/",
+           pattern = "tif",
+           full.names = TRUE)
 
 ## habitat layers 
-habitat_rasters <- dir(file.path("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/marine_habitats/"),
+habitat_rasters <- dir("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/marine_habitats/",
                      full.names = TRUE, pattern = "\\.tif$",) %>%
   setNames(tools::file_path_sans_ext(basename(.))) %>%
   lapply(rast)
@@ -332,7 +336,7 @@ exp_drop <- bind_rows(exp_drop,tibble(pressure="lb pel.",decrease=prop_drop_lb_p
 # fgeartype = 13: tuna long-line
 
 exp_hb_pel <- catch_disag_df %>%
-  filter(f_gear_code %in% c(8,13)) %>%
+  filter(f_gear_code %in% c(3,8,13)) %>%
   group_by(new_lat,new_lon) %>%
   summarize(catch_ind=sum(reported_ind)) %>%
   # allocate the cell areas of the new coordinate to normalize catch per area after reallocation
