@@ -8,6 +8,7 @@ library(raster)
 library(rmapshaper)
 library(mapview)
 library(rnaturalearth)
+library(countrycode)
 
 # load in crs, coastlines, eez, masks, country shapes, ports, depth, and rasters
 source("/home/jacquemont/AquacultureToSaveTheWorld/src/template_raster.R")
@@ -24,6 +25,10 @@ gadm_full <- vect("/home/shares/food-systems/Global_datasets/World_map/gadm36.sh
 land_mask <- raster("/home/shares/food-systems/Food_footprint/_raw_data/Aquaculture_locations/global_maps/land_mask.tif")
 eez_mask <- rast("/home/shares/food-systems/Food_footprint/_raw_data/Aquaculture_locations/global_maps/eez_mask.tif")
 eez_sf <- st_read("/home/shares/food-systems/Global_datasets/EEZ/eez_v10.shp")
+coastline_length <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/EEZ/coastline_length.csv")%>%
+  mutate(iso3c=countrycode(country,
+                           origin = "country.name",
+                           destination = "iso3c"))
 
 ports_raw <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/world_port_index/UpdatedPub150.csv") %>% 
   janitor::clean_names() %>%
@@ -346,12 +351,14 @@ all_farms <- bind_rows(
 #saveRDS(object = all_farms, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/all_farms_1_16Dec25.rds")
 
 
-#### 2.1 Spatial representation of farm locations ####
+#### 2. Spatial representation of farm locations ####
+all_farms <- readRDS("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/all_farms_1_16Dec25.rds") %>%
+  as.data.frame()
 
 
 ## global map
 ggplot()+
-  geom_sf(data=st_as_sf(all_farms), aes(color=data_source,alpha=data_source),size=0.5)+
+  geom_sf(data=all_farms, aes(color=data_source,alpha=data_source),size=0.5)+
   scale_color_manual(values=c("gold","#00A9FF"))+
   scale_alpha_manual(values = c(1,0.4))+
   geom_sf(data=st_as_sf(gadm_diss))+
@@ -408,7 +415,11 @@ plot(log(rasterized_tonnage))
 
 
 
-#### 2.2 Summary stats on added farms ####
+#### 3. Summary stats on added farms ####
+all_farms <- readRDS("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/all_farms_1_16Dec25.rds") %>%
+  as.data.frame()
+
+#### 3.1. Barplot: increases per countries and globally ####
 all_farms_tots <- all_farms %>%
   group_by(iso3c,data_source) %>%
   summarize(nb_farms=n()) %>%
@@ -441,5 +452,73 @@ all_farms_tots %>%
 
 
 
+#### 3.2. Assign category to countries based on % increase and eez total area ####
+#turn off spherical geometry
+sf_use_s2(FALSE)
+
+## 2D color palette ##
+#### 4.1. 2D Color gradient ####
+library(RColorBrewer)
+library(scales)
+
+rightGradient  <- c("#FDE725FF", "#35B779FF", "#31688EFF", "#440154FF")
+twoDpalette <- c(alpha(rightGradient, 0.1),alpha(rightGradient, 0.5),rightGradient) 
+twoDindex <- matrix(1:12,ncol=4,byrow=T)
+show_col(twoDpalette,label=FALSE)
+
+farm_areas <- all_farms %>%
+  group_by(iso3c,species_group,data_source) %>%
+  summarize(nb_farms=n()) %>%
+  left_join(tonnage_per_farms %>% dplyr::select(species_group,avg_area_km2),
+            by="species_group") %>%
+  mutate(farm_area=nb_farms*avg_area_km2) %>%
+  group_by(iso3c,data_source) %>%
+  summarize(nb_farms=sum(nb_farms),farm_area=sum(farm_area)) %>%
+  mutate(data_source=case_when(data_source=="Clawson et al., 2022" ~ "original",
+                               data_source=="this_study" ~ "new")) %>%
+  pivot_wider(names_from = data_source, values_from = c(farm_area,nb_farms)) %>%
+ left_join(eez_sf %>% dplyr::select(GeoName,ISO_Ter1,Area_km2) %>%
+              ms_simplify(0.001) %>%
+              st_make_valid() %>%
+              group_by(ISO_Ter1) %>%
+              summarise(geometry = st_union(geometry),
+                        area_eez_km2=sum(Area_km2),
+                        .groups = "drop"),
+            by=c("iso3c"="ISO_Ter1")) %>%
+  left_join(coastline_length,by="iso3c") %>%
+  mutate(nb_farms_original=case_when(is.na(nb_farms_original) ~ 1, TRUE ~ nb_farms_original),
+         nb_farms_new=case_when(is.na(nb_farms_new) ~ 0,TRUE ~ nb_farms_new),
+         farm_area_original=case_when(is.na(farm_area_original) ~ 1, TRUE ~ farm_area_original),
+         farm_area_new=case_when(is.na(farm_area_new) ~ 0,TRUE ~ farm_area_new),
+         tot_farms=nb_farms_original+ nb_farms_new,
+         tot_area_farm=farm_area_original + farm_area_new,
+         prop_eez_farmed=tot_area_farm/area_eez_km2*100,
+         coastal_area_km2=coastline_km*1,
+         prop_coast_farmed=tot_area_farm/coastal_area_km2*100,
+         farm_increase=(tot_farms-nb_farms_original)/nb_farms_original*100,
+         farm_increase_cat=case_when(farm_increase<10 ~ 1,
+                                     farm_increase<50 ~ 2,
+                                     farm_increase<=100 ~ 3,
+                                     farm_increase>100 ~ 4),
+       #  farm_increase_cat=factor(farm_increase_cat,levels=c("0-10 %","10-50 %",
+        #                                                     "50-100 %",">100 %")),
+         prop_coast_cat=case_when(prop_coast_farmed<5 ~1,
+                                  prop_coast_farmed<=20 ~ 2,
+                                  prop_coast_farmed>20 ~ 3,
+                                  TRUE ~ 1),
+         color=twoDindex[prop_coast_cat,farm_increase_cat],
+       color=factor(color,levels=c(1:12))) %>%
+  st_as_sf() 
 
 
+ggplot()+
+  geom_sf(data=farm_areas, aes(fill=color),size=0.5)+
+  scale_fill_manual(values=twoDpalette)+
+  #scale_alpha_manual(values = c("0.1"=0.2, "0.3"=0.5,"1"= 1))
+  #scale_fill_viridis_d(begin = 1, end = 0)+
+  theme_classic()
+
+ggplot()+
+  geom_sf(data=farm_areas, aes(fill=prop_coast_farmed),size=0.5)+
+  scale_fill_viridis()+
+  theme_classic()
