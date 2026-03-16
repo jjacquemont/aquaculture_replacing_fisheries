@@ -1,27 +1,33 @@
+'This script takes takes the outputs from "Dropping_cell_JJ.R", in
+which a file with the tonnage of dropped catch per species and per country
+is computed. It matches each species to a mariculture category, and returns 
+a file with tonnage drop per country and mariculture category'
+
+
 library(tidyverse)
 library(janitor)
 library(vroom)
-library(ggpubr)
 library(here)
 library(purrr)
-library(rredlist)
-library(taxize)
-library(slackr)
+library(oharac)
 
 source('/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/common_fxns.R')
 source('/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/stressor_fxns.R')
 
+#### 0. Data download ####
 CL_FI_sp_2025 <- read_csv(file.path("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/Aquaculture_2025/CL_FI_SPECIES_GROUPS.csv"),show_col_types = FALSE) %>%
   dplyr::select("3A_Code","Taxonomic_Code","Identifier","Name_En", "Scientific_Name","Major_Group","Yearbook_Group_En","ISSCAAP_Group_En","CPC_Class_En") %>%
   janitor::clean_names() %>%
   mutate(scientific_name=tolower(scientific_name))
 
-lost_catch <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_1") %>%
+lost_catch <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_ 1") %>%
   left_join(CL_FI_sp_2025 %>% dplyr::select(scientific_name,isscaap_group_en), by=c("species_name"="scientific_name")) %>%
   rename(ISSCAAP=isscaap_group_en)
 
+w_country <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_country.csv") %>% 
+  janitor::clean_names() 
 
-#### 1. Assigning species to main aquaculture categories ####
+#### 1. Total aquaculture expansion per country and farming category ####
 ## 1.1. Assigning ISSCAAP group to species
 assign_string <- function(string_x, vector_y, vector_z){
   identified <- which(grepl(string_x, vector_y))
@@ -57,13 +63,34 @@ isscaap_to_map_cats <-
                                  ISSCAAP %in% bivalves ~ "Bivalves",
                                  ISSCAAP %in% crustaceans ~ "Crustaceans"))
 
-## 1.2. Assigning the rest of disaggregated species based on Worms' classification
-worms_long <- assemble_worms(aspect = 'long') %>%
-  filter(rank=="phylum")
 
-lost_catch_w_aquaculture_cat <- lost_catch %>% 
-  left_join(worms_long, by=c("species_name"="spp")) %>%
-  left_join(isscaap_to_map_cats, by="ISSCAAP") %>%
-  mutate(mapping_cat=case_when(is.na(mapping_cat) & name %in% c("arthropoda","echinodermata") ~ "Crustaceans",
-                               is.na(mapping_cat) & name %in% c("mollusca") ~ 'Bivalves',
-                               is.na(mapping_cat) & name %in% c("chordata") ~ "Marine fishes")) 
+#### 2. Running for all replacement levels ####
+for(i in 1:10){
+  i <- i/10
+  lost_catch <- read_csv(paste("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_ ",i,sep="")) %>%
+    left_join(CL_FI_sp_2025 %>% dplyr::select(scientific_name,isscaap_group_en), by=c("species_name"="scientific_name")) %>%
+    rename(ISSCAAP=isscaap_group_en) %>% 
+    left_join(worms_long, by=c("species_name"="spp")) %>%
+    left_join(isscaap_to_map_cats, by="ISSCAAP") %>%
+    mutate(mapping_cat=case_when(is.na(mapping_cat) & name %in% c("arthropoda","echinodermata") ~ "Crustaceans",
+                                 is.na(mapping_cat) & name %in% c("mollusca") ~ 'Bivalves',
+                                 is.na(mapping_cat) & name %in% c("chordata") ~ "Marine fishes",
+                                 TRUE ~ mapping_cat)) %>% 
+    group_by(fao_name, mapping_cat) %>% 
+    summarise(catch_drop = sum(catch_drop)) %>%
+    group_by(fao_name) %>%
+    mutate(catch_drop_totals = sum(catch_drop),
+           target_level=i) %>%
+    ungroup()
+  
+  write_csv(lost_catch,
+            paste("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/farm_categories_",i,".csv", sep=""))
+}
+
+
+
+
+
+
+
+
