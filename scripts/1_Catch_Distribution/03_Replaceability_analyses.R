@@ -1,76 +1,220 @@
 library(viridis)
+library(tidyverse)
+library(oharac)
 
 #### 0 - Data download ####
+#### 0.1. Fishing data ####
+# catch_df: original Watson dataset, 
+  #catches from 2015 to 2017
 catch_df <- read_csv(file.path("/home/shares/aquaculture/input/Watson/v5.0/Catch2015_2019.csv")) %>%
   janitor::clean_names() %>%
   filter(reported_ind!=0)
+sum(catch_df$reported_ind)/3
+#sum(catch_df$reported_ind[catch_df$i_year==2017]) #77348225
+#sum(catch_df$reported_ind[catch_df$i_year==2016]) #75679297
+#sum(catch_df$reported_ind[catch_df$i_year==2016]) #76574286
 
-catch_disag_df <- read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct8_25.csv")) %>%
+# catch_disag_df: dataset with all catch disaggregated to the species level, from
+  # "01_Disaggregating high taxonomic groups.qmd".
+  # Still data from 2015 to 2017!!
+catch_disag_df <- read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct27_25.csv")) %>%
   filter(reported_ind!=0)
+sum(catch_disag_df$reported_ind)/3 #70558708
 
+# cell realloc: allocation of Watson cells to locations identified by GFW as containing activities'
 cell_realloc <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/fishing_w_reallocated_Gage_GFW_0.5_Nov10_25.csv") %>%
   distinct(lon_centre.x,lat_centre,new_lat,new_lon,cell)
 
 w_country <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_country.csv") %>% 
   janitor::clean_names() 
 
-w_gear_df <- fread(file.path("/home/shares/aquaculture/input/Watson/v5.0/Codes_gear.csv")) %>%
+w_gear_df <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_gear.csv") %>%
   janitor::clean_names() %>%
   distinct(f_gear_code,fleet_gear_name)
 
-ASFIS_2025 <- read_csv(file.path("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/Aquaculture_2025/ASFIS_sp_2025.csv"), show_col_types = FALSE) %>% janitor::clean_names()
+#### 0.2. Mariculture data ####
+#ASFIS_2025 <- read_csv(file.path("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/FAO_2025/ASFIS_sp_2025.csv"), show_col_types = FALSE) %>% janitor::clean_names()
 
-CL_FI_sp_2025 <- read_csv(file.path("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/Aquaculture_2025/CL_FI_SPECIES_GROUPS.csv"),show_col_types = FALSE) %>%
+species_info <- read_csv(file.path("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/FAO_2025/CL_FI_SPECIES_GROUPS.csv"),show_col_types = FALSE) %>%
   dplyr::select("3A_Code","Taxonomic_Code","Identifier","Name_En", "Scientific_Name","Major_Group","Yearbook_Group_En","ISSCAAP_Group_En","CPC_Class_En") %>%
   janitor::clean_names() %>%
   mutate(scientific_name=tolower(scientific_name))
 
-aqua_prod <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/Aquaculture_2025/Aquaculture_Quantity.csv") %>%
+# farmed species (avg over last 3 years), removing algae
+species_farmed <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/FAO_2025/Aquaculture_Quantity.csv") %>%
   janitor::clean_names() %>%
   filter(period>2020) %>% # 3 most recent years of data
   group_by(species_alpha_3_code) %>%
   summarize(tons_aqua=sum(value)/3, # tons / year
             environment_alpha_2_code=paste(unique(environment_alpha_2_code), collapse = ", ")) %>%
-  filter(tons_aqua>1)
+  left_join(species_info, by=c("species_alpha_3_code"="x3a_code")) %>%
+  filter(major_group!="PLANTAE AQUATICAE") 
+  
 
-#### 1.1.  replaceable species catch per country ####
-country_species <- catch_disag_df %>%
+#### 1. Replaceable catch ####
+#### 1.0. Farmed species ####
+## total species = 324
+species_farmed %>%
+  # remove strictly inland species
+  filter(environment_alpha_2_code!="IN") %>%
+  nrow()
+
+# by major group
+species_farmed %>%
+  # remove strictly inland species
+  filter(environment_alpha_2_code!="IN") %>%
+  group_by(major_group) %>%
+  summarize(nb_species=n())
+  
+## total species with more than 1t production = 286
+species_farmed %>%
+  # remove strictly inland species
+  filter(environment_alpha_2_code!="IN") %>%
+  filter(tons_aqua>1) %>%
+  nrow()
+
+# by major group
+species_farmed %>%
+  # remove strictly inland species
+  filter(environment_alpha_2_code!="IN") %>%
+  filter(tons_aqua>1) %>%
+  group_by(major_group) %>%
+  summarize(nb_species=n())
+
+#### 1.1. Fished species ####
+fished_species <- catch_disag_df %>%
   group_by(c_number,species_name) %>%
-  summarize(reported_ind=sum(reported_ind)) %>% 
-  #length(unique(country_species$species_name)) # 17408 because all Aquamaos spp included
-  filter(reported_ind!=0) %>% # 11,003 species with some catch
-  filter(reported_ind>1) # 7,620 spp with > 1 ton catch
-
-## Joining catch data with FAO species list
-country_suitable <- country_species %>%
+  
+  # divide catches by 3 to average over 3 years of catch
+  summarize(reported_ind=sum(reported_ind)/3) %>% 
+  filter(reported_ind>1) %>% 
+  
+  # joining catch data with species info data
   mutate(species_name=str_replace_all(species_name, "_", " ")) %>%
   # modify species name mismatch
   mutate(species_name=case_when(species_name=="pagrus auratus"~"chrysophrys auratus",
                                 species_name=="thyrsites atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
-  left_join(CL_FI_sp_2025, by=c("species_name"="scientific_name")) %>%
-  left_join(aqua_prod, by=c("x3a_code"="species_alpha_3_code"))
+  left_join(species_info %>% dplyr::select("scientific_name","x3a_code"),
+            by=c("species_name"="scientific_name")) 
+
+sum(fished_species$reported_ind)
 
 ## total fishery catch per country
-country_tot_captures <- country_species %>%
+country_tot_captures <- fished_species %>%
   group_by(c_number) %>%
   summarize(reported_ind=sum(reported_ind))%>%
   left_join(w_country, by=c("c_number"="cnumber")) %>%
   arrange(desc(reported_ind))
 
-## proportion replaceable
-country_targets <-  country_suitable %>%
-  filter(!is.na(tons_aqua)) %>%
+#### 1.2. Fished and farmed species - global ####
+## farmable catch
+farmable_catch <- fished_species %>%
+  # inner join to only keep farmed species
+  inner_join(species_farmed, by=c("x3a_code"="species_alpha_3_code"))
+
+## nb of species both caught and fished: 158
+unique(farmable_catch$species_name)
+
+## species with both 1 tonne or more production from aquaculture and fisheries
+farmable_species <- farmable_catch %>%
+  group_by(major_group,species_name,name_en) %>%
+  summarize(caught_ton=sum(reported_ind),farmed_ton=sum(tons_aqua)) %>%
+  arrange(desc(caught_ton)) %>%
+  mutate(major_group=factor(major_group,levels=rev(c("PISCES","MOLLUSCA","CRUSTACEA","INVERTEBRATA AQUATICA"))))
+  
+
+## by major group
+farmable_species %>%
+  group_by(major_group) %>%
+  summarize(nb_species=n())
+
+## figure
+
+## all species
+farmable_species_graph <- farmable_species %>%
+  ungroup() %>%
+  slice(1:20) %>%
+  mutate(name_en=factor(name_en,levels=rev(unique(name_en)))) %>%
+  pivot_longer(cols = c(caught_ton, farmed_ton),
+               names_to = "prod_type", values_to = "tons") %>%
+  arrange(desc(name_en)) %>%
+  mutate(prod_type=factor(prod_type,levels=c( "farmed_ton","caught_ton")))
+
+ggplot(farmable_species_graph,aes(x=name_en,y=tons,fill=prod_type)) +
+  geom_bar(stat="identity",position="dodge",width=0.6)+
+  coord_flip()+
+  scale_y_log10()+
+  theme_classic()+
+  scale_fill_manual(values=c("steelblue","tan"))
+
+## fish
+farmable_species_fish <- farmable_species %>%
+  filter(major_group=="PISCES") %>%
+  ungroup() %>%
+  slice(1:10) %>%
+  mutate(name_en=factor(name_en,levels=rev(unique(name_en)))) %>%
+  pivot_longer(cols = c(caught_ton, farmed_ton),
+               names_to = "prod_type", values_to = "tons") %>%
+  arrange(desc(name_en)) %>%
+  mutate(prod_type=factor(prod_type,levels=c( "farmed_ton","caught_ton")))
+
+ggplot(farmable_species_fish,aes(x=name_en,y=tons,fill=prod_type)) +
+  geom_bar(stat="identity",position="dodge",width=0.6)+
+  coord_flip()+
+  scale_y_log10()+
+  theme_classic()+
+  scale_fill_manual(values=c("steelblue","tan"))
+
+## crustacean
+farmable_species_crustaceans <- farmable_species %>%
+  filter(major_group=="CRUSTACEA") %>%
+  ungroup() %>%
+  slice(1:10) %>%
+  mutate(name_en=factor(name_en,levels=rev(unique(name_en)))) %>%
+  pivot_longer(cols = c(caught_ton, farmed_ton),
+               names_to = "prod_type", values_to = "tons") %>%
+  arrange(desc(name_en)) %>%
+  mutate(prod_type=factor(prod_type,levels=c( "farmed_ton","caught_ton")))
+
+ggplot(farmable_species_crustaceans,aes(x=name_en,y=tons,fill=prod_type)) +
+  geom_bar(stat="identity",position="dodge",width=0.6)+
+  coord_flip()+
+  scale_y_log10()+
+  theme_classic()+
+  scale_fill_manual(values=c("steelblue","tan"))
+
+## mollusk
+farmable_species_mollusc <- farmable_species %>%
+  filter(major_group=="MOLLUSCA") %>%
+  ungroup() %>%
+  slice(1:10) %>%
+  mutate(name_en=factor(name_en,levels=rev(unique(name_en)))) %>%
+  pivot_longer(cols = c(caught_ton, farmed_ton),
+               names_to = "prod_type", values_to = "tons") %>%
+  arrange(desc(name_en)) %>%
+  mutate(prod_type=factor(prod_type,levels=c( "farmed_ton","caught_ton")))
+
+ggplot(farmable_species_mollusc,aes(x=name_en,y=tons,fill=prod_type)) +
+  geom_bar(stat="identity",position="dodge",width=0.6)+
+  coord_flip()+
+  scale_y_log10()+
+  theme_classic()+
+  scale_fill_manual(values=c("steelblue","tan"))
+
+#### 1.3. Fished and farmed species - by country ####
+## farmable catch by country
+farmable_catch_species <-  farmable_catch %>%
   group_by(c_number) %>%
   summarize(replaceable_catch=sum(reported_ind)) %>%
   left_join(country_tot_captures) %>%
   mutate(prop_replaceable=replaceable_catch/reported_ind*100) %>%
-  mutate(fao_name=factor(fao_name,levels=rev(country_tot_captures$fao_name)))%>%
+  mutate(fao_name=factor(fao_name,levels=rev(country_tot_captures$fao_name))) %>%
   arrange(desc(reported_ind))
 
 
 ## figure 
-ggplot(country_targets[0:20,])+
+ggplot(farmable_catch_species[0:20,])+
   geom_bar(stat="identity",aes(x=fao_name,y=reported_ind),fill="tan",width=0.7)+
   geom_bar(stat="identity",aes(x=fao_name,y=replaceable_catch),fill="steelblue",width=0.7)+
   coord_flip()+
@@ -78,50 +222,94 @@ ggplot(country_targets[0:20,])+
   geom_text(aes(label=round(prop_replaceable,0), x=fao_name,y=replaceable_catch),
             hjust = -0.5, vjust=0.5, #position above bar
             color="black", size=3)+
-  labs(x="", y="catch (tons / year)")
+  labs(x="", y="catch (tons / year)") 
+
+## nb of species farmed and fished by country
+country_species_farmable <- farmable_catch %>%
+  ungroup() %>%
+  distinct(c_number,species_name,major_group)%>%
+  left_join(w_country, by=c("c_number"="cnumber")) %>%
+  group_by(fao_name,major_group) %>%
+  summarize(nb_species=n()) %>%
+  mutate(fao_name=factor(fao_name,levels=rev(unique(country_farmable$fao_name)))) %>%
+  arrange(desc(fao_name))
+
+## figure 
+# by country
+ggplot(country_species_farmable[0:61,])+
+  geom_bar(stat="identity",aes(x=fao_name,y=nb_species,fill=major_group),width=0.6,
+           color="black",linewidth=0.3)+
+  scale_fill_manual(values = c("PISCES"="#01665e",
+                               "INVERTEBRATA AQUATICA"="#dfc27d", "MOLLUSCA"="#bf812d","CRUSTACEA"="#8c510a"))+
+  coord_flip()+
+  theme_classic()+
+  labs(x="", y="number of species") 
+
+# global taxa composition, by volume caught
+ggplot(farmable_species %>% 
+         group_by(species_name,major_group) %>% 
+         summarize(caught_ton=sum(caught_ton))%>% 
+         arrange(desc(caught_ton)))+
+  geom_bar(stat="identity",aes(x=1,y=caught_ton,fill=major_group),width=0.6,
+           color="black",linewidth=0.1)+
+  scale_fill_manual(values = c("PISCES"="#01665e",
+                               "INVERTEBRATA AQUATICA"="#dfc27d", "MOLLUSCA"="#bf812d","CRUSTACEA"="#8c510a"))+
+  coord_flip()+
+  theme_classic()+
+  labs(x="", y="tonnes of wild caught") 
+
+# global taxa composition, by species nb
+ggplot(farmable_species %>% 
+         group_by(major_group) %>% 
+         summarize(species_nb=n()))+
+  geom_bar(stat="identity",aes(x=1,y=species_nb,fill=major_group),width=0.6,
+           color="black",linewidth=0.1)+
+  scale_fill_manual(values = c("PISCES"="#01665e",
+                               "INVERTEBRATA AQUATICA"="#dfc27d", "MOLLUSCA"="#bf812d","CRUSTACEA"="#8c510a"))+
+  coord_flip()+
+  theme_classic()+
+  labs(x="", y="species number") 
+
 
 #### 1.2. replaceable genus catch per country ####
-genus_country <- country_species %>%
-  mutate(genus=sub("_.*", "", species_name)) %>%
+genus_fished <- fished_species %>%
+  mutate(genus=sub(" .*", "", species_name)) %>%
   group_by(c_number,genus) %>%
   summarize(reported_ind=sum(reported_ind))
 
-genus_aqua_prod <- aqua_prod %>%
-  left_join(CL_FI_sp_2025, by=c("species_alpha_3_code"="x3a_code"))%>%
+genus_farmed <- species_farmed %>%
   mutate(genus=sub(" .*", "", scientific_name))%>%
   group_by(genus) %>%
   summarize(tons_aqua=sum(tons_aqua))
 
-replaceable_genus <- genus_country %>%
-  left_join(genus_aqua_prod, by="genus") %>% 
-  filter(!is.na(tons_aqua)) %>%
+farmable_catch_genus <- genus_fished %>%
+  inner_join(genus_farmed, by="genus") %>% 
   group_by(c_number) %>%
-  summarize(replaceable_catch=sum(reported_ind)) %>%
+  summarize(replaceable_catch_genus=sum(reported_ind)) %>%
   left_join(country_tot_captures) %>%
-  mutate(prop_replaceable=replaceable_catch/reported_ind*100) %>%
+  mutate(prop_replaceable_genus=replaceable_catch_genus/reported_ind*100) %>%
   mutate(fao_name=factor(fao_name,levels=rev(country_tot_captures$fao_name)))%>%
   arrange(desc(reported_ind))
 
-ggplot(replaceable_genus[0:20,])+
+ggplot(farmable_catch_genus[0:20,])+
   geom_bar(stat="identity",aes(x=fao_name,y=reported_ind),fill="tan",width=0.7)+
-  geom_bar(stat="identity",aes(x=fao_name,y=replaceable_catch),fill="steelblue",width=0.7)+
-  geom_bar(data=country_targets[0:20,],stat="identity",aes(x=fao_name,y=replaceable_catch),
+  geom_bar(stat="identity",aes(x=fao_name,y=replaceable_catch_genus),fill="steelblue",width=0.7)+
+  geom_bar(data=farmable_catch_species[0:20,],stat="identity",aes(x=fao_name,y=replaceable_catch),
            fill="lightblue2",width=0.7)+
   coord_flip()+
   theme_classic()+
-  geom_text(aes(label=round(prop_replaceable,0), x=fao_name,y=replaceable_catch),
+  geom_text(aes(label=round(prop_replaceable_genus,0), x=fao_name,y=replaceable_catch_genus),
             hjust = -0.4, vjust=0.5, #position above bar
             color="black", size=3)+
   labs(x="", y="catch (tons / year)")
 
 ## total globally
-tot_capture <- sum(country_tot_captures$reported_ind) # 128,638,264
-#sum(country_species$reported_ind) # 128,638,264
-tot_farmable_sp <- sum(country_targets$replaceable_catch)
-tot_farmable_sp/tot_capture * 100 # 10%
+tot_capture <- sum(country_tot_captures$reported_ind) # 70,553,195
+tot_farmable_sp <- sum(farmable_catch_species$replaceable_catch) # 9,159,777
+tot_farmable_sp/tot_capture * 100 # 13%
 
-tot_farmable_genus <- sum(replaceable_genus$replaceable_catch)
-tot_farmable_genus/tot_capture * 100 # 27%
+tot_farmable_genus <- sum(farmable_catch_genus$replaceable_catch_genus) # 20,694,620
+tot_farmable_genus/tot_capture * 100 # 29%
 
 ggplot()+
   geom_bar(stat="identity",aes(x=1,y=tot_capture),fill="tan",width=0.7)+
@@ -130,6 +318,8 @@ ggplot()+
   coord_flip()+
   theme_classic()+
   labs(x="", y="catch (tons / year)")
+
+
 
 #### 2. Spatial distribution -- RUN ####
 #-----2.1. Before spatial reallocation -- RUN -------
@@ -149,7 +339,7 @@ replaceable_map_sp <- catch_disag_df %>%
                                 species_name=="thyrsites atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
   left_join(CL_FI_sp_2025, by=c("species_name"="scientific_name")) %>%
-  left_join(aqua_prod, by=c("x3a_code"="species_alpha_3_code")) %>%
+  left_join(species_farmed, by=c("x3a_code"="species_alpha_3_code")) %>%
   filter(!is.na(tons_aqua)) %>% #removes all catches that are not associated with farmed species
   group_by(loiczid) %>%
   summarize(replaceable_sp=sum(reported_ind))
@@ -339,7 +529,7 @@ replaceable_bathy_compo <- catch_disag_df %>%
                                 species_name=="thyrsites atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
   left_join(CL_FI_sp_2025, by=c("species_name"="scientific_name")) %>%
-  inner_join(aqua_prod, by=c("x3a_code"="species_alpha_3_code"))%>%
+  inner_join(species_farmed, by=c("x3a_code"="species_alpha_3_code"))%>%
   left_join(cell_realloc,by=c("loiczid"="cell")) %>%
   left_join(replaceable_map_info,by=c("new_lat","new_lon")) %>%
   filter(!is.na(bathymetry_classified3R)) %>%
@@ -384,7 +574,7 @@ benthic_replaceable_sp <- catch_disag_df %>%
                                 species_name=="thyrsites atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
   left_join(CL_FI_sp_2025, by=c("species_name"="scientific_name")) %>%
-  left_join(aqua_prod, by=c("x3a_code"="species_alpha_3_code")) %>%
+  left_join(species_farmed, by=c("x3a_code"="species_alpha_3_code")) %>%
   filter(!is.na(tons_aqua)) %>% #removes all catches that are not associated with farmed species
   group_by(loiczid) %>%
   summarize(replaceable_sp=sum(reported_ind))
@@ -446,7 +636,7 @@ replaceable_benthic_compo <- catch_disag_df %>%
                                 species_name=="thyrsites atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
   left_join(CL_FI_sp_2025, by=c("species_name"="scientific_name")) %>%
-  inner_join(aqua_prod, by=c("x3a_code"="species_alpha_3_code"))%>%
+  inner_join(species_farmed, by=c("x3a_code"="species_alpha_3_code"))%>%
   left_join(cell_realloc,by=c("loiczid"="cell")) %>%
   left_join(replaceable_map_info,by=c("new_lat","new_lon")) %>%
   filter(!is.na(bathymetry_classified3R)) %>%
@@ -516,7 +706,7 @@ replaceable_gear_sp <- catch_disag_df %>%
                                 species_name=="thyrsites atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
   left_join(CL_FI_sp_2025, by=c("species_name"="scientific_name")) %>%
-  left_join(aqua_prod, by=c("x3a_code"="species_alpha_3_code")) %>%
+  left_join(species_farmed, by=c("x3a_code"="species_alpha_3_code")) %>%
   filter(!is.na(tons_aqua)) %>% #removes all catches that are not associated with farmed species
   group_by(f_gear_code) %>%
   summarize(replaceable_sp=sum(reported_ind))
@@ -577,7 +767,7 @@ replaceable_gear_compo <- catch_disag_df %>%
          initials=str_split(species_name, " ") %>% 
            map_chr(~ paste0(substr(.x, 1, 1), collapse = ""))) %>%
   left_join(CL_FI_sp_2025, by=c("species_name"="scientific_name")) %>%
-  inner_join(aqua_prod, by=c("x3a_code"="species_alpha_3_code"))%>%
+  inner_join(species_farmed, by=c("x3a_code"="species_alpha_3_code"))%>%
   left_join(w_gear_df,by="f_gear_code")%>%
   group_by(f_gear_code) %>%
   slice_max(order_by = reported_ind, n = 5, with_ties = TRUE) %>%

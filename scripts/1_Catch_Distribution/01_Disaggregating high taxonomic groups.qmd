@@ -47,7 +47,7 @@ This expanded list of species is then joined with IUCN and Aquamaps species IDs 
 
 > '**watson_maps_spp_df'** is the final table containing all species in the watson datasets (+ those potentially within higher taxonomic groupings) matched with IDs from other datasets.
 
-```{r TAXA: read in watson and aquamaps taxa data, echo=FALSE}
+```{r TAXA: read in iucn and aquamaps taxa data, echo=FALSE}
 setwd("/home/jacquemont/aquaculture_replacing_fisheries")
 
 #### 1 - Download datasets
@@ -113,7 +113,7 @@ setwd("/home")
 w_cell_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_cells.csv")) %>%
   janitor::clean_names() 
 
-w_taxa_raw_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_taxa.csv")) %>% 
+w_taxa_raw_df <- fread(file.path("/home/shares/aquaculture/input/Watson/v5.0/Codes_taxa.csv")) %>% 
   janitor::clean_names()  
 
 w_gear_df <- fread(file.path("shares/aquaculture/input/Watson/v5.0/Codes_gear.csv")) %>%
