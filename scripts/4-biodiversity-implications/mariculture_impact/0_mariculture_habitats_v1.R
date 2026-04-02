@@ -7,13 +7,6 @@ library(furrr)
 library(rnaturalearth)
 
 #### 0. Downloads ####
-world_shp <- rnaturalearth::ne_countries(scale = "medium", returnclass = "sf") %>%
-  sf::st_transform(crs = gp_proj4) #reproject 
-
-bbox_proj <- rnaturalearth::ne_download(scale = 50, type = "wgs84_bounding_box",
-                                       category = "physical", returnclass = "sf") %>%
-  sf::st_transform(crs = crs_proj) 
-
 ## ocean cell rasters
 equal_area_raster <- raster("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/ocean_raster/ea_cell_id_rast.tif") #cell ids for gall peters
 ocean_area_raster <- raster("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/ocean_raster/ocean_area_rast.tif") # has representative cell areas in equal area projection
@@ -55,8 +48,6 @@ mariculture_vuln <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/d
 habitat_vuln <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/habitat_vuln.csv")%>%
   # rescale from 0 to 4 to 0 to 1
   mutate(across(where(is.numeric), ~ . / 4))
-
-seafood_emission <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/seafood_emissions.csv")
 
 
 #### 1. Habitat disturbance ####
@@ -279,6 +270,7 @@ ggplot(graph_impact_before_summary, aes(x = 1, y = score, fill = species_group))
 # 2.1.2. Sum values of N and P across raster layers
         # & normalize by 99.9th percentile
 # 2.1.3. Multiply by habitat layer presence and sensitivity 
+'5 Feb 2026 update: only N is used to compute nutrient pollution'
 
 # Plots 
 #### 2.1. Exposure levels ####
@@ -513,7 +505,7 @@ exp_nutrient_categories <- nutrient_raster_increase_categories / exp_nutrient_th
 names(exp_nutrient_categories) <- c("General marine fish","Non-shrimp crustaceans","Shrimps and prawns","Bluefin tuna","Salmonidae fish")
 
 #### 2.2. Impact ####
-#### 2.2. Impact across mariculture categories ####
+#### 2.2.1. Impact across mariculture categories - WRITTEN ####
 # table to store impact scores (summed across all pixels)
 nutrient_impact_before_matrix <- habitat_vuln[1,] %>%
   mutate(across(-1, ~ NA))
@@ -546,8 +538,8 @@ write.csv(nutrient_impact_final_matrix, "/home/jacquemont/aquaculture_replacing_
 
 
 
-#### 2.2. Impact per mariculture categories ####
-nutrient_impact_increase_categories <- mariculture_vuln%>%
+#### 2.2.2. Impact per mariculture categories ####
+nutrient_impact_increase_categories <- mariculture_vuln %>%
   mutate(across(-1, ~ NA))
 
 for(i in 2:ncol(habitat_vuln)){
@@ -630,7 +622,6 @@ nutrient_impact_increase_categories_fig <- nutrient_impact_increase_categories %
   pivot_longer(-species_group, names_to = "habitat", values_to = "score") %>%
   mutate(habitat=factor(habitat,levels=levels_habitat),
          species_group=factor(species_group,levels=levels_pressure))
-  
 
 ggplot(nutrient_impact_increase_categories_fig , aes(x = sqrt(score*100), y = habitat, fill = species_group)) +
   geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
@@ -638,55 +629,15 @@ ggplot(nutrient_impact_increase_categories_fig , aes(x = sqrt(score*100), y = ha
   theme_minimal() +
   labs(x = "increase in impacts (sqrt-transformed)", y = "",fill = "")
 
-#### 3. Carbon emissions ####
-N20_emissions <- 0.791 # kg CO2 eq / kg live fish
-
-aqua_emissions <- seafood_emission %>%
-  filter(! System %in% c("Raceway","Recirculating tanks")) %>%
-  mutate(GHG_midpoint=(GHG_Low+GHG_High)/2) %>%
-  group_by(`Common Name`,species_group) %>%
-  summarize(GHG_avg=mean(GHG_midpoint)) %>%
+nutrient_impact_increase_summary <- nutrient_impact_increase_categories_fig %>%
   group_by(species_group) %>%
-  summarize(GHG_avg=mean(GHG_avg)) %>%
-  # non-shrimp crustaceans are assigned the same value as shrimps 
-  bind_rows(tibble(species_group = "Non-shrimp crustaceans", GHG_avg = 4.35)) %>%
-  #ungroup() %>%
-  # add nitrification-related emissions
-  mutate(tot_GHG_avg=GHG_avg+as.numeric(N20_emissions))
+  summarize(score=sum(score,na.rm=T))
 
-aqua_infarm_emissions <- seafood_emission %>%
-  filter(! System %in% c("Raceway","Recirculating tanks")) %>%
-  mutate(GHG_midpoint=(GHG_Low+GHG_High)/2*`% Energy`/100) %>%
-  group_by(`Common Name`,species_group) %>%
-  summarize(GHG_avg=mean(GHG_midpoint)) %>%
-  group_by(species_group) %>%
-  summarize(GHG_avg=mean(GHG_avg))
-
-levels_mariculture <- c("Bluefin tuna","General marine fish","Salmonidae fish",
-                        "Unfed or algae fed bivalve molluscs", "Non-shrimp crustaceans","Shrimps and prawns")
-
-increased_emissions_aqua <- farm_locations %>%
-  as.tibble() %>%
-  filter(data_source=="this_study") %>%
-  group_by(species_group) %>%
-  summarize(nb_farms=n()) %>%
-  left_join(tonnage_per_farms,by=c("species_group")) %>%
-  mutate(total_tonnage=nb_farms*avg_tonnes_per_farm) %>%
-  left_join(aqua_emissions,by=c("species_group")) %>%
-  # tonnage * 1000 (kg) * (kg CO2 / kg fish produced)
-  mutate(tot_GHG_kg=total_tonnage*tot_GHG_avg*1000,
-         tot_GHG_Mtonne=tot_GHG_kg/10^9,
-         species_group=factor(species_group,levels=levels_mariculture))
-  
-
-#### 3.2. GHG figure ####
-
-mariculture_cat <-  c("#ffffcc","#ffeda0","#feb24c","#fd8d3c","#f03b20","#bd0026")
-
-ggplot(increased_emissions_aqua , aes(x = 1, y = tot_GHG_Mtonne, fill = species_group)) +
-  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
-  coord_flip() +
+ggplot(nutrient_impact_increase_summary , aes(x = 1, y = sqrt(score*100), fill = species_group)) +
+  geom_bar(position="stack",stat="identity",color="black",size=0.1) +
   scale_fill_manual(values=mariculture_cat)+
-  theme_minimal() +
-  labs(x = "increase in impacts (sqrt-transformed)", y = "",fill = "")
+  theme_classic() +
+  coord_flip() +
+  labs(y = "changes in impacts (sqrt-transformed)", x = "",fill = "")
+
 

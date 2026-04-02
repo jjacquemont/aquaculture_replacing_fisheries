@@ -18,7 +18,7 @@ hab_dest_aqua <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data
   rename(pressure=species_group) %>%
   mutate(score=sqrt(score))
 
-hab_dest_fishery <-read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/fishery_habitat_dest_summary_15Jan26.csv")%>%
+hab_dest_fishery <-read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/fishery_habitat_dest_summary_10March26.csv")%>%
   dplyr::select(-X) %>%
   mutate(habitat=case_when(habitat=="salt.marsh"~"salt_marsh",
                            habitat=="coral.reef"~"coral",
@@ -50,7 +50,7 @@ hab_dest_outcome_summary <- hab_dest_outcome %>%
   summarize(score=sum(score,na.rm=T))
 
 ggplot(hab_dest_outcome, aes(x = score, y = habitat, fill = pressure)) +
-  geom_bar(position="stack",stat="identity",color="black",size=0.1) +
+  geom_bar(position="stack",stat="identity",color="black",lwd=0.1) +
   scale_fill_manual(values=pressure_colors)+
   theme_minimal() +
   labs(x = "changes in impacts (sqrt-transformed)", y = "",fill = "pressure")+
@@ -58,7 +58,7 @@ ggplot(hab_dest_outcome, aes(x = score, y = habitat, fill = pressure)) +
   scale_x_continuous(limits = c(NA, 100))
 
 ggplot(hab_dest_outcome_summary , aes(x = 1, y = score, fill = pressure)) +
-  geom_bar(position="stack",stat="identity",color="black",size=0.1) +
+  geom_col(position="stack",stat="identity",color="black",lwd=0.1) +
   scale_fill_manual(values=pressure_colors)+
   theme_classic() +
   coord_flip() +
