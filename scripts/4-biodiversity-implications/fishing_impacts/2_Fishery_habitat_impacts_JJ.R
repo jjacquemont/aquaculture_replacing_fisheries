@@ -1,3 +1,10 @@
+' 
+* 10 March 26 version and files: added normaliztion of fishing pressure by NPP
+* 2 April 26 version and files: 
+  - updated to correct disaggregation file and divided catches by 3
+  to reflect avg for a year over 3 years of data 
+  - added uncertainty based on habitat vulnerability scores '
+
 library(data.table)
 library(janitor)
 library(tidyverse)
@@ -8,40 +15,78 @@ library(rnaturalearth)
 library(terra)
 
 #### 0. Downloads ####
-#### 0.1. catch data ####
-catch_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/spatial_catch_drop_1.csv")
-
-cell_id_w <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_cells.csv") %>%
-  janitor::clean_names()
-
+#------------ 0.1. catch data ---------
 w_country <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_country.csv") %>% 
   janitor::clean_names() 
 
 w_gear <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_gear.csv") %>% 
   janitor::clean_names() 
 
-coord_reallocation <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/fishing_w_reallocated_Gage_GFW_0.5_Nov10_25.csv") %>%
+coord_reallocation <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/fishing_w_reallocated_Gage_GFW_0.5_Nov10_25.csv") %>% 
   distinct(lon_centre.x,lat_centre,new_lat,new_lon,cell)
 
-catch_disag_df <- read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct8_25.csv")) %>%
+cell_id_w <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_cells.csv") %>%
+  janitor::clean_names()
+
+# correspondence between fished species and mariculture categories
+species_to_cat <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_30March26.csv")
+
+# list of farmed species = species dropped 
+farmed_spp <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/farmed_sp_2April26.csv")
+
+# list of forage species
+forage_spp <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/forage_spp_2April26.csv")
+
+catch_disag_df <- read_csv("/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct27_25.csv") %>%
   filter(reported_ind!=0) %>%
   # from cell id to coordinates
   left_join(cell_id_w,by=c("loiczid"="cell")) %>% 
   left_join(w_country,by=c("c_number"="cnumber")) %>% 
   # from original to reallocated coordinates
   left_join(coord_reallocation, by=c("lat_centre","lon_centre"="lon_centre.x"))%>% 
+  
   # modify species name mismatch
+  mutate(species_name=str_replace_all(species_name, "_", " "),
+         genus = sub(" .*", "", species_name),
+  # divide by 3 to get average values over 3 years of data.
+         reported_ind=reported_ind/3)  %>%
   mutate(species_name=case_when(species_name=="pagrus auratus"~"chrysophrys auratus",
                                 species_name=="thyrsites atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
-  mutate(species_name=str_replace_all(species_name, "_", " "))
+  
+  # group by seafood category, gear, and location
+  group_by(new_lat,new_lon,f_gear_code,species_name,fao_name,genus) %>%
+  summarize(catch_ind=sum(reported_ind))
+# sum(catch_disag_df$catch_ind) 70,558,708
 
-catch_disag_vect <- vect(catch_disag_df %>%
-                     group_by(new_lat,new_lon) %>%
-                     summarize(catch=sum(reported_ind)),
-                   geom = c("new_lon", "new_lat"), crs = "EPSG:4326")
+catch_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/spatial_catch_drop_1_30March26.csv")
+sum(catch_drop$catch_drop_final)
 
-#### 0.2. habitat layers ####
+# ------ dataset with amount of catch drop per species, gear type, and cell ---------
+catch_drop_species <- catch_drop %>%
+  
+  # need to join with original catch dataset to get values on species again
+  left_join(catch_disag_df, by=c("new_lat","new_lon","fao_name","f_gear_code")) %>%
+  
+  # remove forage species which are never dropped 
+  filter(!species_name %in% forage_spp$species) %>%
+  #filter(!genus %in% forage_spp) %>%
+  
+  # species dropped are those that are farmed and those that are in fully dropped cells
+  mutate(sp_catch_drop=case_when(species_name %in% farmed_spp$scientific_name~catch_ind,
+                                 prop_drop_final==1 ~ catch_ind,
+                                 TRUE~0)) %>%
+  
+  # join with seafood category values
+  left_join(species_to_cat, by="species_name")%>%
+  filter(!is.na(mapping_cat)) %>% # remove lines for which species are not dropped 
+  group_by(mapping_cat,new_lat,new_lon,f_gear_code) %>%
+  summarize(catch_drop_final=sum(sp_catch_drop,na.rm=T))
+  
+# sum(catch_drop_species$catch_drop_final) # 9,793,514 OK!!
+  
+
+##----------------- 0.2. habitat layers -----------------------------
 habitat_rasters <- dir("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/marine_habitats/",
                      full.names = TRUE, pattern = "\\.tif$",) %>%
   setNames(tools::file_path_sans_ext(basename(.))) %>%
@@ -56,13 +101,13 @@ raster_template_habitat <- rast(xmin=ext(habitat_rasters$beach)[1],xmax=ext(habi
 
 #summary(habitat_rasters$beach) # values 0 to 1
 
-#### 0.3. NPP data ####
+##------------------------ 0.3. NPP data -----------------------------------
 npp <- rast("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/NPP/annual_mean_npp_2015_gf.tif")
 crs(npp)
 res(npp) # resolution: 8350x10300
 ext(npp)
 
-## Extract NPP values
+## Extract NPP values to match and assign to matching catch data cells
 npp_reproj <- project(npp, crs(catch_disag_vect))
 
 npp_table <- extract(npp_reproj, catch_disag_vect,xy=TRUE) %>%
@@ -70,12 +115,24 @@ npp_table <- extract(npp_reproj, catch_disag_vect,xy=TRUE) %>%
   rename(npp=focal_mean) %>%
   mutate(new_lat=as.numeric(round(y,1)),new_lon=as.numeric(round(x,1)))
 
-#### 0.4 vulnerability scores ####
-habitat_vuln <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/habitat_vuln.csv") %>%
+## ------------------------- 0.4 vulnerability scores -------------------------
+habitat_vuln_med <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/habitat_vuln.csv") %>%
   # select fishing pressures
   filter(pressure %in% c("dem_dest","dem_nd_hb","dem_nd_lb","pel_hb","pel_lb")) %>%
   # rescale from 0 to 4 to 0 to 1
   mutate(across(where(is.numeric), ~ . / 4))
+
+habitat_vuln_high <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/habitat_vuln.csv") %>%
+  # select fishing pressures
+  filter(pressure %in% c("dem_dest","dem_nd_hb","dem_nd_lb","pel_hb","pel_lb")) %>%
+  # rescale from 0 to 4 to 0 to 1 and increase by 0.1,
+  mutate(across(where(is.numeric), ~ . / 4 + 0.1))
+
+habitat_vuln_low <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/habitat_vuln.csv") %>%
+  # select fishing pressures
+  filter(pressure %in% c("dem_dest","dem_nd_hb","dem_nd_lb","pel_hb","pel_lb")) %>%
+  # rescale from 0 to 4 to 0 to 1 and decrease by 0.1, except when the value is already 0
+  mutate(across(where(is.numeric), ~ ifelse(. < 0.4, 0, . / 4 - 0.1)))
 
 #### 1. Physical habitat disturbance ####
 ### STEPS: 
@@ -86,7 +143,7 @@ habitat_vuln <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/
     # and calculating impact score = vulnerability x exposure
 
 
-#### 1.0. data prep ####
+## ----------------- 1.0. data prep -----------------------
 catch_drop_cells <- catch_drop %>%
   group_by(new_lat,new_lon,f_gear_code)%>%
   summarize(catch_drop=sum(catch_drop_final))
@@ -105,18 +162,19 @@ pressure_drop <- tibble(pressure=as.character(),decrease=as.numeric())
 exp_d_dem <- catch_disag_df %>%
   filter(f_gear_code %in% 5:6) %>%
   group_by(new_lat,new_lon) %>%
-  summarize(catch_ind=sum(reported_ind)) %>%
+  summarize(catch_ind=sum(catch_ind)) %>%
   # allocate the cell areas of the new coordinate to normalize catch per area after reallocation
   left_join(cell_id_w %>%
               mutate(lon_centre=lon_centre+0.25,
                      lat_centre=lat_centre+0.25),
             by=c("new_lon"="lon_centre","new_lat"="lat_centre")) %>%
   left_join(npp_table, by=c("new_lon","new_lat")) %>%
+  
   # join to data on catch drop
-  left_join(catch_drop_cells %>%
+  left_join(catch_drop %>%
               filter(f_gear_code %in% 5:6)%>%
               group_by(new_lat,new_lon) %>%
-              summarize(catch_drop=sum(catch_drop)),
+              summarize(catch_drop=sum(catch_drop_final)),
                         by=c("new_lon","new_lat")) %>%
   # (when no cells correspondence in the catch drop table, means 0 catch drop)
   # normalize catch by ocean area
@@ -130,7 +188,7 @@ exp_d_dem <- catch_disag_df %>%
 
 
 ## Compute 99.9th threshold
-d_dem_threshold <- quantile(exp_d_dem$catch_init_norm, 0.999, na.rm=TRUE) # 16.71
+d_dem_threshold <- quantile(exp_d_dem$catch_init_norm, 0.999, na.rm=TRUE) # 11.73
 
 ## calculate relative pressure by normalizing catch values with threshold value 
 exp_d_dem <-exp_d_dem %>%
@@ -160,11 +218,11 @@ d_dem_rast_init <- rasterize(d_dem_vect, raster_template_fishing, field = "catch
   resample(raster_template_habitat, method = "bilinear") 
 
 ## drop in pressure:
-prop_drop_d_dem <-  sum(exp_d_dem$catch_drop_pressure,na.rm=T)/sum(exp_d_dem$catch_init_pressure,na.rm=T)*100 # 12% drop 
+prop_drop_d_dem <-  sum(exp_d_dem$catch_drop_pressure,na.rm=T)/sum(exp_d_dem$catch_init_pressure,na.rm=T)*100 # 12.7% drop 
 pressure_drop <- bind_rows(pressure_drop,tibble(pressure="destruct. dem.",decrease=prop_drop_d_dem))
 
-#saveRDS(d_dem_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/d_dem_rast_init_npp_10March26.rds")
-#saveRDS(d_dem_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/d_dem_rast_drop_npp_10March26.rds")
+#saveRDS(d_dem_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/d_dem_rast_init_npp_2April26.rds")
+#saveRDS(d_dem_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/d_dem_rast_drop_npp_2April26.rds")
 
 #### 1.1.2. demersal non-destructive high bycatch ####
 # fgeartype = 4: traps
@@ -174,7 +232,7 @@ pressure_drop <- bind_rows(pressure_drop,tibble(pressure="destruct. dem.",decrea
 exp_nd_hb_dem <- catch_disag_df %>%
   filter(f_gear_code %in% c(4,9,11)) %>%
   group_by(new_lat,new_lon) %>%
-  summarize(catch_ind=sum(reported_ind)) %>%
+  summarize(catch_ind=sum(catch_ind)) %>%
   # allocate the cell areas of the new coordinate to normalize catch per area after reallocation
   left_join(cell_id_w %>%
               mutate(lon_centre=lon_centre+0.25,
@@ -182,10 +240,10 @@ exp_nd_hb_dem <- catch_disag_df %>%
             by=c("new_lon"="lon_centre","new_lat"="lat_centre")) %>%
   left_join(npp_table, by=c("new_lon","new_lat")) %>%
   # join to data on catch drop
-  left_join(catch_drop_cells %>%
+  left_join(catch_drop %>%
               filter(f_gear_code %in% c(4,9,11))%>%
               group_by(new_lat,new_lon) %>%
-              summarize(catch_drop=sum(catch_drop)),
+              summarize(catch_drop=sum(catch_drop_final)),
             by=c("new_lon","new_lat")) %>%
   # (when no cells correspondence in the catch drop table, means 0 catch drop)
   # normalize catch by ocean area
@@ -199,7 +257,8 @@ exp_nd_hb_dem <- catch_disag_df %>%
 
 
 ## Compute 99.9th threshold
-nd_hb_threshold <- quantile(exp_nd_hb_dem$catch_init_norm, 0.999, na.rm=TRUE) # 11.5
+nd_hb_threshold <- quantile(exp_nd_hb_dem$catch_init_norm, 0.999, na.rm=TRUE) # 6.7
+nd_hb_threshold
 
 ## calculate relative pressure by normalizing catch values with threshold value 
 exp_nd_hb_dem <-exp_nd_hb_dem %>%
@@ -229,12 +288,12 @@ nd_hb_dem_rast_init <- rasterize(nd_hb_dem_vect, raster_template_fishing, field 
   resample(raster_template_habitat, method = "bilinear") 
 
 ## drop in pressure:
-prop_drop_nd_hb_dem <-  sum(exp_nd_hb_dem$catch_drop_pressure,na.rm=T)/sum(exp_nd_hb_dem$catch_init_pressure,na.rm=T)*100 # 19.5% drop 
+prop_drop_nd_hb_dem <-  sum(exp_nd_hb_dem$catch_drop_pressure,na.rm=T)/sum(exp_nd_hb_dem$catch_init_pressure,na.rm=T)*100 # 21.1% drop 
 prop_drop_nd_hb_dem
 pressure_drop <- bind_rows(pressure_drop,tibble(pressure="non-destruct. dem. high by-catch", decrease=prop_drop_nd_hb_dem))
 
-#saveRDS(nd_hb_dem_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/nd_hb_dem_rast_init_npp_10March26.rds")
-#saveRDS(nd_hb_dem_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/nd_hb_dem_rast_drop_npp_10March26.rds")
+#saveRDS(nd_hb_dem_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/nd_hb_dem_rast_init_npp_2April26.rds")
+#saveRDS(nd_hb_dem_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/nd_hb_dem_rast_drop_npp_2April26.rds")
 
 #### 1.1.3. demersal non-destructive low bycatch ####
 ## fgearcode = 1: highly targeted (diving/hand grabbed/harpoon/spears);
@@ -242,7 +301,7 @@ pressure_drop <- bind_rows(pressure_drop,tibble(pressure="non-destruct. dem. hig
 exp_ndlb_dem <-catch_disag_df %>%
   filter(f_gear_code == 1) %>%
   group_by(new_lat,new_lon) %>%
-  summarize(catch_ind=sum(reported_ind)) %>%
+  summarize(catch_ind=sum(catch_ind)) %>%
   # allocate the cell areas of the new coordinate to normalize catch per area after reallocation
   left_join(cell_id_w %>%
               mutate(lon_centre=lon_centre+0.25,
@@ -250,10 +309,10 @@ exp_ndlb_dem <-catch_disag_df %>%
             by=c("new_lon"="lon_centre","new_lat"="lat_centre")) %>%
   left_join(npp_table, by=c("new_lon","new_lat")) %>%
   # join to data on catch drop
-  left_join(catch_drop_cells %>%
+  left_join(catch_drop %>%
               filter(f_gear_code == 1)%>%
               group_by(new_lat,new_lon) %>%
-              summarize(catch_drop=sum(catch_drop)),
+              summarize(catch_drop=sum(catch_drop_final)),
             by=c("new_lon","new_lat")) %>%
   # (when no cells correspondence in the catch drop table, means 0 catch drop)
   # normalize catch by ocean area
@@ -267,7 +326,7 @@ exp_ndlb_dem <-catch_disag_df %>%
 
 
 ## Compute 99.9th threshold
-ndlb_threshold <- quantile(exp_ndlb_dem$catch_init_norm, 0.999, na.rm=TRUE) # 1.3
+ndlb_threshold <- quantile(exp_ndlb_dem$catch_init_norm, 0.999, na.rm=TRUE) # 0.7
 ndlb_threshold
 
 ## calculate relative pressure by normalizing catch values with threshold value 
@@ -298,12 +357,12 @@ ndlb_rast_init <- rasterize(ndlb_vect, raster_template_fishing, field = "catch_i
   resample(raster_template_habitat, method = "bilinear") 
 
 ## drop in pressure:
-prop_drop_ndlb <-  sum(exp_ndlb_dem$catch_drop_pressure,na.rm=T)/sum(exp_ndlb_dem$catch_init_pressure,na.rm=T)*100 # 35.2% drop 
+prop_drop_ndlb <-  sum(exp_ndlb_dem$catch_drop_pressure,na.rm=T)/sum(exp_ndlb_dem$catch_init_pressure,na.rm=T)*100 # 21.4% drop 
 prop_drop_ndlb
 pressure_drop <- bind_rows(pressure_drop,tibble(pressure="non-destruct. dem. low by-catch", decrease=prop_drop_ndlb))
 
-#saveRDS(ndlb_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/ndlb_dem_rast_init_npp_10March26.rds")
-#saveRDS(ndlb_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/ndlb_dem_rast_drop_npp_10March26.rds")
+#saveRDS(ndlb_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/ndlb_dem_rast_init_npp_2April26.rds")
+#saveRDS(ndlb_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/ndlb_dem_rast_drop_npp_2April26.rds")
 
 #### 1.1.4. pelagic low bycatch ####
 # fgeartype = 2: hook and line, trolling lines (non tuna), squid jiggers
@@ -314,18 +373,19 @@ pressure_drop <- bind_rows(pressure_drop,tibble(pressure="non-destruct. dem. low
 exp_lb_pel <- catch_disag_df %>%
   filter(f_gear_code %in% c(2,10,12,14)) %>%
   group_by(new_lat,new_lon) %>%
-  summarize(catch_ind=sum(reported_ind)) %>%
+  summarize(catch_ind=sum(catch_ind)) %>%
   # allocate the cell areas of the new coordinate to normalize catch per area after reallocation
   left_join(cell_id_w %>%
               mutate(lon_centre=lon_centre+0.25,
                      lat_centre=lat_centre+0.25),
             by=c("new_lon"="lon_centre","new_lat"="lat_centre")) %>%
   left_join(npp_table, by=c("new_lon","new_lat")) %>%
+  
   # join to data on catch drop
-  left_join(catch_drop_cells %>%
+  left_join(catch_drop %>%
               filter(f_gear_code %in% c(2,10,12,14))%>%
               group_by(new_lat,new_lon) %>%
-              summarize(catch_drop=sum(catch_drop)),
+              summarize(catch_drop=sum(catch_drop_final)),
             by=c("new_lon","new_lat")) %>%
   # (when no cells correspondence in the catch drop table, means 0 catch drop)
   # normalize catch by ocean area
@@ -339,7 +399,7 @@ exp_lb_pel <- catch_disag_df %>%
 
 
 ## Compute 99.9th threshold
-lb_pel_threshold <- quantile(exp_lb_pel$catch_init_norm, 0.999, na.rm=TRUE) # 11.5
+lb_pel_threshold <- quantile(exp_lb_pel$catch_init_norm, 0.999, na.rm=TRUE) # 6.4
 lb_pel_threshold
 
 ## calculate relative pressure by normalizing catch values with threshold value 
@@ -370,12 +430,12 @@ lb_pel_rast_init <- rasterize(lb_pel_vect, raster_template_fishing, field = "cat
   resample(raster_template_habitat, method = "bilinear") 
 
 ## drop in pressure:
-prop_drop_lb_pel <-  sum(exp_lb_pel$catch_drop_pressure,na.rm=T)/sum(exp_lb_pel$catch_init_pressure,na.rm=T)*100 # 10.2% drop 
+prop_drop_lb_pel <-  sum(exp_lb_pel$catch_drop_pressure,na.rm=T)/sum(exp_lb_pel$catch_init_pressure,na.rm=T)*100 # 15.6 % drop 
 prop_drop_lb_pel
 pressure_drop <- bind_rows(pressure_drop,tibble(pressure="pel. low by-catch", decrease=prop_drop_lb_pel))
 
-#saveRDS(lb_pel_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/lb_pel_rast_init_npp_10March26.rds")
-#saveRDS(lb_pel_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/lb_pel_rast_drop_npp_10March26.rds")
+#saveRDS(lb_pel_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/lb_pel_rast_init_npp_2April26.rds")
+#saveRDS(lb_pel_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/lb_pel_rast_drop_npp_2April26.rds")
 
 #### 1.1.5. pelagic high bycatch ####
 # fgeartype = 3: non-tuna long line
@@ -385,7 +445,7 @@ pressure_drop <- bind_rows(pressure_drop,tibble(pressure="pel. low by-catch", de
 exp_hb_pel <- catch_disag_df %>%
   filter(f_gear_code %in% c(3,8,13)) %>%
   group_by(new_lat,new_lon) %>%
-  summarize(catch_ind=sum(reported_ind)) %>%
+  summarize(catch_ind=sum(catch_ind)) %>%
   # allocate the cell areas of the new coordinate to normalize catch per area after reallocation
   left_join(cell_id_w %>%
               mutate(lon_centre=lon_centre+0.25,
@@ -393,10 +453,10 @@ exp_hb_pel <- catch_disag_df %>%
             by=c("new_lon"="lon_centre","new_lat"="lat_centre")) %>%
   left_join(npp_table, by=c("new_lon","new_lat")) %>%
   # join to data on catch drop
-  left_join(catch_drop_cells %>%
+  left_join(catch_drop %>%
               filter(f_gear_code %in% c(3,8,13))%>%
               group_by(new_lat,new_lon) %>%
-              summarize(catch_drop=sum(catch_drop)),
+              summarize(catch_drop=sum(catch_drop_final)),
             by=c("new_lon","new_lat")) %>%
   # (when no cells correspondence in the catch drop table, means 0 catch drop)
   # normalize catch by ocean area
@@ -443,35 +503,28 @@ hb_pel_rast_init <- rasterize(hb_pel_vect, raster_template_fishing, field = "cat
 ## drop in pressure:
 prop_drop_hb_pel <-  sum(exp_hb_pel$catch_drop_pressure,na.rm=T)/sum(exp_hb_pel$catch_init_pressure,na.rm=T)*100 # 10.1% drop 
 prop_drop_hb_pel
-pressure_drop <- bind_rows(pressure_drop,tibble(pressure="pel. high by-catch", decrease=prop_drop_lb_pel))
+pressure_drop <- bind_rows(pressure_drop,tibble(pressure="pel. high by-catch", decrease=prop_drop_hb_pel))
 
-#saveRDS(hb_pel_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/hb_pel_rast_init_npp_10March26.rds")
-#saveRDS(hb_pel_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/hb_pel_rast_drop_npp_10March26.rds")
+#saveRDS(hb_pel_rast_init, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/hb_pel_rast_init_npp_2April26.rds")
+#saveRDS(hb_pel_rast_drop, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/hb_pel_rast_drop_npp_2April26.rds")
 
-write.csv(pressure_drop,"/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/fishery_exposure_drop_10March26.csv")
+#write.csv(pressure_drop,"/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/fishery_exposure_drop_2April26.csv")
 
 
 
 #### 1.1.6. Summary graph of decrease in exposure ####
-pressure_drop_npp <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/fishery_exposure_drop_10March26.csv")
-pressure_drop <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/fishery_exposure_drop.csv")
-
+pressure_drop_npp <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/fishery_exposure_drop_2April26.csv")
 
 ggplot(data=pressure_drop_npp, aes(x=pressure,y=decrease))+
   geom_bar(stat="identity",width=0.6)+
   coord_flip()+
   theme_classic()+
-  labs(x="",y="exposure decrease (%) from dropping farmed catches (npp) norm")
-
-ggplot(data=pressure_drop, aes(x=pressure,y=decrease))+
-  geom_bar(stat="identity",width=0.6)+
-  coord_flip()+
-  theme_classic()+
-  labs(x="",y="exposure decrease (%) from dropping farmed catches")
+  labs(x="",y="pressure decrease (%) from dropping farmed catches (npp) norm")
 
 
-#### 1.2. Overlap with habitat rasters ####
-#### 1.2.1. Test with "hard slopes" and "pelagic high by-catch ####
+
+#### 2. Overlap with habitat rasters ####
+#### 2.0. Test with "hard slopes" and "pelagic high by-catch ####
 hard_slopes_rast <- habitat_rasters$`hard-slope`
 plot(hard_slopes_rast)
 
@@ -486,7 +539,7 @@ vuln_hard_slopes_hb_pel <- hard_slopes_vuln$hard_slope[hard_slopes_vuln$pressure
 hard_slopes_hb_pel_vuln <- hard_slopes_rast * exp_hb_pel_rast*vuln_hard_slopes_hb_pel
 
 
-#### 1.2.2. Initial impact scores : loop over all habitats and fishing ####
+#### 2.1. Initial impact scores : loop over all habitats and fishing ####
 init_exp_rasters <- list.files("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/",
   pattern = "rast_init_npp", full.names = TRUE)
 
@@ -563,19 +616,20 @@ ggplot(init_vuln_scores_summary , aes(x = 1, y = score, fill = pressure)) +
   coord_flip() +
   labs(y = "decrease in impacts", x = "",fill = "")
 
-#### 1.2.3. Drop in pressure: loop over all habitats and fishing ####
+#### 2.2. Drop in pressure: loop over all habitats and fishing ####
+# --------------- median vulnerability scores ------------------
 drop_exp_rasters <- list.files("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/",
-                                                   pattern = "_rast_drop_npp", full.names = TRUE)
+                                                   pattern = "drop_npp_2April26", full.names = TRUE)
 
 # table to store vulnerability drop (summed across all pixels)
-vuln_drop_matrix <- habitat_vuln %>%
+vuln_drop_matrix <- habitat_vuln_med %>%
   mutate(across(-1, ~ NA))
 
 for(i in 2:ncol(habitat_vuln)){
-  this_habitat <- colnames(habitat_vuln)[i]
+  this_habitat <- colnames(habitat_vuln_med)[i]
   for (k in 1:nrow(habitat_vuln)){
-    this_pressure <- as.character(habitat_vuln[k,1])
-    this_vuln <- as.numeric(habitat_vuln[k,i])
+    this_pressure <- as.character(habitat_vuln_med[k,1])
+    this_vuln <- as.numeric(habitat_vuln_med[k,i])
     # if the habitat has 0 vulnerability to the pressure, can skip that combination
     
     if (this_vuln==0){next}
@@ -590,17 +644,97 @@ for(i in 2:ncol(habitat_vuln)){
   }
 }
 
-#write.csv(vuln_drop_matrix, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_10March26.csv")
+#write.csv(vuln_drop_matrix, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_2April26.csv")
 
 
-#### figures ####
+# --------------- low vulnerability scores ------------------
+# table to store vulnerability drop (summed across all pixels)
+vuln_drop_matrix_low <- habitat_vuln_low %>%
+  mutate(across(-1, ~ NA))
+
+for(i in 2:ncol(habitat_vuln)){
+  this_habitat <- colnames(habitat_vuln_low)[i]
+  for (k in 1:nrow(habitat_vuln)){
+    this_pressure <- as.character(habitat_vuln_low[k,1])
+    this_vuln <- as.numeric(habitat_vuln_low[k,i])
+    # if the habitat has 0 vulnerability to the pressure, can skip that combination
+    
+    if (this_vuln==0){next}
+    
+    this_pressure_raster <- rast(drop_exp_rasters[[k]])
+    this_habitat_raster <- habitat_rasters[[this_habitat]]
+    this_vulnerability_raster <- this_pressure_raster * this_habitat_raster * this_vuln
+    vuln_drop_matrix[k,i] <- global(this_vulnerability_raster, "sum", na.rm = TRUE)
+    saveRDS(this_vulnerability_raster, 
+            paste("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/impact_drop_",
+                  this_pressure,"_",this_habitat,"14Jan26.rds",sep=""))
+  }
+}
+
+#write.csv(vuln_drop_matrix_low, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_low_2April26.csv")
+
+
+# --------------- high vulnerability scores --------------------
+# table to store vulnerability drop (summed across all pixels)
+vuln_drop_matrix_high <- habitat_vuln_high %>%
+  mutate(across(-1, ~ NA))
+
+for(i in 2:ncol(habitat_vuln)){
+  this_habitat <- colnames(habitat_vuln_high)[i]
+  for (k in 1:nrow(habitat_vuln)){
+    this_pressure <- as.character(habitat_vuln_high[k,1])
+    this_vuln <- as.numeric(habitat_vuln_high[k,i])
+    # if the habitat has 0 vulnerability to the pressure, can skip that combination
+    
+    if (this_vuln==0){next}
+    
+    this_pressure_raster <- rast(drop_exp_rasters[[k]])
+    this_habitat_raster <- habitat_rasters[[this_habitat]]
+    this_vulnerability_raster <- this_pressure_raster * this_habitat_raster * this_vuln
+    vuln_drop_matrix[k,i] <- global(this_vulnerability_raster, "sum", na.rm = TRUE)
+    saveRDS(this_vulnerability_raster, 
+            paste("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/habitat_degradation_rasters/impact_drop_",
+                  this_pressure,"_",this_habitat,"14Jan26.rds",sep=""))
+  }
+}
+
+#write.csv(vuln_drop_matrix_high, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_high_2April26.csv")
+
+
+#### 3. Linking to species group ####
+## 3.4. Summing catch drop per species 
+'join the dataset of catch drop to the dataset of all catches using coordinates'
+species_drop_1 <- catch_wo_forage %>%
+  group_by(new_lat,new_lon,f_gear_code,fao_name,species_name) %>%
+  summarize(tot_catch=sum(reported_ind)) %>%
+  inner_join(catch_drop, by=c("new_lat","new_lon","f_gear_code","fao_name"))
+
+'all species that can be farmed are fully dropped'
+farmed_species_drop_1 <- species_drop_1 %>%
+  filter(species_name %in% aqua_prod$scientific_name) %>%
+  group_by(species_name,f_gear_code,fao_name) %>%
+  summarize(catch_drop=sum(tot_catch))
+#sum(farmed_species_drop_1$catch_drop) # 8,752,822
+
+'for species that cannot be farmed, catch drop only in cells with full drops'
+unfarmed_species_drop_1 <- species_drop_1 %>%
+  filter(!species_name %in% aqua_prod$scientific_name) %>%
+  filter(prop_drop_final==1) %>% # only cells with full drop also drop non-farmed species
+  group_by(species_name,f_gear_code,fao_name) %>%
+  summarize(catch_drop=sum(tot_catch))# 5461 spp because of disaggregation proces...
+#sum(unfarmed_species_drop_1$catch_drop) # 797,203
+
+
+
+#### 3 - figures ####
 
 levels_habitat <- c("mangroves","salt.marsh","coral.reef","seagrass","d.h.bottom","beach","inttidalmud",    
                     "seamounts","rky.intidal","hard.shelf","hard.slope","rocky.reef","kelp","d.s.benthic", 
                     "suspension.reef","s.t.s.bottom","soft.slope","soft.shelf","deep.waters","surface.waters")
 
-vuln_drop_matrix <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_14Jan26.csv", row.names = 1)
-vuln_drop_matrix_npp <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_10March26.csv", row.names = 1)
+#vuln_drop_matrix <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_14Jan26.csv", row.names = 1)
+#vuln_drop_matrix_npp <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_10March26.csv", row.names = 1)
+vuln_drop_matrix_npp <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/vuln_drop_matrix_2April26.csv", row.names = 1)
 
 
 drop_vuln_scores <- vuln_drop_matrix_npp %>%
@@ -698,4 +832,3 @@ vuln_rasters <- readRDS("/home/jacquemont/aquaculture_replacing_fisheries/data/g
 global(vuln_rasters[[1]], "sum", na.rm = TRUE) # 4.63
 
 
-#### 2. Species vulnerability ####
