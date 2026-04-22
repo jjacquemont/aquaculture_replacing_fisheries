@@ -95,7 +95,8 @@ spared_targets <- catch_drop_species %>%
     class %in% c("elasmobranchii","holocephali") ~ "elasmobranch",
     class %in% c("gastropoda","holothuroidea", "myxini",
                  "polyplacophora","scaphopoda") ~ "molluscs",
-    class %in% c("malacostraca","merostomata") ~ "crustaceans & arthropods"),
+    class %in% c("malacostraca","merostomata") ~ "crustaceans & arthropods",
+    TRUE~"other"),
     
     # group fishing gears to categories used throughout study
     fishery=case_when(f_gear_code %in% c(2,10,12,14) ~ "pel_lb",
@@ -112,6 +113,10 @@ sum(spared_targets$catch_drop) # 9,849,676
 #### 1.2. Figure - targeted sp ####
 levels_fishery <- c("pel_lb","pel_hb","dem_nd_lb","dem_nd_hb","dem_dest")
 
+levels_taxon=c("ray-finned fishes","crustaceans & arthropods", "bivalves",
+               "cephalopods", "elasmobranch","molluscs","echinoderms", "other invertebrates",
+               "other")
+
 fishery_cat <- c("#deebf7","#9ecae1","#807dba","#08519c","#54278f")
 
 spared_targets_fig <- spared_targets %>%
@@ -120,7 +125,7 @@ spared_targets_fig <- spared_targets %>%
   mutate(catch_drop_tot=sum(catch_drop)) %>%
   arrange(desc(catch_drop)) %>%
   ungroup() %>%
-  mutate(taxon=factor(taxon, levels=rev(unique(taxon)))) %>%
+  mutate(taxon=factor(taxon, levels=levels_taxon)) %>%
   filter(!is.na(mapping_cat))
 
 ggplot(spared_targets_fig, aes(x = catch_drop, y = taxon, fill = fishery)) +
@@ -154,7 +159,7 @@ spared_targets_stacked <- spared_targets %>%
   filter(!is.na(mapping_cat))
 
 fishery_targeted_biomass_stacked <- ggplot(spared_targets_stacked, aes(y = catch_drop/10^6, x = 1, fill = mapping_cat)) +
-  geom_bar(position="stack",stat="identity",color="black",size=0.1) +
+  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
   coord_flip()+
   scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
@@ -167,6 +172,23 @@ fishery_targeted_biomass_stacked <- ggplot(spared_targets_stacked, aes(y = catch
 ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/fishery_targeted_biomass_stacked.png", 
        plot = fishery_targeted_biomass_stacked,
        width = 5.5, height = 1, units = "in", dpi = 300)
+
+# ------- figure by fishing gear -----------
+fishery_cat <- c("#deebf7","#9ecae1","#807dba","#08519c","#54278f")
+
+spared_targets_gears <- spared_targets %>%
+  group_by(taxon,fishery) %>%
+  summarize(catch_drop=sum(catch_drop, na.rm=T)) %>%
+  mutate(taxon=factor(taxon, levels=rev(unique(spared_targets_fig$taxon))))
+
+## by fishing gear
+ggplot(spared_targets_gears, aes(x = catch_drop/10^6, y = taxon, fill = fishery)) +
+  geom_bar(position="stack",stat="identity",color="black",size=0.1) +
+  scale_fill_manual(values = fishery_cat)+
+  theme_minimal() +
+  scale_x_reverse()+
+  labs(x = "biomass spared (million tonnes)", y = "",fill = "fishing gear")
+
 
 
 #### 2. Spared biomass - by-catch ####
@@ -203,39 +225,45 @@ bycatch_spared <- catch_drop_species %>%
     class %in% c("gastropoda","holothuroidea", "myxini",
                  "polyplacophora","scaphopoda","caudofoveata",
                  "petromyzonti") ~ "molluscs",
-    class %in% c("malacostraca","merostomata","monoplacophora") ~ "crustaceans & arthropods"),
-    fishery_cat=case_when(f_gear_code %in% c(2,10,12,14) ~ "pel_lb",
+    class %in% c("malacostraca","merostomata","monoplacophora") ~ "crustaceans & arthropods",
+    TRUE ~ "other"),
+    fishery=case_when(f_gear_code %in% c(2,10,12,14) ~ "pel_lb",
                           f_gear_code %in% c(3,8,13) ~ "pel_hb",
                           f_gear_code %in% c(6,5) ~ "dem_dest",
                           f_gear_code %in% c(4,9,11) ~ "dem_nd_hb",
                           f_gear_code == 1 ~ "dem_nd_lb")) %>%
-  group_by(taxon_group,fishery_cat) %>%
+  group_by(taxon_group,fishery) %>%
   summarize(bycatch_drop=sum(bycatch_drop, nar.rm=T))
 
 sum(bycatch_spared$bycatch_drop) # 1,779,546
 
-sum(bycatch_spared$bycatch_drop)/(sum(spared_targets$catch_drop)+sum(bycatch_spared$bycatch_drop))*100 # 18%
+sum(bycatch_spared$bycatch_drop)/(sum(spared_targets$catch_drop)+sum(bycatch_spared$bycatch_drop))*100 # 15%
 
 #### 2.3. Figure - bycatch ####
+# ----------- total catch and by-catch --------------
 levels_fishery <- c("pel_lb","pel_hb","dem_nd_lb","dem_nd_hb","dem_dest")
 
-levels_taxa <- rev(c())
+levels_taxon=c("ray-finned fishes","crustaceans & arthropods", "bivalves",
+               "cephalopods", "elasmobranch","molluscs","echinoderms", "other invertebrates",
+               "other")
+levels_mariculture <- c("By-catch","Tunas","Marine fishes","Salmonids",
+                        "Bivalves", "Crustaceans","Shrimps")
 
 fishery_cat <- c("#deebf7","#9ecae1","#807dba","#08519c","#54278f")
 
 spared_bycatch_fig <- bycatch_spared %>%
-  mutate(fishery_cat=factor(fishery_cat,levels=levels_fishery)) %>%
+  #left_join(spared_targets_gears, by=c("fishery","taxon")) %>%
   group_by(taxon_group) %>%
-  summarize(bycatch_drop=sum(bycatch_drop)) %>%
-  arrange(desc(bycatch_drop)) %>%
-  #ungroup() %>%
-  mutate(taxon_group=factor(taxon_group, levels=rev(unique(taxon_group))))
+  mutate(tot_bycatch_drop=sum(bycatch_drop,na.rm=T)) %>%
+  ungroup() %>%
+  arrange(desc(tot_bycatch_drop)) %>%
+  mutate(taxon_group=factor(taxon_group, levels=levels_taxon))
 
 
-## barplot by taxon
-ggplot(spared_bycatch_fig, aes(x = bycatch_drop/10^6, y = taxon_group)) +
-  geom_bar(position="stack",stat="identity",color="black",size=0.1, fill = "grey") +
-  #scale_fill_manual(values=fishery_cat)+
+## barplot by taxon and gear type
+ggplot(spared_bycatch_fig, aes(x = bycatch_drop/10^6, y = taxon_group,fill=fishery)) +
+  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
+  scale_fill_manual(values=fishery_cat)+
   theme_minimal() +
   scale_x_reverse()+
   labs(x = "bycatch spared (million tonnes)", y = "",fill = "fishing category")
@@ -248,18 +276,122 @@ total_spared_stacked <-spared_targets_stacked %>%
   summarize(catch_drop=sum(catch_drop, na.rm=T))%>%
   mutate(mapping_cat=factor(mapping_cat, levels=levels_mariculture))
 
-fishery_total_biomass_stacked <- ggplot(total_spared_stacked, aes(x = 1, y = catch_drop/10^6,fill=mapping_cat)) +
-    geom_bar(position="stack",stat="identity",color="black",size=0.1) +
+fishery_total_biomass_stacked <- ggplot(total_spared_stacked, aes(y = 1, x = catch_drop/10^6,fill=mapping_cat)) +
+    geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,orientation="y") +
     scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
     theme_classic() +
-    scale_y_reverse()+
-    coord_flip() +
-    theme(axis.line.y = element_blank(), axis.ticks.y = element_blank(),
-        axis.text.y  = element_blank())+
-    labs(y = "spared wildlife (million tonnes)", x = "",fill = "")
+    #scale_y_reverse(limits = c(40,0))+
+    coord_trans(x = "sqrt", xlim = c(0,40))+ # in order to match scale from aquafeed
+    #coord_flip() +
+
+  theme(axis.line.x = element_blank(),
+      theme(text = element_text(family = "Arial"))) +
+    labs(x = "spared wildlife (million tonnes)", y = "",fill = "")
 
 ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/fishery_total_biomass_stacked.png", 
        plot = fishery_total_biomass_stacked,
        width = 5.5, height = 1, units = "in", dpi = 300)
+
+
+
+
+# ----------- total catch and by-catch by taxon -----------------
+removal_taxa <- spared_targets_fig %>%
+  dplyr::select(-catch_drop_tot) %>%
+  rbind(bycatch_spared %>%
+          mutate(mapping_cat="By-catch") %>%
+          dplyr::select(taxon=taxon_group, fishery,mapping_cat,catch_drop=bycatch_drop)) %>%
+  group_by(taxon,mapping_cat) %>%
+  summarize(catch_drop=sum(catch_drop, na.rm=T)) %>%
+  mutate(mapping_cat=factor(mapping_cat, levels=levels_mariculture),
+         taxon=factor(taxon, levels=rev(levels_taxon)))
+
+mariculture_aquafeed_biomass_seafood <- 
+  ggplot(removal_taxa, aes(x = catch_drop/10^6, y = taxon,fill=mapping_cat)) +
+  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.9) +
+  theme_minimal() +
+  theme(panel.background = element_rect(fill = "white", color = NA),
+        plot.background  = element_rect(fill = "white", color = NA)) +
+  scale_x_reverse(limits=c(0,20))+
+  labs(x = "biomass removal (Mt)", y = "",fill = "")+
+  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
+                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a",
+                               "By-catch"="grey"))
+
+  
+# ----------- catch and by-catch per tonne of catch --------------
+tot_catch_drop <- spared_targets_fig %>%
+  group_by(mapping_cat) %>%
+  summarize(tot_catch_drop=sum(catch_drop,na.rm=T))
+
+total_catches=sum(tot_catch_drop$tot_catch_drop)
+
+## by taxa
+removal_taxa_pert <-removal_taxa %>%
+  left_join(tot_catch_drop, by="mapping_cat") %>%
+  mutate(catch_drop_pert=case_when(mapping_cat!="By-catch"~catch_drop/tot_catch_drop,
+                                   mapping_cat=="By-catch"~catch_drop/total_catches*6))
+  
+
+ggplot(removal_taxa_pert, aes(x = catch_drop_pert, y = taxon,fill=mapping_cat)) +
+  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.9) +
+  theme_minimal() +
+  theme(panel.background = element_rect(fill = "white", color = NA),
+        plot.background  = element_rect(fill = "white", color = NA)) +
+  scale_x_reverse(limits=c(0,5))+
+  labs(x = "biomass removal (Mt)", y = "",fill = "")+
+  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
+                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a",
+                               "By-catch"="grey"))
+
+## stacked bar plot
+total_spared_pert_stacked <- total_spared_stacked %>%
+  # calculate amount of by catch per tonne of seafood on avg, multiply by 6 since we represent
+  # 6 tons on the stacked graph
+  mutate(catch_per_t=case_when(mapping_cat=="By-catch" ~ catch_drop/(sum(catch_drop)) * 6,
+                               TRUE ~ 1))
+
+fishery_total_biomass_pert_stacked <- ggplot(total_spared_pert_stacked, aes(x = 1, y = catch_per_t,fill=mapping_cat)) +
+  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
+  scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
+                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
+  theme_classic() +
+  scale_y_reverse(limits = c(20,0))+
+  #coord_trans(x = "sqrt", xlim = c(0,40))+ # in order to match scale from aquafeed
+  coord_flip() +
+  theme(axis.line.x = element_blank(),
+        theme(text = element_text(family = "Arial"))) +
+  labs(y = "spared wild fauna (tonnes)", x = "",fill = "")
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/fishery_pert_total_biomass_stacked.png", 
+       plot = fishery_total_biomass_pert_stacked,
+       width = 5.5, height = 1, units = "in", dpi = 300)
+
+
+#### 3. Save in master file of pressures ####
+
+## by seafood group
+summary_pressures <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")
+
+summary_biomass_fishing <- total_spared_stacked %>%
+  mutate(pressure="biomass", production="fishing") %>%
+  dplyr::select(pressure,seafood=mapping_cat,production,mid=catch_drop,upper=catch_drop,lower=catch_drop)
+
+summary_pressures <- rbind(summary_pressures,summary_biomass_fishing) %>%
+  distinct(pressure,seafood,production,mid,upper,lower)
+
+#write_csv(summary_pressures,"/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")
+
+## by seafood group and taxon
+summary_pressures_taxa <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures_taxa.csv") %>%
+  rbind(removal_taxa %>%
+          mutate(pressure="biomass", production="fishing") %>%
+          dplyr::select(pressure,seafood=mapping_cat,production,taxon,
+                        mid=catch_drop, upper=catch_drop,lower=catch_drop)) %>%
+  distinct(pressure,seafood,production,taxon,mid,upper,lower)
+
+#write_csv(summary_pressures_taxa,
+ #        "/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures_taxa.csv")
+
 

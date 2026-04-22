@@ -75,16 +75,6 @@ tonnage_to_map <-tonnage_to_map  %>%
   #reframe(n_rows = n()) %>% 
   #filter(n_rows!=10) #slovenia has only 8 - adjust 'tonnage_to_map' for slovenia to have 0s
 
-
-#tonnage_to_map <- bind_rows(tonnage_to_map, 
- #                           tibble(ISO3 = "SVN", 
-  #                                 country_name = "Slovenia", 
-   #                                species_group = "General marine fish", 
-    #                               prop_target = c(0.1, 0.2), 
-     #                              lost_catch_totals = 0))
-
-
-
 #turn off spherical geometry
 sf_use_s2(FALSE)
 
@@ -416,8 +406,9 @@ plot(log(rasterized_tonnage))
 
 
 #### 3. Summary stats on added farms ####
-all_farms <- readRDS("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/all_farms_1_16Dec25.rds") %>%
+all_farms <- vect(readRDS("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/all_farms_1_16Dec25.rds"))
   as.data.frame()
+res(all_farms)
 
 #### 3.1. Barplot: increases per countries and globally ####
 all_farms_tots <- all_farms %>%

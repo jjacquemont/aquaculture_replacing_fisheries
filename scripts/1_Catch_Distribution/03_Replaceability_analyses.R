@@ -58,7 +58,13 @@ species_farmed <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/dat
   summarize(tons_aqua=sum(value)/3, # tons / year
             environment_alpha_2_code=paste(unique(environment_alpha_2_code), collapse = ", ")) %>%
   left_join(species_info, by=c("species_alpha_3_code"="x3a_code")) %>%
-  filter(major_group!="PLANTAE AQUATICAE") 
+  filter(major_group!="PLANTAE AQUATICAE") %>%
+  # remove strictly inland species
+  filter(environment_alpha_2_code!="IN")
+
+#write_csv(species_farmed %>%
+ #           dplyr::select(species_alpha_3_code,tons_aqua,scientific_name),
+  #        "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/farmed_sp_2April26.csv")
 
 # farmed genus
 genus_farmed <- species_farmed %>%
@@ -70,8 +76,6 @@ genus_farmed <- species_farmed %>%
 #### 1.0. Farmed species ####
 ## total species = 324
 species_farmed %>%
-  # remove strictly inland species
-  filter(environment_alpha_2_code!="IN") %>%
   nrow()
 
 # by major group

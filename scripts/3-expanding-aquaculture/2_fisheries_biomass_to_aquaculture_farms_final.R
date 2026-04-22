@@ -294,8 +294,7 @@ all_farms <-
     original_farms %>% 
     mutate(replacement = 0) %>% 
     select(-c(data_type_2, details, data_source, data_year)) %>% 
-    st_as_sf(coords = c("X", "Y"))
-) %>% 
+    st_as_sf(coords = c("X", "Y"))) %>% 
   select(iso3c, country, species_group, tonnes_per_farm, replacement, data_type, geometry) %>% 
   arrange(country, replacement)
   

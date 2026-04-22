@@ -98,6 +98,11 @@ P_discharge <- rbind(bivalves_P_table,crustaceans_P_table,shrimp_P_table,tuna_P_
                      fish_P_table, salmon_P_table) %>%
   mutate(seafood=factor(seafood, levels=levels_mariculture))
 
+tot_discharge <- rbind(N_discharge,P_discharge) %>%
+  group_by(seafood) %>%
+  summarize(mean=sum(mean), q25=sum(q25), q75=sum(q75), median= sum(median)) %>%
+  mutate(error_high=sum(q75),error_low=sum(q25))
+
 #### 1.2. Total nutrient discharged ####
 
 tot_N <- additional_farming %>%
@@ -153,6 +158,24 @@ P_per_ton <- ggplot(P_discharge , aes(x = seafood, y = median, fill = seafood)) 
   labs(y = "kg P / ton farmed", x = "",fill = "") +
   geom_text(aes(label=n),hjust=-0.3, vjust=1.5,size=3)
 
+#--------------- stacked barplot, P + N ---------------------
+
+mariculture_per_tonne_nutrients_stacked <- ggplot(tot_discharge, aes(y = 1, x = median,fill=seafood)) +
+  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,orientation="y") +
+  scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
+                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
+  theme_classic() +
+  geom_errorbar(aes(xmax =error_high, xmin=error_low),width=0.1)+
+  #coord_trans(x = "sqrt", xlim = c(0,40))+ # in order to match scale from aquafeed
+  #coord_flip() +
+  
+  theme(axis.line.x = element_blank(),
+        theme(text = element_text(family = "Arial"))) +
+  labs(x = "kg N+P / tonne farmed", y = "",fill = "")
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_per_tonne_nutrients_stacked.png", 
+       plot = mariculture_per_tonne_nutrients_stacked,
+       width = 5.5, height = 1, units = "in", dpi = 300)
 
 # ---------- 3.2. Total nutrients discharged for additional farming -------------
 ## by seafood group, N 

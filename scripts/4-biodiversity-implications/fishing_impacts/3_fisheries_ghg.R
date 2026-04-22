@@ -284,10 +284,12 @@ fish_sp_ghg <- fisheries_ghg %>%
             ghg_midpoint=weighted.mean(ghg_midpoint, w = catch_drop, na.rm = TRUE),
             ghg_high=weighted.mean(ghg_high, w = catch_drop, na.rm = TRUE),
             ghg_low=weighted.mean(ghg_low, w = catch_drop, na.rm = TRUE)) %>%
-  mutate(mapping_cat=factor(mapping_cat, levels=levels_mariculture))
+  
+  mutate(mapping_cat=factor(mapping_cat, levels=levels_mariculture),
+         error_high=sum(ghg_high,na.rm=T),
+         error_low=sum(ghg_low,na.rm=T))
 
 #---------- 2.2. Figure -----------
-mariculture_cat <-  c("#ffffcc","#ffeda0","#feb24c","#fd8d3c","#f03b20","#bd0026")
 
 ## total GHG drop associated to fishery reductions
 ggplot(fish_cat_ghg_drop , aes(x = mapping_cat, y = mid_ghg_Mt, fill = mapping_cat)) +
@@ -321,3 +323,19 @@ ggplot(fish_sp_ghg , aes(x = mapping_cat, y = ghg_midpoint, fill = mapping_cat))
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
   theme_minimal() +
   labs(y = "kg CO2 eq/ kg fished", x = "",fill = "")
+
+fishery_per_tonne_ghg_stacked <- ggplot(fish_sp_ghg , aes(x = 1, y = ghg_midpoint, fill = mapping_cat)) +
+  geom_bar(stat="identity",position="stack",color="black",linewidth=0.1,width=0.7) +
+  coord_flip() +
+  geom_errorbar(aes(ymax = error_high, ymin=error_low),width=0.1)+
+  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
+                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
+  theme_classic() +
+  scale_y_reverse()+
+  theme(axis.line.x = element_blank(),
+        theme(text = element_text(family = "Arial"))) +
+  labs(y = "kg CO2 eq/ kg fished", x = "",fill = "")
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/fishery_per_tonne_ghg_stacked.png", 
+       plot = fishery_per_tonne_ghg_stacked,
+       width = 5.5, height = 1, units = "in", dpi = 300)

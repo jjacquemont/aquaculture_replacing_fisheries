@@ -28,7 +28,7 @@ seafood_emission <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/d
 
 
 
-#### 3. Carbon emissions ####
+#### 1. Carbon emissions ####
 N20_emissions <- 0.791 # kg CO2 eq / kg live fish
 
 levels_mariculture <- c("Tunas","Marine fishes","Salmonids",
@@ -49,7 +49,10 @@ avg_emissions <-  bind_rows( avg_emissions, avg_emissions %>% filter(species_gro
   # add nitrification-related emissions
   mutate(ghg_mean=ghg_mean + N20_emissions,
          ghg_high=ghg_high + N20_emissions,
-         ghg_low=ghg_low + N20_emissions) %>%
+         ghg_low=ghg_low + N20_emissions,
+         
+         error_high=sum(ghg_high, na.rm=T),
+         error_low=sum(ghg_low, na.rm=T)) %>%
   
   mutate(species_group=factor(species_group, levels=levels_mariculture))
 
@@ -90,11 +93,11 @@ increased_emissions <- species_gear_drop %>%
   mutate(mapping_cat=factor(mapping_cat, levels=levels_mariculture))
 
 
-#### 3. Figures ####
+#### 2. Figures ####
 #mariculture_cat <-  c("#ffffcc","#ffeda0","#feb24c","#fd8d3c","#f03b20","#bd0026")
 
 
-#---------------- stacked barplot ----------------
+#---------------- stacked barplot - total emissions ----------------
 mariculture_ghg_stacked <- ggplot(increased_emissions , aes(x = 1, y = tot_ghg_midpoint_kg/10^9, fill = mapping_cat)) +
   geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
   coord_flip() +
@@ -108,10 +111,26 @@ ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/maricult
        plot = mariculture_ghg_stacked,
        width = 5.5, height = 1, units = "in", dpi = 300)
 
+#---------------- stacked barplot - emissions / kg seafood ----------------
+mariculture_per_tonne_ghg_stacked <- ggplot(avg_emissions , aes(x = 1, y = ghg_mean, fill = species_group)) +
+  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
+  coord_flip() +
+  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
+                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
+  geom_errorbar(aes(ymax = error_high, ymin=error_low),width=0.1)+
+  theme_classic() +
+  scale_y_continuous(limits = c(0, 60), breaks = c(0, 20,40,60) )+
+  labs(y = "kg CO2eq / tonne seafood", x = "",fill = "")+
+  theme(axis.line.x = element_blank(),
+        theme(text = element_text(family = "Arial")))
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_per_tonne_ghg_stacked.png", 
+       plot = mariculture_per_tonne_ghg_stacked,
+       width = 5.5, height = 1, units = "in", dpi = 300)
 
 #---------------- barplot by seafood group --------------
 
-## total emissions from expansion
+# --------------- barplot by seafood group - total emissions from expansion -----------
 ggplot(increased_emissions , aes(x = mapping_cat, y = tot_ghg_midpoint_kg/10^9, fill = mapping_cat)) +
   geom_bar(stat="identity",color="black",linewidth=0.1, width=0.7, alpha=0.6) +
   
@@ -126,7 +145,7 @@ ggplot(increased_emissions , aes(x = mapping_cat, y = tot_ghg_midpoint_kg/10^9, 
   theme_minimal() +
   labs(y = "CO2eq  (Mt)", x = "",fill = "")
 
-## emissions / kg seafood
+#  --------------- barplot by seafood group -  emissions / kg seafood -----------------
 ggplot(avg_emissions , aes(x = species_group, y = ghg_mean, fill = species_group)) +
   geom_bar(stat="identity",color="black",linewidth=0.1, width=0.7,alpha=0.6) +
   

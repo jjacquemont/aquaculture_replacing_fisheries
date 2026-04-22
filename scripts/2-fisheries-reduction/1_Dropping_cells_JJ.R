@@ -6,6 +6,9 @@
 # 3) Calculate the target to be met by each gear type 
 # 4) Drop cells until the catch reduction target is met`
 
+' EDIT FOR NEXT RUN:
+NEED TO RE RUN NOW THAT WE IDENTIFIED THE ISSUE WITH PAGRUS AURATUS / ATUN'
+
 library(terra)
 library(tidyverse)
 library(data.table)
@@ -23,7 +26,7 @@ w_country <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_country.
 coord_reallocation <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/fishing_w_reallocated_Gage_GFW_0.5_Nov10_25.csv") %>%
   distinct(lon_centre.x,lat_centre,new_lat,new_lon,cell)
 
-catch_disag_df <- read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct27_25.csv")) %>%
+catch_disag_df <- read_csv("/home/shares/aquaculture/ARF/jacquemont_2025/generated_data/catches_disaggregated_Oct27_25.csv") %>%
   filter(reported_ind!=0) %>%
   # from cell id to coordinates
   left_join(cell_id_w,by=c("loiczid"="cell")) %>% 
@@ -31,8 +34,8 @@ catch_disag_df <- read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_20
   # from original to reallocated coordinates
   left_join(coord_reallocation, by=c("lat_centre","lon_centre"="lon_centre.x"))%>% 
   # modify species name mismatch
-  mutate(species_name=case_when(species_name=="pagrus auratus"~"chrysophrys auratus",
-                                species_name=="thyrsites atun"~"leionura atun",
+  mutate(species_name=case_when(species_name=="pagrus_auratus"~"chrysophrys auratus",
+                                species_name=="thyrsites_atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
   mutate(species_name=str_replace_all(species_name, "_", " "),
          genus = sub(" .*", "", species_name),
@@ -73,6 +76,9 @@ forage_spp <- unique(c(forage_spp1$scientific_name,
                        forage_spp1$genus,
                        forage_spp2$TaxonName))
 # NB: One forage fish is listed in the aquaculture production database: "stolephorus waitei"
+
+#write_csv(tibble(species=forage_spp),
+ #       "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/forage_spp_2April26.csv")
 
 #length(which(forage_spp1$scientific_name %in% catch_disag_df$species_name))
 catch_wo_forage <- catch_disag_df %>% # 70,558,708
@@ -243,7 +249,7 @@ spatial_ext_benthic <- catch_disag_df %>%
 # when loss catches > 50% in a cell
 # 3.4.2. for non-farmable species = what is dropped when loss catches > 50% in a cell
 
-#### 3.1. Test for target level = 100 % #### 
+#### 3.1. Dropped catch for 100% replacement #### 
 ## 3.1.1 Dropped catch per cell, country, gear type, target level
 ## Calculate proportion of dropped catch = farmable catch / total catch
 cell_drop_df_1 <- cell_drop_df %>%
