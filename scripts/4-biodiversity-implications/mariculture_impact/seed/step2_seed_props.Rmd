@@ -1,0 +1,591 @@
+---
+title: "Aquaculture seed by group"
+subtitle: "FAO production extract, Halley–FAO taxa crosswalk, and linked summaries"
+output: html_document
+date: "`r Sys.Date()`"
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+suppressPackageStartupMessages({
+  library(readr)
+  library(dplyr)
+  library(stringr)
+})
+```
+
+This document runs:
+
+1. **FAO production** — marine + brackish aquaculture tonnes (2019–2024) by country and species.
+2. **Taxa crosswalk** — map Halley Table S1 species to FAO `3A_Code` (exact + fuzzy + manual overrides).
+3. **Link & summaries** — join Halley to production, infer categories for FAO-only taxa, Halley coverage, CBA/(CBA+DA), and write `data/` outputs.
+
+```{r paths-root}
+root <- getwd()
+fao_dir <- "/home/shares/ohi/aquaculture_replacing_fisheries/_raw_data/Aquaculture_2026.1.0"
+data_dir <- file.path(root, "seed", "data")
+dir.create(data_dir, showWarnings = FALSE, recursive = TRUE)
+```
+
+---
+
+# Part 1 — FAO aquaculture tonnes (2019–2024, marine + brackish)
+
+```{r part1-paths}
+quant_path   <- file.path(fao_dir, "Aquaculture_Quantity.csv")
+species_path <- file.path(fao_dir, "CL_FI_SPECIES_GROUPS.csv")
+country_path <- file.path(fao_dir, "CL_FI_COUNTRY_GROUPS.csv")
+
+stopifnot(file.exists(quant_path))
+stopifnot(file.exists(species_path))
+stopifnot(file.exists(country_path))
+
+years <- 2019:2024
+env_keep <- c("MA", "BW") # Marine + Brackishwater (see CL_FI_PRODENVIRONMENT.csv)
+measure_keep <- "Q_tlw"   # Quantity (tonnes live weight)
+```
+
+```{r part1-read-inputs}
+quant <- read_csv(
+  quant_path,
+  show_col_types = FALSE,
+  col_types = cols(
+    `COUNTRY.UN_CODE` = col_character(),
+    SPECIES.ALPHA_3_CODE = col_character(),
+    AREA.CODE = col_character(),
+    ENVIRONMENT.ALPHA_2_CODE = col_character(),
+    MEASURE = col_character(),
+    PERIOD = col_integer(),
+    VALUE = col_double(),
+    STATUS = col_character()
+  )
+) %>%
+  rename(`3A_Code` = SPECIES.ALPHA_3_CODE)
+
+species <- read_csv(
+  species_path,
+  show_col_types = FALSE,
+  col_types = cols(.default = col_character())
+)
+
+countries <- read_csv(
+  country_path,
+  show_col_types = FALSE,
+  col_types = cols(.default = col_character())
+)
+```
+
+```{r part1-summarize}
+# "taxa" = CL_FI_SPECIES_GROUPS$Name_En; summed within year × country × 3A_Code.
+fao_prod_out <- quant %>%
+  filter(
+    PERIOD %in% years,
+    MEASURE == measure_keep,
+    ENVIRONMENT.ALPHA_2_CODE %in% env_keep
+  ) %>%
+  left_join(
+    species %>%
+      select(`3A_Code`, taxa = Name_En, Major_Group, Scientific_Name),
+    by = "3A_Code"
+  ) %>%
+  left_join(
+    countries %>%
+      select(UN_Code, ISO3_Code, country = Name_En),
+    by = c("COUNTRY.UN_CODE" = "UN_Code")
+  ) %>%
+  group_by(PERIOD, ISO3_Code, country, `3A_Code`, taxa, Scientific_Name, Major_Group) %>%
+  summarize(tonnes = sum(VALUE, na.rm = TRUE), .groups = "drop") %>%
+  arrange(PERIOD, country, taxa)
+
+fao_prod_out
+```
+
+```{r part1-write-output}
+path_fao_prod <- file.path(
+  data_dir,
+  "aquaculture_catch_tonnes_2019_2024_marine_brackish_by_taxa_country.csv"
+)
+write_csv(fao_prod_out, path_fao_prod, na = "")
+message("Wrote: ", path_fao_prod, " (rows: ", nrow(fao_prod_out), ")")
+```
+
+---
+
+# Part 2 — Halley Table S1 ↔ FAO `3A_Code` crosswalk
+
+```{r part2-read-inputs}
+halley_path <- file.path(data_dir, "Halley_table_s1.csv")
+fao_species_path <- file.path(fao_dir, "CL_FI_SPECIES_GROUPS.csv")
+
+stopifnot(file.exists(halley_path))
+stopifnot(file.exists(path_fao_prod))
+stopifnot(file.exists(fao_species_path))
+
+halley <- read_csv(halley_path, show_col_types = FALSE)
+aq <- read_csv(path_fao_prod, show_col_types = FALSE)
+fao_species <- read_csv(fao_species_path, show_col_types = FALSE, col_types = cols(.default = col_character()))
+
+fao_species_key <- fao_species %>%
+  transmute(
+    `3A_Code` = `3A_Code`,
+    fao_taxa = Name_En,
+    fao_scientific = Scientific_Name,
+    fao_major_group = Major_Group
+  ) %>%
+  distinct() %>%
+  filter(!is.na(`3A_Code`), !is.na(fao_scientific))
+```
+
+```{r part2-helpers}
+norm_sci <- function(x) {
+  x %>%
+    str_to_lower() %>%
+    str_replace_all("\\(.*?\\)", " ") %>%
+    str_replace_all("[^a-z\\s]", " ") %>%
+    str_squish()
+}
+
+halley_norm <- halley %>%
+  mutate(
+    halley_common = `Common name`,
+    halley_scientific = `Scientific name`,
+    halley_scientific_norm = norm_sci(halley_scientific)
+  )
+
+fao_norm <- fao_species_key %>%
+  mutate(fao_scientific_norm = norm_sci(fao_scientific))
+```
+
+```{r part2-exact-match}
+exact <- halley_norm %>%
+  left_join(
+    fao_norm %>%
+      transmute(
+        fao_scientific_match = fao_scientific,
+        `3A_Code`,
+        fao_taxa,
+        fao_scientific = fao_scientific,
+        fao_major_group
+      ),
+    by = c("halley_scientific" = "fao_scientific_match")
+  ) %>%
+  mutate(match_method = if_else(!is.na(`3A_Code`), "exact_scientific", NA_character_))
+
+sum(!is.na(exact$`3A_Code`))
+```
+
+```{r part2-fuzzy-match}
+need_fuzzy <- exact %>%
+  filter(is.na(`3A_Code`)) %>%
+  select(halley_common, halley_scientific, halley_scientific_norm)
+
+fao_choices <- fao_norm %>%
+  select(`3A_Code`, fao_taxa, fao_scientific, fao_major_group, fao_scientific_norm)
+
+best_fuzzy_match <- function(q_norm, choices_norm) {
+  d <- as.integer(utils::adist(q_norm, choices_norm))
+  i <- which.min(d)
+  denom <- max(nchar(q_norm), nchar(choices_norm[i]), 1)
+  score <- 1 - (d[i] / denom)
+  list(i = i, dist = d[i], score = score)
+}
+
+fuzzy_rows <- need_fuzzy %>%
+  rowwise() %>%
+  mutate(.match = list(best_fuzzy_match(halley_scientific_norm, fao_choices$fao_scientific_norm))) %>%
+  mutate(
+    fuzzy_i = .match$i,
+    fuzzy_dist = .match$dist,
+    match_score = .match$score
+  ) %>%
+  ungroup() %>%
+  mutate(fuzzy_ok = match_score >= 0.90) %>%
+  left_join(
+    fao_choices %>%
+      mutate(fuzzy_i = row_number()) %>%
+      select(fuzzy_i, `3A_Code`, fao_taxa, fao_scientific, fao_major_group),
+    by = "fuzzy_i"
+  ) %>%
+  mutate(
+    match_method = if_else(fuzzy_ok & !is.na(`3A_Code`), "fuzzy_scientific_adist", NA_character_)
+  ) %>%
+  filter(!is.na(match_method))
+
+crosswalk <- exact %>%
+  select(halley_common, halley_scientific, halley_scientific_norm, `3A_Code`, fao_taxa, fao_scientific, fao_major_group, match_method) %>%
+  left_join(
+    fuzzy_rows %>%
+      select(
+        halley_scientific,
+        `3A_Code`,
+        fao_taxa,
+        fao_scientific,
+        fao_major_group,
+        match_method_fuzzy = match_method,
+        match_score
+      ),
+    by = "halley_scientific",
+    suffix = c(".exact", ".fuzzy")
+  ) %>%
+  mutate(
+    `3A_Code` = coalesce(`3A_Code.exact`, `3A_Code.fuzzy`),
+    fao_taxa = coalesce(fao_taxa.exact, fao_taxa.fuzzy),
+    fao_scientific = coalesce(fao_scientific.exact, fao_scientific.fuzzy),
+    fao_major_group = coalesce(fao_major_group.exact, fao_major_group.fuzzy),
+    match_method = coalesce(match_method, match_method_fuzzy)
+  ) %>%
+  select(halley_common, halley_scientific, `3A_Code`, fao_taxa, fao_scientific, fao_major_group, match_method, match_score) %>%
+  distinct()
+
+rm(fuzzy_rows)
+```
+
+```{r part2-manual-overrides}
+manual_map <- tibble::tribble(
+  ~halley_scientific,             ~`3A_Code`, ~match_method,                  ~match_score,
+  "Palaemonetes varians",         "PVR",      "manual_synonym",               NA_real_,
+  "Evynnis japonica",             "ENJ",      "manual_commonname_match",      NA_real_,
+  "Carangoides malabaricus",      "NGS",      "manual_synonym",               NA_real_,
+  "Pagrus auratus",               "GSU",      "manual_synonym",               NA_real_,
+  "Psetta maxima",                "TUR",      "manual_synonym",               NA_real_,
+  "Dentex tumifrons",             "ENJ",      "manual_synonym",               NA_real_,
+  "Venerupis rhomboides",         "VNR",      "manual_synonym",               NA_real_,
+  "Anadara granosa",              "BLC",      "manual_synonym",               NA_real_,
+  "Saxidomus giganteus",          "BCL",      "manual_spelling_variant",      NA_real_,
+  "Aulacomya ater",               "MSC",      "manual_spelling_variant",      NA_real_,
+  "Soletellina diphos",           "OIF",      "manual_synonym",               NA_real_,
+  "Crassostrea gasar",            "OGZ",      "manual_synonym",               NA_real_,
+  "Mactra veneriformis",          "MTV",      "manual_commonname_match",      NA_real_,
+  "Venerupis aurea",              "VNA",      "manual_synonym",               NA_real_,
+  "Anadara grandis",              "NDN",      "manual_commonname_match",      NA_real_,
+  "Scapharca broughtonii",        "ACB",      "manual_synonym",               NA_real_,
+  "Mytilus coruscus",             "MUK",      "manual_commonname_match",      NA_real_,
+  "Crassostrea gigas",            "OYG",      "manual_synonym",               NA_real_,
+  "Lyropecten subnodosus",        "YKD",      "manual_synonym",               NA_real_,
+  "Protothaca staminea",          "PTS",      "manual_synonym",               NA_real_,
+  "Venerupis pullastra",          "TPS",      "manual_family_level_fallback", NA_real_,
+  "Strombus gigas",               "COO",      "manual_synonym",               NA_real_,
+  "Paphia gallus",                "FAG",      "manual_synonym",               NA_real_,
+  "Crassostrea iredalei",         "OYC",      "manual_genus_level_fallback",  NA_real_,
+  "Crassostrea madrasensis",      "OYC",      "manual_genus_level_fallback",  NA_real_,
+  "Saccostrea commercialis",      "OYS",      "manual_synonym",               NA_real_,
+  "Chlamys varia",                "VSC",      "manual_synonym",               NA_real_,
+  "Patinopecten yessoensis",      "JSC",      "manual_synonym",               NA_real_
+)
+
+manual_map <- manual_map %>%
+  left_join(
+    fao_norm %>% select(`3A_Code`, fao_taxa, fao_scientific, fao_major_group) %>% distinct(),
+    by = "3A_Code"
+  )
+```
+
+```{r part2-optional-synonyms}
+unmatched <- crosswalk %>% filter(is.na(`3A_Code`))
+n_unmatched_before <- nrow(unmatched)
+
+synonym_attempted <- FALSE
+
+if (n_unmatched_before > 0 && requireNamespace("taxize", quietly = TRUE)) {
+  suppressPackageStartupMessages(library(taxize))
+  synonym_attempted <- TRUE
+
+  resolved <- tryCatch(
+    {
+      taxize::gnr_resolve(
+        names = unmatched$halley_scientific,
+        best_match_only = TRUE
+      ) %>%
+        as_tibble() %>%
+        transmute(
+          halley_scientific = user_supplied_name,
+          resolved_name = matched_name2
+        )
+    },
+    error = function(e) {
+      NULL
+    }
+  )
+
+  if (!is.null(resolved) && nrow(resolved) > 0) {
+    resolved2 <- resolved %>%
+      mutate(resolved_name_norm = norm_sci(resolved_name))
+
+    re_fuzzy <- resolved2 %>%
+      rowwise() %>%
+      mutate(.match = list(best_fuzzy_match(resolved_name_norm, fao_norm$fao_scientific_norm))) %>%
+      mutate(fuzzy_i = .match$i, fuzzy_dist = .match$dist) %>%
+      ungroup() %>%
+      mutate(fuzzy_ok = fuzzy_dist <= 0.12) %>%
+      left_join(
+        fao_norm %>%
+          mutate(fuzzy_i = row_number()) %>%
+          select(fuzzy_i, `3A_Code`, fao_taxa, fao_scientific, fao_major_group),
+        by = "fuzzy_i"
+      ) %>%
+      mutate(
+        match_method = if_else(fuzzy_ok & !is.na(`3A_Code`), "external_synonym_then_fuzzy", NA_character_),
+        match_score = 1 - fuzzy_dist
+      ) %>%
+      filter(!is.na(match_method)) %>%
+      select(halley_scientific, `3A_Code`, fao_taxa, fao_scientific, fao_major_group, match_method, match_score)
+
+    crosswalk <- crosswalk %>%
+      left_join(re_fuzzy, by = "halley_scientific", suffix = c("", ".new")) %>%
+      mutate(
+        `3A_Code` = coalesce(`3A_Code`, `3A_Code`.new),
+        fao_taxa = coalesce(fao_taxa, fao_taxa.new),
+        fao_scientific = coalesce(fao_scientific, fao_scientific.new),
+        fao_major_group = coalesce(fao_major_group, fao_major_group.new),
+        match_method = coalesce(match_method, match_method.new),
+        match_score = coalesce(match_score, match_score.new)
+      ) %>%
+      select(halley_common, halley_scientific, `3A_Code`, fao_taxa, fao_scientific, fao_major_group, match_method, match_score) %>%
+      distinct()
+  }
+}
+
+crosswalk %>%
+  summarize(
+    halley_rows = n(),
+    matched = sum(!is.na(`3A_Code`)),
+    unmatched = sum(is.na(`3A_Code`)),
+    synonym_attempted = synonym_attempted
+  )
+```
+
+```{r part2-master-taxa-and-write}
+present_in_aq_2019_2024 <- aq %>%
+  distinct(`3A_Code`) %>%
+  mutate(present_in_aq_2019_2024 = TRUE)
+
+crosswalk2 <- crosswalk %>%
+  left_join(
+    manual_map %>%
+      select(
+        halley_scientific,
+        `3A_Code_manual` = `3A_Code`,
+        fao_taxa_manual = fao_taxa,
+        fao_scientific_manual = fao_scientific,
+        fao_major_group_manual = fao_major_group,
+        match_method_manual = match_method,
+        match_score_manual = match_score
+      ),
+    by = "halley_scientific"
+  ) %>%
+  mutate(
+    `3A_Code` = coalesce(`3A_Code`, `3A_Code_manual`),
+    fao_taxa = coalesce(fao_taxa, fao_taxa_manual),
+    fao_scientific = coalesce(fao_scientific, fao_scientific_manual),
+    fao_major_group = coalesce(fao_major_group, fao_major_group_manual),
+    match_method = coalesce(match_method, match_method_manual),
+    match_score = coalesce(match_score, match_score_manual)
+  ) %>%
+  select(halley_common, halley_scientific, `3A_Code`, fao_taxa, fao_scientific, fao_major_group, match_method, match_score)
+
+master_taxa <- crosswalk2 %>%
+  left_join(present_in_aq_2019_2024, by = "3A_Code") %>%
+  mutate(present_in_aq_2019_2024 = if_else(is.na(present_in_aq_2019_2024), FALSE, present_in_aq_2019_2024)) %>%
+  arrange(is.na(`3A_Code`), halley_scientific)
+
+path_crosswalk <- file.path(data_dir, "master_taxa_crosswalk_halley_fao.csv")
+path_crosswalk_unmatched <- file.path(data_dir, "master_taxa_crosswalk_halley_fao_unmatched.csv")
+
+write_csv(master_taxa, path_crosswalk, na = "")
+write_csv(master_taxa %>% filter(is.na(`3A_Code`)), path_crosswalk_unmatched, na = "")
+
+message("Wrote: ", path_crosswalk)
+message("Wrote: ", path_crosswalk_unmatched)
+```
+
+---
+
+# Part 3 — Link Halley to FAO production, coverage, CBA/DA
+
+**Halley category wins when matched:** `aquaculture_category = coalesce(aquaculture_category_halley, aquaculture_category_inferred)`.
+
+```{r part3-read-data}
+stopifnot(file.exists(halley_path))
+stopifnot(file.exists(path_crosswalk))
+stopifnot(file.exists(path_fao_prod))
+
+halley_link <- read_csv(halley_path, show_col_types = FALSE)
+
+crosswalk_link <- read_csv(path_crosswalk, show_col_types = FALSE) %>%
+  select(
+    `Scientific name` = halley_scientific,
+    `3A_Code`,
+    fao_taxa_std = fao_taxa,
+    fao_scientific_std = fao_scientific,
+    fao_major_group,
+    match_method,
+    match_score,
+    present_in_aq_2019_2024
+  )
+
+fao_prod <- read_csv(path_fao_prod, show_col_types = FALSE)
+
+species_lookup <- read_csv(fao_species_path, show_col_types = FALSE, col_types = cols(.default = col_character())) %>%
+  transmute(
+    `3A_Code`,
+    fao_name_en = Name_En,
+    scientific_name_lookup = Scientific_Name,
+    Major_Group,
+    ISSCAAP_Group_En
+  ) %>%
+  distinct() %>%
+  mutate(
+    aquaculture_category_inferred = case_when(
+      Major_Group == "CRUSTACEA" & ISSCAAP_Group_En == "Shrimps, prawns" ~ "shrimps",
+      Major_Group == "CRUSTACEA" ~ "crustaceans",
+      Major_Group == "MOLLUSCA" & ISSCAAP_Group_En == "Squids, cuttlefishes, octopuses" ~ "other marine finfish",
+      Major_Group == "MOLLUSCA" ~ "bivalves",
+      Major_Group == "PISCES" & ISSCAAP_Group_En == "Tunas, bonitos, billfishes" ~ "tunas",
+      Major_Group == "PISCES" & ISSCAAP_Group_En == "Salmons, trouts, smelts" ~ "salmonids",
+      Major_Group == "PISCES" ~ "other marine finfish",
+      TRUE ~ "other marine finfish"
+    )
+  )
+```
+
+```{r part3-halley-for-join}
+halley_with_code <- halley_link %>%
+  left_join(crosswalk_link, by = "Scientific name")
+
+halley_with_code %>% filter(is.na(`3A_Code`))
+
+halley_for_prod_join <- halley_with_code %>%
+  arrange(`Scientific name`) %>%
+  distinct(`3A_Code`, .keep_all = TRUE)
+
+halley_3a <- crosswalk_link %>% distinct(`3A_Code`) %>% pull()
+```
+
+```{r part3-halley-fao-preview}
+halley_fao <- fao_prod %>%
+  left_join(halley_for_prod_join, by = "3A_Code", suffix = c("_fao", "_halley"))
+
+halley_fao
+```
+
+```{r part3-fao-not-in-halley}
+codes_in_prod <- fao_prod %>% distinct(`3A_Code`)
+
+fao_taxa_not_in_halley_master <- codes_in_prod %>%
+  anti_join(tibble(`3A_Code` = halley_3a), by = "3A_Code") %>%
+  left_join(species_lookup, by = "3A_Code") %>%
+  arrange(aquaculture_category_inferred, fao_name_en)
+
+fao_taxa_not_in_halley_master
+```
+
+```{r part3-enriched-production}
+fao_prod_enriched <- fao_prod %>%
+  mutate(halley_match = `3A_Code` %in% halley_3a) %>%
+  left_join(
+    halley_for_prod_join %>%
+      select(
+        `3A_Code`,
+        `Common name`,
+        `Scientific name`,
+        Family,
+        Taxon,
+        aquaculture_category_halley = aquaculture_category,
+        Type
+      ),
+    by = "3A_Code"
+  ) %>%
+  left_join(
+    species_lookup %>%
+      select(`3A_Code`, aquaculture_category_inferred, ISSCAAP_Group_En, Major_Group),
+    by = "3A_Code"
+  ) %>%
+  mutate(
+    aquaculture_category = coalesce(aquaculture_category_halley, aquaculture_category_inferred)
+  )
+
+fao_prod_enriched
+```
+
+```{r part3-prop-halley-by-year-category}
+prop_halley_year_category <- fao_prod_enriched %>%
+  group_by(year = PERIOD, aquaculture_category) %>%
+  summarize(
+    tonnes_total = sum(tonnes, na.rm = TRUE),
+    tonnes_no_halley = sum(tonnes[!halley_match], na.rm = TRUE),
+    tonnes_halley = sum(tonnes[halley_match], na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(prop_with_halley = tonnes_halley / pmax(tonnes_total, .Machine$double.eps))
+
+prop_halley_year_category
+```
+
+```{r part3-cba-proportion}
+cba_da_by_category_year <- fao_prod_enriched %>%
+  filter(halley_match, !is.na(Type), Type %in% c("CBA", "DA")) %>%
+  group_by(year = PERIOD, aquaculture_category) %>%
+  summarize(
+    tonnes_cba = sum(tonnes[Type == "CBA"], na.rm = TRUE),
+    tonnes_da = sum(tonnes[Type == "DA"], na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    tonnes_cba_da = tonnes_cba + tonnes_da,
+    prop_cba_of_cba_plus_da = tonnes_cba / pmax(tonnes_cba_da, .Machine$double.eps)
+  )
+
+cba_da_by_category_year
+```
+
+```{r part3-count-fao-only}
+count_fao_only_species_by_category <- fao_prod %>%
+  distinct(`3A_Code`) %>%
+  filter(!`3A_Code` %in% halley_3a) %>%
+  left_join(
+    species_lookup %>% select(`3A_Code`, aquaculture_category_inferred),
+    by = "3A_Code"
+  ) %>%
+  count(aquaculture_category_inferred, name = "n_species_not_in_halley")
+
+count_fao_only_species_by_category
+```
+
+```{r part3-aquaculture-long}
+aquaculture <- fao_prod_enriched %>%
+  transmute(
+    year = PERIOD,
+    country = country,
+    ISO3_Code,
+    `3A_Code`,
+    taxa_fao = taxa,
+    Scientific_Name,
+    tonnes,
+    halley_match,
+    aquaculture_category,
+    aquaculture_category_halley,
+    aquaculture_category_inferred,
+    `Common name`,
+    `Scientific name`,
+    Family,
+    Type
+  )
+
+aquaculture %>%
+  filter(halley_match) %>%
+  group_by(aquaculture_category, year, Type) %>%
+  summarize(tonnes = sum(tonnes, na.rm = TRUE), .groups = "drop") %>%
+  arrange(year, aquaculture_category, Type)
+```
+
+```{r part3-write-outputs}
+write_csv(fao_taxa_not_in_halley_master, file.path(data_dir, "fao_taxa_not_in_halley_master.csv"), na = "")
+write_csv(fao_prod_enriched, file.path(data_dir, "fao_prod_with_halley_and_category.csv"), na = "")
+write_csv(prop_halley_year_category, file.path(data_dir, "prop_aquaculture_with_halley_by_year_category.csv"), na = "")
+write_csv(cba_da_by_category_year, file.path(data_dir, "cba_proportion_by_category_year.csv"), na = "")
+write_csv(count_fao_only_species_by_category, file.path(data_dir, "count_fao_only_species_by_aquaculture_category.csv"), na = "")
+
+message("Part 3 summary CSVs written to ", data_dir)
+```

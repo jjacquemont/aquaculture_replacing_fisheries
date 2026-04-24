@@ -1,0 +1,108 @@
+---
+title: "Step 3 — Prep seed + production inputs by aquaculture group"
+output: html_document
+date: "`r Sys.Date()`"
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+suppressPackageStartupMessages({
+  library(readr)
+  library(dplyr)
+})
+```
+
+I will be using these data to calculate how much catch must be obtained to seed aquaculture at projected quantities needed to replace fisheries:
+
+- `data_shared/farm_categories_30March26.csv` (regional production by group; currently uses `mapping_cat`)
+- `data/seed_cost_by_category.csv` (seed cost summaries by `aquaculture_category`)
+- `data/cba_proportion_by_category_year.csv` (CBA/(CBA+DA) by year and `aquaculture_category`)
+
+It standardizes:
+
+- **group column name** → `aquaculture_category`
+- **category labels** → one of:
+  - `tunas`, `salmonids`, `bivalves`, `crustaceans`, `shrimps`, `other marine finfish`
+
+```{r paths}
+root <- getwd()
+
+path_farm <- file.path(root, "data_shared", "farm_categories_30March26.csv")
+path_seed_by_cat <- file.path(root, "seed", "data", "seed_cost_by_category.csv")
+path_cba <- file.path(root, "seed", "data", "cba_proportion_by_category_year.csv")
+
+stopifnot(file.exists(path_farm))
+stopifnot(file.exists(path_seed_by_cat))
+stopifnot(file.exists(path_cba))
+```
+
+```{r helpers}
+normalize_aquaculture_category <- function(x) {
+  # Farm file categories are Title Case; others are already lower-case.
+  # This returns the standard lower-case labels used across the project.
+  recode(
+    x,
+    "Tunas" = "tunas",
+    "Salmonids" = "salmonids",
+    "Bivalves" = "bivalves",
+    "Crustaceans" = "crustaceans",
+    "Shrimps" = "shrimps",
+    "Marine fishes" = "other marine finfish",
+    .default = x
+  )
+}
+```
+
+```{r read-inputs}
+farm_raw <- read_csv(path_farm, show_col_types = FALSE)
+seed_by_cat <- read_csv(path_seed_by_cat, show_col_types = FALSE)
+cba <- read_csv(path_cba, show_col_types = FALSE)
+
+farm_raw %>% head()
+seed_by_cat %>% head()
+cba %>% head()
+```
+
+```{r standardize-farm-categories}
+# Standardize `mapping_cat` -> `aquaculture_category` and harmonize labels.
+farm <- farm_raw %>%
+  rename(aquaculture_category = mapping_cat) %>%
+  mutate(aquaculture_category = normalize_aquaculture_category(aquaculture_category))
+
+# Optional: quick check for any unexpected labels.
+farm %>% count(aquaculture_category, sort = TRUE)
+```
+
+
+```{r merge-ready-frames}
+
+# for cba data, take last two years and average to get general value
+cba <- cba %>% 
+  filter(year %in% c(2023, 2024)) %>%
+  group_by(aquaculture_category) %>%
+  summarize(prop_cba = mean(prop_cba_of_cba_plus_da))
+
+# link to tonnes of mariculture needed to replace catch.
+# For each aquaculture category determine
+# tonnes_seed = tonnes_replaced * prop_cba *  
+tonnes_seed_catch <- farm %>%
+  left_join(seed_by_cat, by="aquaculture_category") %>%
+  left_join(cba, by="aquaculture_category") %>%
+  mutate(total_seed_catch_median = round(catch_drop * prop_cba * mean_median),
+         total_seed_catch_quant25 = round(catch_drop * prop_cba * quant25),
+         total_seed_catch_quant75 = round(catch_drop * prop_cba * quant75))
+
+write_csv(tonnes_seed_catch, file.path(root, "seed", "data", "seed_farm_categories_30March26.csv"), na = "")
+
+##now get total for group
+tonnes_seed_catch_total <- tonnes_seed_catch %>%
+  group_by(aquaculture_category) %>%
+  summarize(total_seed_median = sum(total_seed_catch_median),
+            total_seed_quant25 = sum(total_seed_catch_quant25),
+            total_seed_quant75 = sum(total_seed_catch_quant75),
+            total_replace = sum(catch_drop))
+write_csv(tonnes_seed_catch_total, file.path(root, "seed", "data", "seed_farm_categories_30March26_summarized.csv"), na = "")
+```
+
