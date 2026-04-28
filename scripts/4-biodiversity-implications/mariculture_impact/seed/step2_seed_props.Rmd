@@ -13,6 +13,7 @@ suppressPackageStartupMessages({
   library(readr)
   library(dplyr)
   library(stringr)
+  library(here)
 })
 ```
 
@@ -23,10 +24,23 @@ This document runs:
 3. **Link & summaries** — join Halley to production, infer categories for FAO-only taxa, Halley coverage, CBA/(CBA+DA), and write `data/` outputs.
 
 ```{r paths-root}
-root <- getwd()
-fao_dir <- "/home/shares/ohi/aquaculture_replacing_fisheries/_raw_data/Aquaculture_2026.1.0"
+root <- here::here("scripts", "4-biodiversity-implications", "mariculture_impact")
 data_dir <- file.path(root, "seed", "data")
 dir.create(data_dir, showWarnings = FALSE, recursive = TRUE)
+fao_dir <- "/home/shares/ohi/aquaculture_replacing_fisheries/_raw_data/Aquaculture_2026.1.0"
+
+# Use cached FAO summary by default (since FAO raw inputs won't change).
+# Set this to TRUE if you need to refresh from FAO raw files.
+refresh_from_fao_raw <- FALSE
+
+path_fao_prod <- file.path(
+  data_dir,
+  "aquaculture_catch_tonnes_2019_2024_marine_brackish_by_taxa_country.csv"
+)
+
+# Cached FAO species lookup used for taxa/scientific name matching downstream.
+# This lets us skip reading FAO raw inputs when nothing changes.
+path_fao_species_key <- file.path(data_dir, "fao_species_key.csv")
 ```
 
 ---
@@ -34,81 +48,93 @@ dir.create(data_dir, showWarnings = FALSE, recursive = TRUE)
 # Part 1 — FAO aquaculture tonnes (2019–2024, marine + brackish)
 
 ```{r part1-paths}
+years <- 2019:2024
+env_keep <- c("MA", "BW") # Marine + Brackishwater (see CL_FI_PRODENVIRONMENT.csv)
+measure_keep <- "Q_tlw"   # Quantity (tonnes live weight)
+
+if (!refresh_from_fao_raw) {
+  stopifnot(file.exists(path_fao_prod))
+}
+
 quant_path   <- file.path(fao_dir, "Aquaculture_Quantity.csv")
 species_path <- file.path(fao_dir, "CL_FI_SPECIES_GROUPS.csv")
 country_path <- file.path(fao_dir, "CL_FI_COUNTRY_GROUPS.csv")
 
-stopifnot(file.exists(quant_path))
-stopifnot(file.exists(species_path))
-stopifnot(file.exists(country_path))
-
-years <- 2019:2024
-env_keep <- c("MA", "BW") # Marine + Brackishwater (see CL_FI_PRODENVIRONMENT.csv)
-measure_keep <- "Q_tlw"   # Quantity (tonnes live weight)
+if (refresh_from_fao_raw) {
+  stopifnot(file.exists(quant_path))
+  stopifnot(file.exists(species_path))
+  stopifnot(file.exists(country_path))
+}
 ```
 
 ```{r part1-read-inputs}
-quant <- read_csv(
-  quant_path,
-  show_col_types = FALSE,
-  col_types = cols(
-    `COUNTRY.UN_CODE` = col_character(),
-    SPECIES.ALPHA_3_CODE = col_character(),
-    AREA.CODE = col_character(),
-    ENVIRONMENT.ALPHA_2_CODE = col_character(),
-    MEASURE = col_character(),
-    PERIOD = col_integer(),
-    VALUE = col_double(),
-    STATUS = col_character()
+if (refresh_from_fao_raw) {
+  quant <- read_csv(
+    quant_path,
+    show_col_types = FALSE,
+    col_types = cols(
+      `COUNTRY.UN_CODE` = col_character(),
+      SPECIES.ALPHA_3_CODE = col_character(),
+      AREA.CODE = col_character(),
+      ENVIRONMENT.ALPHA_2_CODE = col_character(),
+      MEASURE = col_character(),
+      PERIOD = col_integer(),
+      VALUE = col_double(),
+      STATUS = col_character()
+    )
+  ) %>%
+    rename(`3A_Code` = SPECIES.ALPHA_3_CODE)
+
+  species <- read_csv(
+    species_path,
+    show_col_types = FALSE,
+    col_types = cols(.default = col_character())
   )
-) %>%
-  rename(`3A_Code` = SPECIES.ALPHA_3_CODE)
 
-species <- read_csv(
-  species_path,
-  show_col_types = FALSE,
-  col_types = cols(.default = col_character())
-)
-
-countries <- read_csv(
-  country_path,
-  show_col_types = FALSE,
-  col_types = cols(.default = col_character())
-)
+  countries <- read_csv(
+    country_path,
+    show_col_types = FALSE,
+    col_types = cols(.default = col_character())
+  )
+}
 ```
 
 ```{r part1-summarize}
 # "taxa" = CL_FI_SPECIES_GROUPS$Name_En; summed within year × country × 3A_Code.
-fao_prod_out <- quant %>%
-  filter(
-    PERIOD %in% years,
-    MEASURE == measure_keep,
-    ENVIRONMENT.ALPHA_2_CODE %in% env_keep
-  ) %>%
-  left_join(
-    species %>%
-      select(`3A_Code`, taxa = Name_En, Major_Group, Scientific_Name),
-    by = "3A_Code"
-  ) %>%
-  left_join(
-    countries %>%
-      select(UN_Code, ISO3_Code, country = Name_En),
-    by = c("COUNTRY.UN_CODE" = "UN_Code")
-  ) %>%
-  group_by(PERIOD, ISO3_Code, country, `3A_Code`, taxa, Scientific_Name, Major_Group) %>%
-  summarize(tonnes = sum(VALUE, na.rm = TRUE), .groups = "drop") %>%
-  arrange(PERIOD, country, taxa)
+if (refresh_from_fao_raw) {
+  fao_prod_out <- quant %>%
+    filter(
+      PERIOD %in% years,
+      MEASURE == measure_keep,
+      ENVIRONMENT.ALPHA_2_CODE %in% env_keep
+    ) %>%
+    left_join(
+      species %>%
+        select(`3A_Code`, taxa = Name_En, Major_Group, Scientific_Name),
+      by = "3A_Code"
+    ) %>%
+    left_join(
+      countries %>%
+        select(UN_Code, ISO3_Code, country = Name_En),
+      by = c("COUNTRY.UN_CODE" = "UN_Code")
+    ) %>%
+    group_by(PERIOD, ISO3_Code, country, `3A_Code`, taxa, Scientific_Name, Major_Group) %>%
+    summarize(tonnes = sum(VALUE, na.rm = TRUE), .groups = "drop") %>%
+    arrange(PERIOD, country, taxa)
 
-fao_prod_out
+  fao_prod_out
+} else {
+  read_csv(path_fao_prod, show_col_types = FALSE)
+}
 ```
 
 ```{r part1-write-output}
-path_fao_prod <- file.path(
-  data_dir,
-  "aquaculture_catch_tonnes_2019_2024_marine_brackish_by_taxa_country.csv"
-)
-write_csv(fao_prod_out, path_fao_prod, na = "")
-message("Wrote: ", path_fao_prod, " (rows: ", nrow(fao_prod_out), ")")
+if (refresh_from_fao_raw) {
+  write_csv(fao_prod_out, path_fao_prod, na = "")
+  message("Wrote: ", path_fao_prod, " (rows: ", nrow(fao_prod_out), ")")
+} else {
+  message("Using cached: ", path_fao_prod)
+}
 ```
 
 ---
@@ -121,11 +147,46 @@ fao_species_path <- file.path(fao_dir, "CL_FI_SPECIES_GROUPS.csv")
 
 stopifnot(file.exists(halley_path))
 stopifnot(file.exists(path_fao_prod))
-stopifnot(file.exists(fao_species_path))
+if (refresh_from_fao_raw) {
+  stopifnot(file.exists(fao_species_path))
+} else {
+  # Prefer cached lookup, but if it's missing and FAO raw files exist, build it on the fly.
+  if (!file.exists(path_fao_species_key) && file.exists(fao_species_path)) {
+    message("Cached FAO species lookup missing; building: ", path_fao_species_key)
+    tmp_species <- read_csv(
+      fao_species_path,
+      show_col_types = FALSE,
+      col_types = cols(.default = col_character())
+    )
+    tmp_key <- tmp_species %>%
+      transmute(
+        `3A_Code` = `3A_Code`,
+        fao_taxa = Name_En,
+        fao_scientific = Scientific_Name,
+        fao_major_group = Major_Group
+      ) %>%
+      distinct() %>%
+      filter(!is.na(`3A_Code`), !is.na(fao_scientific))
+    write_csv(tmp_key, path_fao_species_key, na = "")
+  }
+  stopifnot(file.exists(path_fao_species_key))
+}
 
 halley <- read_csv(halley_path, show_col_types = FALSE)
 aq <- read_csv(path_fao_prod, show_col_types = FALSE)
-fao_species <- read_csv(fao_species_path, show_col_types = FALSE, col_types = cols(.default = col_character()))
+if (refresh_from_fao_raw) {
+  fao_species <- read_csv(
+    fao_species_path,
+    show_col_types = FALSE,
+    col_types = cols(.default = col_character())
+  )
+} else {
+  fao_species <- read_csv(
+    path_fao_species_key,
+    show_col_types = FALSE,
+    col_types = cols(.default = col_character())
+  )
+}
 
 fao_species_key <- fao_species %>%
   transmute(
@@ -136,6 +197,11 @@ fao_species_key <- fao_species %>%
   ) %>%
   distinct() %>%
   filter(!is.na(`3A_Code`), !is.na(fao_scientific))
+
+if (refresh_from_fao_raw) {
+  write_csv(fao_species_key, path_fao_species_key, na = "")
+  message("Wrote: ", path_fao_species_key, " (rows: ", nrow(fao_species_key), ")")
+}
 ```
 
 ```{r part2-helpers}
@@ -427,7 +493,11 @@ crosswalk_link <- read_csv(path_crosswalk, show_col_types = FALSE) %>%
 
 fao_prod <- read_csv(path_fao_prod, show_col_types = FALSE)
 
-species_lookup <- read_csv(fao_species_path, show_col_types = FALSE, col_types = cols(.default = col_character())) %>%
+species_lookup <- read_csv(
+  if (refresh_from_fao_raw || !file.exists(path_fao_species_key)) fao_species_path else path_fao_species_key,
+  show_col_types = FALSE,
+  col_types = cols(.default = col_character())
+) %>%
   transmute(
     `3A_Code`,
     fao_name_en = Name_En,

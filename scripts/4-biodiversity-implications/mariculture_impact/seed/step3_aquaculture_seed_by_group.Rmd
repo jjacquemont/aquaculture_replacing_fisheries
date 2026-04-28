@@ -11,6 +11,7 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
 suppressPackageStartupMessages({
   library(readr)
   library(dplyr)
+  library(here)
 })
 ```
 
@@ -27,7 +28,7 @@ It standardizes:
   - `tunas`, `salmonids`, `bivalves`, `crustaceans`, `shrimps`, `other marine finfish`
 
 ```{r paths}
-root <- getwd()
+root <- here::here("scripts", "4-biodiversity-implications", "mariculture_impact")
 
 path_farm <- file.path(root, "data_shared", "farm_categories_30March26.csv")
 path_seed_by_cat <- file.path(root, "seed", "data", "seed_cost_by_category.csv")

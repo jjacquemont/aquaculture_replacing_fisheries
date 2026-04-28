@@ -14,10 +14,12 @@ Get feel for production.
 Data from FAO. Downladed April 2, 2026.
 ```{r}
 
+root <- here::here("scripts", "4-biodiversity-implications", "mariculture_impact")
+feed_data_dir <- file.path(root, "feed", "data")
+seed_data_dir <- file.path(root, "seed", "data")
+shared_data_dir <- file.path(root, "data_shared")
+
 fao_dir <- "/home/shares/ohi/aquaculture_replacing_fisheries/_raw_data/Aquaculture_2026.1.0"
-feed_data_dir <- here("feed", "data")
-seed_data_dir <- here("seed", "data")
-shared_data_dir <- here("data_shared")
 
 quant <- read_csv(file.path(fao_dir, "Aquaculture_Quantity.csv")) %>%
   rename('3A_Code' = 'SPECIES.ALPHA_3_CODE')

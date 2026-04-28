@@ -14,9 +14,12 @@ library(here)
 Master taxa → mariculture group mapping lives in `data/seed_taxa_mariculture_groups_master.csv` (six groups: tunas, salmonids, bivalves, crustaceans, shrimps, other marine finfish). You can edit that file to override assignments; missing rows are filled using the same ISSCAAP-based rules below.
 
 ```{r paths}
-path_median <- here("seed", "data", "MEDIAN_spared_outputs.csv")
-path_master <- here("seed", "data", "seed_taxa_mariculture_groups_master.csv")
-path_out <- here("seed", "data", "seed_cost.csv")
+root <- here::here("scripts", "4-biodiversity-implications", "mariculture_impact")
+data_dir <- file.path(root, "seed", "data")
+
+path_median <- file.path(data_dir, "MEDIAN_spared_outputs.csv")
+path_master <- file.path(data_dir, "seed_taxa_mariculture_groups_master.csv")
+path_out <- file.path(data_dir, "seed_cost.csv")
 
 ```
 
@@ -95,10 +98,10 @@ message("Wrote: ", path_out, " (rows: ", nrow(df), ")")
 
 median_saved <- df %>% 
   group_by(aquaculture_category) %>%
-  summarize(mean_median = mean(ratio_wildcaught_mar_median),
+  summarize(median = median(ratio_wildcaught_mar_median),
             quant25 = quantile(ratio_wildcaught_mar_median, c(0.25)),
             quant75 = quantile(ratio_wildcaught_mar_median, c(0.75)),
             number =n())
 
-write_csv(median_saved, here("seed", "data", "seed_cost_by_category.csv"))
+write_csv(median_saved, file.path(data_dir, "seed_cost_by_category.csv"))
 ```
