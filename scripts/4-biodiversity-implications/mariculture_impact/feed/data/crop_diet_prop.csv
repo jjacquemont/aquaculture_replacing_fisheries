@@ -1,0 +1,32 @@
+group,raw_feed,category,crop_diet_prop
+shrimp,corn meal,crop,0.08910891089108909
+shrimp,wheat flour,crop,0.25990099009900985
+shrimp,soybean meal,crop,0.650990099009901
+crustaceans,corn meal,crop,0.08910891089108909
+crustaceans,wheat flour,crop,0.25990099009900985
+crustaceans,soybean meal,crop,0.650990099009901
+salmon,soya protein concentrate,crop,0.2676056338028169
+salmon,wheat gluten,crop,0.12676056338028166
+salmon,corn gluten,crop,0.050704225352112664
+salmon,faba bean,crop,0.04788732394366197
+salmon,sunflower meal,crop,0.01549295774647887
+salmon,pea protein,crop,0.018309859154929574
+salmon,sunflower protein,crop,0.00704225352112676
+salmon,other vegetable protein,crop,0.0323943661971831
+salmon,rapeseed and camelina oil,crop,0.2788732394366197
+salmon,linseed oil,crop,0.004225352112676056
+salmon,wheat,crop,0.1253521126760563
+salmon,pea starch,crop,0.011267605633802816
+salmon,undefined plant carbohydrate source,crop,0.01408450704225352
+marine-fish-general,soybean meal,crop,0.25555555555555554
+marine-fish-general,soybean oil,crop,0
+marine-fish-general,wheat,crop,0.27777777777777773
+marine-fish-general,wheat meal,crop,0.17777777777777776
+marine-fish-general,corn,crop,0
+marine-fish-general,corn meal,crop,0.14444444444444443
+marine-fish-general,cassava,crop,0
+marine-fish-general,rapeseed meal,crop,0.04444444444444444
+marine-fish-general,rapeseed oil,crop,0.05555555555555555
+marine-fish-general,pea protein,crop,0.02222222222222222
+marine-fish-general,palm oil,crop,0.02222222222222222
+marine-fish-general,sunflower oil,crop,0

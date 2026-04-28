@@ -1,0 +1,66 @@
+﻿group,raw_feed,diet_prop,category,notes
+shrimp,"fishmeal, marine",0.06,fofm,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,"fish oil, marine",0.032,fofm,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,fish solubles,0.025,fofm,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,shrimp head meal,0.024,byproduct,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,corn meal,0.072,crop,"Added because corn is common ingredient used in shrimp feed globally, e.g., Halley et al.  (but not used as much as wheat because of binding properties)"
+shrimp,wheat flour,0.21,crop,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture, adjusted for use of corn/maize globally in feed (original value 0.282)"
+shrimp,soybean meal,0.526,crop,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,antioxidant,0.0003,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,choline chloride,0.0006,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,mold inhibitor,0.0003,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,monocalcium phosphate,0.012,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,mycotoxin binder,0.002,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,pellet binder,0.004,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,"premix, mineral",0.0025,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,"premix, vitamin",0.004,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,soybean lecithin,0.015,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,stay-C,0.0004,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+crustaceans,"fishmeal, marine",0.06,fofm,used same feed data as shrimp
+crustaceans,"fish oil, marine",0.032,fofm,used same feed data as shrimp
+crustaceans,fish solubles,0.025,fofm,used same feed data as shrimp
+crustaceans,shrimp head meal,0.024,byproduct,used same feed data as shrimp
+crustaceans,corn meal,0.072,crop,used same feed data as shrimp
+crustaceans,wheat flour,0.21,crop,used same feed data as shrimp
+crustaceans,soybean meal,0.526,crop,used same feed data as shrimp
+crustaceans,antioxidant,0.0003,additive,used same feed data as shrimp
+crustaceans,choline chloride,0.0006,additive,used same feed data as shrimp
+crustaceans,mold inhibitor,0.0003,additive,used same feed data as shrimp
+crustaceans,monocalcium phosphate,0.012,additive,used same feed data as shrimp
+crustaceans,mycotoxin binder,0.002,additive,used same feed data as shrimp
+crustaceans,pellet binder,0.004,additive,used same feed data as shrimp
+crustaceans,"premix, mineral",0.0025,additive,used same feed data as shrimp
+crustaceans,"premix, vitamin",0.004,additive,used same feed data as shrimp
+crustaceans,soybean lecithin,0.015,additive,used same feed data as shrimp
+crustaceans,stay-C,0.0004,additive,used same feed data as shrimp
+salmon,soya protein concentrate,0.19,crop,Aas
+salmon,wheat gluten,0.09,crop,Aas
+salmon,corn gluten,0.036,crop,Aas
+salmon,faba bean,0.034,crop,Aas
+salmon,sunflower meal,0.011,crop,Aas
+salmon,pea protein,0.013,crop,Aas
+salmon,sunflower protein,0.005,crop,Aas
+salmon,other vegetable protein,0.023,crop,Aas
+salmon,rapeseed and camelina oil,0.198,crop,Aas
+salmon,linseed oil,0.003,crop,Aas
+salmon,wheat,0.089,crop,Aas
+salmon,pea starch,0.008,crop,Aas
+salmon,undefined plant carbohydrate source,0.01,crop,Aas
+salmon,"marine protein sources, forage fish",0.117,fofm,Aas
+salmon,"marine protein sources, trimmings",0.03,byproduct,Aas
+salmon,"marine oil, forage fish",0.078,fofm,Aas
+salmon,"marine oil, trimmings",0.026,byproduct,Aas
+salmon,micro ingredients,0.04,additive,Aas
+marine-fish-general,soybean meal,0.23,crop,Halley
+marine-fish-general,soybean oil,0,crop,Halley
+marine-fish-general,wheat,0.25,crop,Halley
+marine-fish-general,wheat meal,0.16,crop,Halley
+marine-fish-general,corn,0,crop,Halley
+marine-fish-general,corn meal,0.13,crop,Halley
+marine-fish-general,cassava,0,crop,Halley
+marine-fish-general,rapeseed meal,0.04,crop,Halley
+marine-fish-general,rapeseed oil,0.05,crop,Halley
+marine-fish-general,other animal byproducts,0.06,byproduct,Halley
+marine-fish-general,pea protein,0.02,crop,Halley
+marine-fish-general,palm oil,0.02,crop,Halley
+marine-fish-general,sunflower oil,0,crop,Halley

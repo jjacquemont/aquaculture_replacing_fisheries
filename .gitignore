@@ -8,3 +8,9 @@ data/
 *.tif
 *.zip
 *.csv
+
+# Exceptions: keep most data ignored, but track these analysis inputs/outputs
+!scripts/4-biodiversity-implications/mariculture_impact/feed/data/
+!scripts/4-biodiversity-implications/mariculture_impact/feed/data/**
+!scripts/4-biodiversity-implications/mariculture_impact/seed/data/
+!scripts/4-biodiversity-implications/mariculture_impact/seed/data/**

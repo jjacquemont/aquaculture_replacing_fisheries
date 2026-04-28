@@ -1,0 +1,204 @@
+halley_common,halley_scientific,3A_Code,fao_taxa,fao_scientific,fao_major_group,match_method,match_score,present_in_aq_2019_2024
+Atlantic ditch shrimp,Palaemonetes varians,PVR,Atlantic ditch shrimp,Palaemon varians,CRUSTACEA,manual_synonym,,TRUE
+Banana prawn,Penaeus merguiensis,PBA,Banana prawn,Penaeus merguiensis,CRUSTACEA,exact_scientific,,TRUE
+Blue shrimp,Penaeus stylirostris,PNS,Blue shrimp,Penaeus stylirostris,CRUSTACEA,exact_scientific,,TRUE
+Blue swimming crab,Portunus pelagicus,SCD,Blue swimming crab,Portunus pelagicus,CRUSTACEA,exact_scientific,,TRUE
+Brine shrimp,Artemia salina,AMS,Brine shrimp,Artemia salina,CRUSTACEA,exact_scientific,,TRUE
+Brown tiger prawn,Penaeus esculentus,PRB,Brown tiger prawn,Penaeus esculentus,CRUSTACEA,exact_scientific,,FALSE
+Caramote prawn,Penaeus kerathurus,TGS,Caramote prawn,Penaeus kerathurus,CRUSTACEA,exact_scientific,,TRUE
+Caribbean spiny lobster,Panulirus argus,SLC,Caribbean spiny lobster,Panulirus argus,CRUSTACEA,exact_scientific,,TRUE
+Eastern king prawn,Penaeus plebejus,PNP,Eastern king prawn,Penaeus plebejus,CRUSTACEA,exact_scientific,,FALSE
+Flathead lobster,Thenus orientalis,THQ,Flathead lobster,Thenus orientalis,CRUSTACEA,exact_scientific,,TRUE
+Fleshy prawn,Penaeus chinensis,FLP,Fleshy prawn,Penaeus chinensis,CRUSTACEA,exact_scientific,,TRUE
+Gazami crab,Portunus trituberculatus,GAZ,Gazami crab,Portunus trituberculatus,CRUSTACEA,exact_scientific,,FALSE
+Giant tiger prawn,Penaeus monodon,GIT,Giant tiger prawn,Penaeus monodon,CRUSTACEA,exact_scientific,,TRUE
+Green crab,Carcinus maenas,CRG,Green crab,Carcinus maenas,CRUSTACEA,exact_scientific,,FALSE
+Indian white prawn,Penaeus indicus,PNI,Indian white prawn,Penaeus indicus,CRUSTACEA,exact_scientific,,TRUE
+Indo-Pacific swamp crab,Scylla serrata,MUD,Indo-Pacific swamp crab,Scylla serrata,CRUSTACEA,exact_scientific,,TRUE
+Japanese spiny lobster,Panulirus japonicus,NUJ,Japanese spiny lobster,Panulirus japonicus,CRUSTACEA,exact_scientific,,FALSE
+Kuruma prawn,Penaeus japonicus,KUP,Kuruma prawn,Penaeus japonicus,CRUSTACEA,exact_scientific,,TRUE
+Mud spiny lobster,Panulirus polyphagus,LMS,Mud spiny lobster,Panulirus polyphagus,CRUSTACEA,exact_scientific,,TRUE
+Northern white shrimp,Penaeus setiferus,PST,Northern white shrimp,Penaeus setiferus,CRUSTACEA,exact_scientific,,TRUE
+Orange mud crab,Scylla olivacea,YLW,Orange mud crab,Scylla olivacea,CRUSTACEA,exact_scientific,,TRUE
+Spinous spider crab,Maja squinado,SCR,Spinous spider crab,Maja squinado,CRUSTACEA,exact_scientific,,TRUE
+Whiteleg shrimp,Penaeus vannamei,PNV,Whiteleg shrimp,Penaeus vannamei,CRUSTACEA,exact_scientific,,TRUE
+Arctic char,Salvelinus alpinus,ACH,Arctic char,Salvelinus alpinus,PISCES,exact_scientific,,TRUE
+Areolate grouper,Epinephelus areolatus,EPR,Areolate grouper,Epinephelus areolatus,PISCES,exact_scientific,,TRUE
+Atlantic bluefin tuna,Thunnus thynnus,BFT,Atlantic bluefin tuna,Thunnus thynnus,PISCES,exact_scientific,,TRUE
+Atlantic cod,Gadus morhua,COD,Atlantic cod,Gadus morhua,PISCES,exact_scientific,,TRUE
+Atlantic halibut,Hippoglossus hippoglossus,HAL,Atlantic halibut,Hippoglossus hippoglossus,PISCES,exact_scientific,,TRUE
+Atlantic salmon,Salmo salar,SAL,Atlantic salmon,Salmo salar,PISCES,exact_scientific,,TRUE
+Atlantic spadefish,Chaetodipterus faber,HRF,Atlantic spadefish,Chaetodipterus faber,PISCES,exact_scientific,,FALSE
+Atlantic wolffish,Anarhichas lupus,CAA,Atlantic wolffish,Anarhichas lupus,PISCES,exact_scientific,,FALSE
+Barramundi(=Giant seaperch),Lates calcarifer,GIP,Barramundi(=Giant seaperch),Lates calcarifer,PISCES,exact_scientific,,TRUE
+Bastard halibut,Paralichthys olivaceus,BAH,Olive flounder,Paralichthys olivaceus,PISCES,exact_scientific,,TRUE
+Big-scale sand smelt,Atherina boyeri,ATB,Big-scale sand smelt,Atherina boyeri,PISCES,exact_scientific,,FALSE
+Bigeye trevally,Caranx sexfasciatus,CXS,Bigeye trevally,Caranx sexfasciatus,PISCES,exact_scientific,,TRUE
+Black grouper,Mycteroperca bonaci,MAB,Black grouper,Mycteroperca bonaci,PISCES,exact_scientific,,FALSE
+Blackhead seabream,Acanthopagrus schlegeli,MLM,Blackhead seabream,Acanthopagrus schlegelii,PISCES,fuzzy_scientific_adist,0.9583333333333334,TRUE
+Blackspot(=red) seabream,Pagellus bogaraveo,SBR,Blackspot seabream,Pagellus bogaraveo,PISCES,exact_scientific,,TRUE
+Brown-marbled grouper,Epinephelus fuscoguttatus,EWF,Brown-marbled grouper,Epinephelus fuscoguttatus,PISCES,exact_scientific,,TRUE
+Chinook(=Spring=King) salmon,Oncorhynchus tshawytscha,CHI,Chinook(=Spring=King) salmon,Oncorhynchus tshawytscha,PISCES,exact_scientific,,TRUE
+Chum(=Keta=Dog) salmon,Oncorhynchus keta,CHU,Chum(=Keta=Dog) salmon,Oncorhynchus keta,PISCES,exact_scientific,,TRUE
+Cobia,Rachycentron canadum,CBA,Cobia,Rachycentron canadum,PISCES,exact_scientific,,TRUE
+Coho(=Silver) salmon,Oncorhynchus kisutch,COH,Coho(=Silver) salmon,Oncorhynchus kisutch,PISCES,exact_scientific,,TRUE
+Common dentex,Dentex dentex,DEC,Common dentex,Dentex dentex,PISCES,exact_scientific,,TRUE
+Common pandora,Pagellus erythrinus,PAC,Common pandora,Pagellus erythrinus,PISCES,exact_scientific,,FALSE
+Common snook,Centropomus undecimalis,SNO,Common snook,Centropomus undecimalis,PISCES,exact_scientific,,TRUE
+Common sole,Solea solea,SOL,Common sole,Solea solea,PISCES,exact_scientific,,TRUE
+Common two-banded seabream,Diplodus vulgaris,CTB,Common two-banded seabream,Diplodus vulgaris,PISCES,exact_scientific,,FALSE
+Crevalle jack,Caranx hippos,CVJ,Crevalle jack,Caranx hippos,PISCES,exact_scientific,,TRUE
+Crimson seabream,Evynnis japonica,ENJ,Crimson seabream,Evynnis tumifrons,PISCES,manual_commonname_match,,FALSE
+Crimson snapper,Lutjanus erythropterus,LJT,Crimson snapper,Lutjanus erythropterus,PISCES,exact_scientific,,TRUE
+Daggertooth pike conger,Muraenesox cinereus,DPC,Daggertooth pike conger,Muraenesox cinereus,PISCES,exact_scientific,,FALSE
+Dotted gizzard shad,Konosirus punctatus,DOD,Dotted gizzard shad,Konosirus punctatus,PISCES,exact_scientific,,TRUE
+Emperor red snapper,Lutjanus sebae,LUB,Emperor red snapper,Lutjanus sebae,PISCES,exact_scientific,,TRUE
+European eel,Anguilla anguilla,ELE,European eel,Anguilla anguilla,PISCES,exact_scientific,,TRUE
+European flounder,Platichthys flesus,FLE,European flounder,Platichthys flesus,PISCES,exact_scientific,,FALSE
+European seabass,Dicentrarchus labrax,BSS,European seabass,Dicentrarchus labrax,PISCES,exact_scientific,,TRUE
+Flathead grey mullet,Mugil cephalus,MUF,Flathead grey mullet,Mugil cephalus,PISCES,exact_scientific,,TRUE
+Florida pompano,Trachinotus carolinus,POM,Florida pompano,Trachinotus carolinus,PISCES,exact_scientific,,TRUE
+Fourfinger threadfin,Eleutheronema tetradactylum,FOT,Fourfinger threadfin,Eleutheronema tetradactylum,PISCES,exact_scientific,,TRUE
+Giant grouper,Epinephelus lanceolatus,EEN,Giant grouper,Epinephelus lanceolatus,PISCES,exact_scientific,,TRUE
+Giant trevally,Caranx ignobilis,NXI,Giant trevally,Caranx ignobilis,PISCES,exact_scientific,,TRUE
+Gilthead seabream,Sparus aurata,SBG,Gilthead seabream,Sparus aurata,PISCES,exact_scientific,,TRUE
+Golden trevally,Gnathanodon speciosus,GLT,Golden trevally,Gnathanodon speciosus,PISCES,exact_scientific,,TRUE
+Goldlined seabream,Rhabdosargus sarba,RSS,Goldlined seabream,Rhabdosargus sarba,PISCES,exact_scientific,,TRUE
+Goldsilk seabream,Acanthopagrus berda,MLB,Goldsilk seabream,Acanthopagrus berda,PISCES,exact_scientific,,FALSE
+Greasy grouper,Epinephelus tauvina,EPT,Greasy grouper,Epinephelus tauvina,PISCES,exact_scientific,,FALSE
+Greater amberjack,Seriola dumerili,AMB,Greater amberjack,Seriola dumerili,PISCES,exact_scientific,,TRUE
+Green humphead parrotfish,Bolbometopon muricatum,BMK,Green humphead parrotfish,Bolbometopon muricatum,PISCES,exact_scientific,,TRUE
+Haddock,Melanogrammus aeglefinus,HAD,Haddock,Melanogrammus aeglefinus,PISCES,exact_scientific,,FALSE
+Hong Kong grouper,Epinephelus akaara,EPA,Hong Kong grouper,Epinephelus akaara,PISCES,exact_scientific,,FALSE
+Humpback grouper,Cromileptes altivelis,MPV,Humpback grouper,Chromileptes altivelis,PISCES,fuzzy_scientific_adist,0.9545454545454546,TRUE
+Japanese amberjack,Seriola quinqueradiata,AMJ,Japanese amberjack,Seriola quinqueradiata,PISCES,exact_scientific,,TRUE
+Japanese jack mackerel,Trachurus japonicus,JJM,Japanese jack mackerel,Trachurus japonicus,PISCES,exact_scientific,,TRUE
+Japanese meagre,Argyrosomus japonicus,RYJ,Japanese meagre,Argyrosomus japonicus,PISCES,exact_scientific,,TRUE
+Japanese seabass,Lateolabrax japonicus,BAJ,Japanese seabass,Lateolabrax japonicus,PISCES,exact_scientific,,TRUE
+Japanese seabream,Pagrus major,REV,Red seabream,Pagrus major,PISCES,exact_scientific,,TRUE
+John's snapper,Lutjanus johnii,LJH,John's snapper,Lutjanus johnii,PISCES,exact_scientific,,TRUE
+Korean rockfish,Sebastes schlegeli,SFL,Korean rockfish,Sebastes schlegelii,PISCES,fuzzy_scientific_adist,0.9473684210526316,TRUE
+Large yellow croaker,Larimichthys croceus,LYC,Large yellow croaker,Larimichthys crocea,PISCES,fuzzy_scientific_adist,0.9,TRUE
+Longfin yellowtail,Seriola rivoliana,YTL,Longfin yellowtail,Seriola rivoliana,PISCES,exact_scientific,,TRUE
+Malabar blood snapper,Lutjanus malabaricus,MAL,Malabar blood snapper,Lutjanus malabaricus,PISCES,exact_scientific,,FALSE
+Malabar grouper,Epinephelus malabaricus,MAR,Malabar grouper,Epinephelus malabaricus,PISCES,exact_scientific,,TRUE
+Malabar trevally,Carangoides malabaricus,NGS,Malabar trevally,Platycaranx malabaricus,PISCES,manual_synonym,,TRUE
+Mangrove red snapper,Lutjanus argentimaculatus,RES,Mangrove red snapper,Lutjanus argentimaculatus,PISCES,exact_scientific,,TRUE
+Marbled spinefoot,Siganus rivulatus,SRI,Marbled spinefoot,Siganus rivulatus,PISCES,exact_scientific,,FALSE
+Masu(=Cherry) salmon,Oncorhynchus masou,CHE,Masu(=Cherry) salmon,Oncorhynchus masou,PISCES,exact_scientific,,FALSE
+Meagre,Argyrosomus regius,MGR,Meagre,Argyrosomus regius,PISCES,exact_scientific,,TRUE
+Mi-iuy (brown) croaker,Miichthys miiuy,MIH,Mi-iuy (brown) croaker,Miichthys miiuy,PISCES,exact_scientific,,TRUE
+Milkfish,Chanos chanos,MIL,Milkfish,Chanos chanos,PISCES,exact_scientific,,TRUE
+Okhotsk atka mackerel,Pleurogrammus azonus,ATK,Okhotsk atka mackerel,Pleurogrammus azonus,PISCES,exact_scientific,,FALSE
+Orange-spotted grouper,Epinephelus coioides,ENI,Orange-spotted grouper,Epinephelus coioides,PISCES,exact_scientific,,TRUE
+Orbicular batfish,Platax orbicularis,LXR,Orbicular batfish,Platax orbicularis,PISCES,exact_scientific,,TRUE
+Pacific bluefin tuna,Thunnus orientalis,PBF,Pacific bluefin tuna,Thunnus orientalis,PISCES,exact_scientific,,TRUE
+Papuan black snapper,Lutjanus goldiei,LVG,Papuan black snapper,Lutjanus goldiei,PISCES,exact_scientific,,FALSE
+Pink dentex,Dentex gibbosus,DEP,Pink dentex,Dentex gibbosus,PISCES,exact_scientific,,TRUE
+Pollack,Pollachius pollachius,POL,Pollack,Pollachius pollachius,PISCES,exact_scientific,,FALSE
+Rainbow trout,Oncorhynchus mykiss,TRR,Rainbow trout,Oncorhynchus mykiss,PISCES,exact_scientific,,TRUE
+Red drum,Sciaenops ocellatus,RDM,Red drum,Sciaenops ocellatus,PISCES,exact_scientific,,TRUE
+Red porgy,Pagrus pagrus,RPG,Red porgy,Pagrus pagrus,PISCES,exact_scientific,,TRUE
+Russell's snapper,Lutjanus russelli,SNU,Russell's snapper,Lutjanus russellii,PISCES,fuzzy_scientific_adist,0.9444444444444444,TRUE
+Sea trout,Salmo trutta,TRS,Sea trout,Salmo trutta,PISCES,exact_scientific,,FALSE
+Senegalese sole,Solea senegalensis,OAL,Senegalese sole,Solea senegalensis,PISCES,exact_scientific,,TRUE
+Sharpsnout seabream,Diplodus puntazzo,SHR,Sharpsnout seabream,Diplodus puntazzo,PISCES,exact_scientific,,TRUE
+Shi drum,Umbrina cirrosa,COB,Shi drum,Umbrina cirrosa,PISCES,exact_scientific,,TRUE
+Silver seabream,Pagrus auratus,GSU,Silver seabream,Chrysophrys auratus,PISCES,manual_synonym,,TRUE
+Sixfinger threadfin,Polydactylus sexfilis,OLX,Sixfinger threadfin,Polydactylus sexfilis,PISCES,exact_scientific,,TRUE
+Snubnose pompano,Trachinotus blochii,POO,Snubnose pompano,Trachinotus blochii,PISCES,exact_scientific,,TRUE
+Sobaity seabream,Sparidentex hasta,SZH,Sobaity seabream,Sparidentex hasta,PISCES,exact_scientific,,TRUE
+Sockeye(=Red) salmon,Oncorhynchus nerka,SOC,Sockeye(=Red) salmon,Oncorhynchus nerka,PISCES,exact_scientific,,TRUE
+Southern bluefin tuna,Thunnus maccoyii,SBF,Southern bluefin tuna,Thunnus maccoyii,PISCES,exact_scientific,,TRUE
+Spotted coralgrouper,Plectropomus maculatus,PLM,Spotted coralgrouper,Plectropomus maculatus,PISCES,exact_scientific,,TRUE
+Spotted seabass,Dicentrarchus punctatus,SPU,Spotted seabass,Dicentrarchus punctatus,PISCES,exact_scientific,,TRUE
+Spotted wolffish,Anarhichas minor,CAS,Spotted wolffish,Anarhichas minor,PISCES,exact_scientific,,FALSE
+Streaked spinefoot,Siganus javus,IGV,Streaked spinefoot,Siganus javus,PISCES,exact_scientific,,FALSE
+"Striped bass, hybrid",Morone chrysops x M. saxatilis,SBH,"Striped bass, hybrid",Morone chrysops x M. saxatilis,PISCES,exact_scientific,,TRUE
+Tarpon,Megalops atlanticus,TAR,Tarpon,Megalops atlanticus,PISCES,exact_scientific,,TRUE
+Tiger pufferfish,Takifugu rubripes,TXK,Tiger pufferfish,Takifugu rubripes,PISCES,exact_scientific,,TRUE
+Trumpet emperor,Lethrinus miniatus,LHI,Trumpet emperor,Lethrinus miniatus,PISCES,exact_scientific,,FALSE
+Turbot,Psetta maxima,TUR,Turbot,Scophthalmus maximus,PISCES,manual_synonym,,TRUE
+White seabream,Diplodus sargus,SWA,White seabream,Diplodus sargus,PISCES,exact_scientific,,TRUE
+White trevally,Pseudocaranx dentex,TRZ,White trevally,Pseudocaranx dentex,PISCES,exact_scientific,,TRUE
+White-spotted spinefoot,Siganus canaliculatus,SCN,White-spotted spinefoot,Siganus canaliculatus,PISCES,exact_scientific,,TRUE
+Yellowback seabream,Dentex tumifrons,ENJ,Crimson seabream,Evynnis tumifrons,PISCES,manual_synonym,,FALSE
+Yellowfin seabream,Acanthopagrus latus,YWF,Yellowfin seabream,Acanthopagrus latus,PISCES,exact_scientific,,TRUE
+Yellowfin tuna,Thunnus albacares,YFT,Yellowfin tuna,Thunnus albacares,PISCES,exact_scientific,,TRUE
+Yellowtail amberjack,Seriola lalandi,YTC,Yellowtail amberjack,Seriola lalandi,PISCES,exact_scientific,,TRUE
+American cupped oyster,Crassostrea virginica,OYA,American cupped oyster,Crassostrea virginica,MOLLUSCA,exact_scientific,,TRUE
+Australian mussel,Mytilus planulatus,MYA,Australian mussel,Mytilus planulatus,MOLLUSCA,exact_scientific,,TRUE
+Banded carpet shell,Venerupis rhomboides,VNR,Banded carpet shell,Polititapes rhomboides,MOLLUSCA,manual_synonym,,FALSE
+Bear paw clam,Hippopus hippopus,HIP,Bear paw clam,Hippopus hippopus,MOLLUSCA,exact_scientific,,FALSE
+Black ark,Anadara tuberculosa,NQT,Black ark,Anadara tuberculosa,MOLLUSCA,exact_scientific,,TRUE
+Blood cockle,Anadara granosa,BLC,Blood cockle,Tegillarca granosa,MOLLUSCA,manual_synonym,,TRUE
+Blue mussel,Mytilus edulis,MUS,Blue mussel,Mytilus edulis,MOLLUSCA,exact_scientific,,TRUE
+Butter clam,Saxidomus giganteus,BCL,Butter clam,Saxidomus gigantea,MOLLUSCA,manual_spelling_variant,,TRUE
+Chilean flat oyster,Ostrea chilensis,OCH,Chilean oyster,Ostrea chilensis,MOLLUSCA,exact_scientific,,TRUE
+Chilean mussel,Mytilus chilensis,MYC,Chilean mussel,Mytilus chilensis,MOLLUSCA,exact_scientific,,TRUE
+Cholga mussel,Aulacomya ater,MSC,Cholga mussel,Aulacomya atra,MOLLUSCA,manual_spelling_variant,,TRUE
+Choro mussel,Choromytilus chorus,CHC,Choro mussel,Choromytilus chorus,MOLLUSCA,exact_scientific,,TRUE
+Common cuttlefish,Sepia officinalis,CTC,Common cuttlefish,Sepia officinalis,MOLLUSCA,exact_scientific,,FALSE
+Common edible cockle,Cerastoderma edule,COC,Common edible cockle,Cerastoderma edule,MOLLUSCA,exact_scientific,,TRUE
+Constricted tagelus,Sinonovacula constricta,SVT,Constricted tagelus,Sinonovacula constricta,MOLLUSCA,exact_scientific,,TRUE
+Diphos sanguin,Soletellina diphos,OIF,Diphos sanguin,Hiatula diphos,MOLLUSCA,manual_synonym,,TRUE
+Donax clams,Donax spp,DON,Donax clams,Donax spp,MOLLUSCA,exact_scientific,,FALSE
+European flat oyster,Ostrea edulis,OYF,European flat oyster,Ostrea edulis,MOLLUSCA,exact_scientific,,TRUE
+False abalone,Concholepas concholepas,SNE,False abalone,Concholepas concholepas,MOLLUSCA,exact_scientific,,FALSE
+Gasar cupped oyster,Crassostrea gasar,OGZ,Gasar cupped oyster,Crassostrea tulipa,MOLLUSCA,manual_synonym,,TRUE
+Globose clam,Mactra veneriformis,MTV,Globose clam,Mactra quadrangularis,MOLLUSCA,manual_commonname_match,,TRUE
+Golden carpet shell,Venerupis aurea,VNA,Golden carpet shell,Polititapes aureus,MOLLUSCA,manual_synonym,,TRUE
+Grand ark,Anadara grandis,NDN,Grand ark,Larkinia grandis,MOLLUSCA,manual_commonname_match,,TRUE
+Great Atlantic scallop,Pecten maximus,SCE,Great Atlantic scallop,Pecten maximus,MOLLUSCA,exact_scientific,,TRUE
+Great Mediterranean scallop,Pecten jacobaeus,SJA,Great Mediterranean scallop,Pecten jacobaeus,MOLLUSCA,exact_scientific,,TRUE
+Green mussel,Perna viridis,MSV,Green mussel,Perna viridis,MOLLUSCA,exact_scientific,,TRUE
+Grooved carpet shell,Ruditapes decussatus,CTG,Grooved carpet shell,Ruditapes decussatus,MOLLUSCA,exact_scientific,,TRUE
+Hooded oyster,Saccostrea cuccullata,CSC,Hooded oyster,Saccostrea cuccullata,MOLLUSCA,exact_scientific,,TRUE
+Horned turban,Turbo cornutus,TOS,Horned turban,Turbo cornutus,MOLLUSCA,exact_scientific,,FALSE
+Indian backwater oyster,Crassostrea madrasensis,OYC,Cupped oysters NEI,Crassostrea spp,MOLLUSCA,manual_genus_level_fallback,,TRUE
+Inflated ark,Scapharca broughtonii,ACB,Inflated ark,Anadara broughtonii,MOLLUSCA,manual_synonym,,TRUE
+Japanese abalone,Haliotis discus,ABJ,Japanese abalone,Haliotis discus,MOLLUSCA,exact_scientific,,TRUE
+Japanese carpet shell,Ruditapes philippinarum,CLJ,Japanese carpet shell,Ruditapes philippinarum,MOLLUSCA,exact_scientific,,TRUE
+Japanese hard clam,Meretrix lusoria,HCJ,Japanese hard clam,Meretrix lusoria,MOLLUSCA,exact_scientific,,TRUE
+Korean mussel,Mytilus coruscus,MUK,Korean mussel,Mytilus unguiculatus,MOLLUSCA,manual_commonname_match,,TRUE
+Mangrove cupped oyster,Crassostrea rhizophorae,OYM,Mangrove cupped oyster,Crassostrea rhizophorae,MOLLUSCA,exact_scientific,,TRUE
+Mediterranean mussel,Mytilus galloprovincialis,MSM,Mediterranean mussel,Mytilus galloprovincialis,MOLLUSCA,exact_scientific,,TRUE
+New Zealand mussel,Perna canaliculus,MUZ,New Zealand mussel,Perna canaliculus,MOLLUSCA,exact_scientific,,TRUE
+Northern quahog(=Hard clam),Mercenaria mercenaria,CLH,Northern quahog(=Hard clam),Mercenaria mercenaria,MOLLUSCA,exact_scientific,,TRUE
+Olympia oyster,Ostreola conchaphila,OYH,Olympia oyster,Ostrea conchaphila,MOLLUSCA,fuzzy_scientific_adist,0.9,TRUE
+Oriental cyclina,Cyclina sinensis,KNJ,Oriental cyclina,Cyclina sinensis,MOLLUSCA,exact_scientific,,TRUE
+Pacific asaphis,Asaphis violascens,FSV,Pacific asaphis,Asaphis violascens,MOLLUSCA,exact_scientific,,TRUE
+Pacific calico scallop,Argopecten ventricosus,SCH,Pacific calico scallop,Argopecten ventricosus,MOLLUSCA,exact_scientific,,TRUE
+Pacific cupped oyster,Crassostrea gigas,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,manual_synonym,,TRUE
+Pacific geoduck,Panopea generosa,GEC,Pacific geoduck,Panopea generosa,MOLLUSCA,exact_scientific,,TRUE
+Pacific horse clam,Tresus nuttallii,TQU,Pacific horse clam,Tresus nuttallii,MOLLUSCA,exact_scientific,,FALSE
+Pacific lion's paw,Lyropecten subnodosus,YKD,Pacific lion's paw,Nodipecten subnodosus,MOLLUSCA,manual_synonym,,FALSE
+Pacific littleneck clam,Protothaca staminea,PTS,Pacific littleneck clam,Leukoma staminea,MOLLUSCA,manual_synonym,,TRUE
+Peppery furrow,Scrobicularia plana,OBN,Peppery furrow,Scrobicularia plana,MOLLUSCA,exact_scientific,,TRUE
+Perlemoen abalone,Haliotis midae,ABP,Perlemoen abalone,Haliotis midae,MOLLUSCA,exact_scientific,,TRUE
+Peruvian calico scallop,Argopecten purpuratus,SCQ,Peruvian calico scallop,Argopecten purpuratus,MOLLUSCA,exact_scientific,,TRUE
+Pullet carpet shell,Venerupis pullastra,TPS,Carpet shells NEI,Ruditapes spp,MOLLUSCA,manual_family_level_fallback,,FALSE
+Queen conch,Strombus gigas,COO,Queen conch,Aliger gigas,MOLLUSCA,manual_synonym,,TRUE
+Queen scallop,Aequipecten opercularis,QSC,Queen scallop,Aequipecten opercularis,MOLLUSCA,exact_scientific,,TRUE
+Rainbow abalone,Haliotis iris,DZS,Rainbow abalone,Haliotis iris,MOLLUSCA,exact_scientific,,TRUE
+Red abalone,Haliotis rufescens,ABF,Red abalone,Haliotis rufescens,MOLLUSCA,exact_scientific,,TRUE
+River Plata mussel,Mytilus platensis,MSR,River Plata mussel,Mytilus platensis,MOLLUSCA,exact_scientific,,TRUE
+Rooster venus,Paphia gallus,FAG,Rooster venus,Protapes gallus,MOLLUSCA,manual_synonym,,FALSE
+Rough turban,Turbo setosus,UOS,Rough turban,Turbo setosus,MOLLUSCA,exact_scientific,,TRUE
+Sand gaper,Mya arenaria,CLS,Sand gaper,Mya arenaria,MOLLUSCA,exact_scientific,,TRUE
+Sea snails,Rapana spp,RPN,Sea snails,Rapana spp,MOLLUSCA,exact_scientific,,TRUE
+Slipper cupped oyster,Crassostrea iredalei,OYC,Cupped oysters NEI,Crassostrea spp,MOLLUSCA,manual_genus_level_fallback,,TRUE
+Smooth mactra,Mactra glabrata,MAG,Smooth mactra,Mactra glabrata,MOLLUSCA,exact_scientific,,FALSE
+South American rock mussel,Perna perna,MSL,South American rock mussel,Perna perna,MOLLUSCA,exact_scientific,,TRUE
+Southern Australia scallop,Pecten fumatus,SSC,Southern Australia scallop,Pecten fumatus,MOLLUSCA,exact_scientific,,FALSE
+Striped venus,Chamelea gallina,SVE,Striped venus,Chamelea gallina,MOLLUSCA,exact_scientific,,FALSE
+Sydney cupped oyster,Saccostrea commercialis,OYS,Sydney cupped oyster,Saccostrea glomerata,MOLLUSCA,manual_synonym,,FALSE
+Tuberculate abalone,Haliotis tuberculata,HLT,Tuberculate abalone,Haliotis tuberculata,MOLLUSCA,exact_scientific,,TRUE
+Variegated scallop,Chlamys varia,VSC,Variegated scallop,Mimachlamys varia,MOLLUSCA,manual_synonym,,TRUE
+Warty venus,Venus verrucosa,VEV,Warty venus,Venus verrucosa,MOLLUSCA,exact_scientific,,TRUE
+Yesso scallop,Patinopecten yessoensis,JSC,Yesso scallop,Mizuhopecten yessoensis,MOLLUSCA,manual_synonym,,TRUE
+Crocus giant clam,Tridacna crocea,DKC,Crocus giant clam,Tridacna crocea,MOLLUSCA,exact_scientific,,FALSE
+Elongate giant clam,Tridacna maxima,DKX,Elongate giant clam,Tridacna maxima,MOLLUSCA,exact_scientific,,TRUE
+Fluted giant clam,Tridacna squamosa,TDS,Fluted giant clam,Tridacna squamosa,MOLLUSCA,exact_scientific,,TRUE
+Giant clam,Tridacna gigas,TDG,Giant clam,Tridacna gigas,MOLLUSCA,exact_scientific,,FALSE
+Smooth giant clam,Tridacna derasa,TDD,Smooth giant clam,Tridacna derasa,MOLLUSCA,exact_scientific,,FALSE

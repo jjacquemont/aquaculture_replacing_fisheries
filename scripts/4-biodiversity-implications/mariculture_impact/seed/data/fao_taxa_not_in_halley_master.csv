@@ -1,0 +1,256 @@
+3A_Code,fao_name_en,scientific_name_lookup,Major_Group,ISSCAAP_Group_En,aquaculture_category_inferred
+ABX,Abalones NEI,Haliotis spp,MOLLUSCA,"Abalones, winkles, conchs",bivalves
+BLS,Anadara clams NEI,Anadara spp,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+CLR,Atlantic jackknife (= Atlantic razor clam),Ensis leei,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+MXK,Backwater hard clam,Meretrix casta,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+YMB,Bengali geloina,Polymesoda bengalensis,MOLLUSCA,Freshwater molluscs,bivalves
+PNM,Blacklip pearl oyster,Pinctada margaritifera,MOLLUSCA,"Pearls, mother-of-pearl, shells",bivalves
+YMX,Broad geloina,Polymesoda expansa,MOLLUSCA,Freshwater molluscs,bivalves
+MUJ,Californian mussel,Mytilus californianus,MOLLUSCA,Mussels,bivalves
+RQN,Commercial top,Rochia nilotica,MOLLUSCA,"Abalones, winkles, conchs",bivalves
+VUC,Corrugated venus,Venerupis corrugata,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+OYR,Cortez oyster,Crassostrea corteziensis,MOLLUSCA,Oysters,bivalves
+RAE,European razor clam,Solen marginatus,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+OST,Flat and cupped oysters NEI,Ostreidae,MOLLUSCA,Oysters,bivalves
+GAS,Gastropods NEI,Gastropoda,MOLLUSCA,"Abalones, winkles, conchs",bivalves
+QQX,Giant clams NEI,Tridacna spp,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+YEG,Guyana swamp mussel,Mytella guyanensis,MOLLUSCA,Mussels,bivalves
+MCL,Half-crenated ark,Anadara kagoshimensis,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+HCX,Hard clams NEI,Meretrix spp,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+YRD,Lion's paw,Nodipecten nodosus,MOLLUSCA,"Scallops, pectens",bivalves
+MXL,Lyrate hard clam,Meretrix lyrata,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+MAT,Mactra surf clams NEI,Mactridae,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+CLX,Marine bivalves NEI,Bivalvia,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+MOL,Marine molluscs NEI,Mollusca,MOLLUSCA,Miscellaneous marine molluscs,bivalves
+TQM,Maura pen shell,Atrina maura,MOLLUSCA,"Scallops, pectens",bivalves
+OSH,Pearl oyster shells NEI,Ex Pinctada spp,MOLLUSCA,"Pearls, mother-of-pearl, shells",bivalves
+IZX,Pearl oysters NEI,Pinctada spp,MOLLUSCA,"Pearls, mother-of-pearl, shells",bivalves
+TQY,Pen shells NEI,Atrina spp,MOLLUSCA,"Scallops, pectens",bivalves
+PTE,Penguin wing oyster,Pteria penguin,MOLLUSCA,"Pearls, mother-of-pearl, shells",bivalves
+BOY,Purple dye murex,Bolinus brandaris,MOLLUSCA,"Abalones, winkles, conchs",bivalves
+SCX,Scallops NEI,Pectinidae,MOLLUSCA,"Scallops, pectens",bivalves
+MSX,Sea mussels NEI,Mytilidae,MOLLUSCA,Mussels,bivalves
+CSI,Slipper cupped oyster,Magallana bilineata,MOLLUSCA,Oysters,bivalves
+RAZ,Solen razor clams NEI,Solen spp,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+EQI,Sword razor shell,Ensis siliqua,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+DXL,Truncate donax,Donax trunculus,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+CLV,Venus clams NEI,Veneridae,MOLLUSCA,"Clams, cockles, arkshells",bivalves
+YGX,,Polymesoda spp,MOLLUSCA,Freshwater molluscs,bivalves
+CRB,Blue crab,Callinectes sapidus,CRUSTACEA,"Crabs, sea-spiders",crustaceans
+YLU,Blunt slipper lobster,Scyllarides squammosus,CRUSTACEA,"Lobsters, spiny-rock lobsters",crustaceans
+AJM,Brine shrimps NEI,Artemia spp,CRUSTACEA,Miscellaneous marine crustaceans,crustaceans
+CAL,Callinectes swimcrabs NEI,Callinectes spp,CRUSTACEA,"Crabs, sea-spiders",crustaceans
+KPM,Clown crab,Carpilius maculatus,CRUSTACEA,"Crabs, sea-spiders",crustaceans
+FCX,Freshwater crustaceans NEI,Crustacea,CRUSTACEA,Freshwater crustaceans,crustaceans
+PRF,Giant river prawn,Macrobrachium rosenbergii,CRUSTACEA,Freshwater crustaceans,crustaceans
+YAR,Green mud crab,Scylla paramamosain,CRUSTACEA,"Crabs, sea-spiders",crustaceans
+LOJ,Longlegged spiny lobster,Panulirus longipes,CRUSTACEA,"Lobsters, spiny-rock lobsters",crustaceans
+CRA,Marine crabs NEI,Brachyura,CRUSTACEA,"Crabs, sea-spiders",crustaceans
+CRU,Marine crustaceans NEI,Crustacea,CRUSTACEA,Miscellaneous marine crustaceans,crustaceans
+CMR,Mediterranean shore crab,Carcinus aestuarii,CRUSTACEA,"Crabs, sea-spiders",crustaceans
+NUT,Mexican spiny lobster,Panulirus interruptus,CRUSTACEA,"Lobsters, spiny-rock lobsters",crustaceans
+NUR,Ornate spiny lobster,Panulirus ornatus,CRUSTACEA,"Lobsters, spiny-rock lobsters",crustaceans
+CRS,Portunus swimcrabs NEI,Portunus spp,CRUSTACEA,"Crabs, sea-spiders",crustaceans
+KCD,Red king crab,Paralithodes camtschaticus,CRUSTACEA,"King crabs, squat-lobsters",crustaceans
+LOK,Scalloped spiny lobster,Panulirus homarus,CRUSTACEA,"Lobsters, spiny-rock lobsters",crustaceans
+MJN,Smalleyed squillid mantis shrimp,Miyakella nepa,CRUSTACEA,Miscellaneous marine crustaceans,crustaceans
+SQY,Squillids NEI,Squillidae,CRUSTACEA,Miscellaneous marine crustaceans,crustaceans
+SLV,Tropical spiny lobsters NEI,Panulirus spp,CRUSTACEA,"Lobsters, spiny-rock lobsters",crustaceans
+YUX,,Scylla spp,CRUSTACEA,"Crabs, sea-spiders",crustaceans
+SWX,Algae NEI,Algae,PLANTAE AQUATICAE,Miscellaneous aquatic plants,other marine finfish
+AMX,Amberjacks NEI,Seriola spp,PISCES,Miscellaneous pelagic fishes,other marine finfish
+INV,Aquatic invertebrates NEI,Invertebrata,INVERTEBRATA AQUATICA,Miscellaneous aquatic invertebrates,other marine finfish
+APL,Aquatic plants NEI,Plantae aquaticae,PLANTAE AQUATICAE,Miscellaneous aquatic plants,other marine finfish
+SSX,Ascidiaceans NEI,Ascidiacea,INVERTEBRATA AQUATICA,Sea-squirts and other tunicates,other marine finfish
+HSR,Atipa,Hoplosternum littorale,PISCES,Miscellaneous freshwater fishes,other marine finfish
+AJC,Babberlocks,Alaria esculenta,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+CSR,Bagrid catfish,Chrysichthys nigrodigitatus,PISCES,Miscellaneous freshwater fishes,other marine finfish
+EFY,Banded grouper,Epinephelus amblycephalus,PISCES,Miscellaneous coastal fishes,other marine finfish
+QOF,Barcoo grunter,Scortum barcoo,PISCES,Miscellaneous freshwater fishes,other marine finfish
+EWV,Barred-chest grouper,Epinephelus faveatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+BAX,Bastard halibuts NEI,Paralichthys spp,PISCES,"Flounders, halibuts, soles",other marine finfish
+NXU,Black jack,Caranx lugubris,PISCES,Miscellaneous pelagic fishes,other marine finfish
+POB,Black pomfret,Parastromateus niger,PISCES,Miscellaneous pelagic fishes,other marine finfish
+EPG,Black snook,Centropomus nigrescens,PISCES,Miscellaneous coastal fishes,other marine finfish
+RNJ,Blackbanded trevally,Seriolina nigrofasciata,PISCES,Miscellaneous pelagic fishes,other marine finfish
+SAH,Blackchin tilapia,Sarotherodon melanotheron,PISCES,Tilapias and other cichlids,other marine finfish
+EML,Blacksaddled coralgrouper,Plectropomus laevis,PISCES,Miscellaneous coastal fishes,other marine finfish
+LJV,Blacktail snapper,Lutjanus fulvus,PISCES,Miscellaneous coastal fishes,other marine finfish
+EEA,Blacktip grouper,Epinephelus fasciatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+ARM,Blow lugworm,Arenicola marina,INVERTEBRATA AQUATICA,Miscellaneous aquatic invertebrates,other marine finfish
+NGY,Bludger,Turrum gymnostethus,PISCES,Miscellaneous pelagic fishes,other marine finfish
+KYC,Blue sea chub,Kyphosus cinerascens,PISCES,Miscellaneous coastal fishes,other marine finfish
+NXM,Bluefin trevally,Caranx melampygus,PISCES,Miscellaneous pelagic fishes,other marine finfish
+VMH,Bluespot mullet,Crenimugil seheli,PISCES,Miscellaneous coastal fishes,other marine finfish
+BSC,Bluespotted seabream,Pagrus caeruleostictus,PISCES,Miscellaneous coastal fishes,other marine finfish
+CXT,Bluespotted trevally,Caranx bucculentus,PISCES,Miscellaneous pelagic fishes,other marine finfish
+BOF,Bonefish,Albula vulpes,PISCES,Miscellaneous coastal fishes,other marine finfish
+NXP,Brassy trevally,Caranx papuensis,PISCES,Miscellaneous pelagic fishes,other marine finfish
+SWB,Brown algae,Phaeophyceae,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+YSF,California flounder,Paralichthys californicus,PISCES,"Flounders, halibuts, soles",other marine finfish
+CAU,Caulerpa seaweeds,Caulerpa spp,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+CHX,Cichlasoma NEI,Cichlasoma spp,PISCES,Tilapias and other cichlids,other marine finfish
+CTO,Clarias catfishes NEI,Clarias spp,PISCES,Miscellaneous freshwater fishes,other marine finfish
+KQR,Coarse seagrape,Caulerpa racemosa,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+FCP,Common carp,Cyprinus carpio,PISCES,"Carps, barbels and other cyprinids",other marine finfish
+EIF,Convict grouper,Hyporthodus septemfasciatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+IAG,Corvina drum,Cilus gilberti,PISCES,Miscellaneous coastal fishes,other marine finfish
+EMA,Cottoni seaweed,Kappaphycus alvarezii,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+EBP,Dark green nori,Ulva prolifera,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+KUE,Deep-water redfish,Actinopyga echinites,INVERTEBRATA AQUATICA,Sea-urchins and other echinoderms,other marine finfish
+ETC,Deepwater longtail red snapper,Etelis coruscans,PISCES,Miscellaneous coastal fishes,other marine finfish
+ERA,Desert dace,Eremichthys acros,PISCES,"Carps, barbels and other cyprinids",other marine finfish
+EFK,Duskytail grouper,Epinephelus bleekeri,PISCES,Miscellaneous coastal fishes,other marine finfish
+EMX,Eucheuma seaweeds NEI,Eucheuma spp,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+FFX,"Filefishes, leatherjackets NEI",Monacanthidae,PISCES,Miscellaneous coastal fishes,other marine finfish
+RIE,Fine flounder,Paralichthys adspersus,PISCES,"Flounders, halibuts, soles",other marine finfish
+FIN,Finfishes NEI,Actinopterygii,PISCES,Marine fishes not identified,other marine finfish
+FLX,Flatfishes NEI,Pleuronectiformes,PISCES,"Flounders, halibuts, soles",other marine finfish
+EZO,Foursaddle grouper,Epinephelus spilotoceps,PISCES,Miscellaneous coastal fishes,other marine finfish
+KII,Fragile codium,Codium fragile,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+FRF,Freshwater fishes NEI,Osteichthyes,PISCES,Miscellaneous freshwater fishes,other marine finfish
+GQB,Fusiform sargassum,Sargassum fusiforme,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+MXY,Giant kelp,Macrocystis pyrifera,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+MGA,Golden grey mullet,Chelon auratus,PISCES,Miscellaneous coastal fishes,other marine finfish
+IGI,Golden-lined spinefoot,Siganus lineatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+GLS,Gracilaria seaweeds,Gracilaria spp,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+FCG,Grass carp(=White amur),Ctenopharyngodon idella,PISCES,"Carps, barbels and other cyprinids",other marine finfish
+SWG,Green algae,Chlorophyceae,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+MTN,Green laver,Monostroma nitidum,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+KQT,Green sea feather,Caulerpa sertularioides,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+TUG,Green turtle,Chelonia mydas,"AMPHIBIA, REPTILIA",Turtles,other marine finfish
+LZI,Greenback mullet,Planiliza subviridis,PISCES,Miscellaneous coastal fishes,other marine finfish
+GPX,Groupers NEI,Epinephelus spp,PISCES,Miscellaneous coastal fishes,other marine finfish
+BSX,"Groupers, seabasses NEI",Serranidae,PISCES,Miscellaneous coastal fishes,other marine finfish
+GRX,"Grunts, sweetlips NEI",Haemulidae (=Pomadasyidae),PISCES,Miscellaneous coastal fishes,other marine finfish
+FGB,"Gudgeons, sleepers NEI",Eleotridae,PISCES,Miscellaneous freshwater fishes,other marine finfish
+IEW,Harry hotlips,Plectorhinchus gibbosus,PISCES,Miscellaneous coastal fishes,other marine finfish
+CEW,Hawaiian ladyfish,Elops hawaiensis,PISCES,Miscellaneous coastal fishes,other marine finfish
+EMW,Highfin coralgrouper,Plectropomus oligacanthus,PISCES,Miscellaneous coastal fishes,other marine finfish
+EEC,Highfin grouper,Epinephelus maculatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+LZJ,Humphead snapper,Lutjanus sanguineus,PISCES,Miscellaneous coastal fishes,other marine finfish
+TAI,Indo-Pacific tarpon,Megalops cyprinoides,PISCES,Miscellaneous coastal fishes,other marine finfish
+FIS,Indonesian snakehead,Channa micropeltes,PISCES,Miscellaneous freshwater fishes,other marine finfish
+JAX,Jack and horse mackerels NEI,Trachurus spp,PISCES,Miscellaneous pelagic fishes,other marine finfish
+TRE,"Jacks, crevalles NEI",Caranx spp,PISCES,Miscellaneous pelagic fishes,other marine finfish
+ELJ,Japanese eel,Anguilla japonica,PISCES,River eels,other marine finfish
+GDY,Japanese isinglass,Gelidium amansii,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+LNJ,Japanese kelp,Saccharina japonica,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+CUJ,Japanese sea cucumber,Apostichopus japonicus,INVERTEBRATA AQUATICA,Sea-urchins and other echinoderms,other marine finfish
+LAZ,Kelps NEI,Laminariaceae,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+WVI,King ragworm,Alitta virens (formerly Nereis virens),INVERTEBRATA AQUATICA,Miscellaneous aquatic invertebrates,other marine finfish
+MPS,Largemouth black bass,Micropterus salmoides,PISCES,Miscellaneous freshwater fishes,other marine finfish
+PRT,Laver (Nori),Pyropia tenera,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+MUB,Lebranche mullet,Mugil liza,PISCES,Miscellaneous coastal fishes,other marine finfish
+LEF,Lefteye flounders NEI,Bothidae,PISCES,"Flounders, halibuts, soles",other marine finfish
+SBQ,Leister,Sarcothalia crispata,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+EMO,Leopard coralgrouper,Plectropomus leopardus,PISCES,Miscellaneous coastal fishes,other marine finfish
+NGR,Longfin trevally,Atropus armatus,PISCES,Miscellaneous pelagic fishes,other marine finfish
+NGH,Longnose trevally,Platycaranx chrysophrys,PISCES,Miscellaneous pelagic fishes,other marine finfish
+MCS,Longrayed whiptail,Coryphaenoides subserrulatus,PISCES,"Cods, hakes, haddocks",other marine finfish
+EWW,Longspine grouper,Epinephelus longispinis,PISCES,Miscellaneous coastal fishes,other marine finfish
+MZZ,Marine fishes NEI,Actinopterygii,PISCES,Marine fishes not identified,other marine finfish
+GCA,Masked grouper,Gracila albomarginata,PISCES,Miscellaneous coastal fishes,other marine finfish
+PKF,Minstrel sweetlips,Plectorhinchus schotaf,PISCES,Miscellaneous coastal fishes,other marine finfish
+GDJ,"Mojarras, etc. NEI",Gerreidae,PISCES,Miscellaneous coastal fishes,other marine finfish
+IGF,Mottled spinefoot,Siganus fuscescens,PISCES,Miscellaneous coastal fishes,other marine finfish
+TLM,Mozambique tilapia,Oreochromis mossambicus,PISCES,Tilapias and other cichlids,other marine finfish
+MUL,Mullets NEI,Mugilidae,PISCES,Miscellaneous coastal fishes,other marine finfish
+TLN,Nile tilapia,Oreochromis niloticus,PISCES,Tilapias and other cichlids,other marine finfish
+FYS,Nori NEI,Porphyra spp,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+OCZ,Octopuses NEI,Octopus spp,MOLLUSCA,"Squids, cuttlefishes, octopuses",other marine finfish
+MAS,Pacific chub mackerel,Scomber japonicus,PISCES,Miscellaneous pelagic fishes,other marine finfish
+CFF,Peacock hind,Cephalopholis argus,PISCES,Miscellaneous coastal fishes,other marine finfish
+TNF,Permit,Trachinotus falcatus,PISCES,Miscellaneous pelagic fishes,other marine finfish
+CBT,Philippine catfish,Clarias batrachus,PISCES,Miscellaneous freshwater fishes,other marine finfish
+POP,Pompano,Trachinotus ovatus,PISCES,Miscellaneous pelagic fishes,other marine finfish
+SBX,"Porgies, seabreams NEI",Sparidae,PISCES,Miscellaneous coastal fishes,other marine finfish
+TXV,Pufferfishes NEI,Takifugu spp,PISCES,Miscellaneous coastal fishes,other marine finfish
+SWR,Red algae,Rhodophyta,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+CUC,Red cusk-eel,Genypterus chilensis,PISCES,Miscellaneous demersal fishes,other marine finfish
+HYZ,Red oyas,Halocynthia roretzi,INVERTEBRATA AQUATICA,Sea-squirts and other tunicates,other marine finfish
+REA,Redbanded seabream,Pagrus auriga,PISCES,Miscellaneous coastal fishes,other marine finfish
+PLZ,Righteye flounders NEI,Pleuronectidae,PISCES,"Flounders, halibuts, soles",other marine finfish
+ELX,River eels NEI,Anguilla spp,PISCES,River eels,other marine finfish
+TLL,Sabaki tilapia,Oreochromis spilurus,PISCES,Tilapias and other cichlids,other marine finfish
+HFC,Sandfish,Holothuria scabra,INVERTEBRATA AQUATICA,Sea-urchins and other echinoderms,other marine finfish
+SCO,"Scorpionfishes, redfishes NEI",Scorpaenidae,PISCES,Miscellaneous demersal fishes,other marine finfish
+LQX,Sea belt,Saccharina latissima,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+CAX,Sea catfishes NEI,Ariidae,PISCES,Miscellaneous coastal fishes,other marine finfish
+CUX,Sea cucumbers NEI,Holothuroidea,INVERTEBRATA AQUATICA,Sea-urchins and other echinoderms,other marine finfish
+UVU,Sea lettuce,Ulva lactuca,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+UYH,Sea lettuces NEI,Ulva spp,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+ULQ,Sea spirulina,Spirulina subsalsa,PLANTAE AQUATICAE,Miscellaneous aquatic plants,other marine finfish
+URC,Sea urchins NEI,Strongylocentrotus spp,INVERTEBRATA AQUATICA,Sea-urchins and other echinoderms,other marine finfish
+IUU,Shoemaker spinefoot,Siganus sutor,PISCES,Miscellaneous coastal fishes,other marine finfish
+PTG,Silver barb,Barbonymus gonionotus,PISCES,"Carps, barbels and other cyprinids",other marine finfish
+GRL,Silver grunt,Pomadasys argenteus,PISCES,Miscellaneous coastal fishes,other marine finfish
+GJK,Skottsberg's gigartina,Gigartina skottsbergii,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+GZG,Slender wart weed,Gracilaria gracilis,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+KQE,Small seagrape,Caulerpa lentillifera,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+TEU,Small-scaled terapon,Terapon puta,PISCES,Miscellaneous coastal fishes,other marine finfish
+FSN,Snakeheads(=Murrels) NEI,Channa spp,PISCES,Miscellaneous freshwater fishes,other marine finfish
+SNA,Snappers NEI,Lutjanus spp,PISCES,Miscellaneous coastal fishes,other marine finfish
+SNX,"Snappers, jobfishes NEI",Lutjanidae,PISCES,Miscellaneous coastal fishes,other marine finfish
+ROB,Snooks(=Robalos) NEI,Centropomus spp,PISCES,Miscellaneous coastal fishes,other marine finfish
+SOX,Soles NEI,Soleidae,PISCES,"Flounders, halibuts, soles",other marine finfish
+SNC,Southern red snapper,Lutjanus purpureus,PISCES,Miscellaneous coastal fishes,other marine finfish
+EPY,Speckled blue grouper,Epinephelus cyanopodus,PISCES,Miscellaneous coastal fishes,other marine finfish
+SPI,Spinefeet(=Rabbitfishes) NEI,Siganus spp,PISCES,Miscellaneous coastal fishes,other marine finfish
+EMI,Spiny eucheuma,Eucheuma denticulatum,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+SIZ,Spirulina NEI,Spirulina spp,PLANTAE AQUATICAE,Miscellaneous aquatic plants,other marine finfish
+LJS,Spotted rose snapper,Lutjanus guttatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+TFG,Spotted scat,Scatophagus argus,PISCES,Miscellaneous coastal fishes,other marine finfish
+ESW,Spotty-face anchovy,Stolephorus waitei,PISCES,"Herrings, sardines, anchovies",other marine finfish
+EME,Squaretail coralgrouper,Plectropomus areolatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+IGA,Streamlined spinefoot,Siganus argenteus,PISCES,Miscellaneous coastal fishes,other marine finfish
+STB,Striped bass,Morone saxatilis,PISCES,Miscellaneous diadromous fishes,other marine finfish
+STU,Sturgeons NEI,Acipenseridae,PISCES,"Sturgeons, paddlefishes",other marine finfish
+FLS,Summer flounder,Paralichthys dentatus,PISCES,"Flounders, halibuts, soles",other marine finfish
+LQD,Tangle,Laminaria digitata,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+EPS,Tarpon snook,Centropomus pectinatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+MGC,Thinlip grey mullet,Chelon ramada,PISCES,Miscellaneous coastal fishes,other marine finfish
+EXF,"Tiger-dragon grouper, hybrid",Epinephelus fuscoguttatus x E. lanceolatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+TLP,Tilapias NEI,Oreochromis spp,PISCES,Tilapias and other cichlids,other marine finfish
+WEM,Totoaba,Totoaba macdonaldi,PISCES,Miscellaneous coastal fishes,other marine finfish
+AAB,Twobar seabream,Acanthopagrus bifasciatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+UDP,Wakame,Undaria pinnatifida,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+GXO,Warty gracilaria,Gracilariopsis longissima,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+WKX,Weakfishes NEI,Cynoscion spp,PISCES,Miscellaneous coastal fishes,other marine finfish
+GPW,White grouper,Epinephelus aeneus,PISCES,Miscellaneous coastal fishes,other marine finfish
+WEW,White weakfish,Atractoscion nobilis,PISCES,Miscellaneous coastal fishes,other marine finfish
+VRA,White-edged lyretail,Variola albimarginata,PISCES,Miscellaneous coastal fishes,other marine finfish
+CKM,Whitemouth croaker,Micropogonias furnieri,PISCES,Miscellaneous coastal fishes,other marine finfish
+NGU,Yellowspotted trevally,Turrum fulvoguttatum,PISCES,Miscellaneous pelagic fishes,other marine finfish
+UKI,,Eucheumatopsis isiformis,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+RQU,,Rhopilema esculentum,INVERTEBRATA AQUATICA,Miscellaneous aquatic invertebrates,other marine finfish
+QWX,,Sargassum spp,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+MGS,,Mugil spp,PISCES,Miscellaneous coastal fishes,other marine finfish
+OLF,,Oplegnathus fasciatus,PISCES,Miscellaneous coastal fishes,other marine finfish
+UEC,,Capsosiphon fulvescens,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+JZT,,Meristotheca senegalense,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+UNI,,Dunaliella salina,PLANTAE AQUATICAE,Green seaweeds,other marine finfish
+DOK,,Cladosiphon okamuranus,PLANTAE AQUATICAE,Brown seaweeds,other marine finfish
+KDM,,Chondracanthus chamissoi,PLANTAE AQUATICAE,Red seaweeds,other marine finfish
+BMZ,,Mystus nigriceps,PISCES,Miscellaneous freshwater fishes,other marine finfish
+BGX,,Pomadasys spp,PISCES,Miscellaneous coastal fishes,other marine finfish
+SOO,,Solea spp,PISCES,"Flounders, halibuts, soles",other marine finfish
+ULX,,Limnospira maxima,PLANTAE AQUATICAE,Miscellaneous aquatic plants,other marine finfish
+PLN,European whitefish,Coregonus lavaretus,PISCES,"Salmons, trouts, smelts",salmonids
+PIN,Pink(=Humpback) salmon,Oncorhynchus gorbuscha,PISCES,"Salmons, trouts, smelts",salmonids
+SLZ,Salmonids NEI,Salmonidae,PISCES,"Salmons, trouts, smelts",salmonids
+SLX,Salmonoids NEI,Salmoniformes (=Salmonoidei),PISCES,"Salmons, trouts, smelts",salmonids
+TRO,Trouts NEI,Salmo spp,PISCES,"Salmons, trouts, smelts",salmonids
+TPQ,Coarse shrimp,Megokris granulosus,CRUSTACEA,"Shrimps, prawns",shrimps
+CPR,Common prawn,Palaemon serratus,CRUSTACEA,"Shrimps, prawns",shrimps
+MPE,Greasyback shrimp,Metapenaeus ensis,CRUSTACEA,"Shrimps, prawns",shrimps
+EKN,Jawla paste shrimp,Acetes indicus,CRUSTACEA,"Shrimps, prawns",shrimps
+MET,Metapenaeus shrimps NEI,Metapenaeus spp,CRUSTACEA,"Shrimps, prawns",shrimps
+DCP,Natantian decapods NEI,Natantia,CRUSTACEA,"Shrimps, prawns",shrimps
+ABS,Northern brown shrimp,Penaeus aztecus,CRUSTACEA,"Shrimps, prawns",shrimps
+NMU,Northern velvet shrimp,Metapenaeopsis novaeguineae,CRUSTACEA,"Shrimps, prawns",shrimps
+PEN,Penaeus shrimps NEI,Penaeus spp,CRUSTACEA,"Shrimps, prawns",shrimps
+PNU,Southern brown shrimp,Penaeus subtilis,CRUSTACEA,"Shrimps, prawns",shrimps
+PNT,Southern white shrimp,Penaeus schmitti,CRUSTACEA,"Shrimps, prawns",shrimps
+MPN,Speckled shrimp,Metapenaeus monoceros,CRUSTACEA,"Shrimps, prawns",shrimps
+MJB,Whiskered velvet shrimp,Metapenaeopsis barbata,CRUSTACEA,"Shrimps, prawns",shrimps

@@ -1,0 +1,204 @@
+Common name,Scientific name,Family,Taxon,Type,Catch,RAM,Cmsy,Overexploited,aquaculture_category
+Atlantic ditch shrimp,Palaemonetes varians,Palaemondiae,crustacean,CBA,,,,,crustaceans
+Banana prawn,Penaeus merguiensis,Penaeidae,crustacean,DA,*,,*,*,shrimps
+Blue shrimp,Penaeus stylirostris,Penaeidae,crustacean,CBA,*,,*,*,shrimps
+Blue swimming crab,Portunus pelagicus,Portunida,crustacean,CBA,*,,*,*,crustaceans
+Brine shrimp,Artemia salina,Artemiidae,crustacean,CBA,*,,,,crustaceans
+Brown tiger prawn,Penaeus esculentus,Penaeidae,crustacean,CBA,,,,,shrimps
+Caramote prawn,Penaeus kerathurus,Penaeidae,crustacean,CBA,*,,*,*,shrimps
+Caribbean spiny lobster,Panulirus argus,Palinuridae,crustacean,CBA,*,,*,,crustaceans
+Eastern king prawn,Penaeus plebejus,Penaeidae,crustacean,CBA,,,,,shrimps
+Flathead lobster,Thenus orientalis,Scyllaridae,crustacean,CBA,*,,*,,crustaceans
+Fleshy prawn,Penaeus chinensis,Penaeidae,crustacean,DA,*,,*,*,shrimps
+Gazami crab,Portunus trituberculatus,Portunida,crustacean,CBA,*,,*,*,crustaceans
+Giant tiger prawn,Penaeus monodon,Penaeidae,crustacean,DA,*,,*,*,shrimps
+Green crab,Carcinus maenas,Portunida,crustacean,CBA,*,,,,crustaceans
+Indian white prawn,Penaeus indicus,Penaeidae,crustacean,DA,,,,,shrimps
+Indo-Pacific swamp crab,Scylla serrata,Portunida,crustacean,DA,*,,*,*,crustaceans
+Japanese spiny lobster,Panulirus japonicus,Palinuridae,crustacean,CBA,,,,,crustaceans
+Kuruma prawn,Penaeus japonicus,Penaeidae,crustacean,DA,*,,*,,shrimps
+Mud spiny lobster,Panulirus polyphagus,Palinuridae,crustacean,CBA,,,,,crustaceans
+Northern white shrimp,Penaeus setiferus,Penaeidae,crustacean,CBA,*,,*,,shrimps
+Orange mud crab,Scylla olivacea,Portunida,crustacean,CBA,,,,,crustaceans
+Spinous spider crab,Maja squinado,Majidae,crustacean,CBA,*,,*,,crustaceans
+Whiteleg shrimp,Penaeus vannamei,Penaeidae,crustacean,DA,*,,*,*,shrimps
+Arctic char,Salvelinus alpinus,Salmondiae,finfish,DA,*,,,,salmonids
+Areolate grouper,Epinephelus areolatus,Serranidae,finfish,CBA,*,,,,other marine finfish
+Atlantic bluefin tuna,Thunnus thynnus,Scombridae,finfish,CBA,*,*,*,*,tunas
+Atlantic cod,Gadus morhua,Gadidae,finfish,DA,*,*,*,,other marine finfish
+Atlantic halibut,Hippoglossus hippoglossus,Pleuronectidae,finfish,DA,*,,*,*,other marine finfish
+Atlantic salmon,Salmo salar,Salmondiae,finfish,DA,*,,,,salmonids
+Atlantic spadefish,Chaetodipterus faber,Ephippidae,finfish,CBA,,,,,other marine finfish
+Atlantic wolffish,Anarhichas lupus,Anarhichadidae,finfish,CBA,*,,*,*,other marine finfish
+Barramundi(=Giant seaperch),Lates calcarifer,Centropomidae,finfish,DA,*,,*,*,other marine finfish
+Bastard halibut,Paralichthys olivaceus,Paralichthydae,finfish,DA,*,*,*,,other marine finfish
+Big-scale sand smelt,Atherina boyeri,Atherinidae,finfish,CBA,*,,*,,other marine finfish
+Bigeye trevally,Caranx sexfasciatus,Carangidae,finfish,CBA,*,,,,other marine finfish
+Black grouper,Mycteroperca bonaci,Serranidae,finfish,CBA,*,,,,other marine finfish
+Blackhead seabream,Acanthopagrus schlegeli,Sparidae,finfish,DA,*,,,,other marine finfish
+Blackspot(=red) seabream,Pagellus bogaraveo,Sparidae,finfish,DA,*,,*,,other marine finfish
+Brown-marbled grouper,Epinephelus fuscoguttatus,Serranidae,finfish,CBA,*,,,,other marine finfish
+Chinook(=Spring=King) salmon,Oncorhynchus tshawytscha,Salmondiae,finfish,DA,*,,*,,salmonids
+Chum(=Keta=Dog) salmon,Oncorhynchus keta,Salmondiae,finfish,DA,*,,*,*,salmonids
+Cobia,Rachycentron canadum,Rachtcentridae,finfish,DA,*,,*,*,other marine finfish
+Coho(=Silver) salmon,Oncorhynchus kisutch,Salmondiae,finfish,DA,*,,*,*,salmonids
+Common dentex,Dentex dentex,Sparidae,finfish,CBA,*,,*,*,other marine finfish
+Common pandora,Pagellus erythrinus,Sparidae,finfish,CBA,*,,*,*,other marine finfish
+Common snook,Centropomus undecimalis,Centropomidae,finfish,CBA,*,,*,*,other marine finfish
+Common sole,Solea solea,Soleidae,finfish,CBA,*,*,*,*,other marine finfish
+Common two-banded seabream,Diplodus vulgaris,Sparidae,finfish,CBA,*,,,,other marine finfish
+Crevalle jack,Caranx hippos,Carangidae,finfish,CBA,*,,*,*,other marine finfish
+Crimson seabream,Evynnis japonica,Sparidae,finfish,CBA,,,,,other marine finfish
+Crimson snapper,Lutjanus erythropterus,Lutjanidae,finfish,CBA,,,,,other marine finfish
+Daggertooth pike conger,Muraenesox cinereus,Muraenesocidae,finfish,CBA,*,,*,*,other marine finfish
+Dotted gizzard shad,Konosirus punctatus,Clupeidae,finfish,CBA,*,,*,,other marine finfish
+Emperor red snapper,Lutjanus sebae,Lutjanidae,finfish,CBA,,,,,other marine finfish
+European eel,Anguilla anguilla,Anguillidae,finfish,CBA,*,,*,,other marine finfish
+European flounder,Platichthys flesus,Pleuronectidae,finfish,CBA,*,,*,,other marine finfish
+European seabass,Dicentrarchus labrax,Moronidae,finfish,DA,*,*,*,,other marine finfish
+Flathead grey mullet,Mugil cephalus,Mugilidae,finfish,DA,*,,*,*,other marine finfish
+Florida pompano,Trachinotus carolinus,Carangidae,finfish,CBA,*,,,,other marine finfish
+Fourfinger threadfin,Eleutheronema tetradactylum,Polynemidae,finfish,CBA,*,,*,,other marine finfish
+Giant grouper,Epinephelus lanceolatus,Serranidae,finfish,CBA,,,,,other marine finfish
+Giant trevally,Caranx ignobilis,Carangidae,finfish,CBA,*,,*,*,other marine finfish
+Gilthead seabream,Sparus aurata,Sparidae,finfish,DA,*,,*,,other marine finfish
+Golden trevally,Gnathanodon speciosus,Carangidae,finfish,CBA,*,,*,,other marine finfish
+Goldlined seabream,Rhabdosargus sarba,Sparidae,finfish,CBA,,,,,other marine finfish
+Goldsilk seabream,Acanthopagrus berda,Sparidae,finfish,CBA,*,,,,other marine finfish
+Greasy grouper,Epinephelus tauvina,Serranidae,finfish,CBA,*,,,,other marine finfish
+Greater amberjack,Seriola dumerili,Carangidae,finfish,CBA,*,*,,,other marine finfish
+Green humphead parrotfish,Bolbometopon muricatum,Scaridae,finfish,CBA,*,,,,other marine finfish
+Haddock,Melanogrammus aeglefinus,Gadidae,finfish,CBA,*,*,*,*,other marine finfish
+Hong Kong grouper,Epinephelus akaara,Serranidae,finfish,CBA,,,,,other marine finfish
+Humpback grouper,Cromileptes altivelis,Serranidae,finfish,CBA,*,,,,other marine finfish
+Japanese amberjack,Seriola quinqueradiata,Carangidae,finfish,CBA,,,,,other marine finfish
+Japanese jack mackerel,Trachurus japonicus,Carangidae,finfish,CBA,*,*,*,*,other marine finfish
+Japanese meagre,Argyrosomus japonicus,Sciaenidae,finfish,CBA,,,,,other marine finfish
+Japanese seabass,Lateolabrax japonicus,Lateolabracidae,finfish,DA,*,,*,,other marine finfish
+Japanese seabream,Pagrus major,Sparidae,finfish,CBA,,,,,other marine finfish
+John's snapper,Lutjanus johnii,Lutjanidae,finfish,CBA,*,,*,,other marine finfish
+Korean rockfish,Sebastes schlegeli,Scorpaenidae,finfish,DA,,,,,other marine finfish
+Large yellow croaker,Larimichthys croceus,Sciaenidae,finfish,DA,*,,*,*,other marine finfish
+Longfin yellowtail,Seriola rivoliana,Carangidae,finfish,CBA,*,,,,other marine finfish
+Malabar blood snapper,Lutjanus malabaricus,Lutjanidae,finfish,CBA,*,,,,other marine finfish
+Malabar grouper,Epinephelus malabaricus,Serranidae,finfish,CBA,,,,,other marine finfish
+Malabar trevally,Carangoides malabaricus,Carangidae,finfish,CBA,*,,,,other marine finfish
+Mangrove red snapper,Lutjanus argentimaculatus,Lutjanidae,finfish,CBA,*,,*,*,other marine finfish
+Marbled spinefoot,Siganus rivulatus,Siganidae,finfish,CBA,*,,,,other marine finfish
+Masu(=Cherry) salmon,Oncorhynchus masou,Salmondiae,finfish,CBA,*,,*,,salmonids
+Meagre,Argyrosomus regius,Sciaenidae,finfish,DA,*,,*,*,other marine finfish
+Mi-iuy (brown) croaker,Miichthys miiuy,Sciaenidae,finfish,CBA,*,,,,other marine finfish
+Milkfish,Chanos chanos,Chanidae,finfish,DA,*,,*,*,other marine finfish
+Okhotsk atka mackerel,Pleurogrammus azonus,Hexagrammidae,finfish,CBA,*,,*,,other marine finfish
+Orange-spotted grouper,Epinephelus coioides,Serranidae,finfish,CBA,*,,*,*,other marine finfish
+Orbicular batfish,Platax orbicularis,Ephippidae,finfish,CBA,,,,,other marine finfish
+Pacific bluefin tuna,Thunnus orientalis,Scombridae,finfish,CBA,*,*,*,,tunas
+Papuan black snapper,Lutjanus goldiei,Lutjanidae,finfish,CBA,,,,,other marine finfish
+Pink dentex,Dentex gibbosus,Sparidae,finfish,CBA,*,,,,other marine finfish
+Pollack,Pollachius pollachius,Gadidae,finfish,CBA,*,,*,*,other marine finfish
+Rainbow trout,Oncorhynchus mykiss,Salmondiae,finfish,DA,*,,,,salmonids
+Red drum,Sciaenops ocellatus,Sciaenidae,finfish,DA,*,,,,other marine finfish
+Red porgy,Pagrus pagrus,Sparidae,finfish,DA,*,*,*,*,other marine finfish
+Russell's snapper,Lutjanus russelli,Lutjanidae,finfish,CBA,,,,,other marine finfish
+Sea trout,Salmo trutta,Salmondiae,finfish,DA,*,,,,salmonids
+Senegalese sole,Solea senegalensis,Soleidae,finfish,CBA,*,,,,other marine finfish
+Sharpsnout seabream,Diplodus puntazzo,Sparidae,finfish,DA,*,,,,other marine finfish
+Shi drum,Umbrina cirrosa,Sciaenidae,finfish,CBA,*,,,,other marine finfish
+Silver seabream,Pagrus auratus,Sparidae,finfish,DA,*,,*,*,other marine finfish
+Sixfinger threadfin,Polydactylus sexfilis,Polynemidae,finfish,CBA,,,,,other marine finfish
+Snubnose pompano,Trachinotus blochii,Carangidae,finfish,DA,*,,,,other marine finfish
+Sobaity seabream,Sparidentex hasta,Sparidae,finfish,CBA,*,,,,other marine finfish
+Sockeye(=Red) salmon,Oncorhynchus nerka,Salmondiae,finfish,CBA,*,,*,*,salmonids
+Southern bluefin tuna,Thunnus maccoyii,Scombridae,finfish,CBA,*,*,*,*,tunas
+Spotted coralgrouper,Plectropomus maculatus,Serranidae,finfish,CBA,,,,,other marine finfish
+Spotted seabass,Dicentrarchus punctatus,Moronidae,finfish,CBA,*,,,,other marine finfish
+Spotted wolffish,Anarhichas minor,Anarhichadidae,finfish,DA,*,,*,*,other marine finfish
+Streaked spinefoot,Siganus javus,Siganidae,finfish,CBA,,,,,other marine finfish
+"Striped bass, hybrid",Morone chrysops x M. saxatilis,Moronidae,finfish,CBA,,,,,other marine finfish
+Tarpon,Megalops atlanticus,Megalopidae,finfish,CBA,*,,*,,other marine finfish
+Tiger pufferfish,Takifugu rubripes,Tetraodontidae,finfish,CBA,,,,,other marine finfish
+Trumpet emperor,Lethrinus miniatus,Lethrinidae,finfish,CBA,*,,,,other marine finfish
+Turbot,Psetta maxima,Scophthalmidae,finfish,DA,*,,*,,other marine finfish
+White seabream,Diplodus sargus,Sparidae,finfish,CBA,*,,*,*,other marine finfish
+White trevally,Pseudocaranx dentex,Carangidae,finfish,DA,*,*,*,,other marine finfish
+White-spotted spinefoot,Siganus canaliculatus,Siganidae,finfish,CBA,,,,,other marine finfish
+Yellowback seabream,Dentex tumifrons,Sparidae,finfish,CBA,,,,,other marine finfish
+Yellowfin seabream,Acanthopagrus latus,Sparidae,finfish,DA,*,,,,other marine finfish
+Yellowfin tuna,Thunnus albacares,Scombridae,finfish,CBA,*,*,*,*,tunas
+Yellowtail amberjack,Seriola lalandi,Carangidae,finfish,CBA,*,,,,other marine finfish
+American cupped oyster,Crassostrea virginica,Ostreidae,mollusc,DA,*,,*,,bivalves
+Australian mussel,Mytilus planulatus,Mytilidae,mollusc,CBA,,,,,bivalves
+Banded carpet shell,Venerupis rhomboides,Veneridae,mollusc,CBA,*,,,,bivalves
+Bear paw clam,Hippopus hippopus,Tridacnidae,mollusc,CBA,,,,,bivalves
+Black ark,Anadara tuberculosa,Arcidae,mollusc,CBA,,,,,bivalves
+Blood cockle,Anadara granosa,Arcidae,mollusc,DA,*,,*,*,bivalves
+Blue mussel,Mytilus edulis,Mytilidae,mollusc,CBA,*,,*,*,bivalves
+Butter clam,Saxidomus giganteus,Veneridae,mollusc,CBA,*,,*,,bivalves
+Chilean flat oyster,Ostrea chilensis,Ostreidae,mollusc,CBA,*,,,,bivalves
+Chilean mussel,Mytilus chilensis,Mytilidae,mollusc,CBA,*,,*,,bivalves
+Cholga mussel,Aulacomya ater,Mytilidae,mollusc,CBA,*,,*,*,bivalves
+Choro mussel,Choromytilus chorus,Mytilidae,mollusc,CBA,*,,,,bivalves
+Common cuttlefish,Sepia officinalis,Sepiidae,mollusc,CBA,*,,*,*,other marine finfish
+Common edible cockle,Cerastoderma edule,Cardiidae,mollusc,DA,*,,*,,bivalves
+Constricted tagelus,Sinonovacula constricta,Solecurtidae,mollusc,DA,,,,,bivalves
+Diphos sanguin,Soletellina diphos,Psammobiidae,mollusc,CBA,,,,,bivalves
+Donax clams,Donax spp,Donacidae,mollusc,CBA,*,,,,bivalves
+European flat oyster,Ostrea edulis,Ostreidae,mollusc,DA,*,,*,,bivalves
+False abalone,Concholepas concholepas,Muricidae,mollusc,DA,*,,*,,bivalves
+Gasar cupped oyster,Crassostrea gasar,Ostreidae,mollusc,CBA,,,,,bivalves
+Globose clam,Mactra veneriformis,Mactridae,mollusc,CBA,,,,,bivalves
+Golden carpet shell,Venerupis aurea,Veneridae,mollusc,CBA,,,,,bivalves
+Grand ark,Anadara grandis,Arcidae,mollusc,CBA,,,,,bivalves
+Great Atlantic scallop,Pecten maximus,Pectinidae,mollusc,CBA,*,,*,*,bivalves
+Great Mediterranean scallop,Pecten jacobaeus,Pectinidae,mollusc,CBA,*,,,,bivalves
+Green mussel,Perna viridis,Mytilidae,mollusc,CBA,*,,*,*,bivalves
+Grooved carpet shell,Ruditapes decussatus,Veneridae,mollusc,DA,*,,*,,bivalves
+Hooded oyster,Saccostrea cuccullata,Ostreidae,mollusc,CBA,,,,,bivalves
+Horned turban,Turbo cornutus,Turbinidae,mollusc,CBA,*,,*,*,bivalves
+Indian backwater oyster,Crassostrea madrasensis,Ostreidae,mollusc,DA,,,,,bivalves
+Inflated ark,Scapharca broughtonii,Arcidae,mollusc,DA,,,,,bivalves
+Japanese abalone,Haliotis discus,Haliotidae,mollusc,DA,,,,,bivalves
+Japanese carpet shell,Ruditapes philippinarum,Veneridae,mollusc,DA,*,,*,,bivalves
+Japanese hard clam,Meretrix lusoria,Veneridae,mollusc,DA,*,,,,bivalves
+Korean mussel,Mytilus coruscus,Mytilidae,mollusc,CBA,*,,*,,bivalves
+Mangrove cupped oyster,Crassostrea rhizophorae,Ostreidae,mollusc,CBA,*,,*,,bivalves
+Mediterranean mussel,Mytilus galloprovincialis,Mytilidae,mollusc,CBA,*,,*,,bivalves
+New Zealand mussel,Perna canaliculus,Mytilidae,mollusc,CBA,,,,,bivalves
+Northern quahog(=Hard clam),Mercenaria mercenaria,Veneridae,mollusc,DA,*,,,,bivalves
+Olympia oyster,Ostreola conchaphila,Ostreidae,mollusc,CBA,,,,,bivalves
+Oriental cyclina,Cyclina sinensis,Veneridae,mollusc,CBA,,,,,bivalves
+Pacific asaphis,Asaphis violascens,Psammobiidae,mollusc,CBA,,,,,bivalves
+Pacific calico scallop,Argopecten ventricosus,Pectinidae,mollusc,CBA,*,,*,,bivalves
+Pacific cupped oyster,Crassostrea gigas,Ostreidae,mollusc,DA,*,,*,*,bivalves
+Pacific geoduck,Panopea generosa,Hiatellidae,mollusc,DA,*,,*,,bivalves
+Pacific horse clam,Tresus nuttallii,Mactridae,mollusc,CBA,,,,,bivalves
+Pacific lion's paw,Lyropecten subnodosus,Pectinidae,mollusc,CBA,,,,,bivalves
+Pacific littleneck clam,Protothaca staminea,Veneridae,mollusc,CBA,,,,,bivalves
+Peppery furrow,Scrobicularia plana,Scrobiculariidae,mollusc,CBA,,,,,bivalves
+Perlemoen abalone,Haliotis midae,Haliotidae,mollusc,DA,*,*,,,bivalves
+Peruvian calico scallop,Argopecten purpuratus,Pectinidae,mollusc,DA,*,,*,*,bivalves
+Pullet carpet shell,Venerupis pullastra,Veneridae,mollusc,CBA,*,,*,*,bivalves
+Queen conch,Strombus gigas,Strombidae,mollusc,CBA,,,,,bivalves
+Queen scallop,Aequipecten opercularis,Pectinidae,mollusc,CBA,*,,*,,bivalves
+Rainbow abalone,Haliotis iris,Haliotidae,mollusc,DA,,,,,bivalves
+Red abalone,Haliotis rufescens,Haliotidae,mollusc,DA,,,,,bivalves
+River Plata mussel,Mytilus platensis,Mytilidae,mollusc,CBA,*,,,,bivalves
+Rooster venus,Paphia gallus,Veneridae,mollusc,CBA,,,,,bivalves
+Rough turban,Turbo setosus,Turbinidae,mollusc,CBA,,,,,bivalves
+Sand gaper,Mya arenaria,Mydidae,mollusc,CBA,*,,,,bivalves
+Sea snails,Rapana spp,Muricidae,mollusc,DA,,,,,bivalves
+Slipper cupped oyster,Crassostrea iredalei,Ostreidae,mollusc,DA,*,,,,bivalves
+Smooth mactra,Mactra glabrata,Mactridae,mollusc,CBA,,,,,bivalves
+South American rock mussel,Perna perna,Mytilidae,mollusc,CBA,*,,,,bivalves
+Southern Australia scallop,Pecten fumatus,Pectinidae,mollusc,CBA,,,,,bivalves
+Striped venus,Chamelea gallina,Veneridae,mollusc,CBA,*,,*,*,bivalves
+Sydney cupped oyster,Saccostrea commercialis,Ostreidae,mollusc,CBA,,,,,bivalves
+Tuberculate abalone,Haliotis tuberculata,Haliotidae,mollusc,DA,*,,,,bivalves
+Variegated scallop,Chlamys varia,Pectinidae,mollusc,CBA,*,,,,bivalves
+Warty venus,Venus verrucosa,Veneridae,mollusc,CBA,*,,,,bivalves
+Yesso scallop,Patinopecten yessoensis,Pectinidae,mollusc,DA,*,,*,,bivalves
+Crocus giant clam,Tridacna crocea,Tridacnidae,mollusc,CBA,,,,,bivalves
+Elongate giant clam,Tridacna maxima,Tridacnidae,mollusc,CBA,,,,,bivalves
+Fluted giant clam,Tridacna squamosa,Tridacnidae,mollusc,CBA,,,,,bivalves
+Giant clam,Tridacna gigas,Tridacnidae,mollusc,CBA,,,,,bivalves
+Smooth giant clam,Tridacna derasa,Tridacnidae,mollusc,CBA,,,,,bivalves

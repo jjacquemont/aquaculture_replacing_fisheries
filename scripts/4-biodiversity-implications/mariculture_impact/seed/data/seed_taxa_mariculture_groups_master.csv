@@ -1,0 +1,88 @@
+Sp_name,Sci_name,Group,ISSCAAP,aquaculture_category
+Banded carpet shell,Venerupis rhomboides,mollusc,"Clams, cockles, arkshells",bivalves
+Blue mussel,Mytilus edulis,mollusc,Mussels,bivalves
+Butter clam,Saxidomus giganteus,mollusc,"Clams, cockles, arkshells",bivalves
+Chilean flat oyster,Ostrea chilensis,mollusc,Oysters,bivalves
+Chilean mussel,Mytilus chilensis,mollusc,Mussels,bivalves
+Cholga mussel,Aulacomya ater,mollusc,Mussels,bivalves
+Choro mussel,Choromytilus chorus,mollusc,Mussels,bivalves
+Donax clams,Donax spp,mollusc,"Clams, cockles, arkshells",bivalves
+Great Atlantic scallop,Pecten maximus,mollusc,"Scallops, pectens",bivalves
+Great Mediterranean scallop,Pecten jacobaeus,mollusc,"Scallops, pectens",bivalves
+Green mussel,Perna viridis,mollusc,Mussels,bivalves
+Horned turban,Turbo cornutus,mollusc,"Abalones, winkles, conchs",bivalves
+Korean mussel,Mytilus coruscus,mollusc,Mussels,bivalves
+Mangrove cupped oyster,Crassostrea rhizophorae,mollusc,Oysters,bivalves
+Mediterranean mussel,Mytilus galloprovincialis,mollusc,Mussels,bivalves
+Pacific calico scallop,Argopecten ventricosus,mollusc,"Scallops, pectens",bivalves
+Pullet carpet shell,Venerupis pullastra,mollusc,"Clams, cockles, arkshells",bivalves
+Queen scallop,Aequipecten opercularis,mollusc,"Scallops, pectens",bivalves
+River Plata mussel,Mytilus platensis,mollusc,Mussels,bivalves
+Sand gaper,Mya arenaria,mollusc,"Clams, cockles, arkshells",bivalves
+South American rock mussel,Perna perna,mollusc,Mussels,bivalves
+Striped venus,Chamelea gallina,mollusc,"Clams, cockles, arkshells",bivalves
+Variegated scallop,Chlamys varia,mollusc,"Scallops, pectens",bivalves
+Warty venus,Venus verrucosa,mollusc,"Clams, cockles, arkshells",bivalves
+Blue swimming crab,Portunus pelagicus,crustacean,"Crabs, sea-spiders",crustaceans
+Brine shrimp,Artemia salina,crustacean,Miscellaneous marine crustaceans,crustaceans
+Caribbean spiny lobster,Panulirus argus,crustacean,"Lobsters, spiny-rock lobsters",crustaceans
+Flathead lobster,Thenus orientalis,crustacean,"Lobsters, spiny-rock lobsters",crustaceans
+Gazami crab,Portunus trituberculatus,crustacean,"Crabs, sea-spiders",crustaceans
+Green crab,Carcinus maenas,crustacean,"Crabs, sea-spiders",crustaceans
+Spinous spider crab,Maja squinado,crustacean,"Crabs, sea-spiders",crustaceans
+Areolate grouper,Epinephelus areolatus,finfish,Miscellaneous coastal fishes,other marine finfish
+Atlantic wolffish,Anarhichas lupus,finfish,Miscellaneous demersal fishes,other marine finfish
+Big-scale sand smelt,Atherina boyeri,finfish,Miscellaneous pelagic fishes,other marine finfish
+Bigeye trevally,Caranx sexfasciatus,finfish,Miscellaneous pelagic fishes,other marine finfish
+Black grouper,Mycteroperca bonaci,finfish,Miscellaneous coastal fishes,other marine finfish
+Brown-marbled grouper,Epinephelus fuscoguttatus,finfish,Miscellaneous coastal fishes,other marine finfish
+Common cuttlefish,Sepia officinalis,mollusc,"Squids, cuttlefishes, octopuses",other marine finfish
+Common dentex,Dentex dentex,finfish,Miscellaneous coastal fishes,other marine finfish
+Common pandora,Pagellus erythrinus,finfish,Miscellaneous coastal fishes,other marine finfish
+Common snook,Centropomus undecimalis,finfish,Miscellaneous coastal fishes,other marine finfish
+Common sole,Solea solea,finfish,"Flounders, halibuts, soles",other marine finfish
+Common two-banded seabream,Diplodus vulgaris,finfish,Miscellaneous coastal fishes,other marine finfish
+Crevalle jack,Caranx hippos,finfish,Miscellaneous pelagic fishes,other marine finfish
+Daggertooth pike conger,Muraenesox cinereus,finfish,Miscellaneous demersal fishes,other marine finfish
+Dotted gizzard shad,Konosirus punctatus,finfish,Shads,other marine finfish
+European eel,Anguilla anguilla,finfish,River eels,other marine finfish
+European flounder,Platichthys flesus,finfish,"Flounders, halibuts, soles",other marine finfish
+Florida pompano,Trachinotus carolinus,finfish,Miscellaneous pelagic fishes,other marine finfish
+Fourfinger threadfin,Eleutheronema tetradactylum,finfish,Miscellaneous coastal fishes,other marine finfish
+Giant trevally,Caranx ignobilis,finfish,Miscellaneous pelagic fishes,other marine finfish
+Golden trevally,Gnathanodon speciosus,finfish,Miscellaneous pelagic fishes,other marine finfish
+Goldsilk seabream,Acanthopagrus berda,finfish,Miscellaneous coastal fishes,other marine finfish
+Greasy grouper,Epinephelus tauvina,finfish,Miscellaneous coastal fishes,other marine finfish
+Greater amberjack,Seriola dumerili,finfish,Miscellaneous pelagic fishes,other marine finfish
+Green humphead parrotfish,Bolbometopon muricatum,finfish,Miscellaneous coastal fishes,other marine finfish
+Haddock,Melanogrammus aeglefinus,finfish,"Cods, hakes, haddocks",other marine finfish
+Humpback grouper,Cromileptes altivelis,finfish,Miscellaneous coastal fishes,other marine finfish
+Japanese jack mackerel,Trachurus japonicus,finfish,Miscellaneous pelagic fishes,other marine finfish
+John's snapper,Lutjanus johnii,finfish,Miscellaneous coastal fishes,other marine finfish
+Longfin yellowtail,Seriola rivoliana,finfish,Miscellaneous pelagic fishes,other marine finfish
+Malabar blood snapper,Lutjanus malabaricus,finfish,Miscellaneous coastal fishes,other marine finfish
+Malabar trevally,Carangoides malabaricus,finfish,Miscellaneous pelagic fishes,other marine finfish
+Mangrove red snapper,Lutjanus argentimaculatus,finfish,Miscellaneous coastal fishes,other marine finfish
+Marbled spinefoot,Siganus rivulatus,finfish,Miscellaneous coastal fishes,other marine finfish
+Mi-iuy (brown) croaker,Miichthys miiuy,finfish,Miscellaneous coastal fishes,other marine finfish
+Okhotsk atka mackerel,Pleurogrammus azonus,finfish,Miscellaneous coastal fishes,other marine finfish
+Orange-spotted grouper,Epinephelus coioides,finfish,Miscellaneous coastal fishes,other marine finfish
+Pink dentex,Dentex gibbosus,finfish,Miscellaneous coastal fishes,other marine finfish
+Pollack,Pollachius pollachius,finfish,"Cods, hakes, haddocks",other marine finfish
+Senegalese sole,Solea senegalensis,finfish,"Flounders, halibuts, soles",other marine finfish
+Shi drum,Umbrina cirrosa,finfish,Miscellaneous coastal fishes,other marine finfish
+Sobaity seabream,Sparidentex hasta,finfish,Miscellaneous coastal fishes,other marine finfish
+Spotted seabass,Dicentrarchus punctatus,finfish,Miscellaneous coastal fishes,other marine finfish
+Tarpon,Megalops atlanticus,finfish,Miscellaneous coastal fishes,other marine finfish
+Trumpet emperor,Lethrinus miniatus,finfish,Miscellaneous coastal fishes,other marine finfish
+White seabream,Diplodus sargus,finfish,Miscellaneous coastal fishes,other marine finfish
+Yellowtail amberjack,Seriola lalandi,finfish,Miscellaneous pelagic fishes,other marine finfish
+Masu(=Cherry) salmon,Oncorhynchus masou,finfish,"Salmons, trouts, smelts",salmonids
+Sockeye(=Red) salmon,Oncorhynchus nerka,finfish,"Salmons, trouts, smelts",salmonids
+Blue shrimp,Penaeus stylirostris,crustacean,"Shrimps, prawns",shrimps
+Caramote prawn,Penaeus kerathurus,crustacean,"Shrimps, prawns",shrimps
+Northern white shrimp,Penaeus setiferus,crustacean,"Shrimps, prawns",shrimps
+Atlantic bluefin tuna,Thunnus thynnus,finfish,"Tunas, bonitos, billfishes",tunas
+Pacific bluefin tuna,Thunnus orientalis,finfish,"Tunas, bonitos, billfishes",tunas
+Southern bluefin tuna,Thunnus maccoyii,finfish,"Tunas, bonitos, billfishes",tunas
+Yellowfin tuna,Thunnus albacares,finfish,"Tunas, bonitos, billfishes",tunas

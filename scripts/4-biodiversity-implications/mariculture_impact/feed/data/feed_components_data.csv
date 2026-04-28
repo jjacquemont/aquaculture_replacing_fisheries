@@ -1,0 +1,45 @@
+raw_feed,category,land_ha_per_t,water_m3_per_t,ghg_GJ_per_t,nutrients,notes
+antioxidant,additive,NA,100,18,,used values for vitamin C
+choline chloride,additive,NA,100,18,,
+micro ingredients,additive,NA,100,6,,used mineral premixes
+mold inhibitor,additive,NA,NA,NA,,
+monocalcium phosphate,additive,NA,100,6.96,,
+mycotoxin binder,additive,NA,100,2.1,,used bentonite clay for values
+pellet binder,additive,NA ,100,18,,used lecithin
+"premix, mineral",additive,NA,100,6,,
+"premix, vitamin",additive,NA,100,18,,
+stay-C,additive,NA,100,18,,used vitamin C
+"marine oil, trimmings",byproduct,0.0001,15,2.11,,
+"marine protein sources, trimmings",byproduct,0.00055,87,10.52,,
+other animal byproducts,byproduct,0.25,2500,3.91,,bone and meat meal
+shrimp head meal,byproduct,0.0006,100,3.91,,
+cassava,crop,0.512,1878,6.21,,
+corn,crop,0.25,1081,4.8,,
+corn gluten,crop,0.011,1202,0.61,,corn gluten meal
+corn meal,crop,0.25,1081,4.8,,
+faba bean,crop,0.307,2018,4.25,,
+linseed oil,crop,0.296,9415,1.76,,
+other vegetable protein,crop,0.646,4000,45.34,,pea protein
+palm oil,crop,0.214,4059,3.65,,vegetable oil (average)
+pea protein,crop,0.646,4000,45.34,,
+pea starch,crop,0.781,1979,7.62,,"Peas, field, with the idea that they are mostly starch"
+rapeseed and camelina oil,crop,0.217,4301,6.38,,
+rapeseed meal,crop,0.288,1115,8.05,,
+rapeseed oil,crop,0.217,4301,6.38,,
+soya protein concentrate,crop,0.552,3512,35.56,,
+soybean lecithin,crop,NA,100,18,,
+soybean meal,crop,0.306,2523,3.46,,
+soybean oil,crop,0.077,4190,0.76,,
+sunflower meal,crop,0.823,1356,5.81,,
+sunflower oil,crop,0.549,6792,4.2,,
+sunflower protein,crop,0.823,1356,5.81,,used sunflower meal
+undefined plant carbohydrate source,crop,0.781,1979,7.62,,"used peas, field"
+wheat,crop,0.295,1829,2.61,,
+wheat flour,crop,0.214,1350,4.77,,
+wheat gluten,crop,0.036,4189,1.78,,
+wheat meal,crop,0.295,1829,2.61,,
+"fish oil, marine",fofm,0.0001,15,2.11,,
+fish solubles,fofm,0.0006,120,NA,,
+"fishmeal, marine",fofm,0.00055,87,10.52,,
+"marine oil, forage fish",fofm,0.0001,15,2.11,,
+"marine protein sources, forage fish",fofm,0.00055,87,10.52,,
