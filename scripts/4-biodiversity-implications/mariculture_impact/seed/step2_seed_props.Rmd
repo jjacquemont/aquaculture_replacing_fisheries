@@ -31,7 +31,7 @@ fao_dir <- "/home/shares/ohi/aquaculture_replacing_fisheries/_raw_data/Aquacultu
 
 # Use cached FAO summary by default (since FAO raw inputs won't change).
 # Set this to TRUE if you need to refresh from FAO raw files.
-refresh_from_fao_raw <- FALSE
+refresh_from_fao_raw <- TRUE
 
 path_fao_prod <- file.path(
   data_dir,
@@ -401,7 +401,7 @@ if (n_unmatched_before > 0 && requireNamespace("taxize", quietly = TRUE)) {
     crosswalk <- crosswalk %>%
       left_join(re_fuzzy, by = "halley_scientific", suffix = c("", ".new")) %>%
       mutate(
-        `3A_Code` = coalesce(`3A_Code`, `3A_Code`.new),
+        `3A_Code` = coalesce(`3A_Code`, `3A_Code.new`),
         fao_taxa = coalesce(fao_taxa, fao_taxa.new),
         fao_scientific = coalesce(fao_scientific, fao_scientific.new),
         fao_major_group = coalesce(fao_major_group, fao_major_group.new),

@@ -749,7 +749,7 @@ PERIOD,ISO3_Code,country,3A_Code,taxa,Scientific_Name,Major_Group,tonnes
 2019,ESP,Spain,BSS,European seabass,Dicentrarchus labrax,PISCES,25259.981
 2019,ESP,Spain,GAS,Gastropods NEI,Gastropoda,MOLLUSCA,0.048
 2019,ESP,Spain,GIT,Giant tiger prawn,Penaeus monodon,CRUSTACEA,1.059
-2019,ESP,Spain,SBG,Gilthead seabream,Sparus aurata,PISCES,12475.318
+2019,ESP,Spain,SBG,Gilthead seabream,Sparus aurata,PISCES,12475.318000000001
 2019,ESP,Spain,GLS,Gracilaria seaweeds,Gracilaria spp,PLANTAE AQUATICAE,0.128
 2019,ESP,Spain,AMB,Greater amberjack,Seriola dumerili,PISCES,17.969
 2019,ESP,Spain,SWG,Green algae,Chlorophyceae,PLANTAE AQUATICAE,0.87
@@ -961,7 +961,7 @@ PERIOD,ISO3_Code,country,3A_Code,taxa,Scientific_Name,Major_Group,tonnes
 2020,AUS,Australia,SAL,Atlantic salmon,Salmo salar,PISCES,66918.495
 2020,AUS,Australia,MYA,Australian mussel,Mytilus planulatus,MOLLUSCA,2341.992
 2020,AUS,Australia,GIP,Barramundi(=Giant seaperch),Lates calcarifer,PISCES,3427.408
-2020,AUS,Australia,OST,Flat and cupped oysters NEI,Ostreidae,MOLLUSCA,6128.378000000001
+2020,AUS,Australia,OST,Flat and cupped oysters NEI,Ostreidae,MOLLUSCA,6128.378
 2020,AUS,Australia,MZZ,Marine fishes NEI,Actinopterygii,PISCES,3577.229
 2020,AUS,Australia,MOL,Marine molluscs NEI,Mollusca,MOLLUSCA,1573.033
 2020,AUS,Australia,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,2882.654
@@ -3603,7 +3603,7 @@ PERIOD,ISO3_Code,country,3A_Code,taxa,Scientific_Name,Major_Group,tonnes
 2022,ESP,Spain,MOL,Marine molluscs NEI,Mollusca,MOLLUSCA,10
 2022,ESP,Spain,MGR,Meagre,Argyrosomus regius,PISCES,4524.926
 2022,ESP,Spain,MUL,Mullets NEI,Mugilidae,PISCES,48.672
-2022,ESP,Spain,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,1172.9070000000002
+2022,ESP,Spain,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,1172.907
 2022,ESP,Spain,QSC,Queen scallop,Aequipecten opercularis,MOLLUSCA,6.927
 2022,ESP,Spain,MSX,Sea mussels NEI,Mytilidae,MOLLUSCA,192203.108
 2022,ESP,Spain,OAL,Senegalese sole,Solea senegalensis,PISCES,1191.65
@@ -5487,7 +5487,7 @@ PERIOD,ISO3_Code,country,3A_Code,taxa,Scientific_Name,Major_Group,tonnes
 2024,ESP,Spain,COC,Common edible cockle,Cerastoderma edule,MOLLUSCA,33.565
 2024,ESP,Spain,VUC,Corrugated venus,Venerupis corrugata,MOLLUSCA,3.463
 2024,ESP,Spain,OYF,European flat oyster,Ostrea edulis,MOLLUSCA,215.157
-2024,ESP,Spain,BSS,European seabass,Dicentrarchus labrax,PISCES,25581.67
+2024,ESP,Spain,BSS,European seabass,Dicentrarchus labrax,PISCES,25581.670000000002
 2024,ESP,Spain,MUF,Flathead grey mullet,Mugil cephalus,PISCES,13.206
 2024,ESP,Spain,GIT,Giant tiger prawn,Penaeus monodon,CRUSTACEA,0
 2024,ESP,Spain,SBG,Gilthead seabream,Sparus aurata,PISCES,10819.095000000001
@@ -5500,7 +5500,7 @@ PERIOD,ISO3_Code,country,3A_Code,taxa,Scientific_Name,Major_Group,tonnes
 2024,ESP,Spain,MGR,Meagre,Argyrosomus regius,PISCES,5057.311000000001
 2024,ESP,Spain,MUL,Mullets NEI,Mugilidae,PISCES,2.41
 2024,ESP,Spain,OCZ,Octopuses NEI,Octopus spp,MOLLUSCA,0
-2024,ESP,Spain,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,1119.6840000000002
+2024,ESP,Spain,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,1119.684
 2024,ESP,Spain,LQX,Sea belt,Saccharina latissima,PLANTAE AQUATICAE,0
 2024,ESP,Spain,MSX,Sea mussels NEI,Mytilidae,MOLLUSCA,164559.264
 2024,ESP,Spain,OAL,Senegalese sole,Solea senegalensis,PISCES,1078.632

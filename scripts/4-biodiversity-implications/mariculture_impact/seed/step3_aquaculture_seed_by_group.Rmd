@@ -91,7 +91,7 @@ cba <- cba %>%
 tonnes_seed_catch <- farm %>%
   left_join(seed_by_cat, by="aquaculture_category") %>%
   left_join(cba, by="aquaculture_category") %>%
-  mutate(total_seed_catch_median = round(catch_drop * prop_cba * mean_median),
+  mutate(total_seed_catch_median = round(catch_drop * prop_cba * median),
          total_seed_catch_quant25 = round(catch_drop * prop_cba * quant25),
          total_seed_catch_quant75 = round(catch_drop * prop_cba * quant75))
 

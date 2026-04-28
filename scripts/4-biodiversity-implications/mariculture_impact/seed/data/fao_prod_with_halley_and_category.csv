@@ -961,7 +961,7 @@ PERIOD,ISO3_Code,country,3A_Code,taxa,Scientific_Name,Major_Group.x,tonnes,halle
 2020,AUS,Australia,SAL,Atlantic salmon,Salmo salar,PISCES,66918.495,TRUE,Atlantic salmon,Salmo salar,Salmondiae,finfish,salmonids,DA,salmonids,"Salmons, trouts, smelts",PISCES,salmonids
 2020,AUS,Australia,MYA,Australian mussel,Mytilus planulatus,MOLLUSCA,2341.992,TRUE,Australian mussel,Mytilus planulatus,Mytilidae,mollusc,bivalves,CBA,bivalves,Mussels,MOLLUSCA,bivalves
 2020,AUS,Australia,GIP,Barramundi(=Giant seaperch),Lates calcarifer,PISCES,3427.408,TRUE,Barramundi(=Giant seaperch),Lates calcarifer,Centropomidae,finfish,other marine finfish,DA,other marine finfish,Miscellaneous diadromous fishes,PISCES,other marine finfish
-2020,AUS,Australia,OST,Flat and cupped oysters NEI,Ostreidae,MOLLUSCA,6128.378000000001,FALSE,,,,,,,bivalves,Oysters,MOLLUSCA,bivalves
+2020,AUS,Australia,OST,Flat and cupped oysters NEI,Ostreidae,MOLLUSCA,6128.378,FALSE,,,,,,,bivalves,Oysters,MOLLUSCA,bivalves
 2020,AUS,Australia,MZZ,Marine fishes NEI,Actinopterygii,PISCES,3577.229,FALSE,,,,,,,other marine finfish,Marine fishes not identified,PISCES,other marine finfish
 2020,AUS,Australia,MOL,Marine molluscs NEI,Mollusca,MOLLUSCA,1573.033,FALSE,,,,,,,bivalves,Miscellaneous marine molluscs,MOLLUSCA,bivalves
 2020,AUS,Australia,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,2882.654,TRUE,Pacific cupped oyster,Crassostrea gigas,Ostreidae,mollusc,bivalves,DA,bivalves,Oysters,MOLLUSCA,bivalves
@@ -3603,7 +3603,7 @@ PERIOD,ISO3_Code,country,3A_Code,taxa,Scientific_Name,Major_Group.x,tonnes,halle
 2022,ESP,Spain,MOL,Marine molluscs NEI,Mollusca,MOLLUSCA,10,FALSE,,,,,,,bivalves,Miscellaneous marine molluscs,MOLLUSCA,bivalves
 2022,ESP,Spain,MGR,Meagre,Argyrosomus regius,PISCES,4524.926,TRUE,Meagre,Argyrosomus regius,Sciaenidae,finfish,other marine finfish,DA,other marine finfish,Miscellaneous coastal fishes,PISCES,other marine finfish
 2022,ESP,Spain,MUL,Mullets NEI,Mugilidae,PISCES,48.672,FALSE,,,,,,,other marine finfish,Miscellaneous coastal fishes,PISCES,other marine finfish
-2022,ESP,Spain,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,1172.9070000000002,TRUE,Pacific cupped oyster,Crassostrea gigas,Ostreidae,mollusc,bivalves,DA,bivalves,Oysters,MOLLUSCA,bivalves
+2022,ESP,Spain,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,1172.907,TRUE,Pacific cupped oyster,Crassostrea gigas,Ostreidae,mollusc,bivalves,DA,bivalves,Oysters,MOLLUSCA,bivalves
 2022,ESP,Spain,QSC,Queen scallop,Aequipecten opercularis,MOLLUSCA,6.927,TRUE,Queen scallop,Aequipecten opercularis,Pectinidae,mollusc,bivalves,CBA,bivalves,"Scallops, pectens",MOLLUSCA,bivalves
 2022,ESP,Spain,MSX,Sea mussels NEI,Mytilidae,MOLLUSCA,192203.108,FALSE,,,,,,,bivalves,Mussels,MOLLUSCA,bivalves
 2022,ESP,Spain,OAL,Senegalese sole,Solea senegalensis,PISCES,1191.65,TRUE,Senegalese sole,Solea senegalensis,Soleidae,finfish,other marine finfish,CBA,other marine finfish,"Flounders, halibuts, soles",PISCES,other marine finfish
@@ -5500,7 +5500,7 @@ PERIOD,ISO3_Code,country,3A_Code,taxa,Scientific_Name,Major_Group.x,tonnes,halle
 2024,ESP,Spain,MGR,Meagre,Argyrosomus regius,PISCES,5057.311000000001,TRUE,Meagre,Argyrosomus regius,Sciaenidae,finfish,other marine finfish,DA,other marine finfish,Miscellaneous coastal fishes,PISCES,other marine finfish
 2024,ESP,Spain,MUL,Mullets NEI,Mugilidae,PISCES,2.41,FALSE,,,,,,,other marine finfish,Miscellaneous coastal fishes,PISCES,other marine finfish
 2024,ESP,Spain,OCZ,Octopuses NEI,Octopus spp,MOLLUSCA,0,FALSE,,,,,,,other marine finfish,"Squids, cuttlefishes, octopuses",MOLLUSCA,other marine finfish
-2024,ESP,Spain,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,1119.6840000000002,TRUE,Pacific cupped oyster,Crassostrea gigas,Ostreidae,mollusc,bivalves,DA,bivalves,Oysters,MOLLUSCA,bivalves
+2024,ESP,Spain,OYG,Pacific cupped oyster,Magallana gigas,MOLLUSCA,1119.684,TRUE,Pacific cupped oyster,Crassostrea gigas,Ostreidae,mollusc,bivalves,DA,bivalves,Oysters,MOLLUSCA,bivalves
 2024,ESP,Spain,LQX,Sea belt,Saccharina latissima,PLANTAE AQUATICAE,0,FALSE,,,,,,,other marine finfish,Brown seaweeds,PLANTAE AQUATICAE,other marine finfish
 2024,ESP,Spain,MSX,Sea mussels NEI,Mytilidae,MOLLUSCA,164559.264,FALSE,,,,,,,bivalves,Mussels,MOLLUSCA,bivalves
 2024,ESP,Spain,OAL,Senegalese sole,Solea senegalensis,PISCES,1078.632,TRUE,Senegalese sole,Solea senegalensis,Soleidae,finfish,other marine finfish,CBA,other marine finfish,"Flounders, halibuts, soles",PISCES,other marine finfish
