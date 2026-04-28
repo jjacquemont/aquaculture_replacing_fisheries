@@ -240,7 +240,7 @@ country_species_farmable <- farmable_catch %>%
   left_join(w_country, by=c("c_number"="cnumber")) %>%
   group_by(fao_name,major_group) %>%
   summarize(nb_species=n()) %>%
-  mutate(fao_name=factor(fao_name,levels=rev(unique(country_farmable$fao_name)))) %>%
+  mutate(fao_name=factor(fao_name,levels=rev(unique(farmable_catch_species $fao_name)))) %>%
   arrange(desc(fao_name))
 
 ## figure 
@@ -283,7 +283,7 @@ ggplot(farmable_species %>%
 #### 1.2. replaceable genus catch per country ####
 genus_fished <- fished_species %>%
   mutate(genus=sub(" .*", "", species_name)) %>%
-  group_by(c_number,genus) %>%
+  group_by(c_number,genus,species_name) %>%
   summarize(reported_ind=sum(reported_ind))
 
 farmable_catch_genus <- genus_fished %>%
@@ -293,7 +293,13 @@ farmable_catch_genus <- genus_fished %>%
   left_join(country_tot_captures) %>%
   mutate(prop_replaceable_genus=replaceable_catch_genus/reported_ind*100) %>%
   mutate(fao_name=factor(fao_name,levels=rev(country_tot_captures$fao_name)))%>%
-  arrange(desc(reported_ind))
+  arrange(desc(reported_ind)) %>%
+  left_join(farmable_catch_species %>% 
+              dplyr::select(replaceable_catch_sp=replaceable_catch,
+                            prop_replaceable_sp=prop_replaceable,
+                            fao_name), by ="fao_name")
+
+# write.csv(farmable_catch_genus, "/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fig1B_prop_replaceable_countries.csv")
 
 farmable_catch_genus_compo <- genus_fished %>%
   inner_join(genus_farmed, by="genus") %>% 
@@ -311,9 +317,9 @@ ggplot(farmable_catch_genus[0:20,])+
            fill="lightblue2",width=0.7)+
   coord_flip()+
   theme_classic()+
-  geom_text(aes(label=round(prop_replaceable_genus,0), x=fao_name,y=replaceable_catch_genus),
-            hjust = -0.4, vjust=0.5, #position above bar
-            color="black", size=3)+
+  #geom_text(aes(label=round(prop_replaceable_genus,0), x=fao_name,y=replaceable_catch_genus),
+   #         hjust = -0.4, vjust=0.5, #position above bar
+    #        color="black", size=3)+
   labs(x="", y="catch (tons / year)")
 
 ## total globally

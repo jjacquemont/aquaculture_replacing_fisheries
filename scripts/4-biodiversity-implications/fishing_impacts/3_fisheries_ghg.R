@@ -336,6 +336,21 @@ fishery_per_tonne_ghg_stacked <- ggplot(fish_sp_ghg , aes(x = 1, y = ghg_midpoin
         theme(text = element_text(family = "Arial"))) +
   labs(y = "kg CO2 eq/ kg fished", x = "",fill = "")
 
-ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/fishery_per_tonne_ghg_stacked.png", 
-       plot = fishery_per_tonne_ghg_stacked,
-       width = 5.5, height = 1, units = "in", dpi = 300)
+#ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/fishery_per_tonne_ghg_stacked.png", 
+ #      plot = fishery_per_tonne_ghg_stacked,
+  #     width = 5.5, height = 1, units = "in", dpi = 300)
+
+
+# ----------- 3. Summary table --------------------
+
+summary_pressures <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv") %>%
+  filter(!(pressure=="ghg" & production=="fishing"))
+
+summary_ghg <- fish_cat_ghg_drop %>%
+  mutate(production="fishing", pressure="ghg") %>%
+  dplyr::select(pressure,seafood=mapping_cat,production,mid=mid_ghg_Mt,upper=high_ghg_Mt,lower=low_ghg_Mt)
+
+summary_pressures <- rbind(summary_pressures,summary_ghg)%>%
+  distinct(pressure,seafood,production,mid,upper,lower)
+
+#write_csv(summary_pressures,"/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")

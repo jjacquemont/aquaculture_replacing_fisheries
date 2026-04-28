@@ -1,53 +1,101 @@
 
-#### 1. Habitat destruction ####
-levels_pressure <- c("pel_lb","pel_hb","dem_nd_lb","dem_nd_hb","dem_dest","Bluefin tuna","General marine fish","Salmonidae fish",
-                        "Unfed or algae fed bivalve molluscs", "Non-shrimp crustaceans","Shrimps and prawns")
+#### 0. Summary table ####
+seafood_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/seafood_group_drop_totals_15April25.csv")
 
-levels_habitat <- rev(c("pelagic","pelagic_deep","shallow_soft","soft_shelf","soft_slope","susp_feeder_reef","soft_deep","rocky_reef",      
-                    "kelp_forest","hard_shelf","hard_slope","rocky_intertidal","intertidal_mud","beach","coral","seamounts",     
-                    "seagrass","salt_marsh","hard_deep","mangroves"))
+pressures <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv") %>%
+  # from total pressures to pressures per tonnes
+  left_join(seafood_drop, by="seafood") %>%
+  
+  # ghg and habitat seeding pressures are already saved per tonnes
+  mutate(mid_pert=case_when(! pressure %in% c("ghg","habitat_seeding") ~ mid/catch_drop_tonnes,
+                            TRUE ~ mid),
+         upper_pert=case_when(! pressure %in% c("ghg","habitat_seeding")  ~upper/catch_drop_tonnes,
+                              TRUE ~ upper),
+         lower_pert=case_when(! pressure %in% c("ghg","habitat_seeding")  ~lower/catch_drop_tonnes,
+                              TRUE ~ lower)) 
 
-fishery_cat <- c("#deebf7","#9ecae1","#807dba","#08519c","#54278f")
-mariculture_cat <-  c("#ffffcc","#ffeda0","#feb24c","#fd8d3c","#f03b20","#bd0026")
-pressure_colors <- c(fishery_cat,mariculture_cat)
+pressures_diff <- pressures %>%
+  mutate(subpressure=pressure,
+         pressure=sub("_.*", "", subpressure)) %>%
+  
+  # calculate the difference between fishing and farming impacts 
+  pivot_wider(names_from=c(production), values_from=c(mid_pert,upper_pert,lower_pert)) %>%
+  mutate(across(where(is.numeric), ~ replace_na(.x, 0))) %>%
+  mutate(diff_mid_pert=mid_pert_fishing-mid_pert_farming,
+         diff_upper_pert=upper_pert_fishing-upper_pert_farming,
+         diff_lower_pert=lower_pert_fishing-lower_pert_farming) %>%
+  
+  # sum all elements (aquafeed, seeding, on farm) for a given pressure x seafood
+  group_by(pressure,seafood) %>%
+  mutate(diff_mid_pert_tot=sum(diff_mid_pert),
+         diff_upper_pert_tot=sum(diff_upper_pert),
+         diff_lower_pert_tot=sum(diff_lower_pert)) %>%
+  ungroup() %>%
+  
+  mutate(diff_direction=case_when(diff_mid_pert_tot>0 ~ "#025756",
+                                      TRUE ~ "red3"))
 
 
+ggplot(pressures_diff, aes(y=pressure, x= diff_mid_pert,fill=subpressure)) +
+  geom_bar(stat="identity",position="stack",color="black",linewidth=0.1,width=0.9)+
+  theme_classic()+
+  facet_wrap(~ seafood)
 
-hab_dest_aqua <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.2.biodiv-outcomes-aquaculture/aqua_habitat_dest_summary_15Jan26.csv") %>%
-  dplyr::select(-X,-total_impact_hab) %>%
-  rename(pressure=species_group) %>%
-  mutate(score=sqrt(score))
+ggplot(pressures_diff %>% distinct(pressure,seafood,diff_mid_pert_tot,diff_direction),
+       aes(y=pressure, x= diff_mid_pert_tot,fill=diff_direction)) +
+  geom_bar(stat="identity",color="black",linewidth=0.1,width=0.9)+
+  scale_fill_manual(values=c("#025756","red3")) +
+  theme_classic()+
+  facet_wrap(~ seafood, nrow=1)
 
-hab_dest_fishery <-read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.1.biodiv-outcomes-fisheries/fishery_habitat_dest_summary_10March26.csv")%>%
-  dplyr::select(-X) %>%
-  mutate(habitat=case_when(habitat=="salt.marsh"~"salt_marsh",
-                           habitat=="coral.reef"~"coral",
-                           habitat=="d.h.bottom"~"hard_deep",
-                           habitat=="inttidalmud"~"intertidal_mud",    
-                           habitat=="rky.intidal"~"rocky_intertidal",
-                           habitat=="hard.shelf"~"hard_shelf",
-                           habitat=="hard.slope"~"hard_slope",
-                           habitat=="rocky.reef"~"rocky_reef",
-                           habitat=="kelp"~"kelp_forest",
-                           habitat=="d.s.benthic"~"soft_deep", 
-                           habitat=="suspension.reef"~"susp_feeder_reef",
-                           habitat=="s.t.s.bottom"~"shallow_soft",
-                           habitat=="soft.slope"~"soft_slope",
-                           habitat=="soft.shelf"~"soft_shelf",
-                           habitat=="deep.waters"~"pelagic_deep",
-                           habitat=="surface.waters"~"pelagic",
-                           TRUE~habitat),
-         score=-sqrt (score * 100)) # multiply by 100 km2 which is the area of each cell to have values comparable to aquaculture.  
+## BEST ONE
+ggplot(pressures_diff %>% distinct(pressure,seafood,diff_mid_pert_tot,diff_direction),
+       aes(y=seafood, x= diff_mid_pert_tot,fill=diff_direction)) +
+  geom_bar(stat="identity",color="black",linewidth=0.1,width=0.9)+
+  scale_fill_manual(values=c("#025756","red3")) +
+  theme_classic()+
+  facet_wrap(~ pressure, nrow=1, scales = "free_x")
 
-hab_dest_outcome <- hab_dest_aqua %>%
-  #left_join(hab_dest_fishery, by=c("habitat"))
-  bind_rows(hab_dest_fishery) %>%
-  mutate(pressure=factor(pressure,levels=levels_pressure),
-         habitat=factor(habitat, levels=levels_habitat))
 
-hab_dest_outcome_summary <- hab_dest_outcome %>%
-  group_by(pressure) %>%
-  summarize(score=sum(score,na.rm=T))
+ggplot(pressures_diff,aes(y=seafood, x= diff_mid_pert,fill=subpressure)) +
+  geom_bar(stat="identity",color="black",linewidth=0.1,width=0.9)+
+  #scale_fill_manual(values=c("#025756","red3")) +
+  theme_classic()+
+  facet_wrap(~ pressure, nrow=1, scales = "free_x")
+
+
+#### 1. Habitat disruption ####
+levels_mariculture <- c("By-catch","Tunas","Marine fishes","Salmonids",
+                        "Bivalves", "Crustaceans","Shrimps")
+
+habitat <- pressures %>%
+  mutate(subpressure=paste(pressure,"_",production,sep=""),
+         pressure=sub("_.*", "", subpressure)) %>%
+  filter(pressure=="habitat") %>%
+  mutate(across(where(is.numeric),~ ifelse(production == "farming", .x, -.x))) %>%
+  group_by(subpressure,production) %>%
+  mutate(error_high=sum(upper_pert,na.rm=T),
+         error_low=sum(lower_pert,na.rm=T)) %>%
+  ungroup() %>%
+  mutate(seafood=factor(seafood, levels=levels_mariculture),
+         subpressure=factor(subpressure,
+                            levels=c("habitat_seeding_farming","habitat_aquafeed_farming",
+                                     "habitat_farming","habitat_fishing")))
+ 
+all_habitat_disruption <- ggplot(habitat, aes(x = mid_pert*100, y = subpressure, fill = seafood)) +
+  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.7) +
+  geom_errorbar(aes(xmax = error_high*100, xmin=error_low*100),width=0.1,linewidth=0.2)+
+  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
+                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
+  theme_classic() +
+  theme(axis.line.x = element_blank(),
+        theme(text = element_text(family = "Arial"))) +
+  labs(x = "habitat disruption (ha eq)", y = "",fill = "") 
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/all_habitat_disruption_stacked_28Apr26.png", 
+       plot = all_habitat_disruption ,
+       width = 7, height = 3, units = "in", dpi = 300)
+
 
 ggplot(hab_dest_outcome, aes(x = score, y = habitat, fill = pressure)) +
   geom_bar(position="stack",stat="identity",color="black",lwd=0.1) +

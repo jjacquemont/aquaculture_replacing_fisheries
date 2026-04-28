@@ -162,5 +162,18 @@ ggplot(avg_emissions , aes(x = species_group, y = ghg_mean, fill = species_group
   geom_text(aes(label=n),hjust=-0.3, vjust=1.5,size=3)
 
 
+# ------------- 3. Summary table -----------------
+summary_pressures <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv") %>%
+  filter(!(pressure=="ghg" & production=="farming"))
+
+summary_ghg <- avg_emissions %>%
+  mutate(production="farming", pressure="ghg") %>%
+  # ghg are compared between farming and fishing in tonnes
+  dplyr::select(pressure,seafood=species_group,production,mid=ghg_mean,upper=ghg_high,
+                lower=ghg_low)
+
+summary_pressures <- rbind(summary_pressures,summary_ghg)
+
+#write_csv(summary_pressures,"/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")
 
 
