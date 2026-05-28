@@ -18,7 +18,10 @@ library(rnaturalearth)
 library(countrycode)
 
 
-#### 0.1 current aquaculture production #### 
+#### 0.1 Current mariculture production #### 
+## File to link species to mariculture categories
+species_to_cat <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_4May26.csv")
+
 ## (FAO, 2025)
 sp_info <- read_csv(file.path("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/FAO_2025/CL_FI_SPECIES_GROUPS.csv"),show_col_types = FALSE) %>%
   dplyr::select("3A_Code","Taxonomic_Code","Identifier","Name_En", "Scientific_Name","Major_Group","Yearbook_Group_En","ISSCAAP_Group_En","CPC_Class_En") %>%
@@ -27,25 +30,34 @@ sp_info <- read_csv(file.path("/home/jacquemont/aquaculture_replacing_fisheries/
 
 aqua_prod <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/FAO_2025/Aquaculture_Quantity.csv") %>%
   janitor::clean_names() %>%
+  left_join(sp_info, by=c("species_alpha_3_code"="x3a_code")) %>%
   filter(period>2020) %>% # 3 most recent years of data
+  
+  ## filter out aquaculture production which is not relevant to this study:
+  filter(!major_group %in% c("PLANTAE AQUATICAE","AMPHIBIA, REPTILIA")) %>% # seaweeds, amphibians, reptiles
+  filter(!grepl("freshwater", isscaap_group_en, ignore.case = TRUE)) %>% # freshwater species
+  filter(!grepl("freshwater", cpc_class_en, ignore.case = TRUE))  %>% # freshwater species
+  
+  # summarize by country and species
   group_by(species_alpha_3_code, country_un_code) %>%
   summarize(tons_aqua=sum(value)/3) %>% # tons / year
   #filter(tons_aqua>1) %>%
   left_join(read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/country_codes/ISO_nb_to_country.csv") %>%
               dplyr::select(ISO_code,country) %>%
               mutate(ISO_code=str_pad(as.character(ISO_code), width = 3, pad = "0")),
-            by=c("country_un_code"="ISO_code"))
+            by=c("country_un_code"="ISO_code")) 
 
-#### 0.2 Files to link species to mariculture categories ####
-library(oharac)
-source('/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/common_fxns.R')
-source('/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/disaggregation_Casey/stressor_fxns.R')
+#### 0.2 Additional mariculture production ####
 
-worms_long <- assemble_worms(aspect = 'long') %>%
-  filter(rank=="phylum")
+seafood_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_4May26.csv") %>%
+  left_join(species_to_cat, by="species_name") %>%
+  group_by(mapping_cat,fao_name) %>%
+  summarize(catch_drop=sum(tot_catch,na.rm=T))
+
+sum(seafood_drop$catch_drop) # 9,933,475
 
 #### 1. Yields by mariculture categories ####
-#### 1.1. Yield summary table ####
+# ---------- Yield summary table -------------
 ## aquaculture yields from systematic review Fong et al., 2023
 yields <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/yield_Fong_2023.csv") %>%
   filter(Environment=="sw") # select only saltwater species
@@ -103,9 +115,9 @@ summary_yields <- yield_bivalve %>%
   arrange(desc(median)) 
 
 
-write_csv(summary_yields, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/farm_yields_30March26.csv")
+#write_csv(summary_yields, "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/farm_yields_30March26.csv")
 
-#### 1.2. Figure ####
+# ---------- Figure ---------------
 ggplot(summary_yields, aes(x=category,y=median))+
   geom_point()+
   geom_errorbar(aes(ymin = q25, ymax = q75),width=0.1)+
@@ -116,7 +128,7 @@ ggplot(summary_yields, aes(x=category,y=median))+
 
 #### 2. Additional farming production (tonnes) ####
 #### 2.1. Data prep ####
-additional_farming_tonnage_country <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/farm_categories_30March26.csv") %>%
+additional_farming_tonnage_country <- seafood_drop %>%
   mutate(species_group = case_when(mapping_cat=="Marine fishes" ~ "other marine fishes",
                                    mapping_cat=="Tunas" ~ "tunas",
                                    mapping_cat=="Crustaceans" ~ "other crustaceans",
@@ -142,42 +154,56 @@ additional_farming_tonnage_country <- read_csv("/home/jacquemont/aquaculture_rep
   mutate(fao_name=countrycode(group_with, origin = "iso3c", destination = "country.name"),
          fao_name=factor(fao_name,levels=rev(unique(fao_name))))
 
-#write_csv(additional_farming_tonnage_country,"/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/seafood_country_drop_totals_15April25.csv")
+sum(additional_farming_tonnage_country$catch_drop) # 9,933,475
+
+#write_csv(additional_farming_tonnage_country,"/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/seafood_country_drop_totals_28May26.csv")
 
 
-levels_mariculture <- c("By-catch","Tunas","Marine fishes","Salmonids",
-                        "Bivalves", "Crustaceans","Shrimps")
+levels_mariculture <- c("Marine fishes","Salmonids","Tunas","Shrimps",
+                        "Bivalves", "Crustaceans")
 
 additional_farming_tonnage_global <- additional_farming_tonnage_country %>%
   group_by(mapping_cat) %>%
   summarize(catch_drop=sum(catch_drop)) %>%
   left_join(summary_yields, by=c("mapping_cat"="category")) %>%
   mutate(across(3:6, ~ catch_drop / (.x*100), .names = "area_km_{.col}")) %>%
-  arrange(area_km_median)%>%
-  mutate(mapping_cat=factor(mapping_cat,levels=levels_mariculture)) 
-#sum(additional_farming_tonnage_country$catch_drop) # 9,550,026: YES
+  arrange(catch_drop)%>%
+  mutate(mapping_cat=factor(mapping_cat,levels=rev(levels_mariculture))) 
+#sum(additional_farming_tonnage_country$catch_drop) # 9,932,994: YES
 
-#### 2.2. figure - tonnage ####
+#--------- Figure 3A - Additional mariculture production by seafood group -------
 
 ## global added production
-ggplot(additional_farming_tonnage_global,aes(x=1,y=catch_drop/1000000,fill=species_group)) +
+fig3A_global_tonnage <- ggplot(additional_farming_tonnage_global,aes(x=1,y=catch_drop/1000000,fill=mapping_cat)) +
   geom_bar(position="stack",stat="identity",
            color="black",linewidth=0.3) +
-  scale_fill_manual(values = c("salmonids"="#01665e","other marine fishes"="#c7eae5","tunas"="#80cdc1",
-                               "other crustaceans"="#dfc27d", "bivalves"="#bf812d","shrimps"="#8c510a"))+
+  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
+                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
   theme_classic()+
   coord_flip() +
-  labs(y="additional mariculture production (Mt)")
+  theme(axis.text = element_text(size = 11),legend.position = "none")+
+  labs(y="Million tonnes",x="")
+fig3A_global_tonnage
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig3A_global_28May26.png", 
+       plot = fig3A_global_tonnage,
+       width = 4, height = 1.1, units = "in", dpi = 300)
 
 ## production by country
-ggplot(additional_farming_tonnage_country[1:99,],aes(x=fao_name,y=catch_drop/1000000,fill=species_group)) +
+fig3A_country_tonnage <-ggplot(additional_farming_tonnage_country[1:99,],
+                               aes(x=fao_name,y=catch_drop/1000000,fill=species_group)) +
   geom_bar(position="stack",stat="identity",
            color="black",linewidth=0.3) +
   scale_fill_manual(values = c("salmonids"="#01665e","other marine fishes"="#c7eae5","tunas"="#80cdc1",
                                "other crustaceans"="#dfc27d", "bivalves"="#bf812d","shrimps"="#8c510a"))+
   theme_classic()+
+  theme(axis.text = element_text(size = 11), legend.position = "none")+
   coord_flip() +
-  labs(y="additional mariculture production (Mt)")
+  labs(y="Million tonnes",x="")
+fig3A_country_tonnage
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig3A_country_28May26.png", 
+       plot = fig3A_country_tonnage, height=5,width=4, dpi = 300)
 
 ## by mariculture group
 ggplot(additional_farming_tonnage_global,aes(x=species_group,y=catch_drop/1000000,fill=species_group)) +
@@ -215,47 +241,9 @@ ggplot(additional_farming_tonnage_global,aes(x=catch_drop,y=area_km_median,fill=
 
 
 #### 3. Current mariculture productions ####
-#### 3.1. Assigning ISSCAAP group to species produced ####
-assign_string <- function(string_x, vector_y, vector_z){
-  identified <- which(grepl(string_x, vector_y))
-  selected <- vector_z[identified]
-  if_else(length(selected)>0, true=return(selected), false = NA_real_, missing=NA_real_)
-  
-}
-
-#  ISSCAAP groups
-marine_fishes <- c("Cods, hakes, haddocks", "Flounders, halibuts, soles", "Miscellaneous coastal fishes",
-                   "Miscellaneous demersal fishes","Miscellaneous diadromous fishes", 
-                   "Miscellaneous pelagic fishes", "Shads", "Sharks, rays, chimaeras", 
-                   "River eels", "Miscellaneous", "Miscellaneous freshwater fishes",  
-                   "Squids, cuttlefishes, octopuses","Herrings, sardines, anchovies")
-salmons <- "Salmons, trouts, smelts"  
-shrimps <- c("Shrimps, prawns")
-tunas <- "Tunas, bonitos, billfishes" 
-bivalves <- c("Abalones, winkles, conchs" , "Clams, cockles, arkshells",  "Mussels",
-              "Scallops, pectens", "Oysters", "Miscellaneous marine molluscs",
-              "Pearls, mother-of-pearl, shells")
-crustaceans <- c("Crabs, sea-spiders" , "Freshwater crustaceans",  "King crabs, squat-lobsters", 
-                 "Krill, planktonic crustaceans", "Lobsters, spiny-rock lobsters", 
-                 "Miscellaneous marine crustaceans", "Sea-squirts and other tunicates", 
-                 "Sea-urchins and other echinoderms","Horseshoe crabs and other arachnoids") #note sea squirts, urchins & echinoderms also added to crustaceans
-
-
-isscaap_to_map_cats <- 
-  tibble(ISSCAAP = sort(sp_info %>% .$isscaap_group_en %>% unique())) %>% 
-  mutate(mapping_cat = case_when(ISSCAAP %in% marine_fishes ~ "Marine fishes",
-                                 ISSCAAP %in% salmons ~ "Salmonids",
-                                 ISSCAAP %in% shrimps ~ "Shrimps",
-                                 ISSCAAP %in% tunas ~ "Tunas",
-                                 ISSCAAP %in% bivalves ~ "Bivalves",
-                                 ISSCAAP %in% crustaceans ~ "Crustaceans"))
-
-#### 3.2 joining with aquaculture production ####
-
 current_farming_country <- aqua_prod %>%
   left_join(sp_info, by=c("species_alpha_3_code"="x3a_code")) %>%
-  left_join(worms_long, by=c("scientific_name"="spp")) %>%
-  left_join(isscaap_to_map_cats, by=c("isscaap_group_en"="ISSCAAP")) %>%
+  left_join(species_to_cat, by=c("scientific_name"="species_name")) %>%
   
   ## filter out aquaculture production which is not relevant to this study:
   filter(!major_group %in% c("PLANTAE AQUATICAE","AMPHIBIA, REPTILIA")) %>% # seaweeds, amphibians, reptiles

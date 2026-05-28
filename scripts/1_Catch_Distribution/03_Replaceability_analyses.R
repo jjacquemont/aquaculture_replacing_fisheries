@@ -3,6 +3,7 @@ library(tidyverse)
 library(oharac)
 library(terra)
 library(sf)
+library(patchwork)
 
 #### 0 - Data download ####
 #### 0.1. Fishing data ####
@@ -33,7 +34,7 @@ catch_disag_df <- read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_20
                                 species_name=="thyrsites atun"~"leionura atun",
                                 TRUE ~ species_name)) %>%
   left_join(species_info %>% dplyr::select("scientific_name","x3a_code"),
-            by=c("species_name"="scientific_name"))
+            by=c("species_name"="scientific_name")) 
 
 sum(catch_disag_df$reported_ind)/3 #70,558,708
 
@@ -108,16 +109,19 @@ fished_species <- catch_disag_df %>%
   # keep only species with over 1 ton of catch
   filter(reported_ind>1)
 
-sum(fished_species$reported_ind)
+sum(fished_species$reported_ind) #70,553,195
 
 ## total fishery catch per country
 country_tot_captures <- fished_species %>%
   group_by(c_number) %>%
   summarize(reported_ind=sum(reported_ind))%>%
   left_join(w_country, by=c("c_number"="cnumber")) %>%
-  arrange(desc(reported_ind))
+  arrange(desc(reported_ind)) %>%
+  mutate(fao_name=case_when(fao_name=="China Main" ~ "China",
+                            fao_name=="Russian Fed" ~ "Russia",
+                            TRUE~fao_name))
 
-#### 1.2. Fished and farmed species - global ####
+#### 1.2. Fished and farmed species - global - WRITTEN ####
 ## farmable catch
 farmable_catch <- fished_species %>%
   # inner join to only keep farmed species
@@ -130,16 +134,25 @@ farmable_species <- farmable_catch %>%
   arrange(desc(caught_ton)) %>%
   mutate(major_group=factor(major_group,levels=rev(c("PISCES","MOLLUSCA","CRUSTACEA","INVERTEBRATA AQUATICA"))))
   
-## nb of species both caught and fished: 161
+## nb of species both caught and fished: 155
 unique(farmable_species$species_name)
+
+## volume of farmable catch
+sum(farmable_species$caught_ton) # 9,173,041
+
+## prop of total catch
+sum(farmable_species$caught_ton)/sum(fished_species$reported_ind)*100 # 13%
 
 ## by major group
 farmable_species %>%
   group_by(major_group) %>%
   summarize(nb_species=n())
 
-## figure
+#write_csv(farmable_species,
+#         "/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fish_and_farmed_sp_4May26.csv")
 
+
+# ------------- Figure 1C --------------------
 ## all species
 farmable_species_graph <- farmable_species %>%
   ungroup() %>%
@@ -162,18 +175,27 @@ farmable_species_fish <- farmable_species %>%
   filter(major_group=="PISCES") %>%
   ungroup() %>%
   slice(1:10) %>%
-  mutate(name_en=factor(name_en,levels=rev(unique(name_en)))) %>%
+  mutate(name_en=case_when(name_en=="Pink(=Humpback) salmon" ~ "Pink salmon",
+                           name_en=="Chum(=Keta=Dog) salmon" ~ "Chum salmon",
+                           name_en=="Sockeye(=Red) salmon" ~ "Sockeye salmon",
+                           TRUE ~ name_en),
+    name_en=factor(name_en,levels=rev(unique(name_en)))) %>%
   pivot_longer(cols = c(caught_ton, farmed_ton),
                names_to = "prod_type", values_to = "tons") %>%
   arrange(desc(name_en)) %>%
   mutate(prod_type=factor(prod_type,levels=c( "farmed_ton","caught_ton")))
 
-ggplot(farmable_species_fish,aes(x=name_en,y=tons,fill=prod_type)) +
+farmable_fish_plot <- ggplot(farmable_species_fish,
+                             aes(x=name_en,y=tons,fill=prod_type)) +
   geom_bar(stat="identity",position="dodge",width=0.6)+
   coord_flip()+
-  scale_y_log10()+
+  scale_y_log10(labels = scales::comma)+
   theme_classic()+
-  scale_fill_manual(values=c("steelblue","tan"))
+  theme(legend.position = "none",
+        axis.text = element_text(size = 11))+
+  scale_fill_manual(values=c("steelblue","tan"))+
+  labs(y="Tonnes",x="")
+farmable_fish_plot
 
 ## crustacean
 farmable_species_crustaceans <- farmable_species %>%
@@ -186,30 +208,48 @@ farmable_species_crustaceans <- farmable_species %>%
   arrange(desc(name_en)) %>%
   mutate(prod_type=factor(prod_type,levels=c( "farmed_ton","caught_ton")))
 
-ggplot(farmable_species_crustaceans,aes(x=name_en,y=tons,fill=prod_type)) +
+farmable_crustacean_plot <-ggplot(farmable_species_crustaceans,
+                                  aes(x=name_en,y=tons,fill=prod_type)) +
   geom_bar(stat="identity",position="dodge",width=0.6)+
   coord_flip()+
-  scale_y_log10()+
+  scale_y_log10(labels = scales::comma, breaks=c(10,1000,1000000)) +
   theme_classic()+
-  scale_fill_manual(values=c("steelblue","tan"))
+  theme(legend.position = "none",
+        axis.text = element_text(size = 11))+
+  scale_fill_manual(values=c("steelblue","tan"))+
+  labs(y="Tonnes",x="")
+farmable_crustacean_plot
 
 ## mollusk
 farmable_species_mollusc <- farmable_species %>%
   filter(major_group=="MOLLUSCA") %>%
   ungroup() %>%
   slice(1:10) %>%
-  mutate(name_en=factor(name_en,levels=rev(unique(name_en)))) %>%
+  mutate(name_en=case_when(name_en=="Northern quahog(=Hard clam)" ~ "Hard clam",
+                           TRUE ~ name_en),
+         name_en=factor(name_en,levels=rev(unique(name_en)))) %>%
   pivot_longer(cols = c(caught_ton, farmed_ton),
                names_to = "prod_type", values_to = "tons") %>%
   arrange(desc(name_en)) %>%
   mutate(prod_type=factor(prod_type,levels=c( "farmed_ton","caught_ton")))
 
-ggplot(farmable_species_mollusc,aes(x=name_en,y=tons,fill=prod_type)) +
+farmable_mollusc_plot <-ggplot(farmable_species_mollusc,
+                               aes(x=name_en,y=tons,fill=prod_type)) +
   geom_bar(stat="identity",position="dodge",width=0.6)+
   coord_flip()+
-  scale_y_log10()+
+  scale_y_log10(labels = scales::comma) +
   theme_classic()+
-  scale_fill_manual(values=c("steelblue","tan"))
+  theme(legend.position = "none",
+        axis.text= element_text(size = 11))+
+  scale_fill_manual(values=c("steelblue","tan"))+
+  labs(y="Tonnes",x="")
+farmable_mollusc_plot
+
+fig1C <- farmable_fish_plot + farmable_crustacean_plot + farmable_mollusc_plot
+fig1C
+
+ggsave(plot=fig1C,"/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig1C_27May26.png",
+       height=3.5,width=11.5, dpi=300)
 
 #### 1.3. Fished and farmed species - by country ####
 ## farmable catch by country
@@ -218,7 +258,10 @@ farmable_catch_species <-  farmable_catch %>%
   summarize(replaceable_catch=sum(reported_ind)) %>%
   left_join(country_tot_captures) %>%
   mutate(prop_replaceable=replaceable_catch/reported_ind*100) %>%
-  mutate(fao_name=factor(fao_name,levels=rev(country_tot_captures$fao_name))) %>%
+  mutate(fao_name=case_when(fao_name=="China Main" ~ "China",
+                                   fao_name=="Russian Fed" ~ "Russia",
+                                   TRUE~fao_name),
+                fao_name=factor(fao_name,levels=rev(country_tot_captures$fao_name))) %>%
   arrange(desc(reported_ind))
 
 
@@ -240,19 +283,27 @@ country_species_farmable <- farmable_catch %>%
   left_join(w_country, by=c("c_number"="cnumber")) %>%
   group_by(fao_name,major_group) %>%
   summarize(nb_species=n()) %>%
-  mutate(fao_name=factor(fao_name,levels=rev(unique(farmable_catch_species $fao_name)))) %>%
+  mutate(fao_name=case_when(fao_name=="China Main" ~ "China",
+                            fao_name=="Russian Fed" ~ "Russia",
+                            TRUE~fao_name),
+    fao_name=factor(fao_name,levels=rev(unique(farmable_catch_species $fao_name)))) %>%
   arrange(desc(fao_name))
 
-## figure 
+# ------ Figure 1A: number of species fished & farmed by country -------
 # by country
-ggplot(country_species_farmable[0:61,])+
+fig1A_countries <- ggplot(country_species_farmable[0:61,])+
   geom_bar(stat="identity",aes(x=fao_name,y=nb_species,fill=major_group),width=0.6,
            color="black",linewidth=0.3)+
   scale_fill_manual(values = c("PISCES"="#01665e",
                                "INVERTEBRATA AQUATICA"="#dfc27d", "MOLLUSCA"="#bf812d","CRUSTACEA"="#8c510a"))+
   coord_flip()+
   theme_classic()+
-  labs(x="", y="number of species") 
+  theme(axis.text = element_text(size = 10))+
+  labs(x="", y="Number of species") 
+fig1A_countries
+
+ggsave(plot=fig1A_countries,"/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig1A_countries_27May26.png",
+       height=5,width=6, dpi=300)
 
 # global taxa composition, by volume caught
 ggplot(farmable_species %>% 
@@ -267,8 +318,8 @@ ggplot(farmable_species %>%
   theme_classic()+
   labs(x="", y="tonnes of wild caught") 
 
-# global taxa composition, by species nb
-ggplot(farmable_species %>% 
+# ------ Figure 1A: number of species fished & farmed globally -------
+fig1A_global <- ggplot(farmable_species %>% 
          group_by(major_group) %>% 
          summarize(species_nb=n()))+
   geom_bar(stat="identity",aes(x=1,y=species_nb,fill=major_group),width=0.6,
@@ -277,10 +328,15 @@ ggplot(farmable_species %>%
                                "INVERTEBRATA AQUATICA"="#dfc27d", "MOLLUSCA"="#bf812d","CRUSTACEA"="#8c510a"))+
   coord_flip()+
   theme_classic()+
-  labs(x="", y="species number") 
+  theme(legend.position = "none")+
+  labs(x="", y="Number of species") 
+fig1A_global
 
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig1A_global_27May26.png", 
+       plot = fig1A_global,
+       width = 5, height = 1, units = "in", dpi = 300)
 
-#### 1.2. replaceable genus catch per country ####
+#### 1.4. replaceable genus catch per country ####
 genus_fished <- fished_species %>%
   mutate(genus=sub(" .*", "", species_name)) %>%
   group_by(c_number,genus,species_name) %>%
@@ -301,6 +357,7 @@ farmable_catch_genus <- genus_fished %>%
 
 # write.csv(farmable_catch_genus, "/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fig1B_prop_replaceable_countries.csv")
 
+# --------- Fig 1B - by country ------------
 farmable_catch_genus_compo <- genus_fished %>%
   inner_join(genus_farmed, by="genus") %>% 
   group_by(genus) %>%
@@ -310,34 +367,47 @@ farmable_catch_genus_compo <- genus_fished %>%
   group_by(species_name,genus,replaceable_catch_genus,farmed_ton) %>%
   summarize(fished_ton=sum(reported_ind))
 
-ggplot(farmable_catch_genus[0:20,])+
-  geom_bar(stat="identity",aes(x=fao_name,y=reported_ind),fill="tan",width=0.7)+
-  geom_bar(stat="identity",aes(x=fao_name,y=replaceable_catch_genus),fill="steelblue",width=0.7)+
-  geom_bar(data=farmable_catch_species[0:20,],stat="identity",aes(x=fao_name,y=replaceable_catch),
+fig1B_country <- ggplot(farmable_catch_genus[0:20,])+
+  geom_bar(stat="identity",aes(x=fao_name,y=reported_ind/10^6),fill="tan",width=0.7)+
+  geom_bar(stat="identity",aes(x=fao_name,y=replaceable_catch_genus/10^6),fill="steelblue",width=0.7)+
+  geom_bar(data=farmable_catch_species[0:20,],stat="identity",aes(x=fao_name,y=replaceable_catch/10^6),
            fill="lightblue2",width=0.7)+
-  coord_flip()+
+  coord_flip(clip="off")+
   theme_classic()+
-  #geom_text(aes(label=round(prop_replaceable_genus,0), x=fao_name,y=replaceable_catch_genus),
-   #         hjust = -0.4, vjust=0.5, #position above bar
-    #        color="black", size=3)+
-  labs(x="", y="catch (tons / year)")
+  theme(plot.margin = margin(5, 40, 5, 5),
+        theme(axis.text = element_text(size = 11)))+
+  geom_text(aes(label=paste(round(prop_replaceable_sp,0),"%, ",
+                            round(prop_replaceable_genus,0),"%", sep=""),
+                x=fao_name,y=reported_ind/10^6),
+            hjust = -0.1, vjust=0.4,color="black", size=3)+
+  labs(x="", y=expression("Million tonnes year"^{ - 1}))
+fig1B_country 
 
-## total globally
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/Fig1B_country_27May26.png", 
+       plot = fig1B_country,height=5,width=4, dpi = 300)
+
+
+# ---------- Fig 1B - global ------------
 tot_capture <- sum(country_tot_captures$reported_ind) # 70,553,195
-tot_farmable_sp <- sum(farmable_catch_species$replaceable_catch) # 9,159,777
+tot_farmable_sp <- sum(farmable_catch_species$replaceable_catch) # 9,173,041
 tot_farmable_sp/tot_capture * 100 # 13%
 
-tot_farmable_genus <- sum(farmable_catch_genus$replaceable_catch_genus) # 20,694,620
-tot_farmable_genus/tot_capture * 100 # 29%
+tot_farmable_genus <- sum(farmable_catch_genus$replaceable_catch_genus) # 21,381,127
+tot_farmable_genus/tot_capture * 100 # 30%
 
-ggplot()+
-  geom_bar(stat="identity",aes(x=1,y=tot_capture),fill="tan",width=0.7)+
-  geom_bar(stat="identity",aes(x=1,y=tot_farmable_genus),fill="steelblue",width=0.7)+
-  geom_bar(stat="identity",aes(x=1,y=tot_farmable_sp),fill="lightblue2",width=0.7)+
+fig1B_global <- ggplot()+
+  geom_bar(stat="identity",aes(x=0.8,y=tot_capture/10^6),fill="tan",width=0.6)+
+  geom_bar(stat="identity",aes(x=0.75,y=tot_farmable_genus/10^6),fill="steelblue",width=0.5)+
+  geom_bar(stat="identity",aes(x=0.7,y=tot_farmable_sp/10^6),fill="lightblue2",width=0.4)+
   coord_flip()+
   theme_classic()+
-  labs(x="", y="catch (tons / year)")
+  theme(legend.position = "none")+
+  labs(x="", y=expression("Million tonnes year"^{ - 1}))
+fig1B_global
 
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig1B_global_27May26.png", 
+       plot = fig1B_global,
+       width = 4, height = 1.1, units = "in", dpi = 300)
 
 
 #### 2. Spatial distribution -- RUN ####
@@ -499,6 +569,7 @@ replaceable_map_info <- prop_replaceable_map_realloc %>%
         fao_table_w %>% dplyr::select(F_CODE),
         highseas_table_w %>% dplyr::select(highseas))
 
+#write.csv(replaceable_map_info, "/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fig2B_replaceable_gear_depth_basins_28May26.csv")
 
 #### 3.2. Results by EEZ ####
 replaceable_map_EEZ <- replaceable_map_info %>%
@@ -524,6 +595,7 @@ ggplot(replaceable_map_EEZ[0:20,])+
   labs(x="", y="catch (tons / year)")
 
 #### ------- for high seas specifically ---------
+replaceable_map_info <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fig2B_replaceable_gear_depth_basins_28May26.csv")
 replaceable_highseas <- replaceable_map_info %>%
   group_by(highseas) %>%
   summarize(reported_ind_tot=sum(reported_ind_tot),
@@ -533,9 +605,10 @@ replaceable_highseas <- replaceable_map_info %>%
          prop_rep_genus=replaceable_genus/reported_ind_tot*100)
 
 
-
 #### 3.3. Results by bathymetry ####
 #### 3.3.1. Bathymetry, all gear types ####
+replaceable_map_info <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fig2B_replaceable_gear_depth_basins_28May26.csv")
+
 replaceable_map_bathy <- replaceable_map_info %>%
   group_by(bathymetry_classified3R) %>%
   summarize(reported_ind_tot=sum(reported_ind_tot),
@@ -595,7 +668,10 @@ ggplot(replaceable_bathy_compo,aes(x=bathymetry_classified3R,y=reported_ind,labe
   scale_x_discrete(position="top")+
   scale_y_reverse()
 
-#### 3.3.1. Bathymetry, for benthic gear types ####
+#### 3.3.2. Bathymetry, for benthic gear types ####
+
+replaceable_map_info <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fig2B_replaceable_gear_depth_basins_28May26.csv")
+
 ## total catch per pixel
 benthic_tot <- catch_disag_df %>%
   filter(f_gear_code %in% 4:6) %>% ## keep only benthic gears
@@ -623,7 +699,7 @@ benthic_replaceable_genus <- catch_disag_df %>%
   group_by(loiczid) %>%
   summarize(replaceable_genus=sum(reported_ind)) 
 
-## figure
+## data prep for figure
 benthic_replaceable <- benthic_tot %>%
   left_join(benthic_replaceable_genus, by="loiczid") %>%
   left_join(benthic_replaceable_sp, by="loiczid") %>%
@@ -643,16 +719,19 @@ benthic_replaceable <- benthic_tot %>%
   mutate(bathymetry_classified3R=factor(bathymetry_classified3R,
                                         levels=rev(c("-30","-60","-150","-300","-1000","-3500","-6000"))))
 
-ggplot(benthic_replaceable)+
-  geom_bar(stat="identity",aes(x=bathymetry_classified3R,y=reported_ind_tot/1000000),fill="tan",width=0.7)+
-  geom_bar(stat="identity",aes(x=bathymetry_classified3R,y=replaceable_genus/1000000),fill="steelblue",width=0.7)+
-  geom_bar(stat="identity",aes(x=bathymetry_classified3R,y=replaceable_sp/1000000),fill="lightblue2",width=0.7)+
+## figure
+farmable_depth <- ggplot(benthic_replaceable)+
+  geom_bar(stat="identity",aes(x=bathymetry_classified3R,y=reported_ind_tot/1000000),fill="tan",width=0.5)+
+  geom_bar(stat="identity",aes(x=bathymetry_classified3R,y=replaceable_genus/1000000),fill="steelblue",width=0.5)+
+  geom_bar(stat="identity",aes(x=bathymetry_classified3R,y=replaceable_sp/1000000),fill="lightblue2",width=0.5)+
   coord_flip()+
   theme_classic()+
-  geom_text(aes(label=round(prop_rep_genus,0), x=bathymetry_classified3R, y=replaceable_genus/1000000),
-            hjust = -0.5, vjust=0.5, #position above bar
+  geom_text(aes(label=paste(round(prop_rep_sp,0),", ",round(prop_rep_genus,0),"%", sep=""),
+                x=bathymetry_classified3R, y=max(reported_ind_tot/1000000)),
+            hjust = 1.5, vjust=0.5, #position above bar
             color="black", size=3)+
-  labs(x="", y="catch (million tonnes / year)")
+  labs(x="", y=expression("Million tonnes year"^{ - 1}))
+farmable_depth
 
 ## catch composition
 replaceable_benthic_compo <- catch_disag_df %>%
@@ -685,7 +764,7 @@ ggplot(replaceable_benthic_compo,aes(x=bathymetry_classified3R,y=reported_ind/10
   labs(y="catch (million tons / year)", x="")
   #scale_fill_viridis_d()
 
-#### 3.3. Results by FAO region ####
+#### 3.4. Results by FAO region ####
 fao_regions <- data.frame(
   code = as.character(c(18,21,27,31,34,37,41,47,48,51,57,58,61,67,71,77,81,87,88)),
   fao_region = c( "Arctic Sea","Northwest Atlantic","Northeast Atlantic", "Western Central Atlantic",
@@ -694,6 +773,8 @@ fao_regions <- data.frame(
     "Eastern Indian Ocean", "Antarctic Indian Ocean", "Northwest Pacific",
     "Northeast Pacific","Western Central Pacific", "Eastern Central Pacific",
     "Southwest Pacific","Southeast Pacific","Antarctic Pacific" ))
+
+replaceable_map_info <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fig2B_replaceable_gear_depth_basins_28May26.csv")
 
 replaceable_map_FAO <- replaceable_map_info %>%
   filter(!is.na(F_CODE)) %>% #filters out cells falling outside of FAO regions
@@ -708,19 +789,21 @@ replaceable_map_FAO <- replaceable_map_info %>%
   arrange(desc(reported_ind_tot)) %>%
   mutate(fao_region=factor(fao_region,levels=rev(fao_region)))
 
-ggplot(replaceable_map_FAO[0:15,])+
+## plot
+farmable_fao <- ggplot(replaceable_map_FAO[0:15,])+
   geom_bar(stat="identity",aes(x=fao_region,y=reported_ind_tot/1000000),fill="tan",width=0.7)+
   geom_bar(stat="identity",aes(x=fao_region,y=replaceable_genus/1000000),fill="steelblue",width=0.7)+
   geom_bar(stat="identity",aes(x=fao_region,y=replaceable_sp/1000000),fill="lightblue2",width=0.7)+
   coord_flip()+
   theme_classic()+
-  geom_text(aes(label=round(prop_rep_genus,0), x=fao_region, y=replaceable_genus/1000000),
-            hjust = -0.5, vjust=0.5, #position above bar
+  geom_text(aes(label=paste(round(prop_rep_sp,0),", ",round(prop_rep_genus,0),"%", sep=""),
+                x=fao_region, y=max(reported_ind_tot/1000000)),
+            hjust = 1.5, vjust=0.5, #position above bar
             color="black", size=3)+
-  labs(x="", y="catch (million tons / year)")
+  labs(x="", y=expression("Million tonnes year"^{ - 1}))
+farmable_fao
 
-
-#### 3.4. Results by gear type ####
+#### 3.5. Results by gear type ####
 w_gear_df <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_gear.csv") %>%
   janitor::clean_names() %>%
   distinct(f_gear_code,fleet_gear_name)
@@ -763,16 +846,18 @@ prop_replaceable_gear <- tot_gear %>%
   arrange(desc(reported_ind_tot)) %>%
   mutate(fleet_gear_name=factor(fleet_gear_name,levels=rev(fleet_gear_name)))
 
-ggplot(prop_replaceable_gear)+
+farmable_gear <- ggplot(prop_replaceable_gear)+
   geom_bar(stat="identity",aes(x=fleet_gear_name,y=reported_ind_tot/1000000),fill="tan",width=0.7)+
   geom_bar(stat="identity",aes(x=fleet_gear_name,y=replaceable_genus/1000000),fill="steelblue",width=0.7)+
   geom_bar(stat="identity",aes(x=fleet_gear_name,y=replaceable_sp/1000000),fill="lightblue2",width=0.7)+
   coord_flip()+
   theme_classic()+
-  geom_text(aes(label=round(prop_rep_genus,0), x=fleet_gear_name, y=replaceable_genus/1000000),
-            hjust = -0.5, vjust=0.5, #position above bar
+  geom_text(aes(label=paste(round(prop_rep_sp,0),", ",round(prop_rep_genus,0),"%", sep=""),
+                x=fleet_gear_name, y=max(reported_ind_tot/1000000)),
+            hjust = 1.5, vjust=0.5, #position above bar
             color="black", size=3)+
-  labs(x="", y="catch (million tons / year)")
+  labs(x="", y=expression("Million tonnes year"^{ - 1}))
+farmable_gear
 
 ## catch composition that is farmable by gear type
 replaceable_gear_compo <- catch_disag_df %>%
@@ -800,6 +885,9 @@ ggplot(replaceable_gear_compo,aes(x=fleet_gear_name,y=reported_ind/1000000,label
   labs(y="catch (million tons / year)", x="")+
   theme_classic()
 
+
+# ------------- Fig 2B:  three panels together -----------
+farmable_fao+farmable_gear+farmable_depth
 
 #### 4. Map combining levels of catch and levels of replaceability ####
 #### 4.1. 2D Color gradient ####
