@@ -36,7 +36,8 @@ raster_template_habitat <- rast(xmin=ext(habitat_rasters$beach)[1],xmax=ext(habi
                                 resolution=res_habitat,crs=crs_habitat)
 
 # -------- aquaculture parameters ---------
-tonnage_per_farms <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/Aquaculture_Clawson_22/tonnage_per_farm_category.csv") 
+tonnage_per_farms <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/Aquaculture_Clawson_22/tonnage_per_farm_category.csv")%>%
+  dplyr::select(area_impact_ratio,species_group)
 
 nutrient_per_farms <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/mariculture_nutrients.csv",
                                skip=1) 
@@ -66,14 +67,16 @@ habitat_vuln <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/
 farm_yields <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/farm_yields_30March26.csv")
 
 
+# -------- catch drop -------
+
 #### 1. Rebalancing production per farm ####
 
-country_totals <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/farm_categories_30March26.csv") %>%
+country_totals <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/farm_categories_6May26.csv")  %>%
   left_join(read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/country_codes/watson_country_to_code.csv") %>%
               dplyr::select(watson_name,iso3c=group_with),
             by=c("fao_name"="watson_name")) %>%
   group_by(iso3c,mapping_cat) %>%
-  summarize(catch_drop=sum(catch_drop))
+  summarize(catch_drop=sum(tot_drop))
 
 new_farms <- farm_locations %>%
   dplyr::select(-tonnes_per_farm) %>%
@@ -86,7 +89,8 @@ new_farms <- farm_locations %>%
 
 setdiff(country_totals$iso3c,new_farms$iso3c)
 
-sum(new_farms$farm_prod,na.rm=T) # 9,435,714 - OK
+sum(new_farms$farm_prod,na.rm=T) # 9,781,488 - OK
+sum(country_totals$catch_drop,na.rm=T) # 9,933,475 - OK
 
 #### 1. Habitat disturbance ####
 #### 1.1. Computing impacts scores ####
@@ -114,46 +118,51 @@ farm_area <- new_farms %>%
          area_ha_q25=farmed_tons/q75,
          area_ha_q75=farmed_tons/q25)
 
+sum(farm_area$area_ha_median) #657,431.9 ha = 6,500 km2 OK!
 # farm_area$area_ha_median > farm_area$area_ha_q25 TRUE
 # farm_area$area_ha_median < farm_area$area_ha_q75 TRUE
 
-# --------- 2. calculate impacted area --------------------
+# --------- 2. calculate habitat exposure --------------------
 habitat_exposure_median <- farm_habitat %>%
   left_join(farm_area %>% dplyr::select(climate, species_group, area_ha_median, area_ha_q25, area_ha_q75),
             by=c("climate","species_group")) %>%
   left_join(tonnage_per_farms %>% dplyr::select(species_group,area_impact_ratio)) %>%
-  # divide by 100 to convert ha into km2
-  mutate(across(3:22, ~ .x * area_ha_median *area_impact_ratio/100)) %>%
+
+  mutate(across(3:22, ~ .x * area_ha_median *area_impact_ratio)) %>%
   group_by(species_group) %>%
-  summarize(across(where(is.numeric), ~ sum(.x,na.rm=T))) %>%
-  #dplyr::select(-total_area_km2) %>%
+  summarize(across(2:21, ~ sum(.x,na.rm=T))) %>%
   ungroup()
+
+sum(habitat_exposure_median[,-1]) # 1,262,293 ha : about double * 1.2 than area, because pelagic + benthic ecosystems
 
 habitat_exposure_q25 <- farm_habitat %>%
   left_join(farm_area %>% dplyr::select(climate, species_group, area_ha_median,area_ha_q25, area_ha_q75),
             by=c("climate","species_group")) %>%
   left_join(tonnage_per_farms %>% dplyr::select(species_group,area_impact_ratio)) %>%
-  # divide by 100 to convert ha into km2
-  mutate(across(3:22, ~ .x * area_ha_q25*area_impact_ratio/100)) %>%
+
+  mutate(across(3:22, ~ .x * area_ha_q25*area_impact_ratio)) %>%
   group_by(species_group) %>%
-  summarize(across(where(is.numeric), ~ sum(.x,na.rm=T))) %>%
-  #dplyr::select(-total_area_km2) %>%
+  summarize(across(2:21, ~ sum(.x,na.rm=T))) %>%
   ungroup()
+
+sum(habitat_exposure_q25[,-1]) 
 
 habitat_exposure_q75 <- farm_habitat %>%
   left_join(farm_area %>% dplyr::select(climate, species_group,  area_ha_median,area_ha_q25, area_ha_q75),
             by=c("climate","species_group")) %>%
   left_join(tonnage_per_farms %>% dplyr::select(species_group,area_impact_ratio)) %>%
-  # divide by 100 to convert ha into km2
-  mutate(across(3:22, ~ .x * area_ha_q75*area_impact_ratio/100)) %>%
+
+  mutate(across(3:22, ~ .x * area_ha_q75*area_impact_ratio)) %>%
   group_by(species_group) %>%
-  summarize(across(where(is.numeric), ~ sum(.x,na.rm=T))) %>%
-  #dplyr::select(-total_area_km2) %>%
+  summarize(across(2:21, ~ sum(.x,na.rm=T))) %>%
   ungroup()
+
+sum(habitat_exposure_q75[,-1]) 
 
 # habitat_exposure_q25 <= habitat_exposure_median TRUE
 
 # --------- 3. calculate impact to habitats  --------------------
+' impact = habitat exposure * habitat vulnerability '
 
 habitat_impact_median <- mariculture_vuln %>%
   # makes sure that the order of tables we are multiplying is the same
@@ -162,7 +171,11 @@ habitat_impact_median <- mariculture_vuln %>%
   # multiply vulnerability scores with habitat exposure
   mutate(across(ends_with("_vuln"),
                 ~ .x * get(sub("_vuln","_exp",cur_column())),
-                .names="{sub('_vuln','_impact',.col)}"))
+                .names="{sub('_vuln','_impact',.col)}")) %>%
+  # remove vulnerability and exposure columns
+  dplyr::select(species_group,ends_with("impact")) 
+
+sum(habitat_impact_median[,-1]) # in ha equivalent: 536,922
 
 habitat_impact_q25 <- mariculture_vuln %>%
   # makes sure that the order of tables we are multiplying is the same
@@ -171,7 +184,9 @@ habitat_impact_q25 <- mariculture_vuln %>%
   # multiply vulnerability scores with habitat exposure
   mutate(across(ends_with("_vuln"),
                 ~ .x * get(sub("_vuln","_exp",cur_column())),
-                .names="{sub('_vuln','_impact',.col)}"))
+                .names="{sub('_vuln','_impact',.col)}"))%>%
+  # remove vulnerability and exposure columns
+  dplyr::select(species_group,ends_with("impact"))
 
 habitat_impact_q75 <- mariculture_vuln %>%
   # makes sure that the order of tables we are multiplying is the same
@@ -180,7 +195,9 @@ habitat_impact_q75 <- mariculture_vuln %>%
   # multiply vulnerability scores with habitat exposure
   mutate(across(ends_with("_vuln"),
                 ~ .x * get(sub("_vuln","_exp",cur_column())),
-                .names="{sub('_vuln','_impact',.col)}"))
+                .names="{sub('_vuln','_impact',.col)}"))%>%
+  # remove vulnerability and exposure columns
+  dplyr::select(species_group,ends_with("impact"))
 
 #### 4. Figures ####
 #-------- data prep -----------------
@@ -193,39 +210,36 @@ levels_habitat <- c("pelagic","pelagic deep","shallow soft","soft shelf","hard s
 
 
 habitat_impact_low <- habitat_impact_q25 %>%
-  dplyr::select(species_group,ends_with("impact")) %>%
   rename_with(~ sub("_impact", "", .x), ends_with("_impact")) %>%
   pivot_longer(-species_group,
                names_to = "habitat",
                values_to = "score") %>%
   group_by(habitat) %>%
-  mutate(total_impact_hab=sum(score,na.rm=T)) %>%
+  mutate(score_hab_low=sum(score,na.rm=T)) %>%
   ungroup()
 
 habitat_impact_high <- habitat_impact_q75 %>%
-  dplyr::select(species_group,ends_with("impact")) %>%
   rename_with(~ sub("_impact", "", .x), ends_with("_impact")) %>%
   pivot_longer(-species_group,
                names_to = "habitat",
                values_to = "score") %>%
   group_by(habitat) %>%
-  mutate(total_impact_hab=sum(score,na.rm=T)) %>%
+  mutate(score_hab_high=sum(score,na.rm=T)) %>%
   ungroup()
 
 habitat_impact_graph <- habitat_impact_median %>%
-  dplyr::select(species_group,ends_with("impact")) %>%
   rename_with(~ sub("_impact", "", .x), ends_with("_impact")) %>%
   pivot_longer(-species_group,
                names_to = "habitat",
-               values_to = "score") %>%
+               values_to = "score_med") %>%
   group_by(habitat) %>%
-  mutate(total_impact_hab=sum(score,na.rm=T))%>%
+  mutate(score_hab_med=sum(score_med,na.rm=T))%>%
   ungroup() %>%
   left_join(habitat_impact_high %>%
-              rename(score_high=score, score_hab_high=total_impact_hab),
+              rename(score_high=score),
             by=c("species_group","habitat")) %>%
   left_join(habitat_impact_low %>%
-              rename(score_low=score, score_hab_low=total_impact_hab),
+              rename(score_low=score),
             by=c("species_group","habitat"))%>%
     mutate(habitat=gsub("_", " ", habitat),
            habitat=factor(habitat,levels=levels_habitat),
@@ -234,9 +248,11 @@ habitat_impact_graph <- habitat_impact_median %>%
   mutate(score_sp_low=sum(score_low), score_sp_high=sum(score_high)) %>%
   ungroup()
 
+sum(habitat_impact_graph$score_med) #536, 922.4 OK
+
 habitat_impact_graph_summary <- habitat_impact_graph %>%
   group_by(species_group) %>%
-  summarize(score_median=sum(score,na.rm=T),
+  summarize(score_med=sum(score_med,na.rm=T),
             score_high=sum(score_high,na.rm=T),
             score_low=sum(score_low,na.rm=T)) %>%
   mutate(tot_score_high=sum(score_high,na.rm=T),
@@ -292,48 +308,52 @@ ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/maricult
 
 
 ## --------- disruption per tonne: barplot by habitat -----------
-seafood_drop <- country_totals %>%
-  group_by(mapping_cat) %>%
-  summarize(catch_drop=sum(catch_drop))
+seafood_drop <- new_farms %>%
+  group_by(species_group) %>%
+  summarize(catch_drop=sum(farm_prod,na.rm=T))
 
 habitat_pert_graph <- habitat_impact_graph %>%
-  left_join(seafood_drop,by=c("species_group"="mapping_cat")) %>%
+  left_join(seafood_drop,by="species_group") %>%
   mutate(across(where(is.numeric) & !all_of("catch_drop"), ~ .x / catch_drop,
                 .names = "{.col}_pert"),
          species_group=factor(species_group,levels=levels_mariculture)) %>%
+ # group_by(habitat,species_group) %>%
+  #mutate(score_high_pert=sum(score_high_pert,na.rm=T),
+   #      score_low_pert=sum(score_low_pert,na.rm=T),
+    #     score_med_pert=sum(score_med_pert,na.rm=T)) %>%
   group_by(habitat) %>%
-  mutate(score_hab_high_pert=sum(score_high_pert,na.rm=T),
-         score_hab_low_pert=sum(score_low_pert,na.rm=T)) %>%
-  ungroup() %>%
   mutate(error_high_pert=sum(score_high_pert,na.rm=T),
-         error_low_pert=sum(score_low_pert,na.rm=T))
+         error_low_pert=sum(score_low_pert,na.rm=T)) %>%
+  ungroup()
 
 habitat_pert_graph_summary <- habitat_pert_graph %>%
   group_by(species_group) %>%
-  summarize(score_median_pert=sum(score_pert,na.rm=T),
+  summarize(score_median_pert=sum(score_med_pert,na.rm=T),
             score_high_pert=sum(score_high_pert,na.rm=T),
             score_low_pert=sum(score_low_pert,na.rm=T)) %>%
   mutate(tot_score_high_pert=sum(score_high_pert,na.rm=T),
          tot_score_low_pert=sum(score_low_pert,na.rm=T))
 
-mariculture_pert_habitats <- ggplot(habitat_pert_graph, aes(x = score_pert, y = habitat, fill = species_group)) +
+fig5A_farms <- ggplot(habitat_pert_graph, aes(x = score_med_pert, y = habitat, fill = species_group)) +
   geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.9) +
-  geom_errorbar(aes(xmax = score_hab_low_pert, xmin = score_hab_high_pert,y=habitat),
-                width=0.1,linewidth = 0.3)+
+  geom_errorbar(aes(xmax = error_high_pert, xmin = error_low_pert,y=habitat),
+                width=0.1,linewidth = 0.3,position="identity")+
   scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  theme_minimal() +
+  theme_classic() +
+  theme(axis.line.x = element_blank())+
   #coord_trans(x = "sqrt")+
   labs(x = "habitat impact per tonne farmed", y = "",fill = "mariculture category") 
+mariculture_pert_habitats 
 
-ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_pert_habitats_15April26.png", 
-       plot = mariculture_pert_habitats,
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig5A_farms_28May26.png", 
+       plot = fig5A_farms,
        width = 5, height = 5, units = "in", dpi = 300)
 
-## presenting values as hectares eq, so multiplying by 100
-mariculture_pert_habitat_stacked <- ggplot(habitat_pert_graph_summary, aes(y = 1, x = score_median_pert*100, fill = species_group)) +
+
+mariculture_pert_habitat_stacked <- ggplot(habitat_pert_graph_summary, aes(y = 1, x = score_median_pert, fill = species_group)) +
   geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,orientation = "y") +
-  geom_errorbar(aes(xmax = tot_score_low_pert*100, xmin = tot_score_high_pert*100),
+  geom_errorbar(aes(xmax = tot_score_low_pert, xmin = tot_score_high_pert),
                 width=0.1,linewidth = 0.3)+
   scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
@@ -342,7 +362,7 @@ mariculture_pert_habitat_stacked <- ggplot(habitat_pert_graph_summary, aes(y = 1
         axis.line.y = element_blank(), 
         axis.text.y  = element_blank())+
   #coord_flip()+
-  scale_x_continuous(limits=c(0,1),breaks=c(0,0.5,1))+
+  #scale_x_continuous(limits=c(0,1),breaks=c(0,0.5,1))+
   labs(x = "habitat disruption (ha eq)", y = "",fill = "") 
 
 ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_pert_habitat_stacked_16April26.png", 

@@ -39,13 +39,15 @@ aqua_prod <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw
   filter(!grepl("freshwater", cpc_class_en, ignore.case = TRUE))  %>% # freshwater species
   
   # summarize by country and species
-  group_by(species_alpha_3_code, country_un_code) %>%
+  group_by(species_alpha_3_code, country_un_code,scientific_name,isscaap_group_en) %>%
   summarize(tons_aqua=sum(value)/3) %>% # tons / year
   #filter(tons_aqua>1) %>%
   left_join(read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/country_codes/ISO_nb_to_country.csv") %>%
               dplyr::select(ISO_code,country) %>%
               mutate(ISO_code=str_pad(as.character(ISO_code), width = 3, pad = "0")),
             by=c("country_un_code"="ISO_code")) 
+
+sum(aqua_prod$tons_aqua) #37,677,152
 
 #### 0.2 Additional mariculture production ####
 
@@ -152,7 +154,7 @@ additional_farming_tonnage_country <- seafood_drop %>%
   ungroup() %>%
   arrange(desc(country_drop_totals)) %>%
   mutate(fao_name=countrycode(group_with, origin = "iso3c", destination = "country.name"),
-         fao_name=factor(fao_name,levels=rev(unique(fao_name))))
+         fao_name=factor(ao_name,levels=rev(unique(fao_name))))
 
 sum(additional_farming_tonnage_country$catch_drop) # 9,933,475
 
@@ -193,14 +195,13 @@ ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figur
 fig3A_country_tonnage <-ggplot(additional_farming_tonnage_country[1:99,],
                                aes(x=fao_name,y=catch_drop/1000000,fill=species_group)) +
   geom_bar(position="stack",stat="identity",
-           color="black",linewidth=0.3) +
+           color="black",linewidth=0.3,width=0.8) +
   scale_fill_manual(values = c("salmonids"="#01665e","other marine fishes"="#c7eae5","tunas"="#80cdc1",
                                "other crustaceans"="#dfc27d", "bivalves"="#bf812d","shrimps"="#8c510a"))+
   theme_classic()+
   theme(axis.text = element_text(size = 11), legend.position = "none")+
   coord_flip() +
   labs(y="Million tonnes",x="")
-fig3A_country_tonnage
 
 ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig3A_country_28May26.png", 
        plot = fig3A_country_tonnage, height=5,width=4, dpi = 300)
@@ -241,24 +242,39 @@ ggplot(additional_farming_tonnage_global,aes(x=catch_drop,y=area_km_median,fill=
 
 
 #### 3. Current mariculture productions ####
+
+marine_fishes <- c("Cods, hakes, haddocks", "Flounders, halibuts, soles", "Miscellaneous coastal fishes",
+                   "Miscellaneous demersal fishes","Miscellaneous diadromous fishes", 
+                   "Miscellaneous pelagic fishes", "Shads", "Sharks, rays, chimaeras", 
+                   "River eels", "Miscellaneous", "Miscellaneous freshwater fishes",  
+                   "Squids, cuttlefishes, octopuses","Herrings, sardines, anchovies",
+                   "Sturgeons, paddlefishes","Marine fishes not identified")
+
+bivalves <- c("Abalones, winkles, conchs" , "Clams, cockles, arkshells",  "Mussels",
+              "Scallops, pectens", "Oysters", "Miscellaneous marine molluscs",
+              "Pearls, mother-of-pearl, shells")
+
+crustaceans <- c("Crabs, sea-spiders" , "Freshwater crustaceans",  "King crabs, squat-lobsters", 
+                 "Krill, planktonic crustaceans", "Lobsters, spiny-rock lobsters", 
+                 "Miscellaneous marine crustaceans", "Sea-squirts and other tunicates", 
+                 "Sea-urchins and other echinoderms","Horseshoe crabs and other arachnoids",
+                 "Miscellaneous aquatic invertebrates") #note sea squirts, urchins & echinoderms also added to crustaceans
+
 current_farming_country <- aqua_prod %>%
-  left_join(sp_info, by=c("species_alpha_3_code"="x3a_code")) %>%
   left_join(species_to_cat, by=c("scientific_name"="species_name")) %>%
   
-  ## filter out aquaculture production which is not relevant to this study:
-  filter(!major_group %in% c("PLANTAE AQUATICAE","AMPHIBIA, REPTILIA")) %>% # seaweeds, amphibians, reptiles
-  filter(!grepl("freshwater", isscaap_group_en, ignore.case = TRUE)) %>% # freshwater species
-  filter(!grepl("freshwater", cpc_class_en, ignore.case = TRUE)) %>% # freshwater species
-  
   ## attribute all relevant species to a mariculture categories
-  mutate(mapping_cat=case_when(is.na(mapping_cat) & isscaap_group_en == "Miscellaneous aquatic invertebrates" ~ "Crustaceans",
-                               is.na(mapping_cat) & isscaap_group_en %in% c("Marine fishes not identified","Sturgeons, paddlefishes") ~ "Marine fishes",
-                               is.na(mapping_cat) & isscaap_group_en == "Miscellaneous marine molluscs" ~ "Bivalves",
+  mutate(mapping_cat=case_when(is.na(mapping_cat) & isscaap_group_en %in% crustaceans ~ "Crustaceans",
+                               is.na(mapping_cat) & isscaap_group_en %in% marine_fishes ~ "Marine fishes",
+                               is.na(mapping_cat) & isscaap_group_en %in% bivalves ~ "Bivalves",
+                               is.na(mapping_cat) & isscaap_group_en =="Tunas, bonitos, billfishes" ~ "Tunas",
+                               is.na(mapping_cat) & isscaap_group_en =="Salmons, trouts, smelts" ~ "Salmonids",
+                               is.na(mapping_cat) & isscaap_group_en =="Shrimps, prawns" ~ "Shrimps",
                                TRUE ~ mapping_cat),
          iso_code=countrycode(country, origin = "country.name", destination = "iso3c")) %>%
   filter(!is.na(mapping_cat)) %>% # at this point only a few corals which we remove
   group_by(mapping_cat,iso_code)%>%
-  summarize(tons_aqua=sum(tons_aqua))%>% ## 37,666,749 tons
+  summarize(tons_aqua=sum(tons_aqua)) %>% ## 37,666,749 tons
   full_join(additional_farming_tonnage_country,by=c("iso_code"="group_with","mapping_cat")) %>%
   
   ## lines with NAs in "catch drop" correspond to countries aquaculture but no farmable catch 
@@ -271,18 +287,16 @@ current_farming_country <- aqua_prod %>%
          mapping_cat=factor(mapping_cat,levels=c("Crustaceans","Bivalves","Shrimps",
                                                      "Marine fishes","Tunas","Salmonids"))) %>%
   arrange(desc(country_drop_totals)) %>%
-  mutate(fao_name=factor(fao_name,levels=rev(unique(fao_name)))) %>%
+  mutate(fao_name=factor(fao_name,levels=rev(fao_levels))) %>%
   
   ## lines with NAs in "tons aqua" correspond to countries with farmable catch but no mariculture for that category
   mutate(tons_aqua=case_when(is.na(tons_aqua)~0,
-                                       TRUE~tons_aqua)) %>% 
-  
-  arrange(desc(country_drop_totals)) 
+                                       TRUE~tons_aqua)) 
 
 
-## sum(current_farming_country$tons_aqua) # still 37,666,749: OK
-# sum(current_farming_country$catch_drop,na.rm=T) # 9,550,026: OK
-# sum(current_farming_country$catch_drop,na.rm=T)/sum(current_farming_country$tons_aqua) *100 # 25%
+# sum(current_farming_country$tons_aqua) # still 37,666,749: OK
+# sum(current_farming_country$catch_drop,na.rm=T) # 9,932,994: OK
+# sum(current_farming_country$catch_drop,na.rm=T)/sum(current_farming_country$tons_aqua) *100 # 26%
 
 current_farming_global <- current_farming_country %>%
   group_by(mapping_cat)%>%
@@ -325,28 +339,38 @@ increase_farming_country <- current_farming_country %>%
   mutate(prop_increase=additional_farming/current_farming*100) %>%
   pivot_longer(cols = c(additional_farming, current_farming),
     names_to = "farming", values_to = "tons") %>%
-  arrange(desc(fao_name))
+  arrange(desc(fao_name)) %>%
+  filter(!is.na(fao_name))
 
 ## country-level figure
-ggplot(increase_farming_country[1:40,],aes(x=fao_name,y=tons/1000000,fill=farming)) +
+fig3B_country <- ggplot(increase_farming_country[0:40,],aes(x=fao_name,y=tons/1000000,fill=farming)) +
   geom_bar(position="stack",stat="identity",
-           color="black",linewidth=0.3) +
+           color="black",linewidth=0.3,width=0.8) +
   scale_fill_manual(values=c("gold","#440154FF"))+
   scale_y_continuous(trans = scales::compose_trans("sqrt"))+
   theme_classic()+
+  theme(axis.text = element_text(size = 11), legend.position = "none")+
   coord_flip() +
-  labs(y="mariculture production (Mt)",x="") 
+  labs(y="Million tonnes",x="") 
 
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig3B_country_28May26.png", 
+       plot = fig3B_country, height=5,width=4, dpi = 300)
 
 #### 4.2. global level ####
 
-ggplot(increase_farming_country,aes(x=1,y=tons/1000000,fill=farming)) +
+fig3B_global <-ggplot(increase_farming_country %>% group_by(farming) %>%
+                        summarize(tons=sum(tons)) ,aes(x=1,y=tons/1000000,fill=farming)) +
   geom_bar(position="stack",stat="identity",
-           color="black",linewidth=0.02) +
+           color="black",linewidth=0.3) +
   scale_fill_manual(values=c("gold","#440154FF"))+
   theme_classic()+
+  theme(axis.text = element_text(size = 11), legend.position = "none")+
   coord_flip() +
-  labs(y="total mariculture production (Mt)",x="") 
+  labs(y="",x="") 
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig3B_global_28May26.png", 
+       plot = fig3B_global,
+       width = 4, height = 1.1, units = "in", dpi = 300)
 
 #### 5. Mapping representation ####
 #### 5.1. 2D color scale and other required files ####

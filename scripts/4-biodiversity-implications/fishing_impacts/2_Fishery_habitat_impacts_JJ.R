@@ -98,14 +98,11 @@ catch_drop_species <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries
 species_to_cat <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_30March26.csv")
 
 'file with values of dropped catch per species and gear type produced in "2-fishery-reduction" '
-seafood_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_gear_catch_drop_1_30March26.csv") %>%
-  
-  # from species to mariculture categories
-  left_join(species_to_cat,by="species_name") %>%
+seafood_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/farm_categories_6May26.csv") %>%
   group_by(mapping_cat) %>%
-  summarize(catch_drop=sum(catch_drop))
+  summarize(catch_drop=sum(tot_drop))
 
-sum(seafood_drop$catch_drop)
+sum(seafood_drop$catch_drop) #9,933,475
   
 ##----------------- 0.2. habitat layers -----------------------------
 habitat_rasters <- dir("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/marine_habitats/",
@@ -943,20 +940,24 @@ impact_pert_seafood_summary <- impact_pert_seafood  %>%
          error_high_pert=sum(impact_high_pert))
 
 ## barplot
-fisheries_pert_habitat <- ggplot(impact_pert_seafood, aes(x = impact_med_pert, y = habitat, fill = seafood)) +
+# km2 to ha
+fig5A_fisheries <- ggplot(impact_pert_seafood, aes(x = impact_med_pert*100, # km2 to ha
+                                                          y = habitat, fill = seafood)) +
   geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
   geom_errorbar(aes(xmax = error_high_pert, xmin=error_low_pert),width=0.1)+
   scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  theme_minimal() +
+  theme_classic() +
   theme(axis.line.x = element_blank(),
         theme(text = element_text(family = "Arial"))) +
   scale_x_reverse()+
+  scale_y_discrete(position="right")+
   #coord_trans(x = "sqrt")+
-  labs(x = "habitat disruption (km2 eq)", y = "",fill = "fishing category") 
+  labs(x = "habitat disruption (ha eq)", y = "",fill = "fishing category") 
+fig5A_fisheries
 
-ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/fisheries_pert_habitats.png", 
-       plot = fisheries_pert_habitat,
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig5A_fisheries.png", 
+       plot = fig5A_fisheries,
        width = 5, height = 5, units = "in", dpi = 300)
 
 ## summary barplot

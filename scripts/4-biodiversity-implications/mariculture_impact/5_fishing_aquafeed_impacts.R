@@ -46,22 +46,6 @@ catch_disag_vect <- vect(catch_disag_df %>% distinct(new_lon,new_lat), geom = c(
 raster_template_fishing <- rast(xmin=-180,xmax=180,ymin=-90,ymax=90,
                                 resolution=0.5,crs="EPSG:4326")
 
-# ----------------- catch drop per seafood group ---------------------
-species_to_cat <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_30March26.csv")
-
-'file with values of dropped catch per species and gear type produced in "2-fishery-reduction" '
-seafood_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_gear_catch_drop_1_30March26.csv") %>%
-  
-  # from species to mariculture categories
-  left_join(species_to_cat,by="species_name") %>%
-  group_by(mapping_cat) %>%
-  summarize(catch_drop=sum(catch_drop))%>%
-  rename(seafood=mapping_cat,catch_drop_tonnes=catch_drop)
-
-sum(seafood_drop$catch_drop_tonnes)
-
-#write_csv(seafood_drop,"/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/seafood_group_drop_totals_15April25.csv")
-
 ##----------------- 0.2. habitat layers -----------------------------
 habitat_rasters <- dir("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/marine_habitats/",
                        full.names = TRUE, pattern = "\\.tif$",) %>%
@@ -104,9 +88,17 @@ fishing_threshold_99 <- read_csv("/home/jacquemont/aquaculture_replacing_fisheri
 ## -------------------------- 0.5 aquafeed requirements -----------------------------
 fishmeal_df <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.2.biodiv-outcomes-aquaculture/aquafeed/tonnes_pelagics_by_rgn.csv")
 
+fifo <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.2.biodiv-outcomes-aquaculture/aquafeed/fifo_values.csv") %>%
+  dplyr::select(taxa,fofm_conc,fcr_value,fifo) %>%
+  pivot_wider(names_from = c(fofm_conc,fcr_value),
+              values_from = c(fifo)) %>%
+  dplyr::select(taxa,fifo_mid=fofm_mid_fcr_mid,fifo_high=fofm_upper_fcr_upper,
+                fifo_low=fofm_lower_fcr_lower) %>%
+  mutate(across(2:4, ~ replace_na(.x, 0)))
+
 fishmeal <- fishmeal_df %>%
   pivot_wider(names_from = c(fofm_conc,fcr_value),
-              values_from = c(tonnes_pelagics,fifo)) %>%
+              values_from = c(fifo)) %>%
   group_by(group,fifo_fofm_mid_fcr_mid) %>%
   summarize(tonnes_pelagics_fofm_mid_fcr_mid=sum(tonnes_pelagics_fofm_mid_fcr_mid,na.rm=T),
             tonnes_pelagics_fofm_upper_fcr_upper=sum(tonnes_pelagics_fofm_upper_fcr_upper,na.rm=T),
@@ -125,17 +117,6 @@ source('/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/disaggreg
 
 # table assigning the genus, family, order, class, and phylum of each WorMS species
 spp_taxa <- assemble_worms(aspect = 'short') 
-
-#------------- 0.7. total replacement by seafood group -------------
-species_to_cat <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_30March26.csv")
-
-'file with values of dropped catch per species and gear type produced in "2-fishery-reduction" '
-seafood_drop<- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_gear_catch_drop_1_30March26.csv") %>%
-  
-  # from species to mariculture categories
-  left_join(species_to_cat,by="species_name") %>%
-  group_by(mapping_cat) %>%
-  summarize(catch_drop=sum(catch_drop))
 
 
 #------------- 1. Forage fish catches ---------------
@@ -413,8 +394,8 @@ impact_forage_seafood <- impact_forage_graph %>%
   mutate(estimate_high=sum(impact_score_high),
          estimate_low=sum(impact_score_low)) %>%
   ungroup() %>%
-  left_join(seafood_drop, by=c("group"="mapping_cat")) %>%
-  mutate(across(where(is.numeric) & !all_of("catch_drop"), ~ .x / catch_drop,
+  left_join(seafood_drop, by=c("group"="seafood")) %>%
+  mutate(across(where(is.numeric) & !all_of("catch_drop_tonnes"), ~ .x / catch_drop_tonnes,
                 .names = "{.col}_pert")) %>%
   
   # upper and lower estimates by habitat
@@ -459,15 +440,21 @@ ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/maricult
 # ----------------- by seafood group: disruption per tonne --------------
 
 ## by habitat
-ggplot(impact_forage_seafood, aes(x = impact_score_mid_pert, y = habitat, fill =group)) +
+fig5A_aquafeed <- ggplot(impact_forage_seafood, aes(x = impact_score_mid_pert*100, # from km2 to ha
+                                  y = habitat, fill =group)) +
   geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.9) +
   scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  geom_errorbar(aes(xmax = estimate_high_hab_pert, xmin=estimate_low_hab_pert),width=0.1)+
+  geom_errorbar(aes(xmax = estimate_high_hab_pert*100, xmin=estimate_low_hab_pert*100),width=0.1)+
   #coord_trans(x="sqrt")+
-  theme_minimal() +
-  labs(x = "habitat disruption from aquafeed", y = "",fill = "") 
+  theme_classic() +
+  theme(axis.line.x = element_blank())+
+  labs(x = "ha eq", y = "",fill = "") 
+fig5A_aquafeed
 
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig5A_aquafeed_28May26.png", 
+       plot = fig5A_aquafeed,
+       width = 5, height = 5, units = "in", dpi = 300)
 
 
 ## stacked
@@ -501,7 +488,7 @@ levels_taxon=c("ray-finned fishes","crustaceans & arthropods", "bivalves",
                "cephalopods", "elasmobranch","molluscs","echinoderms", "other invertebrates",
                "other")
 
-# ------ table with total catch and by catch per cell -------
+# ------ table with total catch and bycatch by cell, taxa, gear type -------
 bycatch_total <- catch_disag_df %>%
   left_join(spp_taxa, by=c("species_name"="species")) %>%
   
@@ -541,9 +528,8 @@ bycatch_forage <- forage_catch %>% # table with all forage catches
 
   #calculate the proportion of FF among total catch,
    #the proportion of bycatch due to FF using the proportion of FF,
-   #and the correcting factor to account for lower total catches than needs
   mutate(prop_forage=forage_catch/tot_catch_cell,
-         bycatch_forage=discards_ind*prop_forage*corrector_mid) %>%
+         bycatch_forage=discards_ind*prop_forage) %>%
   
   group_by(taxon) %>%
   summarize(bycatch_forage=sum(bycatch_forage,na.rm=T)) %>%

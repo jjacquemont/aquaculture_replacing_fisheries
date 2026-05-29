@@ -34,7 +34,7 @@ catch_disag_df <- read_csv(file.path("/home/shares/aquaculture/ARF/jacquemont_20
             discards_ind=sum(discards_ind,na.rm=T)/3)
 
 # correspondence between fished species and mariculture categories
-species_to_cat <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_30March26.csv")
+species_to_cat <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_4May26.csv")
 
 # list of farmed species = species dropped 
 farmed_spp <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/farmed_sp_2April26.csv")
@@ -44,23 +44,11 @@ forage_spp <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/ge
 
 
 # ---------- dataset with amount of catch drop per cell, gear type, and species -----------
-catch_drop_species <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/spatial_catch_drop_1_30March26.csv") %>%
-  
-  # need to join with original catch dataset to get values on species again
-  left_join(catch_disag_df, by=c("new_lat","new_lon","fao_name","f_gear_code")) %>%
-
-  
-  # species dropped are those that are farmed and those that are in fully dropped cells
-  mutate(sp_catch_drop=case_when(species_name %in% farmed_spp$scientific_name~catch_ind,
-                                 species_name %in% forage_spp$species ~ 0,  #forage species are never dropped 
-                                 prop_drop_final==1 ~ catch_ind,
-                                 TRUE~0)) %>%
-  
+catch_drop_species <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_4May26.csv") %>%
   group_by(f_gear_code,new_lat,new_lon,species_name,prop_drop_final,fao_name) %>%
-  summarize(catch_drop=sum(sp_catch_drop,na.rm=T),
-            discards_ind=sum(discards_ind,na.rm=T))
+  summarize(catch_drop=sum(tot_catch,na.rm=T))
 
-# sum(catch_drop_species$catch_drop) # 9,883,676 OK!!
+# sum(catch_drop_species$tot_catch) # 9,933,475 OK!!
 
 
 # ------------- taxonomic data -------------------
@@ -108,7 +96,7 @@ spared_targets <- catch_drop_species %>%
   summarize(catch_drop=sum(catch_drop,na.rm=T))%>%
   mutate(mapping_cat=factor(mapping_cat, levels=levels_mariculture))
 
-sum(spared_targets$catch_drop) # 9,849,676
+sum(spared_targets$catch_drop) # 9,933,475
 
 #### 1.2. Figure - targeted sp ####
 levels_fishery <- c("pel_lb","pel_hb","dem_nd_lb","dem_nd_hb","dem_dest")
@@ -201,8 +189,12 @@ ggplot(spared_targets_gears, aes(x = catch_drop/10^6, y = taxon, fill = fishery)
 # sum(catch_disag_df$discards_ind)/sum(catch_disag_df$catch_ind)*100 # 18.4 %
 
 
-bycatch_spared <- catch_drop_species %>%
-  
+bycatch_spared <- catch_drop_species %>% ungroup() %>%
+  dplyr::select(-species_name) %>%
+  distinct(f_gear_code,new_lat,new_lon,prop_drop_final,fao_name) %>%
+  left_join(catch_disag_df %>% dplyr::select(f_gear_code,new_lat,new_lon,
+                                             fao_name,discards_ind,species_name),
+            by=c("f_gear_code","new_lat","new_lon","fao_name"))%>%
   # calculate bycatch drop per location, vessel flag, gear type, species
   mutate(bycatch_drop=discards_ind*prop_drop_final) %>%
   
@@ -250,6 +242,10 @@ levels_mariculture <- c("By-catch","Tunas","Marine fishes","Salmonids",
                         "Bivalves", "Crustaceans","Shrimps")
 
 fishery_cat <- c("#deebf7","#9ecae1","#807dba","#08519c","#54278f")
+
+catch_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_4May26.csv") %>%
+  group_by(f_gear_code,new_lat,new_lon,species_name,prop_drop_final,fao_name) %>%
+  summarize(catch_drop=sum(tot_catch,na.rm=T))
 
 spared_bycatch_fig <- bycatch_spared %>%
   #left_join(spared_targets_gears, by=c("fishery","taxon")) %>%
@@ -331,19 +327,26 @@ total_catches=sum(tot_catch_drop$tot_catch_drop)
 removal_taxa_pert <-removal_taxa %>%
   left_join(tot_catch_drop, by="mapping_cat") %>%
   mutate(catch_drop_pert=case_when(mapping_cat!="By-catch"~catch_drop/tot_catch_drop,
-                                   mapping_cat=="By-catch"~catch_drop/total_catches*6))
+                                   mapping_cat=="By-catch"~catch_drop/total_catches*6)) %>%
+  filter(taxon!="other invertebrates")
   
 
-ggplot(removal_taxa_pert, aes(x = catch_drop_pert, y = taxon,fill=mapping_cat)) +
+fig5B_fisheries <- ggplot(removal_taxa_pert, aes(x = catch_drop_pert, y = taxon,fill=mapping_cat)) +
   geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.9) +
-  theme_minimal() +
-  theme(panel.background = element_rect(fill = "white", color = NA),
-        plot.background  = element_rect(fill = "white", color = NA)) +
-  scale_x_reverse(limits=c(0,5))+
+  theme_classic() +
+  theme(axis.line.x = element_blank(),
+        legend.position = "none",
+        axis.text = element_text(size = 8)) +
+  scale_x_reverse(limits=c(0,20))+
+  scale_y_discrete(position="right")+
   labs(x = "biomass removal (Mt)", y = "",fill = "")+
   scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a",
                                "By-catch"="grey"))
+
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/manuscript_figures/fig5B_fisheries.png", 
+       plot = fig5B_fisheries,
+       width = 5, height = 3, units = "in", dpi = 300)
 
 ## stacked bar plot
 total_spared_pert_stacked <- total_spared_stacked %>%

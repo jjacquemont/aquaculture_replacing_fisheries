@@ -1,4 +1,9 @@
 
+library(tidyverse)
+library(data.table)
+library(dtplyr)
+library(viridis)
+
 #### 0. Summary table ####
 seafood_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/seafood_group_drop_totals_15April25.csv")
 
@@ -81,7 +86,14 @@ habitat <- pressures %>%
          subpressure=factor(subpressure,
                             levels=c("habitat_seeding_farming","habitat_aquafeed_farming",
                                      "habitat_farming","habitat_fishing")))
- 
+# ----------- data facts -----------
+' decrease in total habitat disruption'
+disruption_farming <- habitat %>% filter(production=="farming") %>% pull(mid) %>% sum()
+disruption_fishing <- abs(habitat %>% filter(production=="fishing") %>% pull(mid) %>% sum())
+
+(disruption_fishing-disruption_farming)/disruption_fishing
+
+# ----------- graph ----------------
 all_habitat_disruption <- ggplot(habitat, aes(x = mid_pert*100, y = subpressure, fill = seafood)) +
   geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.7) +
   geom_errorbar(aes(xmax = error_high*100, xmin=error_low*100),width=0.1,linewidth=0.2)+

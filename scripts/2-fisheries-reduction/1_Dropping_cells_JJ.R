@@ -10,7 +10,8 @@ Edits May 4th:
 (i) pagrus auratus fix
 (ii) filtering farmable catch based on the farmable species list saved in Replaceability Analyses
       instead of redoing the process in the file
-(iii) calculating cell areas based on the areas in the cells file from Watson '
+(iii) calculating cell areas based on the areas in the cells file from Watson
+(iv) using all catches (including forage fish) to calculate % drop '
 
 library(terra)
 library(tidyverse)
@@ -19,7 +20,7 @@ library(dtplyr)
 library(viridis)
 
 #### --------------- 0. Data download and prep - RUN ------------------------ ####
-#### 0.1. Catch data - Disaggregated, reallocated ####
+# --------Catch data - Disaggregated, reallocated -----------
 cell_id_w <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_cells.csv") %>%
   janitor::clean_names()
 
@@ -57,17 +58,6 @@ sp_info <- read_csv(file.path("/home/jacquemont/aquaculture_replacing_fisheries/
   dplyr::select("3A_Code","Taxonomic_Code","Identifier","Name_En", "Scientific_Name","Major_Group","Yearbook_Group_En","ISSCAAP_Group_En","CPC_Class_En") %>%
   janitor::clean_names() %>%
   mutate(scientific_name=tolower(scientific_name))
-
-aqua_prod <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/FAO_2025/Aquaculture_Quantity.csv") %>%
-  janitor::clean_names() %>%
-  filter(period>2020) %>% # 3 most recent years of data
-  group_by(species_alpha_3_code) %>%
-  summarize(tons_aqua=sum(value)/3, # tons / year
-            environment_alpha_2_code=paste(unique(environment_alpha_2_code), collapse = ", ")) %>%
-  filter(tons_aqua>1) %>%
-  left_join(sp_info %>% dplyr::select(x3a_code,scientific_name),
-            by=c("species_alpha_3_code"="x3a_code")) %>%
-  mutate(scientific_name = tolower(scientific_name))
 
 farmable_species <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/results/1-Replaceability/fish_and_farmed_sp_4May26.csv")
 
@@ -140,8 +130,8 @@ ext <- ext(min(catch_disag_df$new_lon,na.rm = T),
 
 r_template_0.5 <- rast(ext, resolution=0.5, crs="EPSG:4326")
 
-#### --------------- 1. Calculating countries targets - OUTPUTS SAVED --------####
-#### 1.1. Total catch reduction targets 
+#### --------------- 1. Calculating countries farmable catch --------####
+#### 1.1. Total farmable catch
 targets <-  catch_wo_forage %>%
   group_by(fao_name,species_name) %>%
   summarise(reported_ind = sum(reported_ind, na.rm=T)) %>% 
@@ -153,7 +143,7 @@ targets <-  catch_wo_forage %>%
 
 sum(targets$tot_target) # 9,124,269 OK
 
-#### 1.2. Catch reduction targets per gear types 
+#### 1.2. Farmable catch by gear type
 gear_target <-  catch_wo_forage  %>%
   # 1. identify part of the catch that is farmable
   group_by(fao_name,species_name,f_gear_code) %>%
@@ -167,8 +157,7 @@ gear_target <-  catch_wo_forage  %>%
 sum(gear_target$gear_country_target) # 9,124,269 OK
 
 #### --------------- 2. Identifying cells to drop - OUTPUTS SAVED ------------ ####
-#### 2.1. Order catch cells by catch effort and compute cumulative catch ####
-### 2.1.1. Total replaceable catch per cell, country, gear type 
+#### 2.1 Farmable catch per cell, country, gear type ####
 yield_cell_replaceable <-  catch_wo_forage %>% 
   filter(species_name %in% farmable_species$species_name) %>%
   group_by(new_lat,new_lon,fao_name,f_gear_code) %>%
@@ -233,7 +222,7 @@ nrow(yield_cell_tot %>% filter(tot_replaceable_gear>0) %>% distinct(new_lat,new_
 nrow(yield_cell_tot %>% filter(tot_replaceable_gear>0) %>% distinct(new_lat,new_lon)) /
   nrow(yield_cell_tot %>% distinct(new_lat,new_lon)) # 96%
 
-write_csv(yield_cell_tot,"/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/cells_gear_country_farmable_catch_4May26.csv")
+#write_csv(yield_cell_tot,"/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/cells_gear_country_farmable_catch_4May26.csv")
 
 
 #### ------------- 3. Calculating catch reductions --------------------- ####
@@ -252,8 +241,7 @@ write_csv(yield_cell_tot,"/home/jacquemont/aquaculture_replacing_fisheries/data/
 # when loss catches > 50% in a cell
 # 3.4.2. for non-farmable species = what is dropped when loss catches > 50% in a cell
 
-#### 3.1. Dropped catch for 100% replacement #### 
-## 3.1.1 Dropped catch per cell, country, gear type, target level
+#### 3.1. Dropped catch per cell, country, and gear type ####
 ## Calculate proportion of dropped catch = farmable catch / total catch
 cell_drop_df <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/cells_gear_country_farmable_catch_4May26.csv")
 sum(cell_drop_df$tot_replaceable_gear) # 9,124,269 OK
@@ -278,14 +266,10 @@ catch_drop <- cell_drop_df %>%
 # sum(catch_drop$catch_drop_final) # 9,937,731 final catch drop
 sum(catch_drop$catch_drop_final)-sum(catch_drop$catch_drop_init) # 813,462 diff between the two
 
-nrow(catch_drop %>% distinct(new_lat,new_lon))
-nrow(catch_drop %>% distinct(new_lat,new_lon,ocean_areasqkm))
-nrow(cell_drop_df %>% distinct(new_lat,new_lon,ocean_areasqkm))
-
 #write.csv(catch_drop,
  # "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/prop_drop_cell_4May26.csv")
 
-## 3.2. drop in benthic gear 
+#### 3.2. drop in benthic gear  ####
 catch_drop_benthic <- catch_drop %>%
   filter(f_gear_code %in% 4:6) %>%
   group_by(new_lat,new_lon) %>%
@@ -303,7 +287,10 @@ ggplot()+
   scale_fill_gradientn(colours = my_colors,limits = c(0, 100)) +  # fixes max color to value 100
   theme_classic()
 
-## 3.3. total dropped catch per cell
+#### 3.3. total dropped catch per cell ####
+catch_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/prop_drop_cell_4May26.csv") 
+sum(catch_drop$catch_drop_final) # 9,937,731 OK
+
 catch_drop_tot <- catch_drop %>%
   group_by(new_lat,new_lon,ocean_areasqkm) %>%
   summarize(tot_reported=sum(tot_reported_gear,na.rm=T),
@@ -313,9 +300,10 @@ catch_drop_tot <- catch_drop %>%
 
 nrow(catch_drop_tot %>% distinct(new_lat,new_lon))
 nrow(catch_drop_tot %>% distinct(new_lat,new_lon,ocean_areasqkm))
-#which(duplicated(catch_drop_tot[, c("new_lon", "new_lat")])) # 0 duplication of coordinates, good
-# sum(catch_drop_tot$catch_drop) #10,168,303 OK
+# which(duplicated(catch_drop_tot[, c("new_lon", "new_lat")])) # 0 duplication of coordinates, good
+# sum(catch_drop_tot$catch_drop) # 9,937,731 OK
 
+# ------- data facts: area of fishing reductions -------------
 catch_drop_tot %>% ungroup() %>% filter(prop_drop>50) %>% distinct(new_lat,new_lon,ocean_areasqkm) %>%
   pull(ocean_areasqkm) %>% sum(na.rm=T) #181,843,004
 
@@ -338,12 +326,8 @@ nrow(catch_drop_tot %>% ungroup() %>%  filter(prop_drop>1) %>% distinct(new_lat,
 nrow(catch_drop_tot %>% ungroup() %>%  filter(prop_drop>99) %>% distinct(new_lat,new_lon,ocean_areasqkm)) / 
 nrow(catch_drop_tot %>% ungroup() %>% distinct(new_lat,new_lon,ocean_areasqkm)) # 3 %
 
-ggplot()+
-  geom_tile(data=catch_drop_tot, aes(x=new_lon,y=new_lat,fill=prop_drop))+
-  scale_fill_gradientn(colours = my_colors,limits = c(0, 100)) +  # fixes max color to value 100
-  theme_classic()
 
-#### 3.4. Summing catch drop per species  ####
+#### 3.4. Calculating catch drop per species  ####
 'join the dataset of catch drop to the dataset of all catches using coordinates'
 species_drop <- catch_wo_forage_sp %>%
   group_by(new_lat,new_lon,f_gear_code,fao_name,species_name) %>%
@@ -352,41 +336,51 @@ species_drop <- catch_wo_forage_sp %>%
 
 'all species that can be farmed are fully dropped'
 farmed_species_drop <- species_drop %>%
-  filter(species_name %in% farmable_species$species_name) %>%
-  group_by(species_name,f_gear_code,fao_name) %>%
-  summarize(catch_drop=sum(tot_catch,na.rm=T))
+  filter(species_name %in% farmable_species$species_name)
 #sum(farmed_species_drop$catch_drop) # 9,124,269
 
 'for species that cannot be farmed, catch drop only in cells with full drops'
 unfarmed_species_drop <- species_drop %>%
   filter(!species_name %in% farmable_species$species_name) %>%
-  filter(prop_drop_init>0.5) %>% # only cells with > 50% also drop non-farmed species
-  group_by(species_name,f_gear_code,fao_name) %>%
-  summarize(catch_drop=sum(tot_catch,na.rm=T))# 5461 spp because of disaggregation proces...
+  filter(prop_drop_init>0.5) # 5461 spp because of disaggregation proces...
 #sum(unfarmed_species_drop$catch_drop) # 809,205
 
 ## list of species 'meaningfully' dropped: > 1 ton dropped 
-species_drop_final <- rbind(farmed_species_drop,unfarmed_species_drop) %>%
-  group_by(species_name,fao_name) %>%
-  summarize(catch_drop=sum(catch_drop))
+species_drop_final <- rbind(farmed_species_drop,unfarmed_species_drop)
 
-# sum(species_drop_final$catch_drop) # 9,933,475 OK
+# sum(species_drop_final$tot_catch) # 9,933,475 OK
 
 #write_csv(species_drop_final,
  #         "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_catch_drop_4May26.csv")
 
-## list of species x gear (needed for ghg calculations)
-species_gear_drop_final <- rbind(farmed_species_drop,unfarmed_species_drop)
 
-#write_csv(species_gear_drop_final,
- #        "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_gear_catch_drop_4May26.csv")
+#### -------- 4. Maps ---------------
+my_colors <- c("white", vir_colors)
+#FAO_vect <- st_read("/home/jacquemont/transversal-data/FAO_Fishing_Areas/FAO_Major_Fishing_Areas.shp") 
+eez_sf <- st_read("/home/shares/food-systems/Global_datasets/EEZ/eez_v10.shp") %>%
+  ms_simplify(0.001)
 
+## proportion of catch drop
+map_catch_drop_prop <- ggplot()+
+  #geom_sf(data=st_as_sf(world_map),fill="white",color="darkgrey",linewidth=0.2)
+  #geom_sf(data=st_as_sf(FAO_vect),color="black",fill=white,linewidth=0.2)+
+  geom_tile(data=catch_drop_tot, aes(x=new_lon,y=new_lat,fill=prop_drop))+
+  geom_sf(data=st_as_sf(eez_sf),color="darkgrey",alpha=0)+
+  #scale_fill_gradientn(colours = my_colors,limits = c(0, 100)) +  # fixes max color to value 100
+  scale_fill_viridis(option="magma",limits = c(0, 100),begin=1,end=0)+   # fixes max color to value 100
+  theme_classic()
 
-## list of species x gear x cell
-#write_csv(catch_drop,
- #         "/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/spatial_catch_drop_4May26.csv")
+ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/fishing_reduction/map_catch_drop_prop_5May26.png", 
+       plot = map_catch_drop_prop,type = "cairo",
+       width = 5, height = 4, units = "in", dpi = 300)
 
-#### -------- 4. Function to choose target level (NOT USED ANYMORE) ------------ ####
+## volume of catch drop
+ggplot()+
+  geom_tile(data=catch_drop_tot, aes(x=new_lon,y=new_lat,fill=catch_drop))+
+  scale_fill_gradientn(colours = my_colors,trans="sqrt") +  # fixes max color to value 100
+  theme_classic()
+
+#### -------- 5. Function to choose target level (NOT USED ANYMORE) ------------ ####
 funk_catch_drop <- function(cell_drop_df,catch_data,spatial_ext_benthic, spatial_ext_tot,target_value) {
   catch_drop_funk <- cell_drop_df %>%
     filter(target_level==as.numeric(target_value)) %>%
@@ -424,13 +418,13 @@ funk_catch_drop <- function(cell_drop_df,catch_data,spatial_ext_benthic, spatial
     left_join(catch_drop_funk, by=c("new_lat","new_lon","f_gear_code","fao_name"))
   
   farmed_species_drop <- species_drop %>%
-    filter(species_name %in% aqua_prod$scientific_name) %>%
+    filter(species_name %in% farmable_species$species_name) %>%
     mutate(species_drop=reported_ind*prop_drop_final) %>%
     group_by(species_name,fao_name) %>%
     summarize(catch_drop=sum(species_drop))
   
   unfarmed_species_drop <- species_drop %>%
-    filter(!species_name %in% aqua_prod$scientific_name) %>%
+    filter(!species_name %in% farmable_species$species_name) %>%
     # unfarmed species are only dropped when the catch dropped is larger than half
     filter(prop_drop_init>=0.5) %>%
     group_by(species_name,fao_name) %>%
