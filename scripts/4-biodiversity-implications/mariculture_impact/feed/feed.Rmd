@@ -93,9 +93,20 @@ fifo_est <- data %>%
   mutate(fm_consumption_rate = fofm_consumption_rate*(1-rel_fo_fofm)) %>%
   select(taxa, fofm_conc, fcr_value, fcr, fofm, fofm_consumption_rate, fo_consumption_rate, fm_consumption_rate)
 
+compound_recovery <- 0.275  # fishmeal + fish oil recovery (corresponds to ~73% water)
+tuna_dry_matter <- 0.27            # whole baitfish, back calculated in table to be 73% lost in processing. 
+
 fifo_est <- fifo_est %>%
-            mutate(fifo = round((fofm_consumption_rate*3.7), 2)) %>% # assumes 73% water content
-            mutate(fifo_other = round((fm_consumption_rate/0.24 + fo_consumption_rate/0.05 - fm_consumption_rate/0.24*0.05), 2))
+  mutate(
+    fifo = round(case_when(
+      taxa == "tuna" ~ fofm_consumption_rate / tuna_dry_matter,
+      TRUE ~ fofm_consumption_rate / compound_recovery
+    ), 2),
+    fifo_other = round(case_when(
+      taxa == "tuna" ~ fofm_consumption_rate / tuna_dry_matter,
+      TRUE ~ fm_consumption_rate / 0.225 + fo_consumption_rate / 0.05
+    ), 2)
+  )
 }
 
 fifo_1 <- fifo(fcr="fcr_mid", fofm="fofm_mid")
@@ -128,8 +139,8 @@ crop_props <- read_csv(file.path(feed_data_dir, "crop_diet_prop.csv"))
 #feed <- read_csv("/Users/melaniefrazier/Desktop/feed/data/feed_aquaculture.csv")
 #feed_components <- feed %>% select(raw_feed, category) %>% unique() %>% arrange(category, raw_feed)
 #write_csv(feed_components, "/Users/melaniefrazier/Desktop/feed/data/feed_components.csv")
-
-## remove the fishoil/fishmeal, byproduct, and additive components
+## adjust crop proportion after
+## removing the fishoil/fishmeal, byproduct, and additive component (for the different scenarios)
 ## Can change the contributions of these components here:
 additive <- 0.04 # think of this as consistent
 byproducts <- 0.04 # note: I think I need to classify fisheries vs. other byproducts
@@ -329,7 +340,6 @@ fifo <- read_csv(file.path(feed_data_dir, "fifo_values.csv")) %>%
   mutate(fifo = ifelse(group == "Bivalves", 0, fifo))
 
 
-
 total_pelagics <- production %>%
   left_join(fifo, by="group") %>%
   mutate(tonnes_pelagics = fifo * catch_drop) 
@@ -371,7 +381,6 @@ ggplot(plot_df, aes(x = group, y = mid)) +
     y = "Tonnes pelagics",
     x = "Group"
   )
-
 ggplot(filter(plot_df, group != "Tunas"), aes(x = group, y = mid)) +
   geom_col(fill = "steelblue") +
   geom_errorbar(

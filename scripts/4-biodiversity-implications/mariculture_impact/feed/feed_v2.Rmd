@@ -1,0 +1,142 @@
+---
+title: "FIFO with sampled inputs"
+output: html_document
+date: "2026-12-01"
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(here)
+```
+
+This script estimates a fish-in:fish-out (FIFO) ratio for each seafood group by sampling the inputs instead of pairing the lowest values together and the highest values together.
+
+For each compound-feed group we take 1,000 draws. Each draw has its own feed conversion ratio, its own marine-ingredient share of the diet (fishmeal plus fish oil), and its own combined meal-and-oil recovery. The draws are independent, including shrimps and other crustaceans.
+
+Each input comes from a beta-PERT distribution. That distribution stays inside a minimum and a maximum, and it peaks at a most likely value. The feed conversion ratio and the marine-ingredient share use the lower, midpoint, and upper columns in `mariculture_fcr_fofm.csv`. The recovery peaks at 27.5 percent, which is 22.5 percent meal plus 5 percent oil (Jackson 2009; Best Aquaculture Practices farm standard). Its minimum is 24.5 percent and its maximum is 33 percent. Those bounds add the anchoveta meal range (22.7 to 25 percent) and oil range (1.8 to 8 percent) from Majluf et al. (2024, Science Advances).
+
+The fish-in:fish-out ratio for one draw is
+
+FIFO = feed conversion ratio x marine-ingredient percent / recovery percent
+
+The 5th and 95th percentiles of the 1,000 ratios are the lower and upper bounds. `fifo_at_mid` is the ratio at the most likely inputs, using a recovery of 27.5, and is the value to report as the best estimate.
+
+Tuna are fed whole fish. Their ratio is the wet-weight feed conversion ratio itself, drawn from a beta-PERT distribution on 5, 8, and 16. They do not use a meal or oil recovery. Unfed species (bivalves) have a ratio of zero.
+
+```{r}
+root <- here::here()
+feed_data_dir <- file.path(
+  root, "scripts", "4-biodiversity-implications",
+  "mariculture_impact", "feed", "data"
+)
+
+# Knitting can start here() inside scripts/, because that folder also has an Rproj.
+if (!file.exists(file.path(feed_data_dir, "mariculture_fcr_fofm.csv"))) {
+  feed_data_dir <- file.path(
+    root, "4-biodiversity-implications",
+    "mariculture_impact", "feed", "data"
+  )
+}
+
+values <- read_csv(file.path(feed_data_dir, "mariculture_fcr_fofm.csv"))
+
+n_draws <- 1000
+set.seed(12)
+
+# Recovery is one number for each draw: percent of the fish returned as meal plus oil.
+recovery_min <- 24.5
+recovery_mode <- 27.5
+recovery_max <- 33
+```
+
+`rpert()` draws `n` numbers. They cannot fall outside `min` and `max`, and they pile up at `mode`.
+
+```{r}
+rpert <- function(n, min, mode, max, shape = 4) {
+  if (min == max) {
+    return(rep(min, n))
+  }
+
+  shape1 <- 1 + shape * (mode - min) / (max - min)
+  shape2 <- 1 + shape * (max - mode) / (max - min)
+  min + (max - min) * rbeta(n, shape1, shape2)
+}
+```
+
+Calculate one set of FIFO draws for a single seafood group.
+
+```{r}
+fifo_draws_for_one_group <- function(one_row, n_draws) {
+  taxa_name <- one_row$taxa
+
+  if (taxa_name == "unfed") {
+    return(rep(0, n_draws))
+  }
+
+  # Whole baitfish. The feed conversion ratio is already the FIFO ratio.
+  if (taxa_name == "tuna") {
+    return(rpert(
+      n = n_draws,
+      min = one_row$fcr_lower,
+      mode = one_row$fcr_mid,
+      max = one_row$fcr_upper
+    ))
+  }
+
+  fcr <- rpert(
+    n = n_draws,
+    min = one_row$fcr_lower,
+    mode = one_row$fcr_mid,
+    max = one_row$fcr_upper
+  )
+  fofm <- rpert(
+    n = n_draws,
+    min = one_row$fofm_lower,
+    mode = one_row$fofm_mid,
+    max = one_row$fofm_upper
+  )
+  recovery <- rpert(
+    n = n_draws,
+    min = recovery_min,
+    mode = recovery_mode,
+    max = recovery_max
+  )
+
+  fcr * fofm / recovery
+}
+```
+
+Run every group, then keep the 5th and 95th percentiles.
+
+```{r}
+fifo_quantiles <- vector("list", nrow(values))
+
+for (i in seq_len(nrow(values))) {
+  one_row <- values[i, ]
+  draws <- fifo_draws_for_one_group(one_row, n_draws)
+
+  if (one_row$taxa == "tuna") {
+    fifo_at_mid <- one_row$fcr_mid
+  } else if (one_row$taxa == "unfed") {
+    fifo_at_mid <- 0
+  } else {
+    fifo_at_mid <- one_row$fcr_mid * one_row$fofm_mid / recovery_mode
+  }
+
+  fifo_quantiles[[i]] <- tibble(
+    taxa = one_row$taxa,
+    fifo_q05 = unname(quantile(draws, 0.05)),
+    fifo_q95 = unname(quantile(draws, 0.95)),
+    fifo_at_mid = fifo_at_mid
+  )
+}
+
+fifo_quantiles <- bind_rows(fifo_quantiles) %>%
+  mutate(across(starts_with("fifo_"), ~ round(.x, 2)))
+
+fifo_quantiles
+
+write_csv(fifo_quantiles, file.path(feed_data_dir, "fifo_values_v2.csv"))
+```
