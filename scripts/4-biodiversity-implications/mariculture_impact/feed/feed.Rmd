@@ -130,29 +130,97 @@ write_csv(fifo_scenarios, file.path(feed_data_dir, "fifo_values.csv"))
 
 
 ## Get crop input/outputs (like FIFOs)
-First: determine the percentage of each component going into this:
+
+Organize feed data. I am going to separate out crop and fish data. This makes it easier to alter the fofm contribution to the diet.
 ```{r}
+feed <- read_csv(file.path(feed_data_dir, "feed_aquaculture.csv"))
 
-crop_props <- read_csv(file.path(feed_data_dir, "crop_diet_prop.csv"))
+#ignoring byproducts, not a substantial part of the diet
+feed %>%
+  group_by(group, category) %>%
+  summarize(diet_prop = sum(diet_prop))
 
-# saving this to make file of pressures, redo if feed components table is altered
-#feed <- read_csv("/Users/melaniefrazier/Desktop/feed/data/feed_aquaculture.csv")
-#feed_components <- feed %>% select(raw_feed, category) %>% unique() %>% arrange(category, raw_feed)
-#write_csv(feed_components, "/Users/melaniefrazier/Desktop/feed/data/feed_components.csv")
-## adjust crop proportion after
-## removing the fishoil/fishmeal, byproduct, and additive component (for the different scenarios)
-## Can change the contributions of these components here:
-additive <- 0.04 # think of this as consistent
-byproducts <- 0.04 # note: I think I need to classify fisheries vs. other byproducts
-fofm_remove <- read_csv(file.path(feed_data_dir, "fifo_values.csv")) %>%
-  select(group = taxa, fofm_conc, fcr_value, fcr, fofm)
+# standardize so we scale crop consumption so it sums to 1:
+crop <- feed %>%
+  filter(category == "crop") %>%
+  group_by(group) %>%
+  mutate(total_crop = sum(diet_prop)) %>%
+  mutate(crop_diet_prop = diet_prop/total_crop)
 
-crop_props_adj <- left_join(crop_props, fofm_remove, by="group") %>%
-  mutate(additives = additive, 
-         byproducts = byproducts) %>%
-  mutate(prop_keep = 1- (fofm/100 + additives + byproducts)) %>%
-  mutate(prop_diet = crop_diet_prop * prop_keep) %>%
-  select(group, fcr, fcr_value, fofm_conc, raw_feed, category, prop_diet)
+# check
+crop %>% group_by(group) %>%
+  summarize(total = sum(crop_diet_prop))
+
+crop <- crop %>%
+  select(group, raw_feed, category, crop_diet_prop)
+
+write_csv(crop, file.path(feed_data_dir, "crop_diet_prop.csv"))
+
+# Diet shares for the low, mid, and high fishmeal-plus-fish-oil inclusions.
+# Crop is whatever remains after fishmeal and fish oil, additives, byproducts,
+# and marine byproducts. Groups with no additive rows use 4%.
+fixed_shares <- feed %>%
+  filter(category %in% c("additive", "byproduct", "marine_byproduct")) %>%
+  group_by(group, category) %>%
+  summarize(diet_prop = sum(diet_prop), .groups = "drop") %>%
+  pivot_wider(names_from = category, values_from = diet_prop, values_fill = 0) %>%
+  mutate(additive = if_else(additive > 0, additive, 0.04))
+
+diet_scenarios <- read_csv(file.path(feed_data_dir, "mariculture_fcr_fofm.csv")) %>%
+  select(group = taxa, fofm_lower, fofm_mid, fofm_upper) %>%
+  mutate(across(starts_with("fofm_"), ~ if_else(is.na(.x), 0, .x / 100))) %>%
+  left_join(fixed_shares, by = "group") %>%
+  mutate(across(c(additive, byproduct, marine_byproduct), ~ replace_na(.x, 0))) %>%
+  mutate(
+    crop_lower = 1 - fofm_lower - additive - byproduct - marine_byproduct,
+    crop_mid   = 1 - fofm_mid   - additive - byproduct - marine_byproduct,
+    crop_upper = 1 - fofm_upper - additive - byproduct - marine_byproduct
+  ) %>%
+  mutate(across(-group, ~ if_else(group %in% c("tuna", "unfed"), 0, .x)))
+
+diet_publication <- diet_scenarios %>%
+  select(
+    group,
+    fofm_low = fofm_lower, fofm_mid, fofm_high = fofm_upper,
+    crop_low = crop_lower, crop_mid, crop_high = crop_upper,
+    additive, byproduct, marine_byproduct
+  )
+
+diet_analysis <- diet_scenarios %>%
+  transmute(
+    group,
+    low_fofm = fofm_lower, mid_fofm = fofm_mid, high_fofm = fofm_upper,
+    low_crop = crop_lower, mid_crop = crop_mid, high_crop = crop_upper,
+    low_additive = additive, mid_additive = additive, high_additive = additive,
+    low_byproduct = byproduct, mid_byproduct = byproduct, high_byproduct = byproduct,
+    low_marine_byproduct = marine_byproduct,
+    mid_marine_byproduct = marine_byproduct,
+    high_marine_byproduct = marine_byproduct
+  ) %>%
+  pivot_longer(
+    cols = -taxa,
+    names_to = c("scenario", "component"),
+    names_pattern = "(low|mid|high)_(.*)",
+    values_to = "proportion"
+  )
+
+write_csv(diet_publication, file.path(feed_data_dir, "diet_composition_publication.csv"))
+write_csv(diet_analysis, file.path(feed_data_dir, "diet_composition_analysis.csv"))
+
+
+```
+
+Determine percentage of each crop component going into diet:
+```{r}
+crop_props <- read_csv(file.path(feed_data_dir, "crop_diet_prop.csv")) %>%
+  select(group, raw_feed, crop_diet_prop)
+total_crop <- read_csv(file.path(feed_data_dir, "diet_composition_analysis.csv")) %>%
+  filter(component == "crop") %>%
+  select(group, scenario, proportion)
+
+crop_props_adj <- left_join(crop_props, total_crop, by="group") %>%
+  mutate(prop_diet = crop_diet_prop * proportion)
+
 
 ```
 
@@ -174,7 +242,6 @@ setdiff(crop_props_adj$raw_feed, costs$raw_feed) # should be 0
 
 crop_pressures <- crop_props_adj %>%
   left_join(costs, by="raw_feed") 
-
 
 crop_pressures <- crop_pressures %>%
   mutate(pressure_per_t_production = fcr * prop_diet * pressure_intensity) %>%

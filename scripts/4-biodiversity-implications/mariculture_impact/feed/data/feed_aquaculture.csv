@@ -1,8 +1,8 @@
-﻿group,raw_feed,diet_prop,category,notes
+group,raw_feed,diet_prop,category,notes
 shrimp,"fishmeal, marine",0.06,fofm,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
 shrimp,"fish oil, marine",0.032,fofm,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
 shrimp,fish solubles,0.025,fofm,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
-shrimp,shrimp head meal,0.024,byproduct,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
+shrimp,shrimp head meal,0.024,marine_byproduct,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
 shrimp,corn meal,0.072,crop,"Added because corn is common ingredient used in shrimp feed globally, e.g., Halley et al.  (but not used as much as wheat because of binding properties)"
 shrimp,wheat flour,0.21,crop,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture, adjusted for use of corn/maize globally in feed (original value 0.282)"
 shrimp,soybean meal,0.526,crop,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aquaculture, and most likely to be used for expansion of shrimp aquaculture"
@@ -19,7 +19,7 @@ shrimp,stay-C,0.0004,additive,"Boyd & McNevn 2023, whiteleg shrimp 80-85% of aqu
 crustaceans,"fishmeal, marine",0.06,fofm,used same feed data as shrimp
 crustaceans,"fish oil, marine",0.032,fofm,used same feed data as shrimp
 crustaceans,fish solubles,0.025,fofm,used same feed data as shrimp
-crustaceans,shrimp head meal,0.024,byproduct,used same feed data as shrimp
+crustaceans,shrimp head meal,0.024,marine_byproduct,used same feed data as shrimp
 crustaceans,corn meal,0.072,crop,used same feed data as shrimp
 crustaceans,wheat flour,0.21,crop,used same feed data as shrimp
 crustaceans,soybean meal,0.526,crop,used same feed data as shrimp
@@ -47,9 +47,9 @@ salmon,wheat,0.089,crop,Aas
 salmon,pea starch,0.008,crop,Aas
 salmon,undefined plant carbohydrate source,0.01,crop,Aas
 salmon,"marine protein sources, forage fish",0.117,fofm,Aas
-salmon,"marine protein sources, trimmings",0.03,byproduct,Aas
+salmon,"marine protein sources, trimmings",0.03,marine_byproduct,Aas
 salmon,"marine oil, forage fish",0.078,fofm,Aas
-salmon,"marine oil, trimmings",0.026,byproduct,Aas
+salmon,"marine oil, trimmings",0.026,marine_byproduct,Aas
 salmon,micro ingredients,0.04,additive,Aas
 marine-fish-general,soybean meal,0.23,crop,Halley
 marine-fish-general,soybean oil,0,crop,Halley

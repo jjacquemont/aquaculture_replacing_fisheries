@@ -140,3 +140,129 @@ fifo_quantiles
 
 write_csv(fifo_quantiles, file.path(feed_data_dir, "fifo_values_v2.csv"))
 ```
+
+The crop calculation uses the same feed-conversion and marine-ingredient populations as the fish-in:fish-out ratio. It does not use the recovery draw. Each draw converts the marine-ingredient share into a crop share:
+
+crop share = 1 - marine-ingredient share - additive - byproduct - marine byproduct
+
+The ingredient mix within that crop share stays fixed. Tonnes of each ingredient per tonne of seafood are the feed conversion ratio times the crop share times that ingredient's share of the crop mix. Land, water, and greenhouse gas are those tonnes times the intensity in `feed_components_data.csv`. The best estimate uses the midpoint feed conversion ratio and the midpoint marine-ingredient share. The bounds are the 5th and 95th percentiles of the 1,000 draws. The saved table has one row for each group and pressure. Tuna and unfed species have no crop diet, so every value is zero.
+
+```{r}
+feed <- read_csv(file.path(feed_data_dir, "feed_aquaculture.csv"))
+
+fixed_shares <- feed %>%
+  filter(category %in% c("additive", "byproduct", "marine_byproduct")) %>%
+  group_by(group, category) %>%
+  summarize(diet_prop = sum(diet_prop), .groups = "drop") %>%
+  pivot_wider(names_from = category, values_from = diet_prop, values_fill = 0) %>%
+  mutate(additive = if_else(additive > 0, additive, 0.04))
+
+costs <- read_csv(file.path(feed_data_dir, "feed_components_data.csv")) %>%
+  select(raw_feed, land_ha_per_t, water_m3_per_t, ghg_GJ_per_t)
+
+crop_mix <- read_csv(file.path(feed_data_dir, "crop_diet_prop.csv")) %>%
+  select(group, raw_feed, crop_diet_prop) %>%
+  left_join(costs, by = "raw_feed")
+
+if (any(is.na(crop_mix$land_ha_per_t)) ||
+    any(is.na(crop_mix$water_m3_per_t)) ||
+    any(is.na(crop_mix$ghg_GJ_per_t))) {
+  stop("A crop ingredient is missing a land, water, or greenhouse-gas intensity.")
+}
+
+# Impact of one tonne of the crop mix. The recipe does not change between draws.
+mix_intensity <- crop_mix %>%
+  group_by(group) %>%
+  summarize(
+    land_per_t_crop = sum(crop_diet_prop * land_ha_per_t, na.rm = TRUE),
+    water_per_t_crop = sum(crop_diet_prop * water_m3_per_t, na.rm = TRUE),
+    ghg_per_t_crop = sum(crop_diet_prop * ghg_GJ_per_t, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+crop_results <- vector("list", nrow(values))
+
+for (i in seq_len(nrow(values))) {
+  one_row <- values[i, ]
+  group_name <- one_row$taxa
+
+  if (group_name %in% c("tuna", "unfed")) {
+    crop_results[[i]] <- tibble(
+      group = group_name,
+      crop_q05 = 0, crop_q95 = 0, crop_at_mid = 0,
+      ghg_q05 = 0, ghg_q95 = 0, ghg_at_mid = 0,
+      water_q05 = 0, water_q95 = 0, water_at_mid = 0,
+      land_q05 = 0, land_q95 = 0, land_at_mid = 0,
+      additive = 0, byproduct = 0, marine_byproduct = 0
+    )
+    next
+  }
+
+  fixed <- fixed_shares %>% filter(group == group_name)
+  mix <- mix_intensity %>% filter(group == group_name)
+
+  fcr <- rpert(n_draws, one_row$fcr_lower, one_row$fcr_mid, one_row$fcr_upper)
+  fofm <- rpert(n_draws, one_row$fofm_lower, one_row$fofm_mid, one_row$fofm_upper)
+
+  crop_share <- 1 - fofm / 100 - fixed$additive - fixed$byproduct - fixed$marine_byproduct
+  tonnes_crop <- fcr * crop_share
+
+  crop_at_mid <- 1 - one_row$fofm_mid / 100 - fixed$additive - fixed$byproduct - fixed$marine_byproduct
+  tonnes_at_mid <- one_row$fcr_mid * crop_at_mid
+
+  crop_results[[i]] <- tibble(
+    group = group_name,
+    crop_q05 = unname(quantile(crop_share, 0.05)),
+    crop_q95 = unname(quantile(crop_share, 0.95)),
+    crop_at_mid = crop_at_mid,
+    ghg_q05 = unname(quantile(tonnes_crop * mix$ghg_per_t_crop, 0.05)),
+    ghg_q95 = unname(quantile(tonnes_crop * mix$ghg_per_t_crop, 0.95)),
+    ghg_at_mid = tonnes_at_mid * mix$ghg_per_t_crop,
+    water_q05 = unname(quantile(tonnes_crop * mix$water_per_t_crop, 0.05)),
+    water_q95 = unname(quantile(tonnes_crop * mix$water_per_t_crop, 0.95)),
+    water_at_mid = tonnes_at_mid * mix$water_per_t_crop,
+    land_q05 = unname(quantile(tonnes_crop * mix$land_per_t_crop, 0.05)),
+    land_q95 = unname(quantile(tonnes_crop * mix$land_per_t_crop, 0.95)),
+    land_at_mid = tonnes_at_mid * mix$land_per_t_crop,
+    additive = fixed$additive,
+    byproduct = fixed$byproduct,
+    marine_byproduct = fixed$marine_byproduct
+  )
+}
+
+crop_results <- bind_rows(crop_results) %>%
+  mutate(
+    across(starts_with("crop_"), ~ round(.x, 3)),
+    across(starts_with("ghg_"), ~ round(.x, 2)),
+    across(starts_with("water_"), ~ round(.x, 0)),
+    across(starts_with("land_"), ~ round(.x, 3)),
+    across(c(additive, byproduct, marine_byproduct), ~ round(.x, 3))
+  ) %>%
+  pivot_longer(
+    cols = c(starts_with("ghg_"), starts_with("water_"), starts_with("land_")),
+    names_to = c("pressure", "stat"),
+    names_pattern = "(ghg|water|land)_(.*)",
+    values_to = "value"
+  ) %>%
+  pivot_wider(names_from = stat, values_from = value) %>%
+  mutate(pressure = recode(
+    pressure,
+    ghg = "ghg_GJ_per_t",
+    land = "land_ha_per_t",
+    water = "water_m3_per_t"
+  )) %>%
+  mutate(pressure = factor(
+    pressure,
+    levels = c("ghg_GJ_per_t", "land_ha_per_t", "water_m3_per_t")
+  )) %>%
+  arrange(match(group, values$taxa), pressure) %>%
+  select(
+    group, pressure, q05, at_mid, q95,
+    crop_q05, crop_at_mid, crop_q95,
+    additive, byproduct, marine_byproduct
+  )
+
+crop_results
+
+write_csv(crop_results, file.path(feed_data_dir, "crop_pressure_v2.csv"))
+```
