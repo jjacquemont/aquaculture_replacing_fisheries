@@ -145,7 +145,7 @@ The crop calculation uses the same feed-conversion and marine-ingredient populat
 
 crop share = 1 - marine-ingredient share - additive - byproduct - marine byproduct
 
-The ingredient mix within that crop share stays fixed. Tonnes of each ingredient per tonne of seafood are the feed conversion ratio times the crop share times that ingredient's share of the crop mix. Land, water, and greenhouse gas are those tonnes times the intensity in `feed_components_data.csv`. The best estimate uses the midpoint feed conversion ratio and the midpoint marine-ingredient share. The bounds are the 5th and 95th percentiles of the 1,000 draws. The saved table has one row for each group and pressure. Tuna and unfed species have no crop diet, so every value is zero.
+The ingredient mix within that crop share stays fixed. Tonnes of each ingredient per tonne of seafood are the feed conversion ratio times the crop share times that ingredient's share of the crop mix. Land, water, and greenhouse gas are those tonnes times the intensity in `feed_components_data.csv`. The best estimate uses the midpoint feed conversion ratio and the midpoint marine-ingredient share. The bounds are the 5th and 95th percentiles of the 1,000 draws. `crop_pressure_v2.csv` has one row for each group and pressure. `dietary_percentages.csv` has the diet shares. Tuna and unfed species have no compound diet, so every value is zero.
 
 ```{r}
 feed <- read_csv(file.path(feed_data_dir, "feed_aquaculture.csv"))
@@ -189,6 +189,7 @@ for (i in seq_len(nrow(values))) {
   if (group_name %in% c("tuna", "unfed")) {
     crop_results[[i]] <- tibble(
       group = group_name,
+      fofm_q05 = 0, fofm_q95 = 0, fofm_at_mid = 0,
       crop_q05 = 0, crop_q95 = 0, crop_at_mid = 0,
       ghg_q05 = 0, ghg_q95 = 0, ghg_at_mid = 0,
       water_q05 = 0, water_q95 = 0, water_at_mid = 0,
@@ -204,14 +205,19 @@ for (i in seq_len(nrow(values))) {
   fcr <- rpert(n_draws, one_row$fcr_lower, one_row$fcr_mid, one_row$fcr_upper)
   fofm <- rpert(n_draws, one_row$fofm_lower, one_row$fofm_mid, one_row$fofm_upper)
 
-  crop_share <- 1 - fofm / 100 - fixed$additive - fixed$byproduct - fixed$marine_byproduct
+  fofm_share <- fofm / 100
+  crop_share <- 1 - fofm_share - fixed$additive - fixed$byproduct - fixed$marine_byproduct
   tonnes_crop <- fcr * crop_share
 
-  crop_at_mid <- 1 - one_row$fofm_mid / 100 - fixed$additive - fixed$byproduct - fixed$marine_byproduct
+  fofm_at_mid <- one_row$fofm_mid / 100
+  crop_at_mid <- 1 - fofm_at_mid - fixed$additive - fixed$byproduct - fixed$marine_byproduct
   tonnes_at_mid <- one_row$fcr_mid * crop_at_mid
 
   crop_results[[i]] <- tibble(
     group = group_name,
+    fofm_q05 = unname(quantile(fofm_share, 0.05)),
+    fofm_q95 = unname(quantile(fofm_share, 0.95)),
+    fofm_at_mid = fofm_at_mid,
     crop_q05 = unname(quantile(crop_share, 0.05)),
     crop_q95 = unname(quantile(crop_share, 0.95)),
     crop_at_mid = crop_at_mid,
@@ -232,12 +238,22 @@ for (i in seq_len(nrow(values))) {
 
 crop_results <- bind_rows(crop_results) %>%
   mutate(
-    across(starts_with("crop_"), ~ round(.x, 3)),
+    across(c(starts_with("fofm_"), starts_with("crop_")), ~ round(.x, 3)),
     across(starts_with("ghg_"), ~ round(.x, 2)),
     across(starts_with("water_"), ~ round(.x, 0)),
     across(starts_with("land_"), ~ round(.x, 3)),
     across(c(additive, byproduct, marine_byproduct), ~ round(.x, 3))
-  ) %>%
+  )
+
+dietary_percentages <- crop_results %>%
+  select(
+    group,
+    fofm_q05, fofm_at_mid, fofm_q95,
+    crop_q05, crop_at_mid, crop_q95,
+    additive, byproduct, marine_byproduct
+  )
+
+crop_results <- crop_results %>%
   pivot_longer(
     cols = c(starts_with("ghg_"), starts_with("water_"), starts_with("land_")),
     names_to = c("pressure", "stat"),
@@ -256,13 +272,11 @@ crop_results <- bind_rows(crop_results) %>%
     levels = c("ghg_GJ_per_t", "land_ha_per_t", "water_m3_per_t")
   )) %>%
   arrange(match(group, values$taxa), pressure) %>%
-  select(
-    group, pressure, q05, at_mid, q95,
-    crop_q05, crop_at_mid, crop_q95,
-    additive, byproduct, marine_byproduct
-  )
+  select(group, pressure, q05, at_mid, q95)
 
 crop_results
+dietary_percentages
 
 write_csv(crop_results, file.path(feed_data_dir, "crop_pressure_v2.csv"))
+write_csv(dietary_percentages, file.path(feed_data_dir, "dietary_percentages.csv"))
 ```
