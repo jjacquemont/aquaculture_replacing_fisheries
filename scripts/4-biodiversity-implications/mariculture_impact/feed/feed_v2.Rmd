@@ -21,7 +21,7 @@ The fish-in:fish-out ratio for one draw is
 
 FIFO = feed conversion ratio x marine-ingredient percent / recovery percent
 
-The 5th and 95th percentiles of the 1,000 ratios are the lower and upper bounds. `fifo_at_mid` is the ratio at the most likely inputs, using a recovery of 27.5, and is the value to report as the best estimate.
+The saved percentiles are the 5th, 10th, 25th, 75th, 90th, and 95th. `fifo_at_mid` is the ratio at the most likely inputs, using a recovery of 27.5, and is the value to report as the best estimate.
 
 Tuna are fed whole fish. Their ratio is the wet-weight feed conversion ratio itself, drawn from a beta-PERT distribution on 5, 8, and 16. They do not use a meal or oil recovery. Unfed species (bivalves) have a ratio of zero.
 
@@ -108,9 +108,20 @@ fifo_draws_for_one_group <- function(one_row, n_draws) {
 }
 ```
 
-Run every group, then keep the 5th and 95th percentiles.
+Run every group, then keep the percentiles.
 
 ```{r}
+quantile_probs <- c(
+  q05 = 0.05, q10 = 0.10, q25 = 0.25,
+  q75 = 0.75, q90 = 0.90, q95 = 0.95
+)
+
+quantile_row <- function(x, prefix) {
+  qs <- quantile(x, probs = unname(quantile_probs), names = FALSE)
+  names(qs) <- paste0(prefix, names(quantile_probs))
+  as_tibble(as.list(qs))
+}
+
 fifo_quantiles <- vector("list", nrow(values))
 
 for (i in seq_len(nrow(values))) {
@@ -125,11 +136,12 @@ for (i in seq_len(nrow(values))) {
     fifo_at_mid <- one_row$fcr_mid * one_row$fofm_mid / recovery_mode
   }
 
-  fifo_quantiles[[i]] <- tibble(
-    taxa = one_row$taxa,
-    fifo_q05 = unname(quantile(draws, 0.05)),
-    fifo_q95 = unname(quantile(draws, 0.95)),
-    fifo_at_mid = fifo_at_mid
+  qs <- quantile_row(draws, "fifo_")
+  fifo_quantiles[[i]] <- bind_cols(
+    tibble(taxa = one_row$taxa),
+    qs %>% select(fifo_q05, fifo_q10, fifo_q25),
+    tibble(fifo_at_mid = fifo_at_mid),
+    qs %>% select(fifo_q75, fifo_q90, fifo_q95)
   )
 }
 
@@ -141,11 +153,11 @@ fifo_quantiles
 write_csv(fifo_quantiles, file.path(feed_data_dir, "fifo_values_v2.csv"))
 ```
 
-The crop calculation uses the same feed-conversion and marine-ingredient populations as the fish-in:fish-out ratio. It does not use the recovery draw. Each draw converts the marine-ingredient share into a crop share:
+The crop calculation uses the same feed-conversion distribution as the fish-in:fish-out ratio. The marine-ingredient share is handled differently. It is drawn uniformly between the published minimum and maximum, so every percentage in that full range is equally likely. Recovery is not used. Each draw converts the marine-ingredient share into a crop share:
 
 crop share = 1 - marine-ingredient share - additive - byproduct - marine byproduct
 
-The ingredient mix within that crop share stays fixed. Tonnes of each ingredient per tonne of seafood are the feed conversion ratio times the crop share times that ingredient's share of the crop mix. Land, water, and greenhouse gas are those tonnes times the intensity in `feed_components_data.csv`. The best estimate uses the midpoint feed conversion ratio and the midpoint marine-ingredient share. The bounds are the 5th and 95th percentiles of the 1,000 draws. `crop_pressure_v2.csv` has one row for each group and pressure. `dietary_percentages.csv` has the diet shares. Tuna and unfed species have no compound diet, so every value is zero.
+The ingredient mix within that crop share stays fixed. Tonnes of each ingredient per tonne of seafood are the feed conversion ratio times the crop share times that ingredient's share of the crop mix. Land, water, and greenhouse gas are those tonnes times the intensity in `feed_components_data.csv`. The best estimate uses the midpoint feed conversion ratio and the midpoint marine-ingredient share. The other saved values are the 5th, 10th, 25th, 75th, 90th, and 95th percentiles. `crop_pressure_v2.csv` has one row for each group and pressure. `dietary_percentages.csv` has the published minimum, most likely value, and maximum marine-ingredient share, and the crop share calculated at each of those three values. The smallest crop share is the one at the highest marine-ingredient share. Additive, byproduct, and marine byproduct are fixed. Tuna and unfed species have no compound diet, so every value is zero.
 
 ```{r}
 feed <- read_csv(file.path(feed_data_dir, "feed_aquaculture.csv"))
@@ -187,14 +199,18 @@ for (i in seq_len(nrow(values))) {
   group_name <- one_row$taxa
 
   if (group_name %in% c("tuna", "unfed")) {
-    crop_results[[i]] <- tibble(
-      group = group_name,
-      fofm_q05 = 0, fofm_q95 = 0, fofm_at_mid = 0,
-      crop_q05 = 0, crop_q95 = 0, crop_at_mid = 0,
-      ghg_q05 = 0, ghg_q95 = 0, ghg_at_mid = 0,
-      water_q05 = 0, water_q95 = 0, water_at_mid = 0,
-      land_q05 = 0, land_q95 = 0, land_at_mid = 0,
-      additive = 0, byproduct = 0, marine_byproduct = 0
+    crop_results[[i]] <- bind_cols(
+      tibble(group = group_name, fofm_lower = 0, fofm_upper = 0),
+      quantile_row(rep(0, n_draws), "fofm_"),
+      tibble(fofm_at_mid = 0),
+      quantile_row(rep(0, n_draws), "crop_"),
+      tibble(crop_at_mid = 0),
+      quantile_row(rep(0, n_draws), "ghg_"),
+      tibble(ghg_at_mid = 0),
+      quantile_row(rep(0, n_draws), "water_"),
+      tibble(water_at_mid = 0),
+      quantile_row(rep(0, n_draws), "land_"),
+      tibble(land_at_mid = 0, additive = 0, byproduct = 0, marine_byproduct = 0)
     )
     next
   }
@@ -203,7 +219,8 @@ for (i in seq_len(nrow(values))) {
   mix <- mix_intensity %>% filter(group == group_name)
 
   fcr <- rpert(n_draws, one_row$fcr_lower, one_row$fcr_mid, one_row$fcr_upper)
-  fofm <- rpert(n_draws, one_row$fofm_lower, one_row$fofm_mid, one_row$fofm_upper)
+  # Full published range. Each percentage between the minimum and maximum is equally likely.
+  fofm <- runif(n_draws, one_row$fofm_lower, one_row$fofm_upper)
 
   fofm_share <- fofm / 100
   crop_share <- 1 - fofm_share - fixed$additive - fixed$byproduct - fixed$marine_byproduct
@@ -213,26 +230,38 @@ for (i in seq_len(nrow(values))) {
   crop_at_mid <- 1 - fofm_at_mid - fixed$additive - fixed$byproduct - fixed$marine_byproduct
   tonnes_at_mid <- one_row$fcr_mid * crop_at_mid
 
-  crop_results[[i]] <- tibble(
-    group = group_name,
-    fofm_q05 = unname(quantile(fofm_share, 0.05)),
-    fofm_q95 = unname(quantile(fofm_share, 0.95)),
-    fofm_at_mid = fofm_at_mid,
-    crop_q05 = unname(quantile(crop_share, 0.05)),
-    crop_q95 = unname(quantile(crop_share, 0.95)),
-    crop_at_mid = crop_at_mid,
-    ghg_q05 = unname(quantile(tonnes_crop * mix$ghg_per_t_crop, 0.05)),
-    ghg_q95 = unname(quantile(tonnes_crop * mix$ghg_per_t_crop, 0.95)),
-    ghg_at_mid = tonnes_at_mid * mix$ghg_per_t_crop,
-    water_q05 = unname(quantile(tonnes_crop * mix$water_per_t_crop, 0.05)),
-    water_q95 = unname(quantile(tonnes_crop * mix$water_per_t_crop, 0.95)),
-    water_at_mid = tonnes_at_mid * mix$water_per_t_crop,
-    land_q05 = unname(quantile(tonnes_crop * mix$land_per_t_crop, 0.05)),
-    land_q95 = unname(quantile(tonnes_crop * mix$land_per_t_crop, 0.95)),
-    land_at_mid = tonnes_at_mid * mix$land_per_t_crop,
-    additive = fixed$additive,
-    byproduct = fixed$byproduct,
-    marine_byproduct = fixed$marine_byproduct
+  fofm_qs <- quantile_row(fofm_share, "fofm_")
+  crop_qs <- quantile_row(crop_share, "crop_")
+  ghg_qs <- quantile_row(tonnes_crop * mix$ghg_per_t_crop, "ghg_")
+  water_qs <- quantile_row(tonnes_crop * mix$water_per_t_crop, "water_")
+  land_qs <- quantile_row(tonnes_crop * mix$land_per_t_crop, "land_")
+
+  crop_results[[i]] <- bind_cols(
+    tibble(
+      group = group_name,
+      fofm_lower = one_row$fofm_lower / 100,
+      fofm_upper = one_row$fofm_upper / 100
+    ),
+    fofm_qs %>% select(fofm_q05, fofm_q10, fofm_q25),
+    tibble(fofm_at_mid = fofm_at_mid),
+    fofm_qs %>% select(fofm_q75, fofm_q90, fofm_q95),
+    crop_qs %>% select(crop_q05, crop_q10, crop_q25),
+    tibble(crop_at_mid = crop_at_mid),
+    crop_qs %>% select(crop_q75, crop_q90, crop_q95),
+    ghg_qs %>% select(ghg_q05, ghg_q10, ghg_q25),
+    tibble(ghg_at_mid = tonnes_at_mid * mix$ghg_per_t_crop),
+    ghg_qs %>% select(ghg_q75, ghg_q90, ghg_q95),
+    water_qs %>% select(water_q05, water_q10, water_q25),
+    tibble(water_at_mid = tonnes_at_mid * mix$water_per_t_crop),
+    water_qs %>% select(water_q75, water_q90, water_q95),
+    land_qs %>% select(land_q05, land_q10, land_q25),
+    tibble(land_at_mid = tonnes_at_mid * mix$land_per_t_crop),
+    land_qs %>% select(land_q75, land_q90, land_q95),
+    tibble(
+      additive = fixed$additive,
+      byproduct = fixed$byproduct,
+      marine_byproduct = fixed$marine_byproduct
+    )
   )
 }
 
@@ -245,11 +274,22 @@ crop_results <- bind_rows(crop_results) %>%
     across(c(additive, byproduct, marine_byproduct), ~ round(.x, 3))
   )
 
-dietary_percentages <- crop_results %>%
+dietary_percentages <- values %>%
+  select(group = taxa, fofm_lower, fofm_at_mid = fofm_mid, fofm_upper) %>%
+  mutate(across(starts_with("fofm_"), ~ if_else(is.na(.x), 0, .x / 100))) %>%
+  left_join(fixed_shares, by = "group") %>%
+  mutate(across(c(additive, byproduct, marine_byproduct), ~ replace_na(.x, 0))) %>%
+  mutate(
+    crop_lower = 1 - fofm_upper - additive - byproduct - marine_byproduct,
+    crop_at_mid = 1 - fofm_at_mid - additive - byproduct - marine_byproduct,
+    crop_upper = 1 - fofm_lower - additive - byproduct - marine_byproduct
+  ) %>%
+  mutate(across(-group, ~ if_else(group %in% c("tuna", "unfed"), 0, .x))) %>%
+  mutate(across(-group, ~ round(.x, 3))) %>%
   select(
     group,
-    fofm_q05, fofm_at_mid, fofm_q95,
-    crop_q05, crop_at_mid, crop_q95,
+    fofm_lower, fofm_at_mid, fofm_upper,
+    crop_lower, crop_at_mid, crop_upper,
     additive, byproduct, marine_byproduct
   )
 
@@ -272,7 +312,7 @@ crop_results <- crop_results %>%
     levels = c("ghg_GJ_per_t", "land_ha_per_t", "water_m3_per_t")
   )) %>%
   arrange(match(group, values$taxa), pressure) %>%
-  select(group, pressure, q05, at_mid, q95)
+  select(group, pressure, q05, q10, q25, at_mid, q75, q90, q95)
 
 crop_results
 dietary_percentages

@@ -1,7 +1,7 @@
-taxa,fifo_q05,fifo_q95,fifo_at_mid
-marine-fish-general,0.47,1.04,0.71
-salmon,0.89,1.14,1.05
-shrimp,0.42,0.71,0.61
-tuna,5.96,12.37,8
-crustaceans,0.43,0.71,0.61
-unfed,0,0,0
+taxa,fifo_q05,fifo_q10,fifo_q25,fifo_at_mid,fifo_q75,fifo_q90,fifo_q95
+marine-fish-general,0.47,0.52,0.61,0.71,0.83,0.95,1.04
+salmon,0.89,0.92,0.96,1.05,1.07,1.11,1.14
+shrimp,0.42,0.45,0.51,0.61,0.62,0.68,0.71
+tuna,5.96,6.34,7.36,8,10.13,11.61,12.37
+crustaceans,0.43,0.46,0.5,0.61,0.63,0.68,0.71
+unfed,0,0,0,0,0,0,0
