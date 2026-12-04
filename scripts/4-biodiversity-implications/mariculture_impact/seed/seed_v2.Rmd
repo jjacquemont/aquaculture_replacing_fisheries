@@ -1,0 +1,474 @@
+---
+title: "Untitled"
+output: html_document
+date: "2026-12-04"
+---
+```{r setup, include=FALSE}
+library(tidyverse)
+library(here)
+library(readr)
+  library(dplyr)
+  library(stringr)
+```
+
+# step 1:
+Taking Halley's mortality data and adding our aquaculture category.
+```{r paths}
+root <- here::here("scripts", "4-biodiversity-implications", "mariculture_impact")
+data_dir <- file.path(root, "seed", "data")
+
+path_median <- file.path(data_dir, "MEDIAN_spared_outputs.csv") # From Halley
+path_master <- file.path(data_dir, "seed_taxa_mariculture_groups_master.csv")
+path_out <- file.path(data_dir, "seed_cost.csv")
+
+```
+
+```{r mariculture-rules}
+# Mirrors logic used elsewhere (FAO ISSCAAP-style groups + coarse Group taxon).
+assign_mariculture <- function(group, isscaap) {
+  g <- tolower(trimws(as.character(group)))
+  i <- trimws(as.character(isscaap))
+  case_when(
+    g == "crustacean" & i == "Shrimps, prawns" ~ "shrimps",
+    g == "crustacean" ~ "crustaceans",
+    g == "mollusc" & i == "Squids, cuttlefishes, octopuses" ~ "other marine finfish",
+    g == "mollusc" ~ "bivalves",
+    g == "finfish" & i == "Tunas, bonitos, billfishes" ~ "tunas",
+    g == "finfish" & i == "Salmons, trouts, smelts" ~ "salmonids",
+    g == "finfish" ~ "other marine finfish",
+    TRUE ~ "other marine finfish"
+  )
+}
+```
+
+```{r read-and-prep}
+mortality <- read_csv(path_median, show_col_types = FALSE) %>%
+  filter(!is.na(ID) & ID != "")
+
+mortality <- mortality %>%
+  select(Sp_name, Sci_name, Group, ISSCAAP, Larval_M, Adult_M) %>%
+  unique()
+
+sum(duplicated(mortality$Sp_name)) # no duplicates: mortality values are species-level
+```
+
+```{r merge-master-mariculture-groups}
+
+master <- read_csv(path_master, show_col_types = FALSE)
+
+# Join master assignments; fill NAs for any taxa present in MEDIAN but not yet in the master sheet.
+mortality <- mortality %>%
+  left_join(
+    master %>% select(Sp_name, Sci_name, aquaculture_category),
+    by = c("Sp_name", "Sci_name")
+  ) %>%
+  mutate(
+    aquaculture_category = coalesce(
+      aquaculture_category,
+      assign_mariculture(Group, ISSCAAP)
+    )
+  )
+
+if (any(is.na(mortality$aquaculture_category))) {
+  warning("Some rows still lack aquaculture_category; check Sp_name / Sci_name alignment with the master file.")
+}
+
+mortality <- mortality %>%
+  select(Sci_name, aquaculture_category, Larval_M)
+```
+
+Step 2:
+Getting Halley's identification of closed and open aquaculture designations
+```{r}
+system_path <- file.path(data_dir, "Halley_table_s1.csv")
+system <- read_csv(system_path, show_col_types = FALSE)
+
+setdiff(system$`Scientific name`, mortality$Sci_name) # more systems than mortality values
+setdiff(mortality$Sci_name, system$`Scientific name`)
+
+system <- system %>%
+  select(Sci_name = `Scientific name`, system = Type, aquaculture_category)
+```
+
+
+# Step 3
+FAO data
+```{r}
+
+fao_dir <- "/home/shares/ohi/aquaculture_replacing_fisheries/_raw_data/Aquaculture_2026.1.0"
+
+years <- 2019:2024
+env_keep <- c("MA", "BW") # Marine + Brackishwater (see CL_FI_PRODENVIRONMENT.csv)
+measure_keep <- "Q_tlw"   # Quantity (tonnes live weight)
+
+quant_path   <- file.path(fao_dir, "Aquaculture_Quantity.csv")
+species_path <- file.path(fao_dir, "CL_FI_SPECIES_GROUPS.csv")
+country_path <- file.path(fao_dir, "CL_FI_COUNTRY_GROUPS.csv")
+
+quant <- read_csv(
+    quant_path,
+    show_col_types = FALSE,
+    col_types = cols(
+      `COUNTRY.UN_CODE` = col_character(),
+      SPECIES.ALPHA_3_CODE = col_character(),
+      AREA.CODE = col_character(),
+      ENVIRONMENT.ALPHA_2_CODE = col_character(),
+      MEASURE = col_character(),
+      PERIOD = col_integer(),
+      VALUE = col_double(),
+      STATUS = col_character()
+    )
+  ) %>%
+    rename(`3A_Code` = SPECIES.ALPHA_3_CODE)
+
+  species <- read_csv(
+    species_path,
+    show_col_types = FALSE,
+    col_types = cols(.default = col_character())
+  )
+
+  countries <- read_csv(
+    country_path,
+    show_col_types = FALSE,
+    col_types = cols(.default = col_character())
+  )
+
+  fao <- quant %>%
+    filter(
+      PERIOD %in% years,
+      MEASURE == measure_keep,
+      ENVIRONMENT.ALPHA_2_CODE %in% env_keep
+    ) %>%
+    left_join(
+      species %>%
+        select(`3A_Code`, taxa = Name_En, Major_Group, ISSCAAP_Group_En, Scientific_Name),
+      by = "3A_Code"
+    ) %>%
+    filter(Major_Group %in% c("CRUSTACEA", "MOLLUSCA", "PISCES")) %>%
+    left_join(
+      countries %>%
+        select(UN_Code, ISO3_Code, country = Name_En),
+      by = c("COUNTRY.UN_CODE" = "UN_Code")
+    ) %>%
+    group_by(PERIOD,`3A_Code`, taxa, Scientific_Name, Major_Group, ISSCAAP_Group_En) %>%
+    summarize(tonnes = sum(VALUE, na.rm = TRUE), .groups = "drop") %>%
+    arrange(PERIOD, taxa) %>%
+    group_by(Scientific_Name) %>%
+    mutate(total_tonnes = sum(tonnes)) %>%
+    filter(total_tonnes > 1) 
+
+```
+
+Assign mariculture category to FAO data
+```{r assign-fao-category}
+# ISSCAAP separates shrimps, tunas, salmonids, and cephalopods.
+# Major group places everything else into crustaceans, bivalves, or other marine finfish.
+fao <- fao %>%
+  mutate(
+    aquaculture_category = case_when(
+      ISSCAAP_Group_En == "Shrimps, prawns" ~ "shrimps",
+      ISSCAAP_Group_En == "Tunas, bonitos, billfishes" ~ "tunas",
+      ISSCAAP_Group_En == "Salmons, trouts, smelts" ~ "salmonids",
+      ISSCAAP_Group_En == "Squids, cuttlefishes, octopuses" ~ "other marine finfish",
+      Major_Group == "CRUSTACEA" ~ "crustaceans",
+      Major_Group == "MOLLUSCA" ~ "bivalves",
+      Major_Group == "PISCES" ~ "other marine finfish"
+    )
+  )
+
+fao %>% count(aquaculture_category, ISSCAAP_Group_En, sort = TRUE)
+
+fao <- fao %>%
+  select(year = PERIOD, Scientific_Name, aquaculture_category, tonnes)
+```
+
+Align species in FAO data with those in Halley data.
+```{r align-fao-halley}
+# Lower case, drop parentheticals and punctuation, so small spelling
+# differences still match. "spp." and "spp" become the same name.
+norm_sci <- function(x) {
+  x %>%
+    str_to_lower() %>%
+    str_replace_all("\\(.*?\\)", " ") %>%
+    str_replace_all("[^a-z\\s]", " ") %>%
+    str_squish()
+}
+
+fao_names <- fao %>%
+  distinct(fao_scientific = Scientific_Name) %>%
+  filter(!is.na(fao_scientific)) %>%
+  mutate(name_norm = norm_sci(fao_scientific)) %>%
+  filter(name_norm != "")
+
+halley_names <- system %>%
+  distinct(halley_scientific = Sci_name) %>%
+  mutate(name_norm = norm_sci(halley_scientific))
+
+# Exact after the cleanup above.
+exact <- halley_names %>%
+  inner_join(fao_names, by = "name_norm", relationship = "many-to-many") %>%
+  transmute(fao_scientific, halley_scientific, match_method = "exact_scientific")
+
+# Fuzzy for Halley names that still have no FAO row. Keep a score of at least 0.90.
+need_fuzzy <- halley_names %>%
+  filter(!halley_scientific %in% exact$halley_scientific)
+
+fao_choices <- fao_names %>%
+  filter(!fao_scientific %in% exact$fao_scientific) %>%
+  distinct(name_norm, .keep_all = TRUE)
+
+fuzzy_score <- numeric(nrow(need_fuzzy))
+fuzzy_norm <- character(nrow(need_fuzzy))
+
+if (nrow(need_fuzzy) > 0 && nrow(fao_choices) > 0) {
+  for (i in seq_len(nrow(need_fuzzy))) {
+    query <- need_fuzzy$name_norm[i]
+    distance <- as.integer(adist(query, fao_choices$name_norm))
+    best <- which.min(distance)
+    fuzzy_score[i] <- 1 - distance[best] / max(nchar(query), nchar(fao_choices$name_norm[best]), 1)
+    fuzzy_norm[i] <- fao_choices$name_norm[best]
+  }
+}
+
+fuzzy <- need_fuzzy %>%
+  mutate(match_score = fuzzy_score, name_norm = fuzzy_norm) %>%
+  filter(match_score >= 0.90) %>%
+  inner_join(fao_names, by = "name_norm", relationship = "many-to-many") %>%
+  transmute(fao_scientific, halley_scientific, match_method = "fuzzy_scientific")
+
+# One FAO name can link to only one Halley name. Otherwise its tonnes
+# would be counted twice in the weighted mean. Exact matches come first.
+fao_taxa_align <- bind_rows(exact, fuzzy) %>%
+  arrange(match_method, fao_scientific) %>%
+  distinct(fao_scientific, .keep_all = TRUE)
+
+fao_taxa_align %>% count(match_method)
+```
+
+Some animals are the same species under an older scientific name. Exact and fuzzy matching cannot see those pairs. The list below is the manual crosswalk from the earlier seed script. The 3-letter code is the FAO species code, and that code supplies the scientific name used in the production table.
+
+Two mixed FAO groups are left unmatched on purpose. Cupped oysters NEI (`Crassostrea spp`) and carpet shells NEI (`Ruditapes spp`) each contain more than one species, so they receive a system in the random draw below. `Evynnis japonica` is another old name for crimson seabream (`Dentex tumifrons`). Both Halley rows are capture-based. Only one link is kept, so those tonnes are counted once.
+
+```{r manual-synonyms}
+manual_synonyms <- tibble(
+  halley_scientific = c(
+    "Palaemonetes varians", "Carangoides malabaricus", "Pagrus auratus",
+    "Psetta maxima", "Dentex tumifrons", "Venerupis rhomboides",
+    "Anadara granosa", "Saxidomus giganteus", "Aulacomya ater",
+    "Soletellina diphos", "Crassostrea gasar", "Mactra veneriformis",
+    "Venerupis aurea", "Anadara grandis", "Scapharca broughtonii",
+    "Mytilus coruscus", "Crassostrea gigas", "Lyropecten subnodosus",
+    "Protothaca staminea", "Strombus gigas", "Paphia gallus",
+    "Saccostrea commercialis", "Chlamys varia", "Patinopecten yessoensis"
+  ),
+  fao_code = c(
+    "PVR", "NGS", "GSU",
+    "TUR", "ENJ", "VNR",
+    "BLC", "BCL", "MSC",
+    "OIF", "OGZ", "MTV",
+    "VNA", "NDN", "ACB",
+    "MUK", "OYG", "YKD",
+    "PTS", "COO", "FAG",
+    "OYS", "VSC", "JSC"
+  )
+)
+
+# The species file connects each FAO code to the current scientific name.
+manual <- manual_synonyms %>%
+  left_join(
+    species %>% distinct(fao_code = `3A_Code`, fao_scientific = Scientific_Name),
+    by = "fao_code"
+  ) %>%
+  mutate(match_method = "manual_synonym") %>%
+  select(fao_scientific, halley_scientific, match_method)
+
+# Add a synonym only when neither name is already matched.
+manual <- manual %>%
+  filter(!is.na(fao_scientific)) %>%
+  filter(!halley_scientific %in% fao_taxa_align$halley_scientific) %>%
+  filter(!fao_scientific %in% fao_taxa_align$fao_scientific)
+
+fao_taxa_align <- bind_rows(fao_taxa_align, manual) %>%
+  distinct(fao_scientific, .keep_all = TRUE)
+
+# Stop if one FAO name is linked twice. That would double its tonnes.
+stopifnot(!any(duplicated(fao_taxa_align$fao_scientific)))
+
+fao_taxa_align %>% count(match_method)
+```
+
+#Step 4
+Align Halley and FAO data.
+Fill in values when available
+```{r merge-halley-fao}
+# Mortality and system each have their own category. Keep the FAO category,
+# which is filled for every FAO species.
+halley_matched <- fao_taxa_align %>%
+  left_join(
+    mortality %>% select(Sci_name, Larval_M),
+    by = c("halley_scientific" = "Sci_name")
+  ) %>%
+  left_join(
+    system %>% select(Sci_name, system),
+    by = c("halley_scientific" = "Sci_name")
+  )
+
+fao <- fao %>%
+  left_join(halley_matched, by = c("Scientific_Name" = "fao_scientific"))
+
+fao %>%
+  group_by(system) %>%
+  summarize(tonnes = sum(tonnes))
+
+fao %>%
+  mutate(larval_data = ifelse(is.na(Larval_M), "no", "yes")) %>%
+  group_by(larval_data) %>%
+  summarize(tonnes = sum(tonnes))
+```
+
+## Step 5. Tonnes of wild fish required per tonne produced
+
+The quantity we want is a production-weighted mean. A species that produces more tonnes counts for more in the group result. Within one draw, the ratio for a species is
+
+`(1 - Larval_M) / S`
+
+`Larval_M` is early-life mortality in the wild. `1 - Larval_M` is the share of young fish that would have survived that stage. `S` is the share that survive after capture, on the farm. Dividing by `S` turns one tonne of farmed fish back into the tonnes of wild juveniles that had to be caught. Direct aquaculture (DA) is hatchery-based, so its ratio is 0. Capture-based aquaculture (CBA) keeps the ratio above.
+
+Rules for each draw:
+
+- A recorded system and a recorded `Larval_M` stay as they are.
+- Each FAO scientific name is filled once. That fill is used in every year.
+- If the system is missing, the chance it is CBA equals the share of matched tonnes in its group that are already CBA. Those tonnes are the average of 2023 and 2024 for each matched species. A matched species with 1 million tonnes has the same influence as 100 matched species with 10,000 tonnes each. The chance is calculated once, and then each blank name is drawn from it.
+- If the drawn system is DA, stop. The ratio is 0, so no mortality is needed.
+- If the system is CBA and `Larval_M` is missing, draw one mortality from the species in that group that have one. Each of those species is equally likely. Early-life mortality is a trait of the animal, so a hatchery species can donate it.
+- Draw one survival, `S`, for the whole dataset from a uniform range of 0.5 to 0.9 (Froehlich et al. 2023). Every species and year in that run uses the same `S`. One shared draw keeps this uncertainty in the group result.
+- Repeat the draw 1,000 times. Within each draw, average the 2023 and 2024 results for each group. The two years count equally. Save the 5th, 10th, 25th, 50th, 75th, 90th, and 95th percentiles of that average.
+
+```{r fao-random}
+set.seed(12)
+
+# Bounds for post-capture survival, from Froehlich et al. (2023).
+s_min <- 0.5
+s_max <- 0.9
+
+# Chance that a blank species is capture-based.
+# Use 2023 and 2024 only, and only rows that already have a system.
+# Average the two years for each species, then add those averages by system.
+# A species missing one of the years contributes 0 in that year.
+matched_tonnes <- fao %>%
+  filter(year %in% c(2023, 2024), !is.na(system)) %>%
+  group_by(aquaculture_category, Scientific_Name, system) %>%
+  summarize(tonnes = sum(tonnes) / 2, .groups = "drop") %>%
+  group_by(aquaculture_category, system) %>%
+  summarize(tonnes = sum(tonnes), .groups = "drop")
+
+cba_share <- matched_tonnes %>%
+  group_by(aquaculture_category) %>%
+  summarize(
+    prob_cba = sum(tonnes[system == "CBA"]) / sum(tonnes),
+    .groups = "drop"
+  )
+
+cba_share
+
+# Mortalities available to donate, one row per Halley species.
+mortality_donors <- mortality %>%
+  distinct(Sci_name, aquaculture_category, Larval_M) %>%
+  filter(!is.na(Larval_M))
+
+mortality_by_cat <- split(mortality_donors$Larval_M, mortality_donors$aquaculture_category)
+
+# Recorded values. Each run copies this table before filling the blanks.
+species_now <- fao %>%
+  group_by(Scientific_Name, aquaculture_category) %>%
+  summarize(
+    Larval_M = na.omit(Larval_M)[1],
+    system = na.omit(system)[1],
+    .groups = "drop"
+  )
+
+# sample(pool, n) is unsafe when pool has one number: R reads sample(5, 1)
+# as "draw from 1, 2, 3, 4, 5." Drawing by position avoids that.
+draw_from_pool <- function(pool, n) {
+  pool[sample.int(length(pool), n, replace = TRUE)]
+}
+
+# One run: fill blanks, draw one S, and return tonnes required per tonne produced.
+one_draw <- function() {
+  species_draw <- species_now
+
+  for (cat in unique(species_draw$aquaculture_category)) {
+    rows <- which(species_draw$aquaculture_category == cat & is.na(species_draw$system))
+    if (length(rows) == 0) next
+
+    prob_cba <- cba_share$prob_cba[cba_share$aquaculture_category == cat]
+    if (length(prob_cba) == 0) next
+
+    # Each blank name is CBA with probability prob_cba, and DA otherwise.
+    is_cba <- runif(length(rows)) < prob_cba
+    species_draw$system[rows] <- ifelse(is_cba, "CBA", "DA")
+  }
+
+  for (cat in unique(species_draw$aquaculture_category)) {
+    rows <- which(
+      species_draw$aquaculture_category == cat &
+        species_draw$system == "CBA" &
+        is.na(species_draw$Larval_M)
+    )
+    if (length(rows) == 0) next
+
+    pool <- mortality_by_cat[[cat]]
+    if (is.null(pool) || length(pool) == 0) next
+    species_draw$Larval_M[rows] <- draw_from_pool(pool, length(rows))
+  }
+
+  S <- runif(1, s_min, s_max)
+
+  fao %>%
+    select(-Larval_M, -system) %>%
+    left_join(species_draw, by = c("Scientific_Name", "aquaculture_category")) %>%
+    mutate(
+      ratio_wildcaught_mar = (1 - Larval_M) / S,
+      ratio_wildcaught_mar = if_else(system == "DA", 0, ratio_wildcaught_mar)
+    ) %>%
+    group_by(year, aquaculture_category) %>%
+    summarize(
+      ratio_wildcaught_mar = weighted.mean(ratio_wildcaught_mar, tonnes, na.rm = TRUE),
+      .groups = "drop"
+    )
+}
+
+n_draws <- 1000
+draw_results <- vector("list", n_draws)
+
+for (draw in seq_len(n_draws)) {
+  draw_results[[draw]] <- one_draw()
+  draw_results[[draw]]$draw <- draw
+}
+
+draw_results <- bind_rows(draw_results)
+
+# One number per group. Average 2023 and 2024 within each draw, then
+# take percentiles across draws. The two years are weighted equally.
+group_results <- draw_results %>%
+  filter(year %in% c(2023, 2024)) %>%
+  group_by(draw, aquaculture_category) %>%
+  summarize(
+    ratio_wildcaught_mar = mean(ratio_wildcaught_mar),
+    .groups = "drop"
+  ) %>%
+  group_by(aquaculture_category) %>%
+  summarize(
+    q05 = round(quantile(ratio_wildcaught_mar, 0.05), 3),
+    q10 = round(quantile(ratio_wildcaught_mar, 0.10), 3),
+    q25 = round(quantile(ratio_wildcaught_mar, 0.25), 3),
+    q50 = round(quantile(ratio_wildcaught_mar, 0.50), 3),
+    q75 = round(quantile(ratio_wildcaught_mar, 0.75), 3),
+    q90 = round(quantile(ratio_wildcaught_mar, 0.90), 3),
+    q95 = round(quantile(ratio_wildcaught_mar, 0.95), 3),
+    .groups = "drop"
+  )
+
+write_csv(group_results, file.path(data_dir, "seed_ratio_quantiles.csv"))
+group_results
+```
