@@ -120,7 +120,7 @@ mariculture_per_tonne_ghg_stacked <- ggplot(avg_emissions , aes(x = 1, y = ghg_m
   geom_errorbar(aes(ymax = error_high, ymin=error_low),width=0.1)+
   theme_classic() +
   scale_y_continuous(limits = c(0, 60), breaks = c(0, 20,40,60) )+
-  labs(y = "kg CO2eq / tonne seafood", x = "",fill = "")+
+  labs(y = "tonne CO2eq / tonne seafood", x = "",fill = "")+
   theme(axis.line.x = element_blank(),
         theme(text = element_text(family = "Arial")))
 
@@ -158,7 +158,7 @@ ggplot(avg_emissions , aes(x = species_group, y = ghg_mean, fill = species_group
                                "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
   geom_errorbar(aes(ymax = ghg_high, ymin=ghg_low),width=0.1)+
   theme_minimal() +
-  labs(y = "kg CO2eq/kg farmed", x = "",fill = "") +
+  labs(y = "tonne CO2eq/tonne farmed", x = "",fill = "") +
   geom_text(aes(label=n),hjust=-0.3, vjust=1.5,size=3)
 
 

@@ -5,7 +5,7 @@ w_country <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_country.
 w_gear <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_gear.csv") %>% 
   janitor::clean_names() 
 
-coord_reallocation <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/fishing_w_reallocated_Gage_GFW_0.5_Nov10_25.csv") %>% 
+coord_reallocation <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/1-tidying-data/fishing_reallocated_GFW_0.5_Nov26_R1.csv") %>% 
   distinct(lon_centre.x,lat_centre,new_lat,new_lon,cell)
 
 cell_id_w <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_cells.csv") %>%
