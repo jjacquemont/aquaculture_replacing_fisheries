@@ -153,7 +153,7 @@ fifo_quantiles
 write_csv(fifo_quantiles, file.path(feed_data_dir, "fifo_values_v2.csv"))
 ```
 
-The crop calculation uses the same feed-conversion distribution as the fish-in:fish-out ratio. The marine-ingredient share is handled differently. It is drawn uniformly between the published minimum and maximum, so every percentage in that full range is equally likely. Recovery is not used. Each draw converts the marine-ingredient share into a crop share:
+The crop calculation uses the same feed-conversion distribution and the same marine-ingredient distribution as the fish-in:fish-out ratio. Both are beta-PERT draws from the published minimum, most likely value, and maximum. Recovery is not used. Each draw converts the marine-ingredient share into a crop share:
 
 crop share = 1 - marine-ingredient share - additive - byproduct - marine byproduct
 
@@ -219,8 +219,8 @@ for (i in seq_len(nrow(values))) {
   mix <- mix_intensity %>% filter(group == group_name)
 
   fcr <- rpert(n_draws, one_row$fcr_lower, one_row$fcr_mid, one_row$fcr_upper)
-  # Full published range. Each percentage between the minimum and maximum is equally likely.
-  fofm <- runif(n_draws, one_row$fofm_lower, one_row$fofm_upper)
+  # Same beta-PERT inputs as the fish-in:fish-out marine-ingredient share.
+  fofm <- rpert(n_draws, one_row$fofm_lower, one_row$fofm_mid, one_row$fofm_upper)
 
   fofm_share <- fofm / 100
   crop_share <- 1 - fofm_share - fixed$additive - fixed$byproduct - fixed$marine_byproduct
