@@ -1,12 +1,12 @@
 # Habitat disruption per tonne seafood group fished.
 #
-# Every reported tonne of catch is assigned with the same crosswalk as the drop
-# (fished_sp_to_mariculture_cat). That crosswalk includes non-strict taxa,
-# such as squids in Marine fishes and unmatched molluscs in Bivalves.
-# Leaving those tonnes out would shrink the group and overestimate km2 per
-# tonne. Forage fish is removed from calculations as it considered as a 
-# mariculture impact only.
-# Species the crosswalk leaves blank stay out for the same reason.
+# Every reported tonne of catch is assigned with the seafood crosswalk
+# (fished_sp_to_mariculture_cat), restricted to strict ISSCAAP members of each
+# group. Non-strict leftovers (e.g. squids in Marine fishes, abalones in
+# Bivalves) are left out, matching 2_wild_biomass_extraction.R. Forage fish
+# is removed from the seafood groups and computed on its own in section 4,
+# per tonne of forage fish, for the aquafeed script. Species the crosswalk
+# leaves blank stay out.
 #
 # Two catch grids: "original" and "reallocated".
 # "original" places catch on Watson cell centres
@@ -106,7 +106,9 @@ save_raster_panels <- function(rasters, labels, path, title, zlim = NULL) {
   invisible(path)}
 
 # Sum the layers that share a seafood name across gear stacks.
-sum_seafood_layers <- function(stacks) {
+# group_levels names the layers to expect. It defaults to the six seafood
+# groups; section 4 passes "Forage fish".
+sum_seafood_layers <- function(stacks, group_levels = seafood_levels) {
   layer_names <- unique(unlist(lapply(stacks, names)))
   out <- vector("list", length(layer_names))
   names(out) <- layer_names
@@ -120,8 +122,8 @@ sum_seafood_layers <- function(stacks) {
     }
     out[[layer]] <- total
   }
-  seafood_from_layer <- setNames(seafood_levels, make.names(seafood_levels))
-  order_names <- intersect(make.names(seafood_levels), names(out))
+  seafood_from_layer <- setNames(group_levels, make.names(group_levels))
+  order_names <- intersect(make.names(group_levels), names(out))
   list(rasters = out[order_names], labels = unname(seafood_from_layer[order_names]))
 }
 
@@ -151,18 +153,74 @@ cells_watson <- read_csv("/home/shares/aquaculture/input/Watson/v5.0/Codes_cells
     lon = lon_centre,
     area_km2 = ocean_areasqkm)
 
-# Same species-to-group assignment as the drop. One row per species.
-# Forage is absent. Non-strict taxa that the drop mapped are kept.
+# Same strict species-to-group assignment as 2_wild_biomass_extraction.R.
+# One row per species. Prefer the strict ISSCAAP mapping when a species is
+# listed more than once.
+strict_isscaap <- list(
+  "Bivalves" = c("Clams, cockles, arkshells", "Mussels", "Scallops, pectens", "Oysters"),
+  "Crustaceans" = c(
+    "Crabs, sea-spiders", "Lobsters, spiny-rock lobsters", "King crabs, squat-lobsters",
+    "Miscellaneous marine crustaceans", "Freshwater crustaceans", "Krill, planktonic crustaceans"),
+  "Shrimps" = "Shrimps, prawns",
+  "Salmonids" = "Salmons, trouts, smelts",
+  "Tunas" = "Tunas, bonitos, billfishes",
+  "Marine fishes" = c(
+    "Cods, hakes, haddocks", "Flounders, halibuts, soles",
+    "Miscellaneous coastal fishes", "Miscellaneous demersal fishes",
+    "Miscellaneous diadromous fishes", "Miscellaneous pelagic fishes",
+    "Shads", "Sharks, rays, chimaeras", "Herrings, sardines, anchovies")
+)
+strict_pairs <- purrr::imap_dfr(strict_isscaap, function(groups, cat) {
+  tibble(mapping_cat = cat, isscaap_group_en = groups, strict = TRUE)
+})
+
 species_to_cat <- read_csv(file.path(
   proj, "data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_Nov26_R1.csv"),
   show_col_types = FALSE) %>%
-  distinct(species_name, mapping_cat) %>%
+  distinct(species_name, mapping_cat, isscaap_group_en) %>%
+  left_join(strict_pairs, by = c("mapping_cat", "isscaap_group_en")) %>%
+  mutate(strict = replace_na(strict, FALSE)) %>%
   group_by(species_name) %>%
+  arrange(desc(strict)) %>%
   slice(1) %>%
   ungroup()
 
+# Forage fish: ISSCAAP herrings/sardines/anchovies plus the Catch_Spp_Grps list.
+# Same definition as 2_wild_biomass_extraction.R and section 4 below. Kept out
+# of seafood-group habitat so it is not double-counted with aquafeed.
+sp_info <- read_csv(
+  file.path(proj, "data/raw-data/aquaculture/FAO_2025/CL_FI_SPECIES_GROUPS.csv"),
+  show_col_types = FALSE) %>%
+  clean_names() %>%
+  mutate(scientific_name = str_to_lower(str_squish(scientific_name)))
+
+forage_fao <- sp_info %>%
+  filter(isscaap_group_en == "Herrings, sardines, anchovies", scientific_name != "")
+
+forage_list <- read_csv(
+  file.path(proj, "data/raw-data/fisheries/Catch_Spp_Grps.csv"),
+  show_col_types = FALSE) %>%
+  filter(Forage_fish == "yes") %>%
+  mutate(taxon = str_to_lower(str_squish(TaxonName))) %>%
+  filter(taxon != "")
+
+forage_species <- unique(c(forage_fao$scientific_name, forage_list$taxon))
+forage_genera <- unique(c(
+  sub(" .*", "", forage_fao$scientific_name),
+  forage_list$taxon[!str_detect(forage_list$taxon, " ")]))
+
 assigned <- catch_r1 %>%
-  left_join(species_to_cat, by = "species_name")
+  left_join(species_to_cat, by = "species_name") %>%
+  mutate(
+    forage = species_name %in% forage_species |
+      sub(" .*", "", species_name) %in% forage_genera,
+    # Strict seafood groups only. Forage is its own section (section 4).
+    mapping_cat = if_else(
+      forage | !replace_na(strict, FALSE), NA_character_, mapping_cat))
+
+message(
+  "Forage tonnes left out of seafood habitat: ",
+  round(sum(assigned$reported_ind[assigned$forage], na.rm = TRUE)), " t per year.")
 
 ### --------------- habitat rasters ---------------
 habitat_rasters <- dir(
@@ -237,7 +295,6 @@ build_layers <- function(catch_cells, group_cells, npp_key) {
       summarise(area_km2 = area_km2[1], catch_t = sum(catch_t), .groups = "drop") %>%
       left_join(npp_key, by = c("lat", "lon")) %>%
       mutate(catch_norm = if_else(area_km2 > 0 & npp > 0, catch_t / area_km2 / npp, NA_real_))
-    }
     thr <- setNames(
       as.numeric(quantile(init$catch_norm, unname(bound_quantile), na.rm = TRUE)),
       names(bound_quantile)
@@ -278,6 +335,7 @@ build_layers <- function(catch_cells, group_cells, npp_key) {
     stacks_ll[[gear_name]] <- stack
   }
   list(stacks_ll = stacks_ll, thresholds = thresholds)
+}
 
 # Cap on the 0.5 degree grid, then project that capped field onto the
 # habitat cells.
@@ -295,7 +353,7 @@ pressure_stacks <- function(intensity_stacks, thr_by_gear) {
 
 # Gear pressure on the degree grid, the seafood footprint before and after
 # it is resampled onto the habitat grid.
-plot_pressure_steps <- function(built, grid_name) {
+plot_pressure_steps <- function(built, grid_name, group_levels = seafood_levels) {
   gear_sum <- lapply(built$stacks_ll, function(stack) sum(stack, na.rm = TRUE))
   save_raster_panels(
     gear_sum,
@@ -305,7 +363,7 @@ plot_pressure_steps <- function(built, grid_name) {
     zlim = NULL
   )
 
-  sea_ll <- sum_seafood_layers(built$stacks_ll)
+  sea_ll <- sum_seafood_layers(built$stacks_ll, group_levels)
   save_raster_panels(
     sea_ll$rasters,
     sea_ll$labels,
@@ -314,7 +372,7 @@ plot_pressure_steps <- function(built, grid_name) {
     zlim = c(0, 5)
   )
 
-  sea_hab <- sum_seafood_layers(built$stacks)
+  sea_hab <- sum_seafood_layers(built$stacks, group_levels)
   save_raster_panels(
     sea_hab$rasters,
     sea_hab$labels,
@@ -327,8 +385,9 @@ plot_pressure_steps <- function(built, grid_name) {
 # Sum pressure x vulnerability across gears, cap that at 1, then multiply by
 # the habitat fraction. The cap is per seafood group: one group can fill the
 # habitat in a cell, and another group can fill that same habitat again.
-score_layers <- function(stacks, vuln, grid_name = NULL, cap_habitats = NULL) {
-  seafood_from_layer <- setNames(seafood_levels, make.names(seafood_levels))
+score_layers <- function(stacks, vuln, grid_name = NULL, cap_habitats = NULL,
+                         group_levels = seafood_levels) {
+  seafood_from_layer <- setNames(group_levels, make.names(group_levels))
   layer_names <- unique(unlist(lapply(stacks, names)))
   habitats <- intersect(setdiff(names(vuln), "pressure"), names(habitat_rasters))
   rows <- vector("list", length(habitats))
@@ -366,7 +425,7 @@ score_layers <- function(stacks, vuln, grid_name = NULL, cap_habitats = NULL) {
       )
     }
     if (length(before_cap) > 0) {
-      ord <- intersect(make.names(seafood_levels), names(before_cap))
+      ord <- intersect(make.names(group_levels), names(before_cap))
       labels <- unname(seafood_from_layer[ord])
       save_raster_panels(
         before_cap[ord], labels,
@@ -393,7 +452,7 @@ score_layers <- function(stacks, vuln, grid_name = NULL, cap_habitats = NULL) {
     mutate(impact = impact_score * habitat_grid_area) %>%
     dplyr::select(seafood, habitat, impact)}
 
-prepare_grid <- function(catch_cells, group_cells, grid_name) {
+prepare_grid <- function(catch_cells, group_cells, grid_name, group_levels = seafood_levels) {
   # Unassigned tonnes are excluded from the footprint and from the denominator.
   # Leaving them in the footprint without a group, or out of the tonnes only,
   # would change the km2 per tonne.
@@ -417,10 +476,11 @@ prepare_grid <- function(catch_cells, group_cells, grid_name) {
       filter(.data$bound == .env$bound) %>%
       { setNames(.$threshold, .$pressure) }
     pressed <- pressure_stacks(built$stacks_ll, thr)
-    if (bound == "mid") plot_pressure_steps(pressed, grid_name)
+    if (bound == "mid") plot_pressure_steps(pressed, grid_name, group_levels)
     scored <- score_layers(
       pressed$stacks, vuln,
-      grid_name = grid_name, cap_habitats = cap_habitats
+      grid_name = grid_name, cap_habitats = cap_habitats,
+      group_levels = group_levels
     )
     rm(pressed)
     scored
@@ -472,7 +532,7 @@ catch_reallocated <- catch_r1 %>%
     lat = new_lat, lon = new_lon, area_km2 = dest_area_km2,
     f_gear_code, catch_t = reported_ind)
 
-# Assigned catch on the same cells. catch_group feeds both the pressure
+# Strict seafood catch on the same cells. catch_group feeds both the pressure
 # numerator and the per-tonne denominator.
 group_reallocated <- assigned %>%
   left_join(cell_dest, by = c("loiczid" = "cell")) %>%
@@ -503,14 +563,14 @@ rm(catch_original, group_original)
 gc()
 
 ## ----------------- 2.3. Write summary files ---------------
-#write_csv(
- # bind_rows(habitat_reallocated$thresholds, habitat_original$thresholds),
-  #file.path(proj, "results/4-fishing-pressures/fishing_threshold_R1.csv"))
+write_csv(
+  bind_rows(habitat_reallocated$thresholds, habitat_original$thresholds),
+  file.path(proj, "results/4-fishing-pressures/fishing_threshold_R1.csv"))
 
 habitat_rows <- bind_rows(habitat_reallocated$rows, habitat_original$rows) %>%
   mutate(seafood = factor(seafood, levels = seafood_levels)) %>%
   arrange(grid, seafood, habitat)
-#write_pressure_rows(habitat_rows)
+write_pressure_rows(habitat_rows)
 
 #---------------------- 3. Figures ------------------------------------
 # Heatmap: habitat disruption by habitat and seafood group, one panel per catch grid.
@@ -602,3 +662,65 @@ habitat_stacked
 ggsave(
   file.path(fig_dir, "habitat_stacked_reallocated_R1.png"),
   habitat_stacked, width = 5, height = 5, units = "in", dpi = 300)
+
+#----------------- 4. Forage fish for aquafeed ---------------------------------
+# Habitat disruption per tonne of forage fish, with the same method as the six
+# seafood groups: same gear thresholds (from all catch), same caps, same
+# bounds. Forage is the only catch in the footprint and in the tonnes.
+#
+# Kept apart from the seafood groups. It needs sections 0 and 1 only, so
+# sections 2 and 3 can be skipped. It writes its own file and does not touch
+# pressure_per_tonne_R1.csv. The step maps get the suffix "reallocated_forage".
+# Read by mariculture_impact/5_aquafeed_v2.R.
+forage_path <- file.path(proj, "results/4-fishing-pressures/forage_habitat_per_tonne_R1.csv")
+
+## --------------- 4.1. Catch tables -------------------------------------------
+# Forage taxon lists (forage_species / forage_genera) are built in section 0
+# with the seafood assignment, so this section can reuse them.
+# all reallocated catches, used only to place the gear thresholds.
+threshold_catch <- catch_r1 %>%
+  left_join(cell_dest, by = c("loiczid" = "cell")) %>%
+  filter(!is.na(new_lat), !is.na(dest_area_km2)) %>%
+  transmute(
+    lat = new_lat, lon = new_lon, area_km2 = dest_area_km2,
+    f_gear_code, catch_t = reported_ind)
+
+# Forage catch on the same cells. catch_group feeds both the pressure
+# numerator and the per-tonne denominator.
+forage_cells <- catch_r1 %>%
+  filter(species_name %in% forage_species |
+    sub(" .*", "", species_name) %in% forage_genera) %>%
+  left_join(cell_dest, by = c("loiczid" = "cell")) %>%
+  filter(!is.na(new_lat), !is.na(dest_area_km2)) %>%
+  transmute(
+    lat = new_lat, lon = new_lon, area_km2 = dest_area_km2,
+    f_gear_code, mapping_cat = "Forage fish", catch_group = reported_ind)
+
+message("Forage catch: ", round(sum(forage_cells$catch_group)), " t per year.")
+
+## --------------- 4.3. Run -----------------------------------------------------
+habitat_forage <- prepare_grid(
+  threshold_catch, forage_cells, "reallocated_forage",
+  group_levels = "Forage fish")
+rm(threshold_catch, forage_cells)
+gc()
+
+# The gear thresholds must be the same ones as used for the seafood groups.
+threshold_check <- read_csv(
+  file.path(proj, "results/4-fishing-pressures/fishing_threshold_R1.csv"),
+  show_col_types = FALSE) %>%
+  filter(grid == "reallocated") %>%
+  inner_join(habitat_forage$thresholds, by = c("pressure", "bound"),
+    suffix = c("_seafood", "_forage"))
+stopifnot(
+  nrow(threshold_check) == length(fishing_gears) * length(bound_quantile),
+  isTRUE(all.equal(threshold_check$threshold_seafood, threshold_check$threshold_forage)))
+
+## --------------- 4.4. Write ---------------------------------------------------
+# km2 per tonne of forage fish. Rows with a habitat are that habitat; the
+# "overall" row sums habitats (overlapping habitats are counted more than once).
+forage_rows <- habitat_forage$rows %>%
+  transmute(seafood, grid = "reallocated", habitat, unit, mid, low, high) %>%
+  arrange(habitat)
+write_csv(forage_rows, forage_path)
+message("Wrote ", forage_path)

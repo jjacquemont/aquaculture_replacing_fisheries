@@ -1,264 +1,240 @@
-' this script:
-(1) determines the proportion contribution of CBA species to each seafood group
-(2) calculates seeding needs based on CBA contributions'
+# Habitat disruption and biomass removal from seeding (capture-based
+# aquaculture), per tonne of farmed seafood.
+#
+# Seed ratios (t wild seed per t farmed) come from seed/seed_v2.Rmd
+# Monte Carlo output:
+#   seed/data/seed_ratio_quantiles.csv
+# CBA/DA assignment is already inside those ratios — do not multiply by
+# prop_cba again. Bounds: q50 = mid, q25 = low, q75 = high.
+#
+# Bycatch: seafood-group discard rates from fishing biomass in
+#   results/4-fishing-pressures/pressure_per_tonne_R1.csv
+# Applied as seed_ratio x bycatch_rate.
+#
+# Habitat: fishing habitat intensities (grid = reallocated) x seed_ratio.
+# Bounds are paired: seed_q25 with fishing/bycatch low, seed_q75 with high.
 
-#### 0. Data download ####
-levels_mariculture <- c("By-catch","Tunas","Marine fishes","Salmonids",
-                        "Bivalves", "Crustaceans","Shrimps")
+library(tidyverse)
 
-seeding <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/4.2.biodiv-outcomes-aquaculture/seeding/seed_farm_categories_30March26.csv") %>%
-  mutate(aquaculture_category=case_when(aquaculture_category=="tunas" ~ "Tunas",
-                                        aquaculture_category=="shrimps" ~ "Shrimps",
-                                        aquaculture_category=="salmonids" ~ "Salmonids",
-                                        aquaculture_category=="crustaceans" ~ "Crustaceans",
-                                        aquaculture_category=="bivalves" ~ "Bivalves",
-                                        aquaculture_category=="other marine finfish" ~ "Marine fishes")) 
-# ----- bycatch values -----
-' global tuna fisheries: 5.3% 
-REF: Gilman, E., Suuronen, P., Chaloupka, M., 2017. Discards in global tuna fisheries. 
-Marine Ecology Progress Series (Halstenbek) 582, 231–252. https://doi.org/10.3354/meps12340.
+#------------------- 0. Setup -------------------------------------------------
+## ----------------- 0.1. Helpers -----------------------
+proj <- "/home/jacquemont/aquaculture_replacing_fisheries"
+pressure_path <- file.path(proj, "results/4-fishing-pressures/pressure_per_tonne_R1.csv")
+fig_dir <- file.path(proj, "graphs/impacts/R1")
+ms_fig_dir <- file.path(proj, "graphs/manuscript_figures/R1")
+dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(ms_fig_dir, recursive = TRUE, showWarnings = FALSE)
 
-neglectible for other fisheries given low seeding values'
+seafood_levels <- c("Tunas", "Marine fishes", "Salmonids", "Bivalves", "Crustaceans", "Shrimps")
+levels_habitat <- rev(c(
+  "mangroves", "salt-marsh", "coral-reef", "seagrass", "d-h-bottom", "beach",
+  "inttidalmud", "seamounts", "rky-intidal", "hard-shelf", "hard-slope",
+  "rocky-reef", "kelp", "d-s-benthic", "suspension-reef", "s-t-s-bottom",
+  "soft-slope", "soft-shelf", "deep-waters", "surface-waters", "overall"))
 
-bycatch <- tibble(aquaculture_category=unique(seeding$aquaculture_category)) %>%
-  mutate(bycatch_prop=case_when(aquaculture_category=="Tunas" ~ 0.053,
-                                TRUE ~ 0))
+seafood_colours <- c(
+  "Salmonids" = "#01665e", "Marine fishes" = "#c7eae5", "Tunas" = "#80cdc1",
+  "Crustaceans" = "#dfc27d", "Bivalves" = "#bf812d", "Shrimps" = "#8c510a")
 
-#### 1. Biomass extraction ####
-# --------- FIG - per tonne of seafood ------------
-seeding_pert <- seeding %>%
-  distinct(aquaculture_category,prop_cba,number,mean_median,quant25,quant75) %>%
-  
-   # seeding biomass required to produce 1 tonne of seafood
-  mutate(   biomass_pert_median=mean_median*prop_cba,
-            biomass_pert_q25=quant25*prop_cba,
-            biomass_pert_q75=quant75*prop_cba) %>%
+pressure_cols <- c(
+  "pressure", "seafood", "production", "grid", "component", "habitat", "taxon",
+  "unit", "mid", "low", "high")
 
-  # add bycatch values
-  left_join(bycatch, by="aquaculture_category") %>%
-    # tonnes of bycatch = bycatch rate * biomass for seeding
-  mutate(bycatch_pert_median=bycatch_prop * biomass_pert_median,
-         bycatch_pert_q25=bycatch_prop * biomass_pert_q25,
-         bycatch_pert_q75=bycatch_prop * biomass_pert_q75) %>%
-  pivot_longer(
-    cols = c(biomass_pert_median, biomass_pert_q25, biomass_pert_q75,
-      bycatch_pert_median, bycatch_pert_q25, bycatch_pert_q75),
-    names_to = c("catch_type", ".value"),
-    names_pattern = "(biomass|bycatch)_pert_(median|q25|q75)") %>%
+write_pressure_rows <- function(rows) {
+  rows <- rows %>%
+    mutate(across(c(habitat, taxon), as.character)) %>%
+    dplyr::select(all_of(pressure_cols))
+  if (file.exists(pressure_path)) {
+    old <- read_csv(pressure_path, show_col_types = FALSE) %>%
+      mutate(across(c(habitat, taxon), as.character))
+    keys <- rows %>% distinct(pressure, production)
+    old <- anti_join(old, keys, by = c("pressure", "production"))
+    rows <- bind_rows(old, rows)
+  }
+  write_csv(rows, pressure_path)
+  message("Wrote ", pressure_path)
+}
 
-  mutate(group_grey=case_when(catch_type=="biomass" ~ aquaculture_category,
-                              TRUE ~ "By-catch")) %>%
- 
-  group_by(aquaculture_category) %>%
-  mutate(tot_biomass_low=sum(q25),
-         tot_biomass_high=sum(q75)) %>%
-  
-  # errors for stacked barplot
-  ungroup() %>%
-  mutate(estimate_high=sum(q25),
-         estimate_low=sum(q75)) %>%
-  mutate(aquaculture_category=factor(aquaculture_category,levels=levels_mariculture),
-         group_grey=factor( group_grey,levels=levels_mariculture))
+## --------- 0.2. Seed ratios: t wild juveniles per t farmed -------------------
+seed_groups <- c("tunas" = "Tunas",
+  "other marine finfish" = "Marine fishes","salmonids" = "Salmonids",
+  "bivalves" = "Bivalves", "crustaceans" = "Crustaceans", "shrimps" = "Shrimps")
 
-## by taxa
-  ggplot(seeding_pert, aes(x = median, y =aquaculture_category, fill=group_grey)) +
-  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.9) +
-  theme_minimal() +
-  theme(panel.background = element_rect(fill = "white", color = NA),
-        plot.background  = element_rect(fill = "white", color = NA)) +
-  labs(x = "biomass seeded (tonnes per tonne of farmed seafood)", y = "",fill = "")+
-  scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  geom_errorbar(aes(xmax = tot_biomass_high, xmin=tot_biomass_low),width=0.1)
+seed <- read_csv(file.path(
+    proj, "scripts/4-biodiversity-implications/mariculture_impact/seed/data/seed_ratio_quantiles.csv"),
+  show_col_types = FALSE) %>%
+  transmute(
+    seafood = unname(seed_groups[aquaculture_category]),
+    seed_mid = q50, seed_low = q25, seed_high = q75) %>%
+  mutate(seafood = factor(seafood, levels = seafood_levels)) %>%
+  arrange(seafood)
+stopifnot(!anyNA(seed$seafood), nrow(seed) == length(seafood_levels))
 
-  
-## stacked 
-mariculture_pert_seeding_biomass_stacked <- ggplot(seeding_pert, aes(y = 1, x =median, fill=group_grey)) +
-    geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,orientation="y",width=0.9) +
-    geom_errorbar(aes(xmax = estimate_high, xmin=estimate_low),width=0.1)+
-  scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-    theme_classic() +
-    scale_x_continuous(limits = c(0,20))+
-    #coord_transform(x = "sqrt", xlim = c(0,40))+ # in order to match scale from aquafeed
-    #coord_flip() +
-    
-    theme(axis.line.x = element_blank(),
-          theme(text = element_text(family = "Arial"))) +
-    labs(x = "seeding biomass (tonnes per tonne of farmed seafood)", y = "",fill = "")
-  
-ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_pert_seeding_biomass_stacked_22April26.png", 
-         plot = mariculture_pert_seeding_biomass_stacked,
-         width = 5.5, height = 1, units = "in", dpi = 300)
-  
+## --------- 0.3. Group-specific bycatch rates -------------------
+# t discarded per t landed, calculated in biomass_extraction script
+# low and high estimates based on high and low FAO region avgs
+bycatch <- read_csv(pressure_path, show_col_types = FALSE) %>%
+  filter(pressure == "biomass", production == "fishing",
+    component == "bycatch", grid == "watson") %>%
+  transmute(seafood = factor(seafood, levels = seafood_levels),
+    bycatch_mid = mid, bycatch_low = low, bycatch_high = high) %>%
+  arrange(seafood)
+stopifnot(!anyNA(bycatch$seafood), nrow(bycatch) == length(seafood_levels))
 
+seed_bycatch <- seed %>%
+  left_join(bycatch, by = "seafood")
 
-# --------- FIG - totals ------------
-seeding_biomass <- seeding %>%
-  group_by(aquaculture_category,prop_cba,mean_median,quant25,quant75) %>%
-  
-  # seeding biomass required to produce 1 tonne of seafood
-  summarize(catch_drop=sum(catch_drop)) %>%
-  mutate(biomass_median=mean_median*prop_cba*catch_drop,
-         biomass_q25=quant25*prop_cba*catch_drop,
-         biomass_q75=quant75*prop_cba*catch_drop) %>%
-  
-  # add bycatch values
-  left_join(bycatch, by="aquaculture_category") %>%
-  # tonnes of bycatch = bycatch rate * biomass for seeding
-  mutate(bycatch_median=bycatch_prop * biomass_median,
-         bycatch_q25=bycatch_prop * biomass_q25,
-         bycatch_q75=bycatch_prop * biomass_q75) %>%
-  pivot_longer(
-    cols = c(biomass_median, biomass_q25, biomass_q75,
-             bycatch_median, bycatch_q25, bycatch_q75),
-    names_to = c("catch_type", ".value"),
-    names_pattern = "(biomass|bycatch)_(median|q25|q75)") %>%
-  
-  mutate(group_grey=case_when(catch_type=="biomass" ~ aquaculture_category,
-                              TRUE ~ "By-catch")) %>%
-  
-  group_by(aquaculture_category) %>%
-  mutate(tot_biomass_low=sum(q25),
-         tot_biomass_high=sum(q75)) %>%
-  
-  # errors for stacked barplot
-  ungroup() %>%
-  mutate(estimate_high=sum(q25),
-         estimate_low=sum(q75)) %>%
-  mutate(aquaculture_category=factor(aquaculture_category,levels=levels_mariculture),
-         group_grey=factor( group_grey,levels=levels_mariculture))
+#------------------- 1. Habitat disruption ------------------------------------
+## Habitat disruption = disruption from fishing one tonne of seafood group j x seed needed per t of farmed j.
+# habitat disruption by seafood group calculated in habitat disruption script
+fishing_habitat <- read_csv(pressure_path, show_col_types = FALSE) %>%
+  filter(pressure == "habitat",production == "fishing",
+    grid == "reallocated",component == "total") %>%
+  transmute(seafood = factor(seafood, levels = seafood_levels),
+    habitat, fish_mid = mid,fish_low = low, fish_high = high)
 
-## by taxa
-ggplot(seeding_biomass, aes(x = median/10^6, y =aquaculture_category, fill=group_grey)) +
-  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.9) +
-  theme_minimal() +
-  theme(panel.background = element_rect(fill = "white", color = NA),
-        plot.background  = element_rect(fill = "white", color = NA)) +
-  labs(x = "biomass seeded (Mt)", y = "",fill = "")+
-  scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  geom_errorbar(aes(xmax = tot_biomass_high/10^6, xmin=tot_biomass_low/10^6),width=0.1)
+seeding_habitat <- fishing_habitat %>%
+  left_join(seed, by = "seafood") %>%
+  transmute(seafood, habitat,
+    mid = fish_mid * seed_mid,
+    low = fish_low * seed_low,
+    high = fish_high * seed_high) %>%
+  mutate(seafood = factor(seafood, levels = seafood_levels),
+         habitat = factor(habitat, levels = levels_habitat))
 
+seeding_habitat_overall <- seeding_habitat %>%
+  filter(habitat == "overall")
 
-## stacked 
-mariculture_seeding_biomass_stacked <- ggplot(seeding_biomass, aes(y = 1, x =median/10^6, fill=group_grey)) +
-  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,orientation="y",width=0.9) +
-  geom_errorbar(aes(xmax = estimate_high/10^6, xmin=estimate_low/10^6),width=0.1)+
-  scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
+## ---------- Figure: hab. disruption seeding, by seafood group (dot range) -------------
+seeding_habitat_range <- ggplot(
+  seeding_habitat_overall,
+  aes(x = mid, xmin = low, xmax = high, y = seafood)) +
+  geom_pointrange() +
   theme_classic() +
-  scale_x_continuous(limits = c(0,30), breaks=c(0,10,20,30))+
-  #coord_transform(x = "sqrt", xlim = c(0,40))+ # in order to match scale from aquafeed
-  #coord_flip() +
-  
-  theme(axis.line.x = element_blank(),
-        theme(text = element_text(family = "Arial"))) +
-  labs(x = "biomass seeded (Mt)", y = "",fill = "")
+  labs(x = "habitat disruption - seeding (km2 per tonne)", y = "")
+seeding_habitat_range
 
-ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_seeding_biomass_stacked_22April26.png", 
-       plot = mariculture_seeding_biomass_stacked,
-       width = 5.5, height = 1, units = "in", dpi = 300)
+ggsave(
+  file.path(fig_dir, "seeding_habitat_range_per_tonne_R1.png"),
+  seeding_habitat_range, width = 6, height = 3.5, units = "in", dpi = 300)
 
+## ---------- Figure: hab. disruption seeding, stacked by habitat ----------------------
+seeding_habitat_by_hab <- seeding_habitat %>%
+  filter(habitat != "overall") %>%
+  group_by(habitat) %>%
+  mutate(
+    impact_mid_hab = sum(mid),
+    impact_low_hab = sum(low),
+    impact_high_hab = sum(high)) %>%
+  ungroup()
 
-
-#### 2. Habitat disruption ####
-' habitat disruption from seeding seafood group A =
-habitat disruption from fishing seafood group A x proportion of seeding of seafood group A'
-
-## total tonnage dropped by seafood group
-seafood_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/seafood_group_drop_totals_15April25.csv")
-
-
-## upload habitat disruption impacts by seafood group generated in '2_Fishery_habitat_impacts'
-
-habitat_disruption <- read.csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv") %>%
-  filter(production=="fishing" & pressure == "habitat") %>%
-  
-  # calculate disruption per tonne produced 
-  left_join(seafood_drop, by="seafood") %>%
-  mutate(mid_pert=mid/catch_drop_tonnes,
-         upper_pert=upper/catch_drop_tonnes,
-         lower_pert=lower/catch_drop_tonnes) %>%
-  
-  left_join(seeding_pert %>%
-              filter(catch_type=="biomass") %>%
-              dplyr::select(aquaculture_category,median, q25,q75),
-            by=c("seafood"="aquaculture_category")) %>%
-  
-  # calculate proportion of habitat disruption caused by seeding
-  mutate(mid_pert_seeding=mid_pert*median,
-         upper_pert_seeding=upper_pert*q75,
-         lower_pert_seeding=lower_pert*q25) %>%
-  
-  # calculate upper and lower estimates for stacked barplot
-  mutate(estimate_high=sum(upper_pert_seeding),
-         estimate_low=sum(lower_pert_seeding)) %>%
-  
-  mutate(seafood=factor(seafood,levels=levels_mariculture))
-
-# --------- FIG - per tonne of seafood ----------
-
-## by taxa
-ggplot(habitat_disruption, aes(x = mid_pert_seeding * 100, y =seafood, fill=seafood)) + # multiply by 100 to convert km2 to ha
-  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,width=0.9) +
-  theme_minimal() +
-  theme(panel.background = element_rect(fill = "white", color = NA),
-        plot.background  = element_rect(fill = "white", color = NA)) +
-  labs(x = "habitat disruption from seeding (ha eq)", y = "",fill = "")+
-  scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  geom_errorbar(aes(xmax = upper_pert_seeding*100, xmin=lower_pert_seeding*100),width=0.1)
-
-
-## stacked 
-mariculture_pert_seeding_habitat_stacked <- ggplot(habitat_disruption, aes(y = 1, x =mid_pert_seeding * 100, fill=seafood)) + # multiply by 100 to convert km2 to ha
-  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1,orientation="y",width=0.9) +
-  geom_errorbar(aes(xmax = estimate_high*100, xmin=estimate_low*100),width=0.1,linewidth=0.2)+
-  scale_fill_manual(values = c("By-catch"="grey","Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
+fig5A_seeding <- ggplot(
+  seeding_habitat_by_hab,
+  aes(x = mid, y = habitat, fill = seafood)) +
+  geom_bar(position = "stack", stat = "identity", color = "black",
+           linewidth = 0.1, width = 0.9) +
+  geom_errorbar(aes(xmax = impact_high_hab, xmin = impact_low_hab), width = 0.1) +
+  scale_fill_manual(values = seafood_colours) +
   theme_classic() +
-  scale_x_continuous(limits = c(0,2), breaks=c(0,1,2))+
-  #coord_transform(x = "sqrt", xlim = c(0,40))+ # in order to match scale from aquafeed
-  #coord_flip() +
-  
-  theme(axis.line.x = element_blank(),
-        theme(text = element_text(family = "Arial"))) +
-  labs(x = "habitat disruption from seeding (ha eq)", y = "",fill = "")
+  theme(axis.line.x = element_blank()) +
+  labs(x = "km2", y = "", fill = "")
+fig5A_seeding
 
-ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_pert_seeding_habitat_stacked_22April26.png", 
-       plot = mariculture_pert_seeding_habitat_stacked,
-       width = 5.5, height = 1, units = "in", dpi = 300)
+ggsave(
+  file.path(ms_fig_dir, "fig5A_seeding_R1.png"),
+  fig5A_seeding, width = 5, height = 5, units = "in", dpi = 300)
 
-#### 3 - Saving in master file ####
-# -------------- biomass extraction --------------
-## by seafood group
-summary_pressures <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")
+#------------------- 2. Biomass removal ---------------------------------------
+## Total biomass removal for seeding = targeted seed + bycatch
+# Seeded catch per tonne farmed = seed_ratio.
+# Associated discards = seed_ratio x bycatch rate of seafood group
+seeding_biomass <- seed_bycatch %>%
+  mutate(
+    mid = seed_mid * (1 + bycatch_mid),
+    low = seed_low * (1 + bycatch_low),
+    high = seed_high * (1 + bycatch_high))
 
-summary_biomass_seeding <- seeding_biomass %>%
-  mutate(pressure="biomass_seeding", production="farming") %>%
-  dplyr::select(pressure,seafood=group_grey,production,mid=median,
-                upper=q75,lower=q25)
+# Catch and bycatch components, for optional stacked display.
+seeding_biomass_parts <- bind_rows(
+  seed_bycatch %>%
+    transmute(seafood, component = "seed catch",
+              mid = seed_mid, low = seed_low, high = seed_high),
+  seed_bycatch %>%
+    transmute(seafood, component = "bycatch",
+              mid = seed_mid * bycatch_mid,
+              low = seed_low * bycatch_low,
+              high = seed_high * bycatch_high)) %>%
+  mutate(seafood = factor(seafood, levels = seafood_levels))
 
-summary_pressures <- rbind(summary_pressures,summary_biomass_seeding) %>%
-  distinct(pressure,seafood,production,mid,upper,lower)
+## -------------- fig - dot and range --------------
+seeding_biomass_range <- ggplot(seeding_biomass,
+  aes(x = mid, xmin = low, xmax = high, y = seafood)) +
+  geom_pointrange() +
+  theme_classic() +
+  labs(x = "biomass removal - seeding (t per t farmed)", y = "")
+seeding_biomass_range
 
-#write_csv(summary_pressures,"/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")
+ggsave(
+  file.path(fig_dir, "seeding_biomass_range_per_tonne_R1.png"),
+  seeding_biomass_range, width = 6, height = 3.5, units = "in", dpi = 300)
 
+## -------------- fig - stacked catch + bycatch by seafood group --------------
+seeding_biomass_stacked <- ggplot(
+  seeding_biomass_parts %>% filter(component == "seed catch" | mid > 0),
+  aes(x = mid, y = seafood, fill = component)) +
+  geom_bar(position = "stack", stat = "identity", color = "black",
+           linewidth = 0.1, width = 0.9) +
+  geom_errorbar(
+    data = seeding_biomass,
+    aes(x = mid, xmin = low, xmax = high, y = seafood),
+    inherit.aes = FALSE, width = 0.1) +
+  scale_fill_manual(values = c("seed catch" = "#80cdc1", "bycatch" = "grey70")) +
+  theme_classic() +
+  labs(x = "biomass removal - seeding (t per t farmed)", y = "", fill = "")
+seeding_biomass_stacked
 
-# ------------ habitat disruption -------------------
-summary_pressures <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")
+ggsave(
+  file.path(fig_dir, "seeding_biomass_stacked_per_tonne_R1.png"),
+  seeding_biomass_stacked, width = 6, height = 3.5, units = "in", dpi = 300)
 
-summary_habitat_seeding <- habitat_disruption %>%
-  mutate(pressure="habitat_seeding", production="farming") %>%
-  dplyr::select(pressure,seafood,production,mid=mid_pert_seeding,
-                upper=upper_pert_seeding,lower=lower_pert_seeding)
+#------------------- 3. Write pressure table ----------------------------------
+seeding_habitat_rows <- seeding_habitat %>%
+  transmute(
+    pressure = "habitat_seeding",
+    seafood = as.character(seafood),
+    production = "farming",
+    grid = "reallocated",
+    component = "total",
+    habitat = as.character(habitat),
+    taxon = NA_character_,
+    unit = "km2 per tonne",
+    mid, low, high)
 
-summary_pressures <- rbind(summary_pressures,summary_habitat_seeding) 
+seeding_biomass_rows <- seeding_biomass %>%
+  transmute(
+    pressure = "biomass_seeding",
+    seafood = as.character(seafood),
+    production = "farming",
+    grid = "watson",
+    component = "total",
+    habitat = NA_character_,
+    taxon = NA_character_,
+    unit = "t per t farmed",
+    mid, low, high)
 
-#write_csv(summary_pressures,"/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")
+write_pressure_rows(bind_rows(seeding_habitat_rows, seeding_biomass_rows))
 
-
-
-
-
+message(
+  "Seeding habitat overall (km2/t):\n",
+  paste(capture.output(print(
+    seeding_habitat_overall %>%
+      dplyr::select(seafood, mid, low, high) %>%
+      arrange(seafood),
+    n = Inf)), collapse = "\n"))
+message(
+  "Seeding biomass (t/t farmed):\n",
+  paste(capture.output(print(
+    seeding_biomass %>%
+      dplyr::select(seafood, mid, low, high, seed_mid, bycatch_mid) %>%
+      arrange(seafood),
+    n = Inf)), collapse = "\n"))

@@ -6,174 +6,182 @@ library(RColorBrewer)
 library(furrr)
 library(rnaturalearth)
 
-#### 0. Data download ####
-# correspondence between fished species and mariculture categories
-species_to_cat <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_30March26.csv")
+# ---------------- 0. Downloads -------------
+# kg CO2e per kg equals tonnes CO2e per tonne. Values are stored in the latter unit.
 
-'file with values of dropped catch per species and gear type produced in "2-fishery-reduction" '
-species_gear_drop <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/generated-data/2-fisheries-reduction/species_gear_catch_drop_1_30March26.csv") %>%
-  
-  # from species to mariculture categories
-  left_join(species_to_cat,by="species_name") %>%
+proj <- "/home/jacquemont/aquaculture_replacing_fisheries"
+pressure_path <- file.path(proj, "results/4-fishing-pressures/pressure_per_tonne_R1.csv")
+fig_dir <- file.path(proj, "graphs/impacts/R1")
+dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
+
+pressure_cols <- c(
+  "pressure", "seafood", "production", "grid", "component", "habitat", "taxon",
+  "unit", "mid", "low", "high")
+
+levels_mariculture <- c(
+  "Tunas", "Marine fishes", "Salmonids", "Bivalves", "Crustaceans", "Shrimps")
+
+seafood_colours <- c(
+  "Salmonids" = "#01665e", "Marine fishes" = "#c7eae5", "Tunas" = "#80cdc1",
+  "Crustaceans" = "#dfc27d", "Bivalves" = "#bf812d", "Shrimps" = "#8c510a")
+
+# Flat denitrification term, added to every seafodod group
+N20_emissions <- 0.791
+
+# ---------- 1. Emissions per tonne ----------
+# Raceways and recirculating tanks are dropped. Bottom culture is kept.
+# Each species is averaged across its remaining systems, then species are
+# averaged within a seafood group, so a species with several systems counts once.
+# LCA totals are split with % Feed / % Energy before averaging; N2O is added
+# to the on-farm (energy) component only.
+
+seafood_emission <- read_csv(
+  file.path(proj, "data/raw-data/vulnerability/mariculture_emissions.csv"),
+  show_col_types = FALSE) %>%
+  clean_names() %>%
+  filter(!system %in% c("Raceway", "Recirculating tanks")) %>%
+  mutate(
+    ghg_midpoint = (ghg_low + ghg_high) / 2,
+    feed_mid = ghg_midpoint * percent_feed / 100,
+    feed_low = ghg_low * percent_feed / 100,
+    feed_high = ghg_high * percent_feed / 100,
+    farm_mid = ghg_midpoint * percent_energy / 100,
+    farm_low = ghg_low * percent_energy / 100,
+    farm_high = ghg_high * percent_energy / 100)
+
+## avg emissions from mariculture by species
+by_species <- seafood_emission %>%
+  group_by(species_group, common_name) %>%
+  summarise(
+    across(c(feed_mid, feed_low, feed_high, farm_mid, farm_low, farm_high), mean),
+    .groups = "drop")
+
+## avg emissions from mariculture by seafood group
+avg_emissions <- by_species %>%
+  group_by(species_group) %>%
+  summarise(
+    across(c(feed_mid, feed_low, feed_high, farm_mid, farm_low, farm_high), mean),
+    n = n(), .groups = "drop")
+
+avg_emissions <- bind_rows(
+  avg_emissions,
+  avg_emissions %>%
+    filter(species_group == "Shrimps") %>% # non-shrimp crustaceans use the shrimp value.
+    mutate(species_group = "Crustaceans")) %>%
+  mutate(
+    farm_mid = farm_mid + N20_emissions,
+    farm_low = farm_low + N20_emissions,
+    farm_high = farm_high + N20_emissions,
+    ghg_mean = farm_mid + feed_mid,
+    ghg_low = farm_low + feed_low,
+    ghg_high = farm_high + feed_high,
+    species_group = factor(species_group, levels = levels_mariculture)) %>%
+  arrange(species_group)
+
+# ---------- 2. Pressure table ----------
+# component = farms (on-farm energy + N2O), aquafeed, and total.
+ghg_rows <- bind_rows(
+  avg_emissions %>%
+    transmute(
+      pressure = "ghg", seafood = species_group, production = "farming",
+      grid = NA_character_, component = "farms", habitat = NA_character_,
+      taxon = NA_character_, unit = "tonnes CO2e per tonne",
+      mid = farm_mid, low = farm_low, high = farm_high),
+  avg_emissions %>%
+    transmute(
+      pressure = "ghg", seafood = species_group, production = "farming",
+      grid = NA_character_, component = "aquafeed", habitat = NA_character_,
+      taxon = NA_character_, unit = "tonnes CO2e per tonne",
+      mid = feed_mid, low = feed_low, high = feed_high),
+  avg_emissions %>%
+    transmute(
+      pressure = "ghg", seafood = species_group, production = "farming",
+      grid = NA_character_, component = "total", habitat = NA_character_,
+      taxon = NA_character_, unit = "tonnes CO2e per tonne",
+      mid = ghg_mean, low = ghg_low, high = ghg_high)) %>%
+  arrange(seafood, component)
+
+if (file.exists(pressure_path)) {
+  old <- read_csv(pressure_path, show_col_types = FALSE) %>%
+    mutate(across(c(habitat, taxon), as.character))
+  old <- anti_join(old,
+    ghg_rows %>% distinct(pressure, production),
+    by = c("pressure", "production"))
+  pressure_out <- bind_rows(old, ghg_rows %>% dplyr::select(all_of(pressure_cols)))
+} else {
+  pressure_out <- ghg_rows %>% dplyr::select(all_of(pressure_cols))
+}
+
+write_csv(pressure_out, pressure_path)
+message("Wrote ", pressure_path)
+
+# ---------- 3. Dot and range, per tonne ----------
+
+ghg_range <- ggplot(
+  ghg_rows %>%
+    mutate(component = factor(component, levels = c("farms", "aquafeed", "total"))),
+  aes(x = mid, xmin = low, xmax = high, y = seafood, colour = component)) +
+  geom_pointrange(position = position_dodge(width = 0.55)) +
+  theme_classic() +
+  labs(x = "tonnes CO2e per tonne", y = "", colour = "")
+ghg_range
+
+ggsave(
+  file.path(fig_dir, "ghg_farming_range_per_tonne_R1.png"),
+  ghg_range, width = 7, height = 3.5, units = "in", dpi = 300)
+
+# ---------- 4. Total emissions for the replacement scenario ----------
+# Species-level substitution, all farmed taxa, 50% fishery-exit threshold.
+# drop_t_50 is tonnes of catch. Intensities are tonnes CO2e per tonne,
+# so the product is tonnes CO2e.
+
+species_to_cat <- read_csv(file.path(
+  proj, "data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_Nov26_R1.csv"),
+  show_col_types = FALSE) %>%
+  distinct(species_name, mapping_cat)
+
+catch_by_species <- data.table::fread(file.path(
+  proj, "results/2-fisheries-reduction/species_catch_drop_species_all_thresholds_Nov26_R1.csv"),
+  select = c("species_name", "drop_t_50")) %>%
+  as_tibble() %>%
+  group_by(species_name) %>%
+  summarise(catch_drop = sum(drop_t_50), .groups = "drop") %>%
+  left_join(species_to_cat, by = "species_name")
+
+unmapped_t <- sum(catch_by_species$catch_drop[is.na(catch_by_species$mapping_cat)])
+message("Dropped catch with no seafood category: ", round(unmapped_t), " t, left out.")
+
+increased_emissions <- catch_by_species %>%
+  filter(!is.na(mapping_cat)) %>%
   group_by(mapping_cat) %>%
-  summarize(catch_drop=sum(catch_drop))
+  summarise(catch_drop = sum(catch_drop), .groups = "drop") %>%
+  left_join(avg_emissions, by = c("mapping_cat" = "species_group")) %>%
+  mutate(
+    mid_mt = catch_drop * ghg_mean / 1e6,
+    low_mt = catch_drop * ghg_low / 1e6,
+    high_mt = catch_drop * ghg_high / 1e6,
+    mapping_cat = factor(mapping_cat, levels = levels_mariculture))
 
-# values of GHG for aquaculture
-seafood_emission <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/vulnerability/mariculture_emissions.csv") %>%
-  janitor::clean_names() %>%
-  
-  # remove high emissions systems that remain rare (outliers)
-  filter(! system %in% c("Raceway","Recirculating tanks")) %>%
-  mutate(ghg_midpoint=(ghg_low+ghg_high)/2)
+stack_error <- increased_emissions %>%
+  summarise(low = sum(low_mt), high = sum(high_mt), .groups = "drop")
 
-
-
-#### 1. Carbon emissions ####
-N20_emissions <- 0.791 # kg CO2 eq / kg live fish
-
-levels_mariculture <- c("Tunas","Marine fishes","Salmonids",
-                        "Bivalves", "Crustaceans","Shrimps")
-
-# -------- avg emissions by seafood category --------
-avg_emissions <- seafood_emission %>%
-  group_by(species_group) %>%
-  summarize(ghg_mean=mean(ghg_midpoint),
-            ghg_high=mean(ghg_high),
-            ghg_low=mean(ghg_low),
-            n=n())
-  
-## non-shrimp crustaceans are assigned the same value as shrimps 
-avg_emissions <-  bind_rows( avg_emissions, avg_emissions %>% filter(species_group == "Shrimps") %>% 
-  mutate(species_group = "Crustaceans")) %>%
-
-  # add nitrification-related emissions
-  mutate(ghg_mean=ghg_mean + N20_emissions,
-         ghg_high=ghg_high + N20_emissions,
-         ghg_low=ghg_low + N20_emissions,
-         
-         error_high=sum(ghg_high, na.rm=T),
-         error_low=sum(ghg_low, na.rm=T)) %>%
-  
-  mutate(species_group=factor(species_group, levels=levels_mariculture))
-
-## on-farm emissions only
-onfarm_emissions <- seafood_emission %>%
-  group_by(species_group) %>%
-  summarize(ghg_mean_onfarm=mean(ghg_midpoint*percent_energy/100) + N20_emissions,
-         ghg_low_onfarm=mean(ghg_low*percent_energy/100)+ N20_emissions,
-         ghg_high_onfarm=mean(ghg_high*percent_energy/100)+ N20_emissions) 
-
-onfarm_emissions <-  bind_rows(onfarm_emissions, onfarm_emissions %>% filter(species_group == "Shrimps") %>% 
-                               mutate(species_group = "Crustaceans")) %>%
-  
-  mutate(species_group=factor(species_group, levels=levels_mariculture))
-
-
-# -------- increased emissions from expanding mariculture  --------
-increased_emissions <- species_gear_drop %>%
-  left_join(avg_emissions,by=c("mapping_cat"="species_group")) %>%
-  
-  mutate(tot_ghg_midpoint_kg=catch_drop*ghg_mean*1000, # catch drop in tons, ghg mean per kg
-         tot_ghg_high_kg=catch_drop*ghg_high*1000,
-         tot_ghg_low_kg=catch_drop*ghg_low*1000,
-         mapping_cat=factor(mapping_cat,levels=levels_mariculture),
-         
-         # calculate values for stacked barplot errorbars
-         ghg_high_errorbar=sum(tot_ghg_high_kg),
-         ghg_low_errorbar=sum(tot_ghg_midpoint_kg)-sum(tot_ghg_low_kg)) %>%
-
-  left_join(onfarm_emissions %>%
-              dplyr::select(species_group,ghg_mean_onfarm,ghg_low_onfarm,ghg_high_onfarm),
-            by=c("mapping_cat"="species_group")) %>%
-  
-  mutate(onfarm_ghg_midpoint_kg=catch_drop*ghg_mean_onfarm*1000, # catch drop in tons, ghg mean per kg
-         onfarm_ghg_low_kg=catch_drop*ghg_low_onfarm*1000, 
-         onfarm_ghg_high_kg=catch_drop*ghg_high_onfarm*1000) %>%
-  
-  mutate(mapping_cat=factor(mapping_cat, levels=levels_mariculture))
-
-
-#### 2. Figures ####
-#mariculture_cat <-  c("#ffffcc","#ffeda0","#feb24c","#fd8d3c","#f03b20","#bd0026")
-
-
-#---------------- stacked barplot - total emissions ----------------
-mariculture_ghg_stacked <- ggplot(increased_emissions , aes(x = 1, y = tot_ghg_midpoint_kg/10^9, fill = mapping_cat)) +
-  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
-  coord_flip() +
-  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  geom_errorbar(aes(ymax = ghg_high_errorbar/10^9, ymin=ghg_low_errorbar/10^9),width=0.1)+
+ghg_stacked <- ggplot(increased_emissions, aes(x = mid_mt, y = 1, fill = mapping_cat)) +
+  geom_bar(position = "stack", stat = "identity", color = "black",
+           linewidth = 0.1, width = 0.6, orientation = "y") +
+  geom_errorbar(
+    data = stack_error,
+    aes(xmin = low, xmax = high, y = 1),
+    inherit.aes = FALSE, width = 0.15, linewidth = 0.3) +
+  scale_fill_manual(values = seafood_colours) +
   theme_classic() +
-  labs(y = "CO2eq  (Mt)", x = "",fill = "")
+  theme(
+    axis.line.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    axis.text.y = element_blank()) +
+  labs(
+    x = "Mt CO2e", y = "", fill = "",
+    caption = "Species-level substitution of all farmed taxa, 50% fishery-exit threshold")
 
-ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_ghg_stacked.png", 
-       plot = mariculture_ghg_stacked,
-       width = 5.5, height = 1, units = "in", dpi = 300)
-
-#---------------- stacked barplot - emissions / kg seafood ----------------
-mariculture_per_tonne_ghg_stacked <- ggplot(avg_emissions , aes(x = 1, y = ghg_mean, fill = species_group)) +
-  geom_bar(position="stack",stat="identity",color="black",linewidth=0.1) +
-  coord_flip() +
-  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  geom_errorbar(aes(ymax = error_high, ymin=error_low),width=0.1)+
-  theme_classic() +
-  scale_y_continuous(limits = c(0, 60), breaks = c(0, 20,40,60) )+
-  labs(y = "tonne CO2eq / tonne seafood", x = "",fill = "")+
-  theme(axis.line.x = element_blank(),
-        theme(text = element_text(family = "Arial")))
-
-ggsave("/home/jacquemont/aquaculture_replacing_fisheries/graphs/impacts/mariculture_per_tonne_ghg_stacked.png", 
-       plot = mariculture_per_tonne_ghg_stacked,
-       width = 5.5, height = 1, units = "in", dpi = 300)
-
-#---------------- barplot by seafood group --------------
-
-# --------------- barplot by seafood group - total emissions from expansion -----------
-ggplot(increased_emissions , aes(x = mapping_cat, y = tot_ghg_midpoint_kg/10^9, fill = mapping_cat)) +
-  geom_bar(stat="identity",color="black",linewidth=0.1, width=0.7, alpha=0.6) +
-  
-  # adding info on on-farm emissions
-  geom_bar(mapping= aes(x = mapping_cat, y = onfarm_ghg_midpoint_kg/10^9, fill = mapping_cat),
-           stat="identity",color="black",linewidth=0.1, width=0.7) +
-  geom_text(aes(label=n),hjust=-0.3, vjust=1.5,size=3)+
-  coord_flip() +
-  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  geom_errorbar(aes(ymax = tot_ghg_high_kg/10^9, ymin=tot_ghg_low_kg/10^9),width=0.1)+
-  theme_minimal() +
-  labs(y = "CO2eq  (Mt)", x = "",fill = "")
-
-#  --------------- barplot by seafood group -  emissions / kg seafood -----------------
-ggplot(avg_emissions , aes(x = species_group, y = ghg_mean, fill = species_group)) +
-  geom_bar(stat="identity",color="black",linewidth=0.1, width=0.7,alpha=0.6) +
-  
-  # adding info on on-farm emissions
-  geom_bar(onfarm_emissions,
-           mapping= aes(x = species_group, y = ghg_mean_onfarm, fill = species_group),
-           stat="identity",color="black",linewidth=0.1, width=0.7) +
-  coord_flip() +
-  scale_fill_manual(values = c("Salmonids"="#01665e","Marine fishes"="#c7eae5","Tunas"="#80cdc1",
-                               "Crustaceans"="#dfc27d", "Bivalves"="#bf812d","Shrimps"="#8c510a"))+
-  geom_errorbar(aes(ymax = ghg_high, ymin=ghg_low),width=0.1)+
-  theme_minimal() +
-  labs(y = "tonne CO2eq/tonne farmed", x = "",fill = "") +
-  geom_text(aes(label=n),hjust=-0.3, vjust=1.5,size=3)
-
-
-# ------------- 3. Summary table -----------------
-summary_pressures <- read_csv("/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv") %>%
-  filter(!(pressure=="ghg" & production=="farming"))
-
-summary_ghg <- avg_emissions %>%
-  mutate(production="farming", pressure="ghg") %>%
-  # ghg are compared between farming and fishing in tonnes
-  dplyr::select(pressure,seafood=species_group,production,mid=ghg_mean,upper=ghg_high,
-                lower=ghg_low)
-
-summary_pressures <- rbind(summary_pressures,summary_ghg)
-
-#write_csv(summary_pressures,"/home/jacquemont/aquaculture_replacing_fisheries/scripts/4-biodiversity-implications/summary_pressures.csv")
-
-
+ggsave(
+  file.path(fig_dir, "ghg_farming_total_stacked_R1.png"),
+  ghg_stacked, width = 6.5, height = 1.6, units = "in", dpi = 300)

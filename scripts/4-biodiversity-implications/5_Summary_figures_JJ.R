@@ -1,4 +1,8 @@
 
+# LEGACY summary figures (totals / mixed units).
+# R1 replacement: 5_Summary_figures_R1.R
+#   -> graphs/impacts/R1/summary/
+
 library(tidyverse)
 library(data.table)
 library(dtplyr)

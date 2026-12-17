@@ -1,30 +1,34 @@
-# Biomass spared per tonne of seafood landed, species-level replacement, 50% exit.
+# Biomass removal per tonne of seafood landed.
 #
-# Landed rows with a taxon are shares of that group's landed tonne (they sum to 1).
-# The landed row with taxon blank is that tonne, so its value is 1.
-# Bycatch rows with a taxon are discarded tonnes assigned to that group's taxa,
-# per tonne landed. The bycatch row with taxon blank is their sum.
+# Landed rows with a taxon are shares of that group's landed tonne (they sum
+# to 1). The landed row with taxon blank is that tonne, so its value is 1.
 # Sum the taxon rows or the blank row, not both.
 #
-# Bycatch rates use the Watson industrial catch, not the exit scenario. In each
-# cell, country, and gear, non-forage discards are split across seafood groups
-# in proportion to each group's landings divided by all reported landings,
-# forage included. Forage is removed from the group's landings and from the
-# discards. Hagfish and lampreys are removed from the strict set and from the
-# discard numerator. The overall low and high are the minimum and maximum of
-# FAO regions with more than 1,000 t/year landed. Taxon rows keep a single rate.
+# Bycatch is one total row per seafood group (taxon blank). Watson reports
+# discards associated with the catch, not the discarded species, so the
+# composition of bycatch is unknown and is not reported by taxon.
+#
+# Rates and landed composition use all industrial catch of strict ISSCAAP
+# members of each seafood group (catches_disaggregated_R1.csv). Forage fish
+# are left out of the seafood groups and handled in section 3 for aquafeed.
+# Non-strict leftovers (e.g. squids mapped to Marine fishes) are left out.
+#
+# Bycatch rate for a group = discards on that group's own rows / landings on
+# those rows. Low and high are the minimum and maximum across FAO regions
+# with more than 1,000 t/year landed.
 
 library(tidyverse)
 library(data.table)
 library(janitor)
 library(oharac)
 
-#------------------- 0. Downloads -------------------------------------------------
-## ----------------- 0.1. Helpers---------------------
+#------------------- 0. Setup -------------------------------------------------
 proj <- "/home/jacquemont/aquaculture_replacing_fisheries"
 pressure_path <- file.path(proj, "results/4-fishing-pressures/pressure_per_tonne_R1.csv")
 bycatch_table_path <- file.path(proj, "results/4-fishing-pressures/bycatch_rates_fao_R1.csv")
+forage_bycatch_path <- file.path(proj, "results/4-fishing-pressures/forage_bycatch_per_tonne_R1.csv")
 fig_dir <- file.path(proj, "graphs/impacts/R1")
+dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 
 fao_regions <- tibble(
   fao_code = as.character(c(18, 21, 27, 31, 34, 37, 41, 47, 48, 51, 57, 58, 61, 67, 71, 77, 81, 87, 88)),
@@ -45,7 +49,6 @@ pressure_cols <- c(
   "pressure", "seafood", "production", "grid", "component", "habitat", "taxon",
   "unit", "mid", "low", "high")
 
-## function to aggregate all pressure values by seafood group
 write_pressure_rows <- function(rows) {
   rows <- rows %>%
     mutate(across(c(habitat, taxon), as.character)) %>%
@@ -100,9 +103,7 @@ taxon_of <- function(class) {
   )
 }
 
-
-##------------------ 0.2. Files -------------
-
+#------------------- 0.2. Species assignment ----------------------------------
 # ISSCAAP groups that are the seafood group, rather than a leftover assignment
 # such as unmatched molluscs placed in Bivalves, or squids placed in Marine fishes.
 strict_isscaap <- list(
@@ -119,39 +120,32 @@ strict_isscaap <- list(
     "Miscellaneous diadromous fishes", "Miscellaneous pelagic fishes",
     "Shads", "Sharks, rays, chimaeras", "Herrings, sardines, anchovies")
 )
-strict_pairs <- purrr::imap_dfr(strict_isscaap, function(groups, cat) {
-  tibble(mapping_cat = cat, isscaap_group_en = groups, strict_member = TRUE)
+
+strict_pairs <- imap_dfr(strict_isscaap, function(groups, cat) {
+  tibble(mapping_cat = cat, isscaap_group_en = groups)
 })
 
 species_to_cat <- read_csv(file.path(
-  proj, "data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_Nov26_R1.csv"), show_col_types = FALSE) %>%
+  proj, "data/generated-data/3-expanding-aquaculture/fished_sp_to_mariculture_cat_Nov26_R1.csv"),
+  show_col_types = FALSE) %>%
   distinct(species_name, mapping_cat, isscaap_group_en) %>%
-  left_join(strict_pairs, by = c("mapping_cat", "isscaap_group_en")) %>%
-  mutate(strict = !is.na(strict_member)) %>%
+  left_join(
+    strict_pairs %>% mutate(strict = TRUE),
+    by = c("mapping_cat", "isscaap_group_en")) %>%
+  mutate(strict = replace_na(strict, FALSE)) %>%
+  # Prefer the strict ISSCAAP mapping when a species is listed more than once.
   group_by(species_name) %>%
   arrange(desc(strict)) %>%
   slice(1) %>%
-  ungroup() %>%
-  dplyr::select(-strict_member)
+  ungroup()
 
-landed <- fread(file.path(
-  proj, "results/2-fisheries-reduction/species_catch_drop_species_all_thresholds_Nov26_R1.csv"),
-  select = c("species_name", "drop_t_50")) %>%
-  as_tibble() %>%
-  filter(drop_t_50 > 0) %>%
-  group_by(species_name) %>%
-  ## Landed shares use the 50% exit drop. Bycatch rates do not.
-  summarise(landed_t = sum(drop_t_50), .groups = "drop") %>%
-  left_join(species_to_cat, by = "species_name")
-
-## species info
+## Forage fish: ISSCAAP herrings/sardines/anchovies plus the Catch_Spp_Grps list.
 sp_info <- read_csv(
   file.path(proj, "data/raw-data/aquaculture/FAO_2025/CL_FI_SPECIES_GROUPS.csv"),
   show_col_types = FALSE) %>%
   clean_names() %>%
   mutate(scientific_name = str_to_lower(str_squish(scientific_name)))
 
-## ------------- forage fish ------------
 forage_fao <- sp_info %>%
   filter(isscaap_group_en == "Herrings, sardines, anchovies", scientific_name != "")
 
@@ -167,153 +161,113 @@ forage_genera <- unique(c(
   sub(" .*", "", forage_fao$scientific_name),
   forage_list$taxon[!str_detect(forage_list$taxon, " ")]))
 
-## Watson industrial catch, 2015–2017 total. Divide by 3 for the annual mean.
-## A fishery is one Watson cell, fishing country, and gear.
-watson <- fread(file.path(
-  proj, "data/generated-data/1-tidying-data/catches_disaggregated_R1.csv"),
-  select = c("species_name", "loiczid", "c_number", "f_gear_code", "reported_ind", "discards_ind"))
-watson <- watson[reported_ind > 0 | discards_ind > 0]
-watson[, species_name := tolower(gsub("_", " ", species_name, fixed = TRUE))]
-syn <- data.table(old = names(fao_synonym), new = unname(fao_synonym))
-watson[syn, on = .(species_name = old), species_name := i.new]
-watson[, `:=`(
-  genus = sub(" .*", "", species_name),
-  loiczid = as.integer(loiczid),
-  c_number = as.integer(c_number),
-  reported_t = reported_ind / 3,
-  discards_t = discards_ind / 3
-)]
-watson[, forage := species_name %chin% forage_species | genus %chin% forage_genera]
-
+## Taxonomy for landed composition.
 source(file.path(proj, "data/raw-data/disaggregation_Casey/common_fxns.R"))
 spp_class <- assemble_worms(aspect = "short") %>%
   mutate(species = tolower(species), class = tolower(class)) %>%
   group_by(species) %>%
   summarise(class = class[1], .groups = "drop")
 
-# Lampreys often sit in "Miscellaneous diadromous fishes", which is otherwise
-# a strict marine-fish group. Hagfish and lampreys are not strict members.
-jawless_species <- spp_class$species[spp_class$class %in% c("myxini", "petromyzonti")]
-n_jawless_strict <- sum(species_to_cat$strict & species_to_cat$species_name %in% jawless_species)
-species_to_cat <- species_to_cat %>%
-  mutate(strict = strict & !species_name %in% jawless_species)
-landed <- landed %>%
-  mutate(strict = if_else(species_name %in% jawless_species, FALSE, strict))
-message("Hagfish and lamprey species removed from the strict set: ", n_jawless_strict, ".")
+#------------------- 0.3. Catch and FAO cells ---------------------------------
+# fread for the large catch file, then dplyr throughout.
+watson <- fread(file.path(
+  proj, "data/generated-data/1-tidying-data/catches_disaggregated_R1.csv"),
+  select = c("species_name", "loiczid", "c_number", "f_gear_code", "reported_ind", "discards_ind")) %>%
+  as_tibble() %>%
+  filter(reported_ind > 0 | discards_ind > 0) %>%
+  mutate(
+    species_name = tolower(str_replace_all(species_name, "_", " ")),
+    species_name = recode(species_name, !!!fao_synonym),
+    genus = sub(" .*", "", species_name),
+    loiczid = as.integer(loiczid),
+    c_number = as.integer(c_number),
+    reported_t = replace_na(reported_ind / 3, 0),
+    discards_t = replace_na(discards_ind / 3, 0),
+    forage = species_name %in% forage_species | genus %in% forage_genera) %>%
+  left_join(spp_class, by = c("species_name" = "species")) %>%
+  left_join(
+    species_to_cat %>% dplyr::select(species_name, mapping_cat, strict),
+    by = "species_name") %>%
+  mutate(
+    taxon = taxon_of(class),
+    # Strict seafood groups only. Forage is its own section.
+    grp = if_else(forage | !replace_na(strict, FALSE), NA_character_, mapping_cat))
+
+message("FAO area of each Watson cell")
+cells <- fread(
+  "/home/shares/aquaculture/input/Watson/v5.0/Codes_cells.csv",
+  select = c("Cell", "LatCentre", "LonCentre")) %>%
+  as_tibble() %>%
+  clean_names() %>%
+  transmute(
+    cell = as.integer(cell),
+    lat = floor(lat_centre * 2) / 2 + 0.5,
+    lon = floor(lon_centre * 2) / 2 + 0.5)
+
+geo <- fread(
+  "/home/jacquemont/transversal-data/geography/geographic_info_compiled_0.1.csv",
+  select = c("lat", "lon", "fao")) %>%
+  as_tibble() %>%
+  mutate(
+    lat = floor(lat * 2) / 2 + 0.5,
+    lon = floor(lon * 2) / 2 + 0.5) %>%
+  group_by(lat, lon) %>%
+  summarise(fao = fao[!is.na(fao)][1], .groups = "drop")
+
+cells <- cells %>%
+  left_join(geo, by = c("lat", "lon")) %>%
+  dplyr::select(cell, fao)
+rm(geo)
+
+watson <- watson %>%
+  left_join(cells, by = c("loiczid" = "cell")) %>%
+  mutate(fao_code = sub("\\..*", "", as.character(fao))) %>%
+  left_join(fao_regions, by = "fao_code") %>%
+  mutate(fao_region = replace_na(fao_region, "Outside FAO regions"))
 
 # -------------- 1. Landed composition and bycatch per tonne -------------------
+group_tonnes <- watson %>%
+  filter(!is.na(grp)) %>%
+  group_by(mapping_cat = grp) %>%
+  summarise(group_t = sum(reported_t), .groups = "drop")
 
-## double check that all reported species have been attributed to a seafood group
-landed_mapped <- landed %>% filter(!is.na(mapping_cat))
-unmapped_landed <- sum(landed$landed_t[is.na(landed$mapping_cat)])
-message("Landed drop with no seafood category: ", round(unmapped_landed), " t, left out.")
+message(
+  "Strict seafood landings: ", round(sum(group_tonnes$group_t) / 1e6, 2), " Mt. ",
+  "Non-strict / forage / unmapped left out of rates: ",
+  round(sum(watson$reported_t[is.na(watson$grp)]) / 1e6, 2), " Mt.")
 
-## 9.6 Mt of dropped catch OK
-group_tonnes <- landed_mapped %>%
-  group_by(mapping_cat) %>%
-  summarise(group_t = sum(landed_t), .groups = "drop")
-
-landed_taxon <- landed_mapped %>%
-  left_join(spp_class, by = c("species_name" = "species")) %>%
-  mutate(taxon = taxon_of(class)) %>%
-  group_by(mapping_cat, taxon) %>%
-  summarise(landed_t = sum(landed_t), .groups = "drop") %>%
+landed_taxon <- watson %>%
+  filter(!is.na(grp)) %>%
+  group_by(mapping_cat = grp, taxon) %>%
+  summarise(landed_t = sum(reported_t), .groups = "drop") %>%
   left_join(group_tonnes, by = "mapping_cat") %>%
   mutate(mid = landed_t / group_t, low = mid, high = mid)
 
-# Forage stays in the fishery total. It is removed from group landings and from
-# discards. Hagfish and lampreys are removed from discards only. Unmatched
-# classes stay and are labelled "other".
-class_dt <- as.data.table(spp_class)
-watson <- merge(watson, class_dt, by.x = "species_name", by.y = "species", all.x = TRUE)
-map_dt <- as.data.table(species_to_cat)[, .(species_name, mapping_cat)]
-watson <- merge(watson, map_dt, by = "species_name", all.x = TRUE)
-watson[forage == TRUE, mapping_cat := NA_character_]
-jawless_discards_t <- watson[class %in% c("myxini", "petromyzonti"), sum(discards_t, na.rm = TRUE)]
-message("Hagfish and lamprey discards removed: ", round(jawless_discards_t), " t.")
-message("Forage discards removed from the numerator: ", round(watson[forage == TRUE, sum(discards_t, na.rm = TRUE)]), " t.")
-message("Forage landings kept in the fishery total: ", round(watson[forage == TRUE, sum(reported_t, na.rm = TRUE)]), " t.")
-watson[, discards_keep := discards_t]
-watson[forage == TRUE | class %in% c("myxini", "petromyzonti"), discards_keep := 0]
-watson[, taxon := taxon_of(class)]
+# Own-row discards / own-row landings. Composition of discards is unknown.
+bycatch_group <- watson %>%
+  filter(!is.na(grp)) %>%
+  group_by(mapping_cat = grp) %>%
+  summarise(
+    landed_t = sum(reported_t),
+    bycatch_t = sum(discards_t),
+    .groups = "drop") %>%
+  mutate(mid = bycatch_t / landed_t, low = mid, high = mid)
 
-message("FAO area of each Watson cell")
-geo <- fread(
-  "/home/jacquemont/transversal-data/geography/geographic_info_compiled_0.1.csv",
-  select = c("lat", "lon", "fao"))
-geo[, `:=`(lat = floor(lat * 2) / 2 + 0.5, lon = floor(lon * 2) / 2 + 0.5)]
-geo <- geo[, .(fao = fao[!is.na(fao)][1]), by = .(lat, lon)]
-cells <- fread(
-  "/home/shares/aquaculture/input/Watson/v5.0/Codes_cells.csv",
-  select = c("Cell", "LatCentre", "LonCentre"))
-setnames(cells, c("cell", "lat", "lon"))
-cells[, `:=`(
-  lat = floor(lat * 2) / 2 + 0.5,
-  lon = floor(lon * 2) / 2 + 0.5,
-  cell = as.integer(cell))]
-cells <- merge(cells, geo, by = c("lat", "lon"), all.x = TRUE)[, .(cell, fao)]
-rm(geo)
+regional <- watson %>%
+  filter(!is.na(grp)) %>%
+  group_by(fao_region, fao_code, mapping_cat = grp) %>%
+  summarise(
+    landed_t = sum(reported_t),
+    bycatch_t = sum(discards_t),
+    .groups = "drop") %>%
+  mutate(rate = bycatch_t / landed_t)
 
-fish <- watson[, .(
-  reported_t = sum(reported_t, na.rm = TRUE)
-), by = .(loiczid, c_number, f_gear_code)]
-fish <- fish[reported_t > 0]
-land <- watson[forage == FALSE & !is.na(mapping_cat), .(
-  landed_t = sum(reported_t, na.rm = TRUE)
-), by = .(loiczid, c_number, f_gear_code, mapping_cat)]
-disc_tx <- watson[discards_keep > 0, .(
-  discards_t = sum(discards_keep, na.rm = TRUE)
-), by = .(loiczid, c_number, f_gear_code, taxon)]
-rm(watson)
+global_rates <- bycatch_group %>%
+  transmute(
+    mapping_cat, landed_t, bycatch_t, rate = mid,
+    fao_region = "Global", fao_code = NA_character_)
 
-# Group share of all reported landings, then that share of the non-forage discards.
-share <- merge(land, fish, by = c("loiczid", "c_number", "f_gear_code"))
-share[, share := landed_t / reported_t]
-alloc <- merge(
-  disc_tx, share,
-  by = c("loiczid", "c_number", "f_gear_code"),
-  allow.cartesian = TRUE)
-alloc[, bycatch_t := discards_t * share]
-# Discards in fisheries with reported landings but no mapped seafood group.
-no_group <- fish[!unique(share[, .(loiczid, c_number, f_gear_code)]),
-                 on = c("loiczid", "c_number", "f_gear_code")]
-no_group_discards <- disc_tx[
-  no_group, on = c("loiczid", "c_number", "f_gear_code"), nomatch = 0
-][, sum(discards_t, na.rm = TRUE)]
-message("Non-forage discards in fisheries with no mapped seafood group, not assigned: ",
-        round(no_group_discards), " t.")
-
-share <- merge(share, cells, by.x = "loiczid", by.y = "cell", all.x = TRUE)
-alloc <- merge(alloc, cells[, .(cell, fao)], by.x = "loiczid", by.y = "cell", all.x = TRUE)
-rm(cells)
-share[, fao_code := sub("\\..*", "", as.character(fao))]
-alloc[, fao_code := sub("\\..*", "", as.character(fao))]
-share <- merge(share, as.data.table(fao_regions), by = "fao_code", all.x = TRUE)
-alloc <- merge(alloc, as.data.table(fao_regions), by = "fao_code", all.x = TRUE)
-share[is.na(fao_region), fao_region := "Outside FAO regions"]
-alloc[is.na(fao_region), fao_region := "Outside FAO regions"]
-
-group_landed <- share[, .(group_t = sum(landed_t)), by = mapping_cat]
-bycatch_taxon <- as_tibble(alloc[, .(bycatch_t = sum(bycatch_t)), by = .(mapping_cat, taxon)]) %>%
-  left_join(as_tibble(group_landed), by = "mapping_cat") %>%
-  mutate(mid = bycatch_t / group_t, low = mid, high = mid)
-
-regional <- as_tibble(merge(
-  share[, .(landed_t = sum(landed_t)), by = .(fao_region, fao_code, mapping_cat)],
-  alloc[, .(bycatch_t = sum(bycatch_t)), by = .(fao_region, fao_code, mapping_cat)],
-  by = c("fao_region", "fao_code", "mapping_cat"),
-  all.x = TRUE)) %>%
-  mutate(bycatch_t = replace_na(bycatch_t, 0), rate = bycatch_t / landed_t)
-
-global_rates <- bycatch_taxon %>%
-  group_by(mapping_cat) %>%
-  summarise(bycatch_t = sum(bycatch_t), .groups = "drop") %>%
-  left_join(as_tibble(group_landed), by = "mapping_cat") %>%
-  mutate(rate = bycatch_t / group_t, fao_region = "Global", fao_code = NA_character_) %>%
-  rename(landed_t = group_t)
-
-# Low and high for the overall rate: min and max across FAO regions with
-# more than 1,000 t/year landed. Outside-FAO cells are not a region.
+# Low and high: min and max across FAO regions with > 1,000 t/year landed.
 region_bounds <- regional %>%
   filter(fao_region != "Outside FAO regions", landed_t > 1000) %>%
   group_by(mapping_cat) %>%
@@ -335,79 +289,68 @@ bycatch_table <- bind_rows(
       fao_region,
       levels = c("Global", fao_regions$fao_region, "Outside FAO regions"))) %>%
   arrange(seafood, fao_region)
+
 write_csv(bycatch_table, bycatch_table_path)
 message("Wrote ", bycatch_table_path)
 
-## avg rates of bycatch from data
-bycatch_taxon %>% group_by(mapping_cat) %>% summarise(bycatch_rate=sum(mid)*100)
+bycatch_group %>%
+  transmute(mapping_cat, bycatch_rate = mid * 100) %>%
+  print()
 
-blank_row <- function(df, component, unit) {
+blank_landed <- function(df) {
   bind_rows(
     df %>%
       transmute(
-        seafood = mapping_cat, taxon, component = .env$component, unit = .env$unit,
+        seafood = mapping_cat, taxon, component = "landed",
+        unit = "share of landed tonne",
         mid, low, high, habitat = NA_character_),
     df %>%
       group_by(mapping_cat) %>%
       summarise(mid = sum(mid), low = sum(low), high = sum(high), .groups = "drop") %>%
       transmute(
         seafood = mapping_cat, taxon = NA_character_,
-        component = .env$component, unit = .env$unit,
+        component = "landed", unit = "share of landed tonne",
         mid, low, high, habitat = NA_character_))
 }
 
 biomass_rows <- bind_rows(
-  blank_row(landed_taxon, "landed", "share of landed tonne"),
-  blank_row(bycatch_taxon, "bycatch", "t discarded per t landed")) %>%
-  left_join(
-    region_bounds %>% rename(seafood = mapping_cat, bound_low = low, bound_high = high),
-    by = "seafood") %>%
+  blank_landed(landed_taxon),
+  bycatch_group %>%
+    left_join(
+      region_bounds %>% rename(bound_low = low, bound_high = high),
+      by = "mapping_cat") %>%
+    transmute(
+      seafood = mapping_cat, taxon = NA_character_,
+      component = "bycatch", unit = "t discarded per t landed",
+      mid, low = bound_low, high = bound_high, habitat = NA_character_)) %>%
   mutate(
-    # Regional min/max apply only to the seafood-group total, not to taxa.
-    low = if_else(component == "bycatch" & is.na(taxon), bound_low, low),
-    high = if_else(component == "bycatch" & is.na(taxon), bound_high, high),
     pressure = "biomass",
     production = "fishing",
     grid = if_else(component == "bycatch", "watson", "reallocated"),
     seafood = factor(seafood, levels = seafood_levels),
     taxon = factor(taxon, levels = taxon_levels)) %>%
-  dplyr::select(-bound_low, -bound_high) %>%
   arrange(component, seafood, taxon)
 
 write_pressure_rows(biomass_rows)
 
-#---------------- 2. Heatmaps by taxa --------------------------
-plot_taxon <- biomass_rows %>% filter(!is.na(taxon))
+#---------------- 2. Figures --------------------------------------------------
+plot_taxon <- biomass_rows %>%
+  filter(component == "landed", !is.na(taxon))
 
-## -------------- targeted catches only ---------------
-landed_heatmap <- ggplot(plot_taxon %>% filter(component == "landed"),
-  aes(x = seafood, y = taxon, fill = mid)) +
+landed_heatmap <- ggplot(plot_taxon, aes(x = seafood, y = taxon, fill = mid)) +
   geom_tile() +
   scale_fill_viridis_c(name = "share of tonne") +
   theme_classic() +
   theme(axis.text.x = element_text(angle = 40, hjust = 1)) +
   labs(x = "", y = "")
-landed_heatmap 
+landed_heatmap
 
 ggsave(
   file.path(fig_dir, "biomass_taxon_heatmap_landed_R1.png"),
-  landed_heatmap, width = 6, height = 5, units = "in", dpi = 300
-)
-
-bycatch_heatmap <- ggplot(plot_taxon %>% filter(component == "bycatch"),
-  aes(x = taxon, y = seafood, fill = mid)) +
-  geom_tile() +
-  scale_fill_viridis_c(name = "t discarded per t landed") +
-  theme_classic() +
-  scale_x_discrete(position="top")+
-  theme(axis.text.x = element_text(angle = 40, hjust = 0)) +
-  labs(x = "", y = "")
-
-ggsave(file.path(fig_dir, "biomass_taxon_heatmap_bycatch_R1.png"),
-  bycatch_heatmap, width = 6, height = 5, units = "in", dpi = 300)
+  landed_heatmap, width = 6, height = 5, units = "in", dpi = 300)
 
 bycatch_range <- ggplot(
-  biomass_rows %>% filter(component == "bycatch", is.na(taxon)),
+  biomass_rows %>% filter(component == "bycatch"),
   aes(x = mid, xmin = low, xmax = high, y = seafood)) +
   geom_pointrange() +
   theme_classic() +
@@ -417,18 +360,18 @@ ggsave(
   file.path(fig_dir, "biomass_bycatch_per_tonne_R1.png"),
   bycatch_range, width = 6, height = 4, units = "in", dpi = 300)
 
-## ---------------- bycatch and targeted -----------------
-# Taxon cells are targeted share plus bycatch per tonne. The three rows under
-# the taxa are the column sums: both together, bycatch only, and targeted only.
+# Taxon cells are landed share only. Summary rows: targeted, bycatch, total.
 taxon_cells <- plot_taxon %>%
-  group_by(seafood, taxon) %>%
-  summarise(mid = sum(mid), .groups = "drop")
-
-component_totals <- plot_taxon %>%
-  group_by(seafood, component) %>%
-  summarise(mid = sum(mid), .groups = "drop") %>%
-  mutate(taxon = if_else(component == "bycatch", "total bycatch", "total targeted")) %>%
   dplyr::select(seafood, taxon, mid)
+
+component_totals <- bind_rows(
+  plot_taxon %>%
+    group_by(seafood) %>%
+    summarise(mid = sum(mid), .groups = "drop") %>%
+    mutate(taxon = "total targeted"),
+  biomass_rows %>%
+    filter(component == "bycatch") %>%
+    transmute(seafood, taxon = "total bycatch", mid))
 
 extracted_total <- component_totals %>%
   group_by(seafood) %>%
@@ -439,7 +382,8 @@ present_taxa <- taxon_levels[taxon_levels %in% as.character(taxon_cells$taxon)]
 row_levels <- c(present_taxa, "total extracted", "total bycatch", "total targeted")
 
 heatmap_df <- bind_rows(taxon_cells, extracted_total, component_totals) %>%
-  mutate(seafood = factor(seafood, levels = seafood_levels),
+  mutate(
+    seafood = factor(seafood, levels = seafood_levels),
     taxon = factor(taxon, levels = row_levels))
 
 biomass_heatmap <- ggplot(heatmap_df, aes(y = taxon, x = seafood, fill = mid)) +
@@ -455,3 +399,43 @@ biomass_heatmap
 ggsave(
   file.path(fig_dir, "biomass_heatmap_R1.png"),
   biomass_heatmap, width = 6, height = 6, units = "in", dpi = 300)
+
+#---------------- 3. Forage fish for aquafeed ---------------------------------
+# Same method: discards on forage rows / forage landings. Own file; does not
+# touch pressure_per_tonne_R1.csv.
+
+forage_global <- watson %>%
+  filter(forage) %>%
+  summarise(
+    landed_t = sum(reported_t),
+    bycatch_t = sum(discards_t),
+    .groups = "drop") %>%
+  mutate(rate = bycatch_t / landed_t)
+
+message(
+  "Forage landings: ", round(forage_global$landed_t), " t. ",
+  "Associated discards: ", round(forage_global$bycatch_t), " t. ",
+  "Rate: ", round(forage_global$rate, 4), ".")
+
+forage_bounds <- watson %>%
+  filter(forage) %>%
+  group_by(fao_region, fao_code) %>%
+  summarise(
+    landed_t = sum(reported_t),
+    bycatch_t = sum(discards_t),
+    .groups = "drop") %>%
+  mutate(rate = bycatch_t / landed_t) %>%
+  filter(fao_region != "Outside FAO regions", landed_t > 1000) %>%
+  summarise(low = min(rate), high = max(rate), .groups = "drop")
+
+forage_bycatch_rows <- tibble(
+  seafood = "Forage fish",
+  grid = "watson",
+  component = "bycatch",
+  unit = "t discarded per t landed",
+  mid = forage_global$rate,
+  low = forage_bounds$low,
+  high = forage_bounds$high)
+
+write_csv(forage_bycatch_rows, forage_bycatch_path)
+message("Wrote ", forage_bycatch_path)
