@@ -136,7 +136,7 @@ genus_est_names <- genus_farmed %>%
 
 #### --------------- 0.1 Forage species (retained, not dropped) ------------- ####
 sp_info_forage <- read_csv(
-  file.path(proj, "data/raw-data/aquaculture/FAO_2025/CL_FI_SPECIES_GROUPS.csv"),
+  "/home/jacquemont/transversal-data/FAO_production_2026/CL_FI_SPECIES_GROUPS.csv",
   show_col_types = FALSE) %>%
   clean_names() %>%
   mutate(scientific_name = str_to_lower(str_squish(scientific_name)))

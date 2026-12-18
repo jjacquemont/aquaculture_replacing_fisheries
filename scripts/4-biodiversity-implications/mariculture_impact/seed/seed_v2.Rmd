@@ -95,13 +95,15 @@ system <- system %>%
 FAO data
 ```{r}
 
-fao_dir <- "/home/shares/ohi/aquaculture_replacing_fisheries/_raw_data/Aquaculture_2026.1.0"
+# FAO FishStat Global production 2026: aquaculture rows are coded as
+# PRODUCTION_SOURCE_DET MARINE / BRACKISHWATER / FRESHWATER (CAPTURE is wild catch).
+fao_dir <- "/home/jacquemont/transversal-data/FAO_production_2026"
 
 years <- 2019:2024
-env_keep <- c("MA", "BW") # Marine + Brackishwater (see CL_FI_PRODENVIRONMENT.csv)
+source_keep <- c("MARINE", "BRACKISHWATER")
 measure_keep <- "Q_tlw"   # Quantity (tonnes live weight)
 
-quant_path   <- file.path(fao_dir, "Aquaculture_Quantity.csv")
+quant_path   <- file.path(fao_dir, "Global_production_quantity.csv")
 species_path <- file.path(fao_dir, "CL_FI_SPECIES_GROUPS.csv")
 country_path <- file.path(fao_dir, "CL_FI_COUNTRY_GROUPS.csv")
 
@@ -112,7 +114,7 @@ quant <- read_csv(
       `COUNTRY.UN_CODE` = col_character(),
       SPECIES.ALPHA_3_CODE = col_character(),
       AREA.CODE = col_character(),
-      ENVIRONMENT.ALPHA_2_CODE = col_character(),
+      PRODUCTION_SOURCE_DET.CODE = col_character(),
       MEASURE = col_character(),
       PERIOD = col_integer(),
       VALUE = col_double(),
@@ -137,7 +139,7 @@ quant <- read_csv(
     filter(
       PERIOD %in% years,
       MEASURE == measure_keep,
-      ENVIRONMENT.ALPHA_2_CODE %in% env_keep
+      PRODUCTION_SOURCE_DET.CODE %in% source_keep
     ) %>%
     left_join(
       species %>%

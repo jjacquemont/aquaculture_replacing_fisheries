@@ -141,7 +141,7 @@ species_to_cat <- read_csv(file.path(
 
 ## Forage fish: ISSCAAP herrings/sardines/anchovies plus the Catch_Spp_Grps list.
 sp_info <- read_csv(
-  file.path(proj, "data/raw-data/aquaculture/FAO_2025/CL_FI_SPECIES_GROUPS.csv"),
+  "/home/jacquemont/transversal-data/FAO_production_2026/CL_FI_SPECIES_GROUPS.csv",
   show_col_types = FALSE) %>%
   clean_names() %>%
   mutate(scientific_name = str_to_lower(str_squish(scientific_name)))

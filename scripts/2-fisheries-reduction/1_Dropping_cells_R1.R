@@ -115,7 +115,7 @@ genus_est_names <- genus_farmed %>%
 # Herrings, sardines, and anchovies, plus the forage list in Catch_Spp_Grps.
 # Match on lowercase scientific names. Single-word entries are genera.
 sp_info <- read_csv(
-  "/home/jacquemont/aquaculture_replacing_fisheries/data/raw-data/aquaculture/FAO_2025/CL_FI_SPECIES_GROUPS.csv",
+  "/home/jacquemont/transversal-data/FAO_production_2026/CL_FI_SPECIES_GROUPS.csv",
   show_col_types = FALSE) %>%
   clean_names() %>%
   mutate(scientific_name = str_to_lower(str_squish(scientific_name)))
